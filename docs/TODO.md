@@ -99,16 +99,19 @@
           - [x] gates: lint baseline (4 known, 0 new), cardfix2, plates, node 8/8, tsc 0; min0 = 26 cuts
           - [x] rendered + sent D:/AI-video/.tmp/polish/ep02_min1_v7_720p.mp4 (10 MB), sheet min1_v7_sheet.png read
         - [ ] min2+: cut FLOW 5->2, BARS 4->1, BN 6->=4
+          - [x] min2: BARS card dropped, b10 split -> hero card, b15 map -> photo (152e35f)
         - [x] VOICE CRACKLE (Zen 11-28 "voice like ไมแตก"): ink_audio.py tanh clipper -> gain-envelope limiter (brain 158be86b); flat factor 22.97 -> 0.10, timeline identical; master.wav swapped; v7b = v7 video + new audio sent D:/AI-video/.tmp/polish/ep02_min1_v7b_720p.mp4
         - [ ] ep01 master built with same clipper: rebuild its master.wav with fixed ink_audio.py (+music_bed) when Zen wants
         - [ ] WAIT Zen look on v7b
   - [x] min1 ~52s (fixed e9668a9, stacked low-right, still f1590 read; 3 PAIRS f8780 low, read): "GREAT LINE. / TERRIBLE PLAN" words sit on the BB portrait head (unreadable over face). Move to calm area in same polish brief (seen in ep02-min1.mp4 check 15:20). Same bug at b39 '3 PAIRS OF PISTOLS' over BB face (still f8830) -> polish brief: no overlay word box over any character face
   - [ ] REAL IMAGES (Zen 11-24 "why i feel like you didn't use much real images"): 14 archive photos on disk (assets/ink/photos, SOURCES.md), only 2 used (bb_engraving_1724 ~5 shots, moseley_map_1733 ~2). Separate brief AFTER polish accepts: wire the 12 unused (maynard fight, spotswood, QAR model, ocracoke 1795, teach's hole marker, ferris battle/capture, bb prints) onto the beats they show, one use each, overlap check at settled frame
+    - [x] min2 wired: bb_pirate b14, spotswood b15, teach_loc_crop b17, QAR model b18 (152e35f)
     - [ ] map each photo -> beat from SOURCES.md + beats doc
     - [ ] brief + Codex review + plan_check -> pipeline
     - [ ] verify stills -> accept -> re-render affected minutes
   - [x] card at f5940 (b28) blank: FALSE ALARM, bars animate from 5941, full by f5995 (still checked)
   - [ ] render min2 first, then full + share copy
+    - [ ] min2 v7 (152e35f: m1e-h plates, no reuse, 4 photos) rendered -> .tmp/polish/ep02_min2_v7_720p.mp4; WAIT Zen OK before min3
 - [ ] 3 ep02 thumbs (if time)
 - [ ] ep02 explain cards redo (Zen 11-24 "white card no design ... should explain according to context")
   - [x] brief 1 surface merged (59a19f4)
