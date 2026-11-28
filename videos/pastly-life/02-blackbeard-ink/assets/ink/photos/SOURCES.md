@@ -15,5 +15,6 @@
 | ocracoke_map_1795.png | Jonathon Price. https://commons.wikimedia.org/wiki/File:1795_Ocracoke_Inlet_map_Jonathon_Price.png | Public domain |
 | teachs_hole_marker.jpg | DrStew82. https://commons.wikimedia.org/wiki/File:Teach's_Hole_Historical_Marker.jpg | CC BY-SA 4.0 |
 | qar_model_ncmh.jpg | Qualiesin (Wikimedia Commons user). https://commons.wikimedia.org/wiki/File:Queen_Anne's_Revenge_model_NCMH.jpg | CC BY-SA 4.0 |
+| charleston_1739.jpg | B. Roberts (drawing), W.H. Toms (engraving), 1739, NYPL scan; cropped to the harbour view. https://commons.wikimedia.org/wiki/File:The_ichnography_of_Charles-town._At_high_water._A_sketch_of_the_harbour_(NYPL_Hades-118566-54693).tif | Public domain |
 
 CC BY-SA 4.0 files (teachs_hole_marker.jpg, qar_model_ncmh.jpg): credit the author + licence in the video description; any edit of them is shared under the same licence.
