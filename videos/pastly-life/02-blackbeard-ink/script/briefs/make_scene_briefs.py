@@ -13,8 +13,13 @@ HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[4]  # briefs -> script -> 02-blackbeard-ink -> pastly-life -> videos -> repo root
 SHEETS = {'crew': f'{EP}/assets/ink/sheets/master_crew.png', 'bb': f'{EP}/assets/ink/sheets/master_bb.png',
           'bath': f'{EP}/assets/ink/sheets/master_bath.png'}
+# Zen 2026-11-28 (v8 m0b still): "Like why the face is weird" - the crew text said only "two black dot eyes", so the
+# plate came back with blank faces (no brows, no mouth, one pair shut). Every sheet face has dot eyes + short brows +
+# a small mouth with a clear expression; FACE says so once and every stickman entry uses it.
+FACE = ('two black dot eyes (open), short black eyebrow strokes and a small black mouth showing a clear expression, '
+        'drawn like the faces on the master sheet; never a blank face, never eyes closed unless the action says so')
 CAST = {
-    'crew': 'CREWMAN: white round head with two black dot eyes, muted brick-red bandana, blue-and-white striped shirt, '
+    'crew': 'CREWMAN: white round head with ' + FACE + ', muted brick-red bandana, blue-and-white striped shirt, '
             'brown vest, tan knee-length trousers, small white hands, black shoes, thin black stick legs and stick-thin arms.',
     'bb': 'BLACKBEARD: white round head, wide toothy grin, thick angled eyebrows, huge black bushy beard with small red '
           'ribbons tied in it, black tricorn hat with gold trim and thin grey smoke wisps curling from under the brim, long '
@@ -25,9 +30,9 @@ CAST = {
     'merchant': 'MERCHANT: white round head, rosy cheeks, round body, brown tricorn, brown waistcoat over a cream shirt, '
                 'thin stick legs.',
     'farmer': 'FARMER: white round head, straw hat, a wheat stalk in his mouth, green patched coat, tan trousers, brown boots.',
-    'navy': 'NAVY SAILOR (no sheet; same stickman build as the crewman): white round head with black dot eyes, plain navy-blue '
+    'navy': 'NAVY SAILOR (no sheet; same stickman build as the crewman): white round head with ' + FACE + ', plain navy-blue '
             'short jacket, white shirt, white trousers, small round black hat, black shoes, thin stick legs.',
-    'officer': 'NAVY OFFICER (no sheet; same stickman build): white round head with black dot eyes, dark navy-blue long coat '
+    'officer': 'NAVY OFFICER (no sheet; same stickman build): white round head with ' + FACE + ', dark navy-blue long coat '
                'with gold buttons and plain gold shoulder trim, black bicorne hat, white trousers, black boots, thin stick legs.',
 }
 SHEET_OF = {'crew': 'crew', 'bb': 'bb', 'wig': 'bath', 'merchant': 'bath', 'farmer': 'bath'}
@@ -54,7 +59,7 @@ LIGHT_RULE = ('Every light source is small and dim, its light falls off fast int
               'place around them.')
 REDO = ('any light glows, blooms, has a halo or rays; wet, shiny or reflective surfaces; glossy plastic shine or '
         'specular highlights; oversaturated orange or teal-and-orange grade; a look that does not match the STYLE MATCH '
-        'image (line weight, grading); any grain, noise, film, VHS or paper texture; giant hands or close-up gloves; realistic faces; a character not '
+        'image (line weight, grading); any grain, noise, film, VHS or paper texture; giant hands or close-up gloves; realistic faces; a blank face (no eyebrows or no mouth) or eyes shut; a character not '
         'matching its sheet; characters pasted on (no shadow, white rim); any text, letters or numbers; wrong figure '
         'count; legs cropped; objects out of scale.')
 AVOID = ('glowing bloom, light halos or rays, wet shine, glossy highlights, oversaturated orange, teal-and-orange grade, '
