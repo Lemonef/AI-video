@@ -663,14 +663,14 @@ P = {
     'b22': [lambda t, d: CARD_SHOT(t, QT('He did it on purpose.', 'ONE OF HIS OWN MEN', t + LEAD), TG('OLDEST LAYOFF TRICK', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_turn_34'),
             lambda t, d: S(t, SC(M2E, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('FEWER MEN, FEWER SHARES', t + 10, size=80, x=STAGE_W/2, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
             # min3 pass: the FLOW card becomes a transform (lint wants 2-4 split/transform per minute; b23's split card was cut)
-            lambda t, d: CARD_SHOT(t, POINT(TF(('sloop', 'BIG CREW: SMALL CUT'), ('coin', 'SMALL CREW: BIG CUT'), t + LEAD, 30), 'b', t, d), cast='crew_exp_scared')],
+            lambda t, d: CARD_SHOT(t, POINT(TF(('sloop', 'BIG CREW: SMALL CUT'), ('coin', 'SMALL CREW: BIG CUT'), t + LEAD, 30), 'b', t, d), cast=None)],  # min3 v1 still: corner sprite sat on the long left label
     # b23 sails off with the loot, leaves the rest
     # min3 pass: he sails off (m2f) then the stranded men (m2g) replace the M2C repeat and the split card
     'b23': [lambda t, d: S(t, SC(M2F, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('HE SAILS OFF', t + 10, x=R, y=240), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: S(t, SC(M2G, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('THE REST: LEFT BEHIND', t + 10, STAGE_W/2, TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE))],
     # b24 wreck found 1996; 300 gone; one of twenty
     'b24': [lambda t, d: S(t, SC(M2H, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('THE WRECK', t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: CARD_SHOT(t, TL(t, d, '1718', '1996', 'WRECK FOUND'), TG('THREE HUNDRED GONE', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_exp_thinking'),
+            lambda t, d: CARD_SHOT(t, TL(t, d, '1718', '1996', 'WRECK FOUND'), TG('THREE HUNDRED GONE', t + LEAD, STAGE_W/2, STAGE_H/2), cast=None),  # min3 v1 still: corner sprite hid the '1718' end label
             lambda t, d: S(t, SC(M2D, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('ONE OF TWENTY', t + 10, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE))],
     # b25 count the men: nineteen, maybe twenty-five
     'b25': [lambda t, d: CARD_SHOT(t, BN(19, 'MEN AROUND YOU', t + LEAD, 24), TG('MAYBE TWENTY-FIVE', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_neutral')],
