@@ -550,16 +550,18 @@ P = {
            lambda t, d: S(t, SC(M0A, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('2 NAVY SLOOPS', t + 10, STAGE_W/2, TEXT_LOW_Y), cam=PAN(1300, 600, CAM_GENTLE))],
     # b2 one of about twenty men ... dead or hanged
     'b2': [lambda t, d: S(t, SC(S02), TG("BLACKBEARD'S SHIP", t + 19, 960, 330), cam=PUSH(960, 470, 1.3)),
-           lambda t, d: S(t, SC(S03, (1.0, 1.06)), TG('ABOUT 20 MEN', t + 20, L, TOP_SLOT_Y)),  # plate already shows the crew
+           lambda t, d: S(t, SC(S03, (1.0, 1.06)), TG('ABOUT 20 MEN', t + 20, L, TOP_SLOT_Y), cam=PULL(700, 500, 1.18)),  # plate already shows the crew
            lambda t, d: S(t, PH(FERRIS_CAPTURE, pos='50% 40%', push=(1.0, 1.1))),  # real painting: how it ends
            lambda t, d: CARD_SHOT(t, GRID(t, d, 'grave', 4, 2, 6, 'noose', 'DEAD OR HANGED'), TG('BY NEXT SUMMER', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_scared')],  # Zen 11-25: dead/hanged shown, not a '20' card
     # b3 only two kinds walk away; stay to the end
     'b3': [lambda t, d: S(t, SC(S04, (1.0, 1.1)), O('ONLY 2 KINDS', t + 15, x=R, y=260)),
            lambda t, d: CARD_SHOT(t, POINT(SPL(('key', 'KIND ONE'), ('chain', 'KIND TWO'), t + 3, 14, vs='?'), 'right', t, d), cast='crew_point'),
            lambda t, d: S(t, SC(S05, (1.08, 1.0)), W('STAY TO THE END', t + LEAD, x=L, y=TOP_SLOT_Y), cam=PULL(960, 520))],
+    # Zen 11-28 "is the pacing too slow?": cuts were ~2.3 s already; five plates sat on a near-still 1.00-1.06 zoom.
+    # Each now gets a real move toward its text side, different from its neighbours.
     # b4 strangest part: tonight he isn't worried
-    'b4': [lambda t, d: S(t, SC(S11, (1.0, 1.06)), CW('STRANGEST PART?', t + 11, x=R, y=TEXT_LOW_Y)),
-           lambda t, d: S(t, SC(S10, (1.0, 1.06)), O('NOT WORRIED', t + 13, x=R, y=240))],
+    'b4': [lambda t, d: S(t, SC(S11, (1.0, 1.06)), CW('STRANGEST PART?', t + 11, x=R, y=TEXT_LOW_Y), cam=PUSH(1250, 600, 1.15)),
+           lambda t, d: S(t, SC(S10, (1.0, 1.06)), O('NOT WORRIED', t + 13, x=R, y=240), cam=PAN(1350, 900, CAM_GENTLE))],
     # b5 21 November 1718, small sloop, quiet inlet
     # Zen 11-25 card spam: date + sloop cards became scenes with tags; the charts keep place chips
     'b5': [lambda t, d: S(t, SC(M1D, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('21 NOV 1718', t + 10, STAGE_W/2, TEXT_LOW_Y), cam=PAN(600, 1300, CAM_GENTLE)),
@@ -575,7 +577,7 @@ P = {
                          CS('bb_exp_laugh', t + LEAD + B6_POP, x=STAGE_W/2, y=650), TG('LAUGHING', t + LEAD + B6_POP, STAGE_W/2, 740),
                          CS('bath_gent_walk', t + LEAD + 2*B6_POP, x=STAGE_W*5/6, y=650), TG('VISITORS', t + LEAD + 2*B6_POP, STAGE_W*5/6, 740),
                          TG('PARTY AT ANCHOR', t + LEAD, STAGE_W/2, TOP_SLOT_Y)),  # Zen 11-25: a list pops one by one, FLOW only for sequences
-           lambda t, d: S(t, SC(S07, (1.0, 1.06)), TG('GUESTS FROM BATH', t + 22, STAGE_W/2, TEXT_LOW_Y)),
+           lambda t, d: S(t, SC(S07, (1.0, 1.06)), TG('GUESTS FROM BATH', t + 22, STAGE_W/2, TEXT_LOW_Y), cam=PUSH(960, 620, 1.2)),
            lambda t, d: S(t, PH(BB_PIRATE, pos='50% 22%', push=(1.0, 1.1))),
            lambda t, d: CARD_SHOT(t, DOC(t, d, 'GUESTS FROM BATH', ['A MERCHANT', 'A FARMER', 'A GENTLEMAN'], mark=(2, 'circle')),
                          TG('ONE MATTERS LATER', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bath_gent_sly')],
@@ -584,7 +586,7 @@ P = {
     'b7': [lambda t, d: S(t, SC(S08), W('DOES YOUR WIFE KNOW?', t + 4, x=L, y=TOP_SLOT_Y, size=MEDIUM_WORD_SIZE), cam=PUSH(1000, 500, 1.18)),
            # v7 graded plate m0c: the rumour pictured (buried chest); top-left kept empty, camera pans toward the boot prints
            lambda t, d: S(t, SC(M0C, ZOOM_WIDE, origin=ORIGIN_CENTRE), cam=PAN(1300, 600, CAM_GENTLE)),
-           lambda t, d: S(t, SC(S06, (1.0, 1.06)), CW('HE LAUGHED', t + 14, color='orange', x=L, y=TOP_SLOT_Y)),
+           lambda t, d: S(t, SC(S06, (1.0, 1.06)), CW('HE LAUGHED', t + 14, color='orange', x=L, y=TOP_SLOT_Y), cam=PUSH(700, 500, 1.18)),
            lambda t, d: CARD_SHOT(t, CHK(t, d, [('ME', 'tick'), ('THE DEVIL', 'tick'), ('HIS WIFE', 'cross')]), TG('WHO KNOWS WHERE IT IS?', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_exp_wink_laugh')],
     # b8 joke: great line, terrible retirement plan
     'b8': [lambda t, d: S(t, PH(BB, pos='50% 20%'), W('GREAT LINE.', t + 8, x=R, y=b8_word_y(), size=MEDIUM_WORD_SIZE),
