@@ -1,0 +1,49 @@
+"""Minute index 0 (video minute 1) plate pass 2 (Zen 2026-11-28: "the new one you generate is a bit too plain but some
+look good like chest"). m0c (chest) is the reference for what works: one warm low light direction with long soft
+shadows, a mid-size subject, and a set packed with small readable props. m0a/m0b v7 were spec'd "soft flat light",
+"few props", tiny subjects, which is exactly what reads as plain, so their palette/scale/props are rewritten here.
+Plus one NEW plate m0d: the b6 words "people from the little town of Bath nearby" were on a Blackbeard portrait
+(phrase-aligned cut audit 2026-11-28); m1a_bath_dock already belongs to minute 2 and the reuse lint bans cross-minute
+reuse, so Bath gets its own plate. Min1 review lessons still hold (no birds, counts exact, flags furled, no glow halo).
+Spec review 2026-11-28 (free legs, minimax answered; scratchpad m0c2_review.txt) applied: sail rig consistent with BOAT
+(mainsail + small jib), mast about one hull length, wakes kept out of the text zone, figures inside the bulwarks, wreck
+ribs dropped (contradicted "no other boats"), reflection not shadow, exact house/tree counts, no steeple, sloop deck
+cropped so it reads as framing, period clothes, bottom fifth kept clean water on every plate.
+"""
+#   Zen 2026-11-28 (screenshot of v7 stills): "The two new boat scene look weird other than chest". Read of the v7
+#   stills: m0a boat drawn as a rowing dinghy with an oversized sail, two sailors stiff and perched on the stern rail,
+#   empty night sea with star specks; m0b a tiny boat in a flat blue field. So: proper period sloop anatomy, natural
+#   poses on the deck, no stars, and the set must fill the frame.
+BOAT = ('a proper early-1700s one-mast sloop, as in the master crew sheet: a deep wooden hull with planks and a low '
+        'bulwark, a raised stern deck, a long bowsprit, a gaff mainsail and a small jib in proportion to the hull (the '
+        'mast about one hull length tall, never taller), never a rowing dinghy with a mast')
+TAG_ZONE = 'The bottom fifth of the frame is calm open water only (no wake, no hull, no reeds, no ladder) for a text tag.'
+NOTES = ('Plate pass 2 (Zen 11-28 "too plain"): warm low raking light + long shadows like m0c, larger subjects, '
+         'sets packed with readable props; new m0d Bath town for the b6 words (m1a is minute 2, reuse banned). '
+         'Old lessons kept: no birds, exact counts, flags furled, no glow/halo. Spec review fixes applied.')
+SCENES = [
+    {'id': 'm0a_navy_coming', 'minute': 'minute 1 (b1: the hook, he has less than a day to live; slow push in; text low centre)',
+     'goal': 'first light of dawn: two small navy sloops sliding quietly toward the inlet, seen from the reeds on the shore, the threat already on its way. Beautiful and ominous at once.',
+     'cast': [('navy', 2)],
+     'palette': 'Dawn: a warm dusty rose-gold band of first light low on the horizon, fading up into slate blue and deep indigo at the top; flat painted sky with no radial glare; the water picks up a muted rose-gold strip under the horizon and is slate blue elsewhere; reeds dark olive with warm rim edges on the side facing the dawn; sails catch a soft warm peach tint on the side facing the light. One low light direction from the horizon, long soft shadows, no sun disc, no glow halo.',
+     'camera': 'LOW view from the reeds on the shore, camera at reed height looking out across open water. FOREGROUND = dark reed stalks and cattails only at the far left and far right edges, one weathered wooden mooring stake at the left edge with a coil of old rope hanging from it. MIDDLE = the two navy sloops clearly apart, not overlapping: the near one larger at centre-right, the far one smaller at upper-left, with clear water between them. BACK = a low headland on the right side with a row of tall dark pines and a lone dead tree, and the rose-gold horizon band left open across the rest of the frame. ' + TAG_ZONE,
+     'action': 'The two navy sloops (each one is ' + BOAT + ') glide in, side-on, both heading toward the right; their soft wakes trail short and stay level with the hulls, never reaching down into the bottom fifth. Exactly two navy sailors in total, both on the deck of the near sloop, standing inside the bulwark with feet planted on the deck (never perched on the rail), one pointing ahead toward the inlet. The far sloop has an empty deck: no figures, no dark shapes. No stars and no specks in the sky.',
+     'props': 'two small navy sloops each with a gaff mainsail and a small jib, rigging lines, a small furled pennant, oars stowed along the near sloop\'s side, a coiled anchor rope on its bow; reeds and cattails at the frame edges; one mooring stake with a rope coil; a pine headland with one dead tree; a few gentle ripples drawn as ink lines. No birds. All flags furled tight. No lanterns lit.',
+     'scale': 'near sloop about a third of the frame width; far sloop about an eighth; figures small but readable, about a sixth of the frame height.'},
+    {'id': 'm0b_lone_sloop', 'minute': "minute 1 (b5: a small sloop is anchored in a quiet inlet off North Carolina; slow pull back; text low centre)",
+     'goal': "Blackbeard's one small sloop sitting alone at anchor in a quiet sandy inlet, a calm lazy afternoon, it looks small and exposed but peaceful.",
+     'cast': [('crew', 2)],
+     'palette': 'Golden late afternoon: warm low sunlight from the left, dusty gold on the sand and on the near side of the hull and furled sails, long soft blue-grey shadows falling to the right across the sand; sky dusty blue fading to a warm cream near the horizon, flat painted with no radial glare; water slate blue with a soft muted gold strip where the light falls; dune grass olive with warm tips. One low light direction, long shadows, no sun disc, no glow halo.',
+     'camera': "HIGH oblique view from the top of a sand dune, looking down and out across the inlet at a gentle angle. FOREGROUND = a dune corner in the bottom-left with tufts of sea grass, a broken weathered fence post and one half-buried driftwood log, all casting long shadows. MIDDLE = the sloop at anchor, a little above the centre, its anchor line going down into the water at the bow, its reflection in the water below it. BACK = long thin sand bars with a few low wind-bent pines and scrub and a couple of broken grey timber posts standing in the shallows, a strip of open sea beyond and the sky along the top. " + TAG_ZONE,
+     'action': 'The sloop (' + BOAT + ') rides at anchor, mainsail furled on the boom and jib furled on the bowsprit. The water must not be a flat empty field: show ripples, the gold light strip and the sloop\'s reflection (a reflection only, no second dark shadow shape), with the sand bars taking up the upper third. Exactly two crewmen on deck, both inside the bulwark: one sits on a crate on the deck with his feet on the deck, holding a fishing line out over the side; one leans on a barrel stretching lazily. Calm, unhurried, nobody on watch.',
+     'props': 'the sloop with both sails furled, rigging lines, a fishing net hung to dry over the bulwark, two barrels and a crate on deck, a small cooking pot on a tripod (no fire, no smoke), anchor line; sand bars with pines and scrub, a couple of broken timber posts, sea grass, fence post, driftwood. No birds. All flags furled tight. No other boats of any kind, no wreck, no rowing boat, no dinghy.',
+     'scale': 'the sloop about a third of the frame width; figures small but readable, about an eighth of the frame height.'},
+    {'id': 'm0d_bath_town', 'minute': 'minute 1 (b6: there are guests on board, people from the little town of Bath nearby; slow pan; text low centre)',
+     'goal': 'the little colonial town of Bath, North Carolina, across the calm river at dusk, and a rowing boat bringing two well-dressed guests out from the town toward the pirate sloop for the party.',
+     'cast': [('merchant', 1), ('wig', 1), ('crew', 1)],
+     'palette': 'Dusk: dusty violet-grey and warm rose sky, flat painted with no radial glare; slate-blue river; the town in muted greys and worn browns; a few tiny warm window lights in the houses, small dim squares with no bloom and no glow halo; long soft shadows.',
+     'camera': 'MEDIUM-WIDE view from just above the water, camera on the river side looking across toward the town. FOREGROUND = only the carved stern rail and stern post of the pirate sloop, cut off by the right edge, with a coiled rope on the rail; its deck is out of frame. MIDDLE = the rowing boat at centre-left, side-on, heading right toward the sloop. BACK = the small town of Bath on the low far bank: a short loose row of exactly seven small plain wooden clapboard houses with steep shingle roofs and stone chimneys (Bath in 1718 was a tiny frontier hamlet: no brick, no grand buildings, no church), a little wooden dock with a few posts, exactly two big leafy trees, a dirt path up from the dock. ' + TAG_ZONE,
+     'action': 'Exactly three figures, all seated in the rowing boat: the crewman on the forward thwart pulling the two oars, his back toward the sloop; the merchant amidships holding his tricorn hat; the wig gent at the stern, upright and prim. The two guests wear period clothes: knee-length frock coat, waistcoat, breeches, stockings, tricorn hat. Nobody else anywhere: no figures on the dock, in the town or on the sloop.',
+     'props': 'the rowing boat with two oars, the sloop stern rail with a rope coil, seven houses with chimneys (thin grey chimney smoke allowed), the little dock, two trees, a dirt path, a few barrels on the dock. No church, no steeple, no spire, no bell tower, no flags, no signs, no birds.',
+     'scale': 'rowing boat about a quarter of the frame width; figures small but readable, about an eighth of the frame height; houses small with the town spanning about half the frame width.'},
+]

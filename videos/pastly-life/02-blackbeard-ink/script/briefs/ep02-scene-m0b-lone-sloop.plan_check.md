@@ -1,6 +1,6 @@
 # Plan check: ep02-scene-m0b-lone-sloop
-brief-sha256: 4978f261106912a01fd2d900862a160052e318e03e5e41f8ae27872b0e4b913f
+brief-sha256: 246a6e610f3d4b7348cfb0d4d2a70bd50292366a02f72bad30aa4e3f92115d17
 
-Min1 review lessons applied up front (no birds, props cut, counts exact, flags furled, no glow). New fill plates for min1 v7 slots b1[1], b5[2], b7[1]; cameras chosen to differ from neighbours s01/m1d/s08. Spec review fixes: staggered boats, horizon visible, edge-only foreground, consistent camera geometry.
+Plate pass 2 (Zen 11-28 "too plain"): warm low raking light + long shadows like m0c, larger subjects, sets packed with readable props; new m0d Bath town for the b6 words (m1a is minute 2, reuse banned). Old lessons kept: no birds, exact counts, flags furled, no glow/halo. Spec review fixes applied.
 
 VERDICT: PASS

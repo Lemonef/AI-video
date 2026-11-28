@@ -1,6 +1,6 @@
 # Plan check: ep02-scene-m0a-navy-coming
-brief-sha256: e8c9cbf7fb5ea78afefa6c15d285e736262adebc6174a91fac2445957aa406d0
+brief-sha256: 8e81f572f55c118c7a511cee1978e5f824d0449e9d49e742cf488edaeb4a90dc
 
-Min1 review lessons applied up front (no birds, props cut, counts exact, flags furled, no glow). New fill plates for min1 v7 slots b1[1], b5[2], b7[1]; cameras chosen to differ from neighbours s01/m1d/s08. Spec review fixes: staggered boats, horizon visible, edge-only foreground, consistent camera geometry.
+Plate pass 2 (Zen 11-28 "too plain"): warm low raking light + long shadows like m0c, larger subjects, sets packed with readable props; new m0d Bath town for the b6 words (m1a is minute 2, reuse banned). Old lessons kept: no birds, exact counts, flags furled, no glow/halo. Spec review fixes applied.
 
 VERDICT: PASS
