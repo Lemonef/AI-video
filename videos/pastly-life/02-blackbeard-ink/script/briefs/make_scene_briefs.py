@@ -32,10 +32,16 @@ CAST = {
     'farmer': 'FARMER: white round head, straw hat, a wheat stalk in his mouth, green patched coat, tan trousers, brown boots.',
     'navy': 'NAVY SAILOR (no sheet; same stickman build as the crewman): white round head with ' + FACE + ', plain navy-blue '
             'short jacket, white shirt, white trousers, small round black hat, black shoes, thin stick legs.',
+    # min3 b26 (look closer: about six Black sailors in the crew): same crew design, brown skin, same face style
+    'crew_b': 'CREWMAN, same design as the crew sheet but with a warm brown round head and warm brown hands: ' + FACE + ', muted brick-red bandana, '
+              'blue-and-white striped shirt, brown vest, tan knee-length trousers, black shoes, thin black stick legs and stick-thin arms.',
+    # min3 b24 (wreck found 1996): modern divers, same stickman build
+    'diver': 'MODERN DIVER (no sheet; same stickman build): white round head behind a clear dive mask with ' + FACE + ', black '
+             'wetsuit, dusty yellow air tank on the back, black fins, thin stick arms and legs.',
     'officer': 'NAVY OFFICER (no sheet; same stickman build): white round head with ' + FACE + ', dark navy-blue long coat '
                'with gold buttons and plain gold shoulder trim, black bicorne hat, white trousers, black boots, thin stick legs.',
 }
-SHEET_OF = {'crew': 'crew', 'bb': 'bb', 'wig': 'bath', 'merchant': 'bath', 'farmer': 'bath'}
+SHEET_OF = {'crew': 'crew', 'crew_b': 'crew', 'bb': 'bb', 'wig': 'bath', 'merchant': 'bath', 'farmer': 'bath'}
 
 # ONE house style = the OLD graded scenes (Zen 2026-11-22 20:55 FINAL: "I still like the old one more what maybe
 # to just it some issue only with somescene"; 2026-11-23 "we already choose one style don't mix the other").

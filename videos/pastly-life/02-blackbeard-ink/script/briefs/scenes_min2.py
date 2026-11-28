@@ -38,7 +38,7 @@ SCENES = [
               '(no labels, no writing), a plank bench, loose rope on the hostages\' hands, a rope side ladder over the rail, '
               'two barrels, a bucket, the mainmast with rigging. No birds.',
      'scale': 'chest about as wide as a man\'s shoulders; bottle about hand-sized; rail at a standing man\'s waist.'},
-    {'id': 'm2c_sandbank', 'minute': 'minute 3 (b21-b23: the flagship runs onto a sandbank, maybe on purpose; he leaves most of the crew and sails off with the loot)',
+    {'id': 'm2c_sandbank', 'minute': 'minute 3 (b21: the flagship runs onto a sandbank in June, maybe on purpose)',
      'goal': 'the big three-mast flagship stuck tilted on a sandbank, while Blackbeard and two crewmen row away with the '
              'loot in a small boat toward a small waiting sloop; stranded crewmen on the tilted deck react angrily.',
      'cast': [('bb', 1), ('crew', 5)],
@@ -54,7 +54,7 @@ SCENES = [
               'about fifteen degrees on a pale sandbank with sails furled, a small one-mast sloop waiting with a furled sail and an empty deck (NO figures on it), '
               'shallow water with ripples over sand, a low sandy shore with scrub bushes. No birds.',
      'scale': 'the flagship many times bigger than the rowboat; a chest about the size of a man\'s torso; masts many times taller than a man.'},
-    {'id': 'm2d_roll_call', 'minute': 'minute 3 (b25-b26: count the men left on his crew, about 19 to 25)',
+    {'id': 'm2d_roll_call', 'minute': 'minute 3 (b24-b26: count the men left on his crew, about 19 to 25)',
      'goal': 'on a beach by a beached sloop, the crew stands loosely for a head count while Blackbeard walks along '
              'tapping each man on the shoulder, a crewman with a quill over a blank paper on a barrel.',
      'cast': [('bb', 1), ('crew', 7)],
