@@ -50,6 +50,9 @@ M2A = 'm2a_blockade'
 M2B = 'm2b_ransom_chest'
 M2C = 'm2c_sandbank'
 M2D = 'm2d_roll_call'
+# min3 plate pass 2026-11-29 (scenes_min3b.py): one plate per slot whose words no approved plate or photo shows
+M2E, M2F, M2G = 'm2e_shares_split', 'm2f_sails_off', 'm2g_left_behind'
+M2H, M2I = 'm2h_wreck_divers', 'm2i_look_closer'
 M3A = 'm3a_town_tavern'
 M3B = 'm3b_loot_shares'
 M3C = 'm3c_nobody_watch'
@@ -546,12 +549,15 @@ MAP, BB = m1.MAP, m1.BB
 FERRIS_CAPTURE, TEACH_LOC, OCRACOKE_1795 = 'ferris_capture_1920.jpg', 'teach_loc_1725.jpg', 'ocracoke_map_1795.png'
 BB_PIRATE, BB_PRINT = 'bb_pirate_c1724.jpg', 'bb_print_1734.jpg'
 SPOTSWOOD, QAR_MODEL = 'spotswood_1736.jpg', 'qar_model_ncmh.jpg'   # qar_model CC BY-SA 4.0: credit in description
+CHARLESTON_1739 = 'charleston_1739.jpg'   # Roberts/Toms 1739 plan, NYPL, public domain
 # Photo crops, measured on the source files 2026-11-28 (cover-fit into 1920x1080, so pos % slides the visible window):
 #   bb_pirate 1920x3184: visible height 1080/3184 = 34%; hat top ~y 19%, chest ~y 49% -> pos y = 15% * 3184 / (3184-1080) ~ 23%.
 #   spotswood 1920x2343: face ~y 28% -> pos 20% puts the face in the upper third, red coat below for the low text.
 #   teach_loc 1162x1536: woodcut spans x 32-93%, y 24-80%, page text outside; push 1.64 = 1 / 0.61 woodcut width so the
 #     zoom fills the frame with the woodcut only; origin at the woodcut centre-top keeps the face (x 63%, y 34%) in view.
-BB_PIRATE_POS, SPOTSWOOD_POS = '50% 23%', '50% 20%'
+#   charleston_1739 1412x977: cover-fit leaves 1412*9/16 = 794 of 977 px visible; the wharves and bridges run along y ~85-95%,
+#     the title cartouche along y 0-10%, so pos y 85% shows the waterfront the blockade shut and drops the title text.
+BB_PIRATE_POS, SPOTSWOOD_POS, CHARLESTON_POS = '50% 23%', '50% 20%', '50% 85%'
 TEACH_LOC_CROP = {**PH(TEACH_LOC, pos='62% 30%', push=(1.64, 1.72)), 'origin': '62% 39%'}
 
 # ---------- shot plan: beat id -> one builder per timeline shot ----------
@@ -646,7 +652,8 @@ P = {
     # b19 Charleston blockade, a week nothing moves
     'b19': [lambda t, d: S(t, SC(M2A, ZOOM_WIDE, origin=ORIGIN_CENTRE), chip='CHARLESTON, SOUTH CAROLINA',
                            chipAt=t + 6, chipPos='tl', cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: CARD_SHOT(t, GRID(t, d, 'sloop', 4, 2, 5, 'chain', 'A WEEK. NOTHING MOVES'), TG('RICHEST TOWNS IN AMERICA', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_hand_hilt')],
+            # min3 pass (Zen 11-29 fewer cards, ~4-5 real photos): the grid card becomes the real 1739 plan of the harbour he shut
+            lambda t, d: S(t, PH(CHARLESTON_1739, pos=CHARLESTON_POS, push=(1.0, 1.08)), O('A WEEK. NOTHING MOVES', t + 12, x=STAGE_W/2, y=TOP_SLOT_Y))],
     # b20 hostages; ransom = chest of medicine
     'b20': [lambda t, d: S(t, SC(M2B, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('HOSTAGES', t + 12, x=L, y=TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(TF(('coin', 'RANSOM'), ('chest', 'FIRST-AID KIT'), t + LEAD, 30), 'b', t, d), cast='bb_lean_rail')],
@@ -654,19 +661,21 @@ P = {
     'b21': [lambda t, d: S(t, SC(M2C, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('JUNE: SANDBANK', t + 14, x=R, y=240), cam=PUSH(960, 540, CAM_GENTLE))],
     # b22 did it on purpose; fewer shares; layoff
     'b22': [lambda t, d: CARD_SHOT(t, QT('He did it on purpose.', 'ONE OF HIS OWN MEN', t + LEAD), TG('OLDEST LAYOFF TRICK', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_turn_34'),
-            lambda t, d: S(t, SC(M2C, ZOOM_REVERSE, origin=ORIGIN_LEFT), W('FEWER MEN, FEWER SHARES', t + 10, size=80, x=STAGE_W/2, y=TOP_SLOT_Y), cam=PULL(960, 540, CAM_GENTLE)),
-            lambda t, d: CARD_SHOT(t, FLOW(t, d, ['ON PURPOSE?', 'FEWER SHARES']), TG('HIS OWN MAN SAID SO', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_scared')],
+            lambda t, d: S(t, SC(M2E, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('FEWER MEN, FEWER SHARES', t + 10, size=80, x=STAGE_W/2, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
+            # min3 pass: the FLOW card becomes a transform (lint wants 2-4 split/transform per minute; b23's split card was cut)
+            lambda t, d: CARD_SHOT(t, POINT(TF(('sloop', 'BIG CREW: SMALL CUT'), ('coin', 'SMALL CREW: BIG CUT'), t + LEAD, 30), 'b', t, d), cast='crew_exp_scared')],
     # b23 sails off with the loot, leaves the rest
-    'b23': [lambda t, d: S(t, SC(M2C, ZOOM_CLOSE, origin=ORIGIN_RIGHT), O('LEAVES THE REST', t + 10, x=R, y=240), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: CARD_SHOT(t, POINT(SPL(('sloop', 'HE SAILS OFF'), ('chain', 'THE REST: LEFT'), t + LEAD, 16), 'right', t, d), cast='bb_shrug')],
+    # min3 pass: he sails off (m2f) then the stranded men (m2g) replace the M2C repeat and the split card
+    'b23': [lambda t, d: S(t, SC(M2F, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('HE SAILS OFF', t + 10, x=R, y=240), cam=PAN(600, 1300, CAM_GENTLE)),
+            lambda t, d: S(t, SC(M2G, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('THE REST: LEFT BEHIND', t + 10, STAGE_W/2, TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE))],
     # b24 wreck found 1996; 300 gone; one of twenty
-    'b24': [lambda t, d: S(t, SC(M2C, ZOOM_DETAIL, origin=ORIGIN_UPPER), TG('THE WRECK', t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE)),
+    'b24': [lambda t, d: S(t, SC(M2H, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('THE WRECK', t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, TL(t, d, '1718', '1996', 'WRECK FOUND'), TG('THREE HUNDRED GONE', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_exp_thinking'),
             lambda t, d: S(t, SC(M2D, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('ONE OF TWENTY', t + 10, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE))],
     # b25 count the men: nineteen, maybe twenty-five
     'b25': [lambda t, d: CARD_SHOT(t, BN(19, 'MEN AROUND YOU', t + LEAD, 24), TG('MAYBE TWENTY-FIVE', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_neutral')],
     # b26 about six Black sailors; free or enslaved; hangman won't care
-    'b26': [lambda t, d: S(t, SC(M2D, ZOOM_MID, origin=ORIGIN_LEFT), W('LOOK CLOSER', t + 10, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
+    'b26': [lambda t, d: S(t, SC(M2I, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('LOOK CLOSER', t + 10, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, FLOW(t, d, ['6 BLACK SAILORS', 'FREE OR ENSLAVED']), TG("HANGMAN WON'T CARE", t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_thinking'),
             lambda t, d: S(t, SC(M2D, ZOOM_CLOSE, origin=ORIGIN_RIGHT), TG('FREE OR ENSLAVED', t + 10, R, TEXT_LOW_Y), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(SPL(('pen', 'FREE SAILOR'), ('handcuffs', 'ENSLAVED'), t + LEAD, 16, vs='='), 'right', t, d), cast='crew_point')],
