@@ -1,7 +1,7 @@
 """Minute 1 (b10-b18) fresh scenes. Story per beat: see tools/ink/ep02_full_shots.py comments."""
 NOTES = 'See scenes_min1_review.md for the free-leg review and what was applied.'
 SCENES = [
-    {'id': 'm1a_bath_dock', 'minute': 'minute 2 (b10, b12: the "chocolate delivery" joke, then he did not stop)',
+    {'id': 'm1a_bath_dock', 'minute': 'minute 2 (b10: the "chocolate delivery" joke; the did-not-stop beat moved to m1e in scenes_min2b.py, no reuse in a minute)',
      'goal': 'Blackbeard and two crewmen unloading cocoa sacks from their sloop onto a small wooden town dock in Bath, '
              'a farmer waiting with a hand cart, cheerful and a little suspicious.',
      'cast': [('bb', 1), ('crew', 2), ('farmer', 1)],
@@ -19,7 +19,7 @@ SCENES = [
               'hull with a furled sail and rigging, mooring ropes on bollards, two barrels, a crate, small wooden houses '
               'on the far shore, reeds at the water edge.',
      'scale': 'a sack is about the size of a man\'s torso; barrel reaches a standing man\'s hip; cart wheel reaches his waist.'},
-    {'id': 'm1b_gov_study', 'minute': 'minute 2 (b11, b13: the royal pardon; the governor is his friendly neighbour)',
+    {'id': 'm1b_gov_study', 'minute': 'minute 2 (b11: the royal pardon; the neighbour beat moved to m1f/m1g in scenes_min2b.py, no reuse in a minute)',
      'goal': 'inside the governor\'s small wooden study in Bath: the governor (wig gent) stamping a blank pardon paper '
              'with a big wax seal while Blackbeard leans on the desk grinning.',
      'cast': [('wig', 1), ('bb', 1)],
@@ -35,7 +35,7 @@ SCENES = [
               'lettering, a framed plain landscape painting, a small window with harbour and one bare ship mast outside (no flag, no sail), a '
               'simple plain globe on a stand (no map detail), a high-backed chair, a rug.',
      'scale': 'desk top at a standing man\'s hip; window sill at chest height.'},
-    {'id': 'm1c_navy_dawn', 'minute': 'minute 2 (b16, b17: two small boats paid from his own budget, crammed tiny boats)',
+    {'id': 'm1c_navy_dawn', 'minute': 'minute 2 (b16: two small boats paid from his own budget, sent to kill him; the next beat is a card + photo now, no reuse in a minute)',
      'goal': 'grey dawn in a Virginia harbour: navy sailors squeezed onto two small single-mast sloops that look too '
              'small for them, an officer pointing out to sea.',
      'cast': [('officer', 1), ('navy', 7)],

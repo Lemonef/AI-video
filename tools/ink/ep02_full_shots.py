@@ -42,6 +42,10 @@ M1A = 'm1a_bath_dock'
 M1B = 'm1b_gov_study'
 M1C = 'm1c_navy_dawn'
 M1D = 'm1d_qar_deck'
+M1E = 'm1e_prize_taken'       # Zen 11-28 min2 plate pass: one plate per slot, no reuse inside minute 2
+M1F = 'm1f_neighbour_fence'
+M1G = 'm1g_hammock'
+M1H = 'm1h_warship_shallows'
 M2A = 'm2a_blockade'
 M2B = 'm2b_ransom_chest'
 M2C = 'm2c_sandbank'
@@ -541,6 +545,14 @@ MAP, BB = m1.MAP, m1.BB
 # real archive images (ink/photos/SOURCES.md); one use each per minute, Zen 2026-11-25 "too many reuse images"
 FERRIS_CAPTURE, TEACH_LOC, OCRACOKE_1795 = 'ferris_capture_1920.jpg', 'teach_loc_1725.jpg', 'ocracoke_map_1795.png'
 BB_PIRATE, BB_PRINT = 'bb_pirate_c1724.jpg', 'bb_print_1734.jpg'
+SPOTSWOOD, QAR_MODEL = 'spotswood_1736.jpg', 'qar_model_ncmh.jpg'   # qar_model CC BY-SA 4.0: credit in description
+# Photo crops, measured on the source files 2026-11-28 (cover-fit into 1920x1080, so pos % slides the visible window):
+#   bb_pirate 1920x3184: visible height 1080/3184 = 34%; hat top ~y 19%, chest ~y 49% -> pos y = 15% * 3184 / (3184-1080) ~ 23%.
+#   spotswood 1920x2343: face ~y 28% -> pos 20% puts the face in the upper third, red coat below for the low text.
+#   teach_loc 1162x1536: woodcut spans x 32-93%, y 24-80%, page text outside; push 1.64 = 1 / 0.61 woodcut width so the
+#     zoom fills the frame with the woodcut only; origin at the woodcut centre-top keeps the face (x 63%, y 34%) in view.
+BB_PIRATE_POS, SPOTSWOOD_POS = '50% 23%', '50% 20%'
+TEACH_LOC_CROP = {**PH(TEACH_LOC, pos='62% 30%', push=(1.64, 1.72)), 'origin': '62% 39%'}
 
 # ---------- shot plan: beat id -> one builder per timeline shot ----------
 P = {
@@ -600,36 +612,37 @@ P = {
                           cam=PULL(960, 600))],
     # b10 joke: most feared pirate = chocolate delivery
     'b10': [lambda t, d: S(t, SC(M1A, ZOOM_WIDE, origin=ORIGIN_CENTRE), ST('MOST FEARED', t + 11, x=L, y=TOP_SLOT_Y, rot=STAMP_LEVEL_ROT), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: CARD_SHOT(t, POINT(SPL(('sloop', 'PIRATE'), ('barrel', 'CHOCOLATE RUN'), t + 3, 22, vs='='), 'right', t, d), cast='bb_shrug')],
+            lambda t, d: CARD_SHOT(t, HERO('barrel', 'CHOCOLATE RUN', t + 3), TG('MOST FEARED PIRATE', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_shrug')],
     # b11 royal pardon five months ago
     'b11': [lambda t, d: S(t, SC(M1B, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('ROYAL PARDON', t + 14, x=L, y=TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, DOC(t, d, 'ROYAL PARDON', ['STOP PIRATING', 'THE CRIME IS WIPED', 'BY ORDER OF THE KING'],
                                         kind='certificate', mark=(1, 'underline')), TG('FIVE MONTHS AGO', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_exp_thinking')],
     # b12 didn't stop: caught speeding, 200 on the drive home
-    'b12': [lambda t, d: S(t, SC(M1A, ZOOM_MID, origin=ORIGIN_LEFT), W("HE DIDN'T STOP", t + 12, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
+    'b12': [lambda t, d: S(t, SC(M1E, ZOOM_WIDE, origin=ORIGIN_CENTRE), W("HE DIDN'T STOP", t + 12, x=STAGE_W/2, y=TEXT_LOW_Y), cam=PUSH(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(TF(('pen', '"NEVER AGAIN"'), ('clock', 'DOING 200'), t + LEAD, 24), 'b', t, d), cast='bb_hands_hips')],
     # b13 governor is his neighbour: landlord = getaway driver; who comes here?
-    'b13': [lambda t, d: S(t, SC(M1B, ZOOM_MID, origin=ORIGIN_LEFT), TG('NORTH CAROLINA', t + 10, L, TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE)),
+    'b13': [lambda t, d: S(t, SC(M1F, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('NORTH CAROLINA', t + 10, STAGE_W/2, TEXT_LOW_Y), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(SPL(('crown', 'GOVERNOR'), ('key', 'GETAWAY DRIVER'), t + LEAD, 16, vs='='), 'right', t, d), cast=None),
-            lambda t, d: S(t, SC(M1B, ZOOM_CLOSE, origin=ORIGIN_RIGHT), O('WHO COMES HERE?', t + 12, x=L, y=TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE))],
-    # b14 One Piece villain named after him; the real one
-    'b14': [lambda t, d: S(t, SC(M1A, ZOOM_DETAIL, origin=ORIGIN_UPPER), CS('bb_exp_grin', t + 3), W('THE REAL ONE', t + 16, x=L, y=TEXT_LOW_Y, size=HEADLINE_SIZE), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: S(t, PH(BB, pos='50% 22%'), W('NAMED AFTER HIM', t + 10, x=R, y=TEXT_LOW_Y, size=MEDIUM_WORD_SIZE))],
-    # b15 one state over, Virginia's governor wants him dead
-    'b15': [lambda t, d: CARD_SHOT(t, POINT(MAPE(t, d, (330, 640, 'NORTH CAROLINA'), (310, 520, 'VIRGINIA'), 'GOVERNOR WANTS HIM DEAD'), 'to', t, d), cast=None)],
+            lambda t, d: S(t, SC(M1G, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('WHO COMES HERE?', t + 12, x=STAGE_W/2, y=TOP_SLOT_Y), cam=PULL(960, 540, CAM_GENTLE))],
+    # b14 One Piece villain named after him; the real one (period print, BB portrait #1 of the minute)
+    'b14': [lambda t, d: CARD_SHOT(t, HERO('flag', 'NAMED AFTER HIM', t + 3), TG('ONE PIECE VILLAIN', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_exp_grin'),
+            lambda t, d: S(t, PH(BB_PIRATE, pos=BB_PIRATE_POS), W('THE REAL ONE', t + 10, x=R, y=TOP_SLOT_Y, size=MEDIUM_WORD_SIZE))],
+    # b15 one state over, Virginia's governor wants him dead (real portrait of Spotswood)
+    'b15': [lambda t, d: S(t, PH(SPOTSWOOD, pos=SPOTSWOOD_POS, push=(1.0, 1.1)), O('WANTS HIM DEAD', t + 12, x=STAGE_W/2, y=TEXT_LOW_Y),
+                           chip="VIRGINIA'S GOVERNOR", chipAt=t + 5, chipPos='tl')],
     # b16 navy too big for shallows: 2 small boats, own budget, sent to kill
-    'b16': [lambda t, d: S(t, SC(M1C, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('WARSHIPS TOO BIG', t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE)),
+    'b16': [lambda t, d: S(t, SC(M1H, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('WARSHIPS TOO BIG', t + 10, R, 240), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, CNT('sloop', 2, t + LEAD, 12, '2 SMALL BOATS', 1100, 520, 700),
                            [{'t': 'icon', 'name': 'chest', 'x': 470, 'y': 520, 'size': 220, 'at': t + LEAD}],
                            TG('HIS OWN BUDGET', t + LEAD, 960, 780), cast=None),
             lambda t, d: S(t, SC(M1C, ZOOM_MID, origin=ORIGIN_LEFT), O('SENT TO KILL HIM', t + 12, x=R, y=240), cam=PUSH(960, 540, CAM_GENTLE))],
     # b17 most feared pirate alive, tiny boat, twenty men
     'b17': [lambda t, d: CARD_SHOT(t, BN(20, 'MEN ON A TINY BOAT', t + 3, 30), TG('BLACKBEARD', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_exp_grin'),
-            lambda t, d: S(t, SC(M1C, ZOOM_REVERSE, origin=ORIGIN_RIGHT), W('MOST FEARED ALIVE?', t + 12, x=L, y=TOP_SLOT_Y), cam=PULL(960, 540, CAM_GENTLE))],
-    # b18 rewind a year: Queen Anne's Revenge, 40 cannons, ~300 men
+            lambda t, d: S(t, TEACH_LOC_CROP, W('MOST FEARED ALIVE?', t + 12, x=STAGE_W/2, y=TEXT_LOW_Y))],
+    # b18 rewind a year: Queen Anne's Revenge (museum model photo), 40 cannons, ~300 men on the deck plate
     'b18': [lambda t, d: CARD_SHOT(t, TL(t, d, '1717', '1718', 'REWIND ONE YEAR'), TG('BIG FRENCH SHIP', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_stand'),
-            lambda t, d: S(t, SC(M1D, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG("QUEEN ANNE'S REVENGE", t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: CARD_SHOT(t, BARS(t, d, [('CANNONS', 40, '40'), ('MEN', 300, '~300')]), TG('BY SPRING', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_arms_crossed')],
+            lambda t, d: S(t, PH(QAR_MODEL, pos='50% 50%'), chip="QUEEN ANNE'S REVENGE", chipAt=t + 5, chipPos='tl'),
+            lambda t, d: S(t, SC(M1D, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('40 CANNONS · ~300 MEN', t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE))],
     # b19 Charleston blockade, a week nothing moves
     'b19': [lambda t, d: S(t, SC(M2A, ZOOM_WIDE, origin=ORIGIN_CENTRE), chip='CHARLESTON, SOUTH CAROLINA',
                            chipAt=t + 6, chipPos='tl', cam=PUSH(960, 540, CAM_GENTLE)),
