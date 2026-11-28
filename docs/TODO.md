@@ -118,7 +118,8 @@
       - [x] free-leg spec review -> fixes -> stamp briefs (6 legs, all FIX, applied 11-29)
       - [x] 5 pipeline jobs -> read PNGs -> accept (m2e 0c2f985, m2g 200d380, m2h 38ba2b5, m2i ee14e0b, m2f 9dccb93 astra after 3 relaunches)
       - [x] gates green -> commit (48bca49 photo, b46ecad shots; b22:2 flow -> transform keeps min3 at 2 split/transform)
-      - [ ] render v1 + 720p, stills read, sent
+      - [x] render v1 + 720p, stills read (v1: corner sprite hid 2 card labels -> cast=None, df41e1c), v2 rendered + re-read, sent D:/AI-video/.tmp/polish/ep02_min3_v2_720p.mp4
+      - [ ] Zen review of min2 v7 + min3 v2 (min4+ waits for his OK)
 - [ ] 3 ep02 thumbs (if time)
 - [ ] ep02 explain cards redo (Zen 11-24 "white card no design ... should explain according to context")
   - [x] brief 1 surface merged (59a19f4)
