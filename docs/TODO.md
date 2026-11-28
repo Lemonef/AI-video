@@ -93,7 +93,7 @@
         - [x] cuts on phrase starts (8e76900)
         - [x] cam moves on 5 static plates (ffe799c; gates green)
         - [x] m0a/m0b respec + new m0d Bath (scenes_min1c.py) -> spec review -> stamp -> pipeline -> check_art + eye-check (565fc68)
-        - [ ] wire M0D at b6 slot 2, gates, render v8 + 720p, send Zen
+        - [x] wire M0D at b6 slot 2, gates, render v8 + 720p, send Zen (stills f75/f810/f1074/f1320 read)
         - [ ] WAIT Zen OK on min1 v8 before min2+
           - [x] 3 cut cards -> new graded plates via pipeline (Zen 11-27 "Codex draws 3 plates"): m0a navy coming f46, m0b lone sloop f784, m0c buried chest f1262 (astra rung 2); each eye-checked, stills f75/f830/f1320 read
           - [x] gates: lint baseline (4 known, 0 new), cardfix2, plates, node 8/8, tsc 0; min0 = 26 cuts
