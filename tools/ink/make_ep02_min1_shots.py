@@ -72,7 +72,7 @@ def SC(name, zoom=(1.0, 1.08), origin=None):
 
 def PH(name, pos='50% 35%', push=(1.0, 1.08)):
     assert (ASSETS / PHOTOS / name).exists(), f'missing photo {name}'
-    return {'photo': f'{PHOTOS}/{name}', 'push': list(push), 'pos': pos}
+    return {'photo': f'{PHOTOS}/{name}', 'push': list(push), 'pos': pos, 'grade': 'archive'}  # one shared aged-print tone (Zen 11-28 style)
 
 
 CARD = {'card': True}
