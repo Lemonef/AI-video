@@ -88,6 +88,13 @@
       - [ ] v7 WIP (uncommitted, paused 11-25 by Zen "stop for today"): noose/grave/bottle icons, FLOW->pop-in, guest list circle, gags; doodle.tsx scribbleFit tilt search; DOC_H_RINGED=560
         - [ ] f6600 PIRATE ARTICLES still throws ring-leaves-paper (y 323 vs 280 at h=560): auto-grow paper or bigger h
         - [x] REBALANCE min1: too many explain cards; mix scene / explain card / real image, none overloaded
+      - [ ] Zen 11-28 min1 v8: "art style is inconsistent ... scene doesn't match ... new one a bit too plain but chest good ... pacing too slow?" + "two new boat scene look weird"
+        - [x] archive grade on real photos (37d1cae)
+        - [x] cuts on phrase starts (8e76900)
+        - [x] cam moves on 5 static plates (ffe799c; gates green)
+        - [ ] m0a/m0b respec + new m0d Bath (scenes_min1c.py) -> spec review -> stamp -> pipeline -> check_art + eye-check
+        - [ ] wire M0D at b6 slot 2, gates, render v8 + 720p, send Zen
+        - [ ] WAIT Zen OK on min1 v8 before min2+
           - [x] 3 cut cards -> new graded plates via pipeline (Zen 11-27 "Codex draws 3 plates"): m0a navy coming f46, m0b lone sloop f784, m0c buried chest f1262 (astra rung 2); each eye-checked, stills f75/f830/f1320 read
           - [x] gates: lint baseline (4 known, 0 new), cardfix2, plates, node 8/8, tsc 0; min0 = 26 cuts
           - [x] rendered + sent D:/AI-video/.tmp/polish/ep02_min1_v7_720p.mp4 (10 MB), sheet min1_v7_sheet.png read
