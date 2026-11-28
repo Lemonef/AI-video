@@ -111,7 +111,14 @@
     - [ ] verify stills -> accept -> re-render affected minutes
   - [x] card at f5940 (b28) blank: FALSE ALARM, bars animate from 5941, full by f5995 (still checked)
   - [ ] render min2 first, then full + share copy
-    - [ ] min2 v7 (152e35f: m1e-h plates, no reuse, 4 photos) rendered -> .tmp/polish/ep02_min2_v7_720p.mp4; WAIT Zen OK before min3
+    - [x] min2 v7 (152e35f: m1e-h plates, no reuse, 4 photos) rendered + sent 11-29 -> .tmp/polish/ep02_min2_v7_720p.mp4; Zen review pending; min3 started (full auto)
+    - [ ] min3 (f3600-5399, b19-b26) pass
+      - [x] slot plan: charleston_1739 photo b19[1] (grid card cut), m2e-m2i plates b22[1] b23[0] b23[1] b24[0] b26[0]; shots + PINNED b23:1 edited
+      - [x] scenes_min3b.py specs + crew_b/diver cast; scenes_min2 minute strings realigned
+      - [x] free-leg spec review -> fixes -> stamp briefs (6 legs, all FIX, applied 11-29)
+      - [x] 5 pipeline jobs -> read PNGs -> accept (m2e 0c2f985, m2g 200d380, m2h 38ba2b5, m2i ee14e0b, m2f 9dccb93 astra after 3 relaunches)
+      - [x] gates green -> commit (48bca49 photo, b46ecad shots; b22:2 flow -> transform keeps min3 at 2 split/transform)
+      - [ ] render v1 + 720p, stills read, sent
 - [ ] 3 ep02 thumbs (if time)
 - [ ] ep02 explain cards redo (Zen 11-24 "white card no design ... should explain according to context")
   - [x] brief 1 surface merged (59a19f4)
