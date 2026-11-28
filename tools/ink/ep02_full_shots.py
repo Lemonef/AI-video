@@ -37,6 +37,7 @@ M10B = 'm10b_three_places'
 M0A = 'm0a_navy_coming'   # min1 v7 fill plates (Zen 11-27 'Codex draws 3 plates')
 M0B = 'm0b_lone_sloop'
 M0C = 'm0c_buried_chest'
+M0D = 'm0d_bath_town'     # Zen 11-28 plate pass 2: Bath pictured for the b6 words (m1a is minute 2)
 M1A = 'm1a_bath_dock'
 M1B = 'm1b_gov_study'
 M1C = 'm1c_navy_dawn'
@@ -578,7 +579,9 @@ P = {
                          CS('bath_gent_walk', t + LEAD + 2*B6_POP, x=STAGE_W*5/6, y=650), TG('VISITORS', t + LEAD + 2*B6_POP, STAGE_W*5/6, 740),
                          TG('PARTY AT ANCHOR', t + LEAD, STAGE_W/2, TOP_SLOT_Y)),  # Zen 11-25: a list pops one by one, FLOW only for sequences
            lambda t, d: S(t, SC(S07, (1.0, 1.06)), TG('GUESTS FROM BATH', t + 22, STAGE_W/2, TEXT_LOW_Y), cam=PUSH(960, 620, 1.2)),
-           lambda t, d: S(t, PH(BB_PIRATE, pos='50% 22%', push=(1.0, 1.1))),
+           # Zen 11-28 'some scene doesn't match': the words here are 'people from the little town of Bath nearby', so Bath
+           # itself replaces the BB portrait; slow pan right along the town toward the sloop stern (photo count 5 -> 4, still in range)
+           lambda t, d: S(t, SC(M0D, ZOOM_WIDE, origin=ORIGIN_CENTRE), cam=PAN(700, 1250, CAM_GENTLE)),
            lambda t, d: CARD_SHOT(t, DOC(t, d, 'GUESTS FROM BATH', ['A MERCHANT', 'A FARMER', 'A GENTLEMAN'], mark=(2, 'circle')),
                          TG('ONE MATTERS LATER', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bath_gent_sly')],
     # b7 does your wife know where you buried your money? me and the devil
