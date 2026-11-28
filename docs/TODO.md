@@ -92,7 +92,7 @@
         - [x] archive grade on real photos (37d1cae)
         - [x] cuts on phrase starts (8e76900)
         - [x] cam moves on 5 static plates (ffe799c; gates green)
-        - [ ] m0a/m0b respec + new m0d Bath (scenes_min1c.py) -> spec review -> stamp -> pipeline -> check_art + eye-check
+        - [x] m0a/m0b respec + new m0d Bath (scenes_min1c.py) -> spec review -> stamp -> pipeline -> check_art + eye-check (565fc68)
         - [ ] wire M0D at b6 slot 2, gates, render v8 + 720p, send Zen
         - [ ] WAIT Zen OK on min1 v8 before min2+
           - [x] 3 cut cards -> new graded plates via pipeline (Zen 11-27 "Codex draws 3 plates"): m0a navy coming f46, m0b lone sloop f784, m0c buried chest f1262 (astra rung 2); each eye-checked, stills f75/f830/f1320 read
