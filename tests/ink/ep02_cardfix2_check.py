@@ -273,20 +273,23 @@ for c in cards:
         # 12. every other card carries at least one tag/stamp (the added fact), not only an underline or sprite
         check(any(e['t'] in ('tag', 'stamp') for e in c['els']), f'{at}: no tag/stamp adding a fact')
 
-by_f0 = {c['f0']: c for c in cards}
+# keyed by timeline slot 'beatId:shotIndex', not absolute f0, so phrase-snapped cuts cannot break the lookup
+_tl = json.loads((ROOT / 'videos/pastly-life/02-blackbeard-ink/assets/full-hybrid/timeline.json').read_text(encoding='utf-8'))
+_slot = {sh['start']: f"{b['id']}:{i}" for b in _tl['beats'] for i, sh in enumerate(b['shots'])}
+by_slot = {_slot.get(c['f0']): c for c in cards}
 
 # 7. content the owner flagged.
-fuse = by_f0.get(8542)
-check(fuse is not None, 'fuse card @8542 missing')
+fuse = by_slot.get('b40:0')
+check(fuse is not None, 'fuse card b40:0 missing')
 if fuse:
     check('lantern' not in json.dumps(fuse).lower(),  # anywhere, nested icons and srcs included
-          'card @8542 (fuses under his hat) still shows a lantern')
-    check(any(e['t'] == 'sprite' and '/bb_' in e['src'] for e in fuse['els']), 'card @8542 has no Blackbeard sprite')
-lay_off = by_f0.get(4659)
-check(lay_off is not None, 'sandbank card @4659 missing')
+          'card b40:0 (fuses under his hat) still shows a lantern')
+    check(any(e['t'] == 'sprite' and '/bb_' in e['src'] for e in fuse['els']), 'card b40:0 has no Blackbeard sprite')
+lay_off = by_slot.get('b22:2')
+check(lay_off is not None, 'sandbank card b22:2 missing')
 if lay_off:
     words = ' '.join(str(x) for e in lay_off['els'] for x in (e.get('items') or []) + [e.get('label') or '', e.get('text') or ''])
-    check('LAYOFF' not in words.upper(), 'card @4659 still says LAYOFF (owner: say what happened)')
+    check('LAYOFF' not in words.upper(), 'card b22:2 still says LAYOFF (owner: say what happened)')
 
 if fails:
     print(f'{len(fails)} FAIL', *fails, sep='\n  ')
