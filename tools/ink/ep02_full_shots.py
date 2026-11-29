@@ -1073,6 +1073,9 @@ def build():
 
 
 def main():
+    # FITS/ERRORS echo on-screen text (e.g. '40 CANNONS · ~300 MEN'); a Thai-locale console is cp874 and cannot
+    # encode '·', which crashed the run before full.json was written. Print UTF-8 regardless of the console.
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     part, errors, fits, stats = build()
     if fits:
         print('FITS:', *fits, sep='\n  ')
