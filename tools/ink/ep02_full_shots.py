@@ -87,6 +87,9 @@ M7B = 'm7b_powder_fuse'
 M7C = 'm7c_sword_snap'
 M7D = 'm7d_still_standing'
 M7E = 'm7e_bowsprit_far'
+M7F = 'm7f_ship_cutaway'    # b62 "blow the whole ship up": sloop cross-section, kegs in the hold, lower right clear
+M7G = 'm7g_crew_down'       # b66 "crewmates going down one by one": pirates down on deck, upper left sky clear
+M7H = 'm7h_surrounded'      # b67 "they still outnumber you": over BB's shoulder at a wall of navy, lower centre clear
 M8A = 'm8a_virginia_harbour'
 M8B = 'm8b_cabin_letters'
 M8C = 'm8c_bound_on_deck'
@@ -123,7 +126,7 @@ CAM_GENTLE = 1.1
 # Reuse rules (Zen 2026-11-23, SKILL lines 12-14): every minute gets its own pictures. A scene plate may
 # appear in only one minute window unless it is a named story callback here {plate: why}; every photo
 # (background or pinned element) is used once in the whole video.
-CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m10a_pay_office.png': 'drawn for b84 and b86', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m7d_still_standing.png': 'drawn for b65 and b67', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76'}
+CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m10a_pay_office.png': 'drawn for b84 and b86', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76'}
 
 def reuse_errors(shots):
     """Scene plate in more than one minute (not a named callback), or any photo used twice."""
@@ -589,6 +592,11 @@ OCRACOKE_COAST, VANDEVELDE = 'ocracoke_coast_survey.jpg', 'vandevelde_cannon_sho
 SCHOONOVER, GRENADES = 'schoonover_smoke_flame.jpg', 'ceramic_grenades_ingolstadt.jpg'
 OCRACOKE_COAST_CROP = {**PH(OCRACOKE_COAST, pos='55% 78%', push=(1.3, 1.38)), 'origin': '55% 50%'}
 VANDEVELDE_POS, SCHOONOVER_POS, GRENADES_POS = '50% 76%', '50% 6%', '50% 50%'
+#   ferris_battle 1500x1053: cover-fit height 1348, visible 80%; fight y 10-90% -> pos 0.10*1348/268 ~ 50%.
+#   bb_maynard_fight 998x1235: cover-fit height 2376, visible 45%; faces y 25-35%, blades y 15-60% -> pos 0.15*2376/1296 ~ 27%.
+#   bb_mainard_engraving 504x556: cover-fit height 2119, visible 51%; figures y 28-79% -> pos 0.28*2119/1039 ~ 57%.
+FERRIS_BATTLE, BB_MAYNARD_FIGHT, BB_MAINARD = 'ferris_battle.jpg', 'bb_maynard_fight.jpg', 'bb_mainard_engraving.jpg'
+FERRIS_BATTLE_POS, BB_MAYNARD_FIGHT_POS, BB_MAINARD_POS = '50% 50%', '50% 27%', '50% 57%'
 
 # ---------- shot plan: beat id -> one builder per timeline shot ----------
 P = {
@@ -820,24 +828,24 @@ P = {
     # b61 powder room, lit fuse
     'b61': [lambda t, d: CARD_SHOT(t, HERO('barrel', 'THE POWDER ROOM', t + 3), TG('HE RAISED THIS MAN', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_scared'),
             lambda t, d: S(t, SC(M7B, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('LIT FUSE', t + 10, x=R, y=240), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: S(t, SC(M7A, ZOOM_MID, origin=ORIGIN_LEFT), CS('crew_lantern', t + 3), W('ONE SPARK', t + 10, color='orange', x=L, y=240, size=110), cam=PUSH(960, 540, CAM_GENTLE))],
+            lambda t, d: CARD_SHOT(t, BN(1, 'SPARK', t + 3, 24), TG('AND THE SHIP IS GONE', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_lantern')],
     # b62 blow the ship up
-    'b62': [lambda t, d: S(t, SC(M7B, ZOOM_MID, origin=ORIGIN_LEFT), ST('BLOW THE SHIP UP', t + 12, x=R, y=TEXT_LOW_Y, rot=STAMP_LEVEL_ROT), cam=PULL(960, 540, CAM_GENTLE))],
+    'b62': [lambda t, d: S(t, SC(M7F, ZOOM_WIDE, origin=ORIGIN_CENTRE), ST('BLOW THE SHIP UP', t + 12, x=R, y=TEXT_LOW_Y, rot=STAMP_LEVEL_ROT), cam=PULL(960, 540, CAM_GENTLE))],
     # b63 pistols
     'b63': [lambda t, d: CARD_SHOT(t, POINT(SPL(('flag', 'BLACKBEARD'), ('badge', 'MAYNARD'), t + LEAD, 16), 'right', t, d), cast='bb_exp_deadpan'),
-            lambda t, d: S(t, SC(M7C, ZOOM_WIDE, origin=ORIGIN_CENTRE), ST('BANG', t + 10, x=L, y=TOP_SLOT_Y, rot=STAMP_LEVEL_ROT), cam=PUSH(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, PH(FERRIS_BATTLE, pos=FERRIS_BATTLE_POS), ST('BANG', t + 10, x=L, y=TOP_SLOT_Y, rot=STAMP_LEVEL_ROT))],
     # b64 swords; his blade snaps Maynard's; neck cut
-    'b64': [lambda t, d: S(t, SC(M7A, ZOOM_CLOSE, origin=ORIGIN_RIGHT), CS('bb_cutlass', t + 3), W('SWORD SNAPS', t + 14, x=L, y=240, size=110), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: S(t, SC(M7C, ZOOM_REVERSE, origin=ORIGIN_RIGHT), O('NECK CUT', t + 10, x=STAGE_W/2, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE))],
+    'b64': [lambda t, d: S(t, SC(M7C, ZOOM_WIDE, origin=ORIGIN_CENTRE), CS('bb_cutlass', t + 3), W('SWORD SNAPS', t + 14, x=L, y=240, size=110), cam=PUSH(960, 540, CAM_GENTLE)),
+            lambda t, d: S(t, PH(BB_MAYNARD_FIGHT, pos=BB_MAYNARD_FIGHT_POS), O('NECK CUT', t + 10, x=STAGE_W/2, y=TEXT_LOW_Y))],
     # b65 five bullets, about twenty cuts
     'b65': [lambda t, d: CARD_SHOT(t, BARS(t, d, [('BULLETS', 5, '5'), ('SWORD CUTS', 20, '~20')]), TG('MAYNARD COUNTS', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_exp_thinking'),
             lambda t, d: S(t, SC(M7D, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('STILL STANDING', t + 10, x=R, y=240), cam=PAN(600, 1300, CAM_GENTLE))],
     # b66 crewmates going down
-    'b66': [lambda t, d: S(t, SC(M7A, ZOOM_DETAIL, origin=ORIGIN_UPPER), CS('crew_exp_scared', t + 3, x=R, y=SPRITE_LOW_Y), W('CREWMATES GOING DOWN', t + 12, x=L, y=240, size=110), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: S(t, SC(M7D, ZOOM_MID, origin=ORIGIN_LEFT), cam=PAN(600, 1300, CAM_GENTLE))],
+    'b66': [lambda t, d: S(t, PH(BB_MAINARD, pos=BB_MAINARD_POS)),
+            lambda t, d: S(t, SC(M7G, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('CREWMATES GOING DOWN', t + 12, x=L, y=240, size=110), cam=PAN(1300, 600, CAM_GENTLE))],
     # b67 they still outnumber you, a few minutes
     'b67': [lambda t, d: CARD_SHOT(t, POINT(SCALE(t, d, ('chair', 'YOU'), ('badge', 'NAVY'), 'right', 'STILL OUTNUMBERED'), 'label', t, d), cast='crew_thinking'),
-            lambda t, d: S(t, SC(M7D, ZOOM_CLOSE, origin=ORIGIN_RIGHT), O('A FEW MINUTES', t + 10, x=STAGE_W/2, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, SC(M7H, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('A FEW MINUTES', t + 10, x=STAGE_W/2, y=TEXT_LOW_Y), cam=PUSH(960, 540, CAM_GENTLE))],
     # b68 head on the bowsprit, body over the side
     'b68': [lambda t, d: CARD_SHOT(t, XO('flag', 'BLACKBEARD', t + 3, t + 24), TG('HEAD ON THE FRONT POLE', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_hands_hips'),
             lambda t, d: S(t, SC(M8A, ZOOM_WIDE, origin=ORIGIN_CENTRE), cam=PAN(600, 1300, CAM_GENTLE)),

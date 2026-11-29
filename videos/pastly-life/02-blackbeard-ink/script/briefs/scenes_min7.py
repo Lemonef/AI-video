@@ -5,7 +5,7 @@ Lt Maynard. Fight is cartoon-safe: no blood, no wounds shown, no severed anythin
 silhouette only. Min1 review lessons applied (no birds, few props, exact figure counts, flags furled, no glow)."""
 NOTES = 'Min1 review lessons applied up front (no birds, props cut, counts exact, flags furled, no glow). See scenes_min7_review.md.'
 SCENES = [
-    {'id': 'm7a_deck_brawl', 'minute': 'minute 8 (b60: now it is even, on their ship, slow pan; b66: his crewmates going down, push in; text on the left)',
+    {'id': 'm7a_deck_brawl', 'minute': 'minute 8 (b60: now it is even, on their ship, slow pan; text on the left; the crewmates-down beat moved to m7g, see scenes_min8b.py)',
      'goal': 'a crowded cartoon brawl on the navy sloop deck: pirates and navy sailors evenly matched, pushing, '
              'shoving and clashing swords, with pirates starting to get knocked down.',
      'cast': [('bb', 1), ('crew', 4), ('navy', 4)],
@@ -18,7 +18,7 @@ SCENES = [
      'props': 'the navy sloop deck with an open hatch, plain swords and cutlasses, a dropped hat, a coil of rope, a '
               'barrel, the mast with a furled sail and rigging, thin smoke wisps. No birds. All flags furled tight.',
      'scale': 'rail at a standing man\'s waist; sword about arm length; the sloop only about four men long.'},
-    {'id': 'm7b_powder_fuse', 'minute': 'minute 8 (b61: in the powder room, a lit fuse, push in; b62: the plan was to blow the ship up, pull back; text on the right)',
+    {'id': 'm7b_powder_fuse', 'minute': 'minute 8 (b61: in the powder room, a lit fuse, push in; text on the right; the blow-the-ship-up beat moved to m7f, see scenes_min8b.py)',
      'goal': 'below deck in a cramped powder room: a nervous pirate crewman crouching beside powder kegs holding a long '
              'fuse cord with a small smoking tip, about to set it to the kegs.',
      'cast': [('crew', 1)],
@@ -30,7 +30,7 @@ SCENES = [
      'props': 'six round wooden powder kegs with plain iron hoops (no letters, no symbols), a long fuse cord, a wooden '
               'ladder to an open square hatch, low ceiling beams, a coil of rope. No lanterns, no candles, no birds.',
      'scale': 'keg reaches a crouching man\'s chest; ceiling just above a standing man\'s head; hatch about one man wide.'},
-    {'id': 'm7c_sword_snap', 'minute': 'minute 8 (b63: pistols, BANG, push in; b64: his blade snaps the officer\'s sword, pull back; text on the right)',
+    {'id': 'm7c_sword_snap', 'minute': 'minute 8 (b64: his blade snaps the officer\'s sword, push in; text on the right; the BANG beat moved to the Ferris battle painting, see scenes_min8b.py)',
      'goal': 'the duel: Blackbeard and the navy officer face to face on the deck; Blackbeard\'s big sword has just snapped '
              'the officer\'s blade in half, the broken piece flying away, both men still holding a small flintlock pistol.',
      'cast': [('bb', 1), ('officer', 1)],
@@ -43,7 +43,7 @@ SCENES = [
      'props': 'one big curved sword, one straight sword snapped in two with the broken piece in the air, two small '
               'flintlock pistols, slow drifting grey residue (no flash), deck planks, rail, rigging. No birds. All flags furled tight.',
      'scale': 'rail at a standing man\'s waist; sword about arm length; pistol about hand-and-forearm sized.'},
-    {'id': 'm7d_still_standing', 'minute': 'minute 8 (b65: five bullets, about twenty cuts, still standing, slow pan; b67: they still outnumber you, a few minutes, pull back; text on the right)',
+    {'id': 'm7d_still_standing', 'minute': 'minute 8 (b65: five bullets, about twenty cuts, still standing, slow pan; text on the right; the outnumbered beat moved to m7h, see scenes_min8b.py)',
      'goal': 'Blackbeard, battered but still standing in the middle of the deck, ringed by navy sailors closing in; '
              'his torn coat and askew hat show he is in trouble, yet he still grins.',
      'cast': [('bb', 1), ('officer', 1), ('navy', 5)],
