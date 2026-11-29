@@ -40,21 +40,23 @@ DUSK = ('Calm dusk at sea: soft dusty orange and lilac sky, slate-blue water, wo
 SCENES = [
     {'id': 'm8d_sail_north', 'minute': 'minute 9 (b69: they sail back to Virginia; slow pan left to right; text upper left)',
      'goal': 'the trip home: the small navy sloop (' + BOAT + ') sailing up a calm coast, seen small and far, the officer '
-             'standing at the bow in side profile looking ahead to the right, a plain lidded wooden crate lashed onto the '
+             'standing at the bow with his BACK to the camera looking ahead to the right, a plain lidded wooden crate lashed onto the '
              'bowsprit spar itself with rope.',
      'cast': [('officer', 1), ('navy', 3)],
      'palette': OVERCAST,
      'camera': 'DISTANT EYE-LEVEL WIDE side view from the water, the sloop moving left to right, the whole hull inside the '
                'middle and right thirds only (stern at about 40% of the frame width, bow tip at about 85%), lots of empty sea '
-               'and sky around it; the single gaff mainsail leans toward the right, never over the left half; a low green-grey shoreline along the far horizon. The upper LEFT '
+               'and sky around it; one mast at about 62% of the frame width carrying ONE gaff mainsail: a four-sided fore-and-aft sail that sits BEHIND the mast (toward the stern, on the mast\'s left), its top edge on a short spar (the gaff) angled up and back toward the stern; nothing crosses forward of the mast except a small triangular jib to the bowsprit; NO yard across the mast, NO lug or lateen sail, NO square sail; all sail stays right of the frame centre; a low green-grey shoreline along the far horizon. The upper LEFT '
                'quarter is plain grey sky with nothing in it (no mast, no rope, no sail, no bird), for a text tag.',
-     'action': 'Exactly four figures. The officer stands at the bow in side profile facing right, one hand on the rail, calm, '
-               'looking ahead toward the bow, never facing the camera. Two navy sailors haul a line at the mast. At the stern '
+     'action': 'Exactly four figures. The officer stands at the bow seen from BEHIND in back three-quarter view (his back and '
+               'shoulders toward the camera, head turned right toward the bow, NO face and NO eyes visible, no chest or coat '
+               'buttons visible), one hand on the rail, calm. His hat is a BICORNE worn side to side: from behind it reads as '
+               'a flat half-moon across the head, NO point at the front or back, NOT a three-cornered tricorne. Two navy sailors haul a line at the mast. At the stern '
                'one sailor holds a long straight wooden tiller bar that sticks out forward from the rudder head, clearly drawn '
                'and clearly in his hands. Small calm wake behind the hull.',
      'props': 'the sloop with one raised sail, rigging, a plain closed wooden crate tied to the bowsprit with rope (lid '
               'nailed shut, nothing showing), a long straight tiller bar, a low shoreline. No flag, no pennant, no streamer anywhere. No birds. No smoke.',
-     'scale': 'sloop about four men long and at most half the frame width; each figure at most one eighth of the frame height (small, the shot is far away).'},
+     'scale': 'sloop about four men long, stern at about 40% and bow tip at most 88% of the frame width (hull plus bowsprit at most 48% of the width); each figure at most one seventh of the frame height (small, the shot is far away).'},
     {'id': 'm8e_fuse_stopped', 'minute': 'minute 9 (b71: they stopped the fuse in time; slow push in; text upper left)',
      'goal': 'saved in time: in the hold of the pirate sloop a navy sailor kneels by a stack of powder kegs and pinches '
              'the unlit fuse cord in two with his fingers, a pirate crewman sitting tied up against the wall behind him, '
