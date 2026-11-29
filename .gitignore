@@ -45,3 +45,6 @@ videos/*/*/assets/min1-*/vo/
 videos/*/*/assets/min1-*/*.wav
 videos/*/*/assets/min1-*/timeline.json
 videos/*/*/assets/full-*/timeline.json
+
+# ep02 meter sfx: synthesised by tools/ink/make_meter_sfx.py
+videos/*/*/assets/sfx/
