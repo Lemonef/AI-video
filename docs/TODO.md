@@ -157,6 +157,18 @@
   - [x] stills read (6 cards): plate+sheet+vignette render right; content still thin (e.g. 'paid from his own budget' = 2 sloops), sheet hides ~80% of scene
   - [ ] brief 2: per-beat card content (key fact biggest, callouts on drawing, artifacts as evidence) - critique says surface alone = decoration
 
+## NEXT after ep02 — speed + token plan (Zen OK'd 2026-11-30 "yep"; rule: must not hurt quality)
+- [ ] preflight before any pipeline launch: refuse if manifest/plan_check uncommitted or a gate path missing (no quality effect)
+- [ ] auto tag-zone check: pixel busy-ness in the brief's text slot, fail before the hand audit (catches the m8g sail case for free)
+- [ ] contact-sheet triage for plate audits, but every plate still gets a full-size look at its text slot + any doubt (quality kept)
+- [ ] checked brief template: known-failure list (no mist/birds/smoke, exact counts, empty text zone) injected + linted into every brief
+- [ ] lock look early: one style frame + one shot list per minute approved before plates
+- [ ] run up to 3 plates in parallel on the SAME image model (never mix in weaker legs for speed)
+- [ ] split tools/ink/ep02_full_shots.py per minute (read 200 lines, not 2000)
+- [ ] spread Codex over the day; queue overnight plates after the cap reset
+- [ ] token: batch plate audits per chain (one turn, not one wake per plate); routine wiring/status on Sonnet, Opus for briefs + final quality calls
+- [x] autoCompactWindow removed -> Claude Code default (Zen 11-30: low cap made compaction hurt)
+
 ## NOW 2026-11-22 — Pastly Life ep02 Blackbeard minute one (read first)
 - [x] White-key cutter merged (pipeline e40283f) + gate stdin fix (57a4b71, 18 passed x3)
 - [x] Cast sprites cut from 3 master sheets, names read off contact sheets (de98d3c, 123 png)
