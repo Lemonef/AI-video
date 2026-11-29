@@ -57,6 +57,8 @@ M3A = 'm3a_town_tavern'
 M3B = 'm3b_loot_shares'
 M3C = 'm3c_nobody_watch'
 M3D = 'm3d_dawn_sails'
+M3E = 'm3e_crew_vote'      # min4 plate pass 11-29: b29 crew vote
+M3F = 'm3f_articles'       # b30 pirate articles
 M4A = 'm4a_twenty_vs_sixty'
 M4B = 'm4b_the_look'
 M4C = 'm4c_ships_surrender'
@@ -693,11 +695,11 @@ P = {
             lambda t, d: S(t, PH(PYLE_DIVIDING, pos=PYLE_DIVIDING_POS, push=(1.08, 1.0)), O('FAIRER THAN OFFICES', t + 10, x=L, y=TEXT_LOW_Y))],
     # b29 quartermaster voted in: HR with a sword
     'b29': [lambda t, d: CARD_SHOT(t, HERO('badge', 'QUARTERMASTER', t + 3), TG('SPLIT IT FAIRLY', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_shrug'),
-            lambda t, d: S(t, SC(M3B, ZOOM_CLOSE, origin=ORIGIN_RIGHT), TG('VOTED IN BY THE CREW', t + 10, L, TEXT_LOW_Y), cam=PUSH(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, SC(M3E, ZOOM_CLOSE, origin=ORIGIN_LEFT), TG('VOTED IN BY THE CREW', t + 10, L, TEXT_LOW_Y), cam=PUSH(960, 540, CAM_GENTLE))],
     # b30 rules: lights out at 8, no gambling, gun clean, no smoking near powder. The powder line is underlined, not
     # circled: a left-aligned 24-char line leaves the ring only DOC_PAD of room, so a circle grows tall and cuts the text.
     'b30': [lambda t, d: CARD_SHOT(t, CHK(t, d, [('LIGHTS OUT AT 8', 'tick'), ('NO GAMBLING', 'tick')]), TG('KEEP YOUR GUN CLEAN', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_turn_34'),
-            lambda t, d: S(t, SC(M3C, ZOOM_REVERSE, origin=ORIGIN_CENTRE), W('PIRATE RULES', t + 10, x=R, y=240), cam=PULL(960, 540, CAM_GENTLE)),
+            lambda t, d: S(t, SC(M3F, ZOOM_REVERSE, origin=ORIGIN_LEFT), W('PIRATE RULES', t + 10, x=R, y=240), cam=PULL(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, DOC(t, d, 'PIRATE ARTICLES', ['KEEP YOUR GUN CLEAN', 'NO SMOKING BY THE POWDER'],
                                         kind='certificate', mark=(1, 'underline')), TG('LIGHTS OUT AT EIGHT', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_scared')],
     # b31 nobody keeps watch
