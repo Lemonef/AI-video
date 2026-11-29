@@ -4,6 +4,15 @@ export const METER_DANGER = 25; // at or below this the bar inks red
 // 0.6 s at the 30 fps composition rate (FPS in InkProof.tsx); change together.
 export const METER_TWEEN = 18;
 
+const CELLS = 10; // mirrors METER_CELLS in doodle.tsx; change together
+export const PUNCH_DELTA = 2 * METER_MAX / CELLS;
+export const PUNCH_FLOOR = METER_MAX / CELLS / 2;
+export const PUNCH_IN = METER_TWEEN / 3;
+export const PUNCH_OUT = METER_TWEEN / 3;
+export const PUNCH_FRAMES = METER_TWEEN + PUNCH_OUT;
+export const PUNCH_FILL = 0.4;
+
+
 /**
  * @typedef {{value: number, from?: number}} Meter
  */
@@ -29,3 +38,27 @@ export const meterAt = (meter, frame) => {
  * @returns {'red' | 'ink'}
  */
 export const meterTone = (v) => v <= METER_DANGER ? 'red' : 'ink';
+
+
+/** CRITICAL rule: two cells, FIRST crossing into red, or floor drop.
+ * @param {number | null | undefined} from
+ * @param {number} value
+ * @param {boolean} crossedBefore
+ * @returns {boolean}
+ */
+export const isBigChange = (from, value, crossedBefore = false) =>
+  from != null && from !== value && (Math.abs(value - from) >= PUNCH_DELTA ||
+    (!crossedBefore && from > METER_DANGER && value <= METER_DANGER) ||
+    (value <= PUNCH_FLOOR && from > PUNCH_FLOOR));
+
+/** Shot-local zoom weight: 0 at f0, 1 on [PUNCH_IN, METER_TWEEN], 0 from PUNCH_FRAMES.
+ * @param {number} frame
+ * @returns {number}
+ */
+export const punchEnvelope = (frame) => {
+  const ease = (t) => (1 - Math.cos(Math.PI * t)) / 2;
+  if (frame <= 0 || frame >= PUNCH_FRAMES) return 0;
+  if (frame < PUNCH_IN) return ease(frame / PUNCH_IN);
+  if (frame <= METER_TWEEN) return 1;
+  return 1 - ease((frame - METER_TWEEN) / PUNCH_OUT);
+};

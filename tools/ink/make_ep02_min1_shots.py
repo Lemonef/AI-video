@@ -15,6 +15,7 @@ import collections
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -430,6 +431,17 @@ _LH = 1.2                            # CSS normal line height for the hand font
 _MW = 2 * 22 + 360 + 16 + GLYPH_BOX * 44 * len('100%') + 2 * 0.8 * _LINE
 _MH = 2 * 8 + _LH * 30 + _LH * 44 + 2 * 0.8 * _LINE
 METER_BOX = (STAGE_W - _INSET - 8 - _MW, _INSET, STAGE_W - _INSET - 8, _INSET + _MH)  # x0, y0, x1, y1
+_METER_CELLS = int(re.search(r'const METER_CELLS = (\d+)', (ROOT / 'engine/ink/parts/doodle.tsx').read_text(encoding='utf-8'))[1])
+METER_MAX = 100  # mirrors METER_MAX in engine/ink/parts/meter.mjs; change together
+METER_DANGER = 25  # mirrors METER_DANGER in engine/ink/parts/meter.mjs; change together
+METER_TWEEN = 18  # mirrors METER_TWEEN in engine/ink/parts/meter.mjs; change together
+PUNCH_DELTA = 2 * METER_MAX / _METER_CELLS  # mirrors PUNCH_DELTA in engine/ink/parts/meter.mjs; change together
+PUNCH_FLOOR = METER_MAX / _METER_CELLS / 2  # mirrors PUNCH_FLOOR in engine/ink/parts/meter.mjs; change together
+PUNCH_IN = METER_TWEEN // 3  # mirrors PUNCH_IN in engine/ink/parts/meter.mjs; change together
+PUNCH_OUT = METER_TWEEN // 3  # mirrors PUNCH_OUT in engine/ink/parts/meter.mjs; change together
+PUNCH_FRAMES = METER_TWEEN + PUNCH_OUT  # mirrors PUNCH_FRAMES in engine/ink/parts/meter.mjs; change together
+PUNCH_FILL = 0.4  # mirrors PUNCH_FILL in engine/ink/parts/meter.mjs; change together
+
 TAG_FONT, TAG_PAD = 56, (28, 10)     # TagElement in engine/ink/parts/elements.tsx
 
 
@@ -492,6 +504,48 @@ def el_times(e):
     elif e['t'] == 'bignum':
         times.append(e['at'] + e['dur'])
     return times
+
+
+def is_big_change(frm, val, crossed_before=False):
+    """CRITICAL: two cells, first crossing into red, or a floor drop."""
+    return frm is not None and frm != val and (
+        abs(val - frm) >= PUNCH_DELTA or
+        (not crossed_before and frm > METER_DANGER >= val) or
+        val <= PUNCH_FLOOR < frm)
+
+
+def add_punches(shots, total, times=el_times):
+    """Annotate critical shots and delay overlays without changing their internal rhythm."""
+    ordered = sorted(shots, key=lambda s: s['start'])
+    crossed, log = False, []
+    x0, y0, x1, y1 = METER_BOX
+    for i, shot in enumerate(ordered):
+        start = shot['start']
+        end = ordered[i + 1]['start'] if i + 1 < len(ordered) else total
+        m = shot.get('meter')
+        if not m:
+            continue
+        frm, val = m.get('from'), m['value']
+        if ('card' not in shot['bg'] and is_big_change(frm, val, crossed)
+                and end - start >= 2 * PUNCH_FRAMES):
+            m['punch'] = [round(PUNCH_FILL * STAGE_W / (x1 - x0), 4), (x0 + x1) / 2, (y0 + y1) / 2]
+            shifts = []
+            for e in shot['els']:
+                if e['t'] == 'sprite':
+                    continue
+                earliest = min(times(e), default=start + PUNCH_FRAMES)
+                shift = max(0, start + PUNCH_FRAMES - earliest)
+                if not shift:
+                    continue
+                for key in ('at', 'bracketAt', 'crossAt'):
+                    if key in e:
+                        e[key] += shift
+                if any(t > end - TAIL for t in times(e)):
+                    raise SystemExit(f'f0 {start}: punch shift exceeds shot tail')
+                shifts.append((e['t'], e.get('text', ''), shift))
+            log.append((start, shifts))
+        crossed = crossed or (frm is not None and frm > METER_DANGER >= val)
+    return log
 
 
 def add_meters(shots, tl):
