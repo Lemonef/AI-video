@@ -140,7 +140,7 @@
         - [x] min7 (b51-b59): m6e-m6h plates + photos wired, gates green
         - [x] min8 (b60-b67): m7f/m7g/m7h plates + Ferris / Maynard-fight / Mainard photos (35c304d), gates green
         - [ ] min9b-min11 (b69-b88): manifests 8319fd5; chain3 runs 10 jobs after Codex reset 02:13 (m8d-m8g, m9e-m9g, m10c-m10e)
-- [ ] hand-audit each plate, take passes (m8e 556093c, m8f d6ca8d4, m9e caa0d1e, m9f 46f24e3, m9g b9ca52e taken; m8d failed x2, brief 391a075, rerun chain4; m8g failed (jib sail in tag slot), brief 8b5b280, rerun chain5 after m8d)
+- [ ] hand-audit each plate, take passes (m8e 556093c, m8f d6ca8d4, m9e caa0d1e, m9f 46f24e3, m9g b9ca52e taken; m8d failed x2, brief 391a075, rerun chain4; m8g failed (jib sail in tag slot), brief 8b5b280, rerun chain5 after m8d; m10c failed x2 (Sol feet in tag slot + looks up, Astra dark breeches), brief b8f8f74, rerun chain6 after m8g)
           - [ ] wire: b69[0] M8D, b70[1] M8G, b71[1] M8E, b73[1] M8F, b79[2] M9E, b81[0] M9F, b81[1] M9G, b85[1] M10C, b86[0] M10D, b87[2] M10E; fix min9 split lint (b82[1] TF chain/pen); old minute strings updated
     - [ ] FULL render + 720p + contact sheet + still per text shot read -> send
 - [ ] 5 baseline-red tests on main: ep02-card-content + ep02-context-card stale one-shot contracts (timing snapshot, content-fitted sheet, card @276 bg.under, shot @153 sprite) -> refresh contracts or fix data
@@ -167,6 +167,8 @@
 - [ ] split tools/ink/ep02_full_shots.py per minute (read 200 lines, not 2000)
 - [ ] spread Codex over the day; queue overnight plates after the cap reset
 - [ ] token: batch plate audits per chain (one turn, not one wake per plate); routine wiring/status on Sonnet, Opus for briefs + final quality calls
+- [ ] Luna A/B (Zen 11-30 "isnt luna enough"): after ep02, one plate on gpt-5.6-luna vs Sol, same brief, hand audit both; Luna takes simple plates only if it passes
+- [x] batch audits applied now (Zen 11-30 "do"): one audit turn per finished chain; code builds (preflight, tag-zone check, brief template, file split) wait for post-render so they do not eat plate Codex quota
 - [x] autoCompactWindow removed -> Claude Code default (Zen 11-30: low cap made compaction hurt)
 
 ## NOW 2026-11-22 — Pastly Life ep02 Blackbeard minute one (read first)
