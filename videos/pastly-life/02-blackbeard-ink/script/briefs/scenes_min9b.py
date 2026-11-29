@@ -175,9 +175,11 @@ SCENES = [
              'eyes wide and jaws dropped, staring down at a ring of ripples circling the hull in the water below.',
      'cast': [('navy', 3)],
      'palette': OVERCAST,
-     'camera': 'HIGH view from up the mast looking down at the rail and the water beside the hull, the three sailors '
-               'along the rail in the RIGHT half, the ripple rings in the water in the centre and lower half. The upper '
-               'LEFT quarter is plain slate-grey water with nothing in it (no rope, no head, no hat, no arm), for a text tag.',
+     'camera': 'CLOSE HIGH view from a little above and behind the three sailors, looking down past them at the water '
+               'beside the hull. Only a short stretch of the rail and deck is in frame, cut by the RIGHT and bottom-right '
+               'edges; the three sailors lean over it in the RIGHT half. NO mast, NO sail, NO rigging, NO bowsprit, NO '
+               'shore anywhere in the frame. The whole LEFT half of the frame is slate-grey water with the ripple rings; '
+               'the upper LEFT quarter is plain water with nothing in it (no rope, no sail, no head, no hat, no arm), for a text tag.',
      'action': 'Exactly three figures. All three lean over the rail pointing down, eyes huge, one with his hat lifting '
                'off in surprise, one clutching the sleeve of the next man. In the water a neat ring of small ripples and a '
                'thin wake curve circle the hull. Nothing in the water: no body, no head, no hands, no fish, no blood.',
