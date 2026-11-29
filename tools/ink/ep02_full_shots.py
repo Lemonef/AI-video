@@ -79,6 +79,7 @@ M6A = 'm6a_broadside'
 M6B = 'm6b_navy_hurting'
 M6C = 'm6c_empty_deck_grapple'
 M6D = 'm6d_hatches_burst'
+M6E = 'm6e_navy_reeling'    # b53 "a third of them are down"
 M7A = 'm7a_deck_brawl'
 M7B = 'm7b_powder_fuse'
 M7C = 'm7c_sword_snap'
@@ -793,7 +794,7 @@ P = {
             lambda t, d: S(t, SC(M6B, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('THEIR CAPTAIN: DEAD', t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE))],
     # b53 a third down
     'b53': [lambda t, d: CARD_SHOT(t, GRID(t, d, 'flag', 3, 1, 0, 'scrap', 'A THIRD DOWN'), TG('ONE BLAST', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_point'),
-            lambda t, d: S(t, SC(M6B, ZOOM_MID, origin=ORIGIN_LEFT), W('THEY ARE HURTING', t + 10, x=L, y=TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE))],
+            lambda t, d: S(t, SC(M6E, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('THEY ARE HURTING', t + 10, x=R, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE))],
     # b54 might live to see lunch
     'b54': [lambda t, d: CARD_SHOT(t, POINT(TF(('clock', 'DEAD BY NOON?'), ('coin', 'LUNCH, MAYBE'), t + LEAD, 22), 'b', t, d), cast='crew_stand'),
             lambda t, d: S(t, PH(SCHOONOVER, pos=SCHOONOVER_POS), O('ODDS GOING UP', t + 10, x=R, y=TEXT_LOW_Y))],
