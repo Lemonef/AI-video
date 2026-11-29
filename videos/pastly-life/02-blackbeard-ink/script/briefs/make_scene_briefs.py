@@ -39,7 +39,7 @@ CAST = {
     'diver': 'MODERN DIVER (no sheet; same stickman build): white round head behind a clear dive mask with ' + FACE + ', black '
              'wetsuit, dusty yellow air tank on the back, black fins, thin stick arms and legs.',
     'officer': 'NAVY OFFICER (no sheet; same stickman build): white round head with ' + FACE + ', dark navy-blue long coat '
-               'with gold buttons and plain gold shoulder trim, black bicorne hat, white trousers, black boots, thin stick legs.',
+               'with gold buttons, plain navy-blue cuffs and plain gold shoulder trim, a black BICORNE hat: a flat half-moon shape worn side to side across the head, one point over each ear, a straight top edge, no point at the front, white trousers, black boots, thin stick legs.',
     # min4 b33 (local guides on board Maynard's sloops): a local waterman in plain clothes, set apart from the navy blue
     'pilot': 'LOCAL PILOT (no sheet; same stickman build): white round head with ' + FACE + ', short grey stubble, weathered '
              'brown wide-brim felt hat, plain grey-brown homespun coat, tan trousers rolled to the shin, bare feet, thin stick legs.',
