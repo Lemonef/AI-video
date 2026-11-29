@@ -2,7 +2,10 @@
 b29 (quartermaster), b30 (rules) and b33 (2 boats, 60 sailors) stay cards; min1 review lessons applied
 (no birds, few props, exact figure counts, flags furled)."""
 NOTES = 'Min1 review lessons applied up front (no birds, props cut, counts exact, flags furled). See scenes_min3_review.md.'
-SCENES = [
+# m3a retired 2026-11-29 (min4 plate pass, scenes_min4b.py): b27 "where is everyone" now shows the Howard Pyle
+# tavern painting (pyle_pub_1920, public domain), which carries the same crew-in-town picture as a real archive
+# image. Kept here so the drawn plate's spec stays on record; the plates check reads SCENES only.
+RETIRED = [
     {'id': 'm3a_town_tavern', 'minute': 'minute 4 (b27: half the crew, with Israel Hands, is off in town miles away)',
      'goal': 'a small wooden riverside tavern in Bath at evening: off-duty pirate crewmen relaxing at tables, singing '
              'and arm-wrestling, clearly far away from their ship.',
@@ -18,7 +21,9 @@ SCENES = [
               'wooden bar counter, wooden beams, a side window with a wooden riverbank, trees and one far mast. No birds, '
               'no animals, no signs or writing.',
      'scale': 'table top at a standing man\'s hip; tankard about hand-sized; barrel reaches a man\'s hip.'},
-    {'id': 'm3b_loot_shares', 'minute': 'minute 4 (b28: no wages, shares: one for you, two for the captain)',
+]
+SCENES = [
+    {'id': 'm3b_loot_shares', 'minute': 'minute 4 (b28: no wages, shares: one for you, two for the captain; the voted-in beat moved to m3e in scenes_min4b.py, no reuse in a minute)',
      'goal': 'on the flagship deck, coins being shared out in small piles on a barrel head: each crewman gets one pile, '
              'Blackbeard gets two, everyone looks oddly satisfied.',
      'cast': [('bb', 1), ('crew', 4)],

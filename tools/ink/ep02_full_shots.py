@@ -557,7 +557,12 @@ CHARLESTON_1739 = 'charleston_1739.jpg'   # Roberts/Toms 1739 plan, NYPL, public
 #     zoom fills the frame with the woodcut only; origin at the woodcut centre-top keeps the face (x 63%, y 34%) in view.
 #   charleston_1739 1412x977: cover-fit leaves 1412*9/16 = 794 of 977 px visible; the wharves and bridges run along y ~85-95%,
 #     the title cartouche along y 0-10%, so pos y 85% shows the waterfront the blockade shut and drops the title text.
+#   pyle_pub 1920x2938 (Pyle 1894, Teach's men in a tavern): visible height 1080/2938 = 37%; faces y 17-35% -> pos 18% shows
+#     y 11-48%. Wall graffiti (a name) sits x 57-90%, y 14-26%: the min4 tag goes in the right top slot over it.
+#   pyle_dividing 1920x1297 (Pyle 1905, dividing the loot): visible 83%; figures y 10-60% -> pos 20% shows y 3-87%.
+PYLE_PUB, PYLE_DIVIDING = 'pyle_pub_1920.jpg', 'pyle_dividing_1920.jpg'   # Howard Pyle, public domain
 BB_PIRATE_POS, SPOTSWOOD_POS, CHARLESTON_POS = '50% 23%', '50% 20%', '50% 85%'
+PYLE_PUB_POS, PYLE_DIVIDING_POS = '50% 18%', '50% 20%'
 TEACH_LOC_CROP = {**PH(TEACH_LOC, pos='62% 30%', push=(1.64, 1.72)), 'origin': '62% 39%'}
 
 # ---------- shot plan: beat id -> one builder per timeline shot ----------
@@ -680,12 +685,12 @@ P = {
             lambda t, d: S(t, SC(M2D, ZOOM_CLOSE, origin=ORIGIN_RIGHT), TG('FREE OR ENSLAVED', t + 10, R, TEXT_LOW_Y), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(SPL(('pen', 'FREE SAILOR'), ('handcuffs', 'ENSLAVED'), t + LEAD, 16, vs='='), 'right', t, d), cast='crew_point')],
     # b27 Israel Hands + two dozen men in town, miles away
-    'b27': [lambda t, d: S(t, SC(M3A, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('WHERE IS EVERYONE?', t + 12, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
+    'b27': [lambda t, d: S(t, PH(PYLE_PUB, pos=PYLE_PUB_POS, push=(1.0, 1.08)), O('WHERE IS EVERYONE?', t + 12, x=R, y=TOP_SLOT_Y)),
             lambda t, d: CARD_SHOT(t, POINT(TF(('sloop', 'ON DECK: 20'), ('barrel', 'IN TOWN: ~24'), t + LEAD, 26), 'b', t, d), cast='crew_stand')],
     # b28 shares not wages: 1 for you, 2 for the captain; fairer than offices
     'b28': [lambda t, d: S(t, SC(M3B, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('NO WAGES', t + 10, x=R, y=TEXT_LOW_Y), cam=PUSH(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, BARS(t, d, [('YOU', 1, '1 SHARE'), ('CAPTAIN', 2, '2 SHARES')]), TG('SHARE OF THE LOOT', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_worried'),
-            lambda t, d: S(t, SC(M3B, ZOOM_REVERSE, origin=ORIGIN_LEFT), O('FAIRER THAN OFFICES', t + 10, x=L, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, PH(PYLE_DIVIDING, pos=PYLE_DIVIDING_POS, push=(1.08, 1.0)), O('FAIRER THAN OFFICES', t + 10, x=L, y=TEXT_LOW_Y))],
     # b29 quartermaster voted in: HR with a sword
     'b29': [lambda t, d: CARD_SHOT(t, HERO('badge', 'QUARTERMASTER', t + 3), TG('SPLIT IT FAIRLY', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_shrug'),
             lambda t, d: S(t, SC(M3B, ZOOM_CLOSE, origin=ORIGIN_RIGHT), TG('VOTED IN BY THE CREW', t + 10, L, TEXT_LOW_Y), cam=PUSH(960, 540, CAM_GENTLE))],
