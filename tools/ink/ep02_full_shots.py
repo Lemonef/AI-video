@@ -80,6 +80,7 @@ M6B = 'm6b_navy_hurting'
 M6C = 'm6c_empty_deck_grapple'
 M6D = 'm6d_hatches_burst'
 M6E = 'm6e_navy_reeling'    # b53 "a third of them are down"
+M6G = 'm6g_deck_empty'      # b55 "deck looks empty": pirates point at a bare navy deck, sky upper left clear
 M7A = 'm7a_deck_brawl'
 M7B = 'm7b_powder_fuse'
 M7C = 'm7c_sword_snap'
@@ -800,7 +801,7 @@ P = {
     'b54': [lambda t, d: CARD_SHOT(t, POINT(TF(('clock', 'DEAD BY NOON?'), ('coin', 'LUNCH, MAYBE'), t + LEAD, 22), 'b', t, d), cast='crew_stand'),
             lambda t, d: S(t, PH(SCHOONOVER, pos=SCHOONOVER_POS), O('ODDS GOING UP', t + 10, x=R, y=TEXT_LOW_Y))],
     # b55 deck looks empty
-    'b55': [lambda t, d: S(t, SC(M6A, ZOOM_CLOSE, origin=ORIGIN_RIGHT), CS('crew_hide_barrel', t + 3, x=L, y=SPRITE_LOW_Y), W('DECK LOOKS EMPTY', t + 12, x=L, y=TOP_SLOT_Y, size=110), cam=PUSH(960, 540, CAM_GENTLE)),
+    'b55': [lambda t, d: S(t, SC(M6G, ZOOM_WIDE, origin=ORIGIN_RIGHT), W('DECK LOOKS EMPTY', t + 12, x=L, y=TOP_SLOT_Y, size=110), cam=PUSH(960, 540, CAM_GENTLE)),
             lambda t, d: S(t, PH(GRENADES, pos=GRENADES_POS), TG('BOTTLES OF GUNPOWDER', t + 10, R, TEXT_LOW_Y))],
     # b56 grenades, hooks pull the boats together
     'b56': [lambda t, d: CARD_SHOT(t, FLOW(t, d, ['GRENADES', 'HOOKS', 'PULLED TOGETHER']), TG('BOTTLES STUFFED WITH GUNPOWDER', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_worried'),
