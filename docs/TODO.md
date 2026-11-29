@@ -122,6 +122,8 @@
       - [x] Zen review of min2 v7 + min3 v2 -> SUPERSEDED 11-29 "Idk bro continue ... make the full vid now"
     - [ ] METER PUNCH + SFX (Zen 11-29 "zoom in onto the survival rate ... increase or decrease sound effect")
       - [ ] design spec docs/specs/2026-11-29-meter-punch-sfx-design.md + free-leg cross-check
+        - [x] REVISED critical-only (Zen 11-29 "not always ... only when it critical"): 6 punches (495 7548 13141 16447 17041 17657), no pop, cues = punched only; gates + spec + brief rewritten
+        - [ ] Codex sol recheck + free legs -> plan_check -> commit tests/spec/brief
       - [ ] pipeline brief -> build (punch field, renderer, sfx synth, audio cues, gates)
       - [ ] gates green + stills of 3 punches + loudness check -> merge
     - [ ] min4-min10 plate passes (min3 pattern: slot plan, scenes_minNb.py, spec review, jobs, read, wire, gates)
