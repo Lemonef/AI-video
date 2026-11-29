@@ -134,11 +134,13 @@ SCENES = [
      'cast': [('officer', 1), ('wig', 1)],
      'palette': OFFICE,
      'camera': 'EYE-LEVEL MEDIUM view from the side, the officer standing in the RIGHT third facing left, the desk and '
-               'seated official in the centre. The lower LEFT quarter is plain wooden floor and the front of the desk with '
-               'nothing on it (no feet, no papers, no objects), for a text tag.',
+               'seated official in the centre. The desk has a SOLID closed wooden front panel down to the floor, so the '
+               'official\'s legs and feet are hidden behind it. The lower LEFT quarter is plain wooden floor and that '
+               'closed desk front with nothing on it (no feet, no shoes, no papers, no objects), for a text tag.',
      'action': 'Exactly two figures. The officer stands straight with his bicorne hat under his arm, a hopeful face '
-               'turning to dismay. The wigged official sits, shaking his head, one hand pushing a single sheet of paper '
-               'away across the desk, not looking up.',
+               'turning to dismay. The wigged official sits, eyes looking DOWN at the desk (never at the officer), head tilted '
+               'mid-shake, one hand pushing a single sheet of paper away across the desk. The officer wears WHITE '
+               'trousers (not dark breeches) with black boots, as on his character sheet.',
      'props': 'a wooden desk, one sheet of paper, a quill in an ink pot, a closed ledger, a window on the left wall, a '
               'small shelf. No glow, no signs with letters.',
      'scale': 'figures about three fifths of the frame height.'},
