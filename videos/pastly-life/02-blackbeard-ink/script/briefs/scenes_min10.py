@@ -3,7 +3,7 @@ question (party, town or deck). Every human is a cast stickman. b88 stays a card
 applied (no birds, few props, exact counts, flags furled, no glow, no lit windows)."""
 NOTES = 'Min1 review lessons applied up front (no birds, props cut, counts exact, flags furled, no glow). See scenes_min10_review.md.'
 SCENES = [
-    {'id': 'm10a_pay_office', 'minute': 'minute 11 (b84: his crews split four hundred pounds, four years late; b86: paid four years late, slow pull back; text top right)',
+    {'id': 'm10a_pay_office', 'minute': 'minute 11 (b84: his crews split four hundred pounds, four years late, slow pull back; text top right; the paid-late beat shows m10d_paid_late since the min9b pass)',
      'goal': 'four years later in a dusty pay office: a wigged clerk finally hands Maynard one small coin purse over a desk buried in dusty ledgers, while three navy sailors wait in a line behind him.',
      'cast': [('officer', 1), ('wig', 1), ('navy', 3)],
      'palette': 'Dusty office interior: grey-white plaster, dusty blue shadows, worn brown desk and shelves, cream papers; soft grey daylight from one tall window; matte surfaces, no glow, no candles lit.',

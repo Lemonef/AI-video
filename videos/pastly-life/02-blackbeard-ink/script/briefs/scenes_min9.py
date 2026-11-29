@@ -20,7 +20,7 @@ SCENES = [
      'action': 'The three judges sit high at the bench in powdered wigs, the middle one leaning forward frowning, the side ones looking down over their noses. The four crewmen stand below in a row with hands tied in front, the two nearest seen from behind. The jury box on the right is plainly empty: bare benches, no one in it.',
      'props': 'a tall wooden judges\' bench, a small wooden gavel, one stack of papers (blank), a quill in an inkpot, the empty jury box with two bare benches, tall plain side windows, wood panelling. No flags, no crests, no signs, no birds.',
      'scale': 'the bench top above a standing man\'s head; jury box rail at a man\'s waist.'},
-    {'id': 'm9c_courthouse_steps', 'minute': 'minute 10 (b80: two men walk away; b81: Samuel Odel says he was only a guest, he is freed, push in; text tag top centre)',
+    {'id': 'm9c_courthouse_steps', 'minute': 'minute 10 (b80: two men walk away, push in; text tag top centre; the Samuel Odel beat shows m9f_odel_freed and m9g_odel_walks since the min9b pass)',
      'goal': 'two freed men walking down the courthouse steps into the street, free, while a navy guard watches from the doorway.',
      'cast': [('merchant', 1), ('crew', 1), ('navy', 1)],
      'palette': 'Bright overcast day: pale dusty blue sky, grey stone steps, worn brown and grey wooden town houses; soft diffused daylight, gentle soft shadows, no glow.',

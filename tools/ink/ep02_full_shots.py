@@ -97,6 +97,17 @@ M9A = 'm9a_jail_winter'
 M9B = 'm9b_court_no_jury'
 M9C = 'm9c_courthouse_steps'
 M9D = 'm9d_hands_in_town'
+# min9b plate pass (Zen 11-29 'no plate reuse within a minute'): one plate per beat, tag slot named per plate
+M8D = 'm8d_sail_north'       # b69 "to Virginia": sloop sails right, upper left clear
+M8E = 'm8e_fuse_stopped'     # b71 "in time": fuse pinched out short of the powder, upper left clear
+M8F = 'm8f_knight_letter'    # b73 "in the pirate's DMs": letter found in the cabin, upper left clear
+M8G = 'm8g_swim_legend'      # b70 "just a legend": sailors stare at an empty ripple, upper left clear
+M9E = 'm9e_led_away'         # b79 crew led off to trial, upper right clear
+M9F = 'm9f_odel_freed'       # b81 "Samuel Odel": guest unchained, upper right clear
+M9G = 'm9g_odel_walks'       # b81 "party guest: freed": guest walks off, lower centre clear
+M10C = 'm10c_no_promotion'   # b85 "no promotion": officer turned away at the desk, lower left clear
+M10D = 'm10d_paid_late'      # b86 "paid four years late": coins handed over, lower left clear
+M10E = 'm10e_crew_ask'       # b87 "tell us in the comments": crew turn to camera, top centre clear
 # Receding scene scale reinforces a camera pull back.
 ZOOM_REVERSE = (1.08, 1.0)
 # Wide establishing view with a restrained drift.
@@ -126,7 +137,7 @@ CAM_GENTLE = 1.1
 # Reuse rules (Zen 2026-11-23, SKILL lines 12-14): every minute gets its own pictures. A scene plate may
 # appear in only one minute window unless it is a named story callback here {plate: why}; every photo
 # (background or pinned element) is used once in the whole video.
-CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m10a_pay_office.png': 'drawn for b84 and b86', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76'}
+CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76'}
 
 def reuse_errors(shots):
     """Scene plate in more than one minute (not a named callback), or any photo used twice."""
@@ -597,6 +608,19 @@ VANDEVELDE_POS, SCHOONOVER_POS, GRENADES_POS = '50% 76%', '50% 6%', '50% 50%'
 #   bb_mainard_engraving 504x556: cover-fit height 2119, visible 51%; figures y 28-79% -> pos 0.28*2119/1039 ~ 57%.
 FERRIS_BATTLE, BB_MAYNARD_FIGHT, BB_MAINARD = 'ferris_battle.jpg', 'bb_maynard_fight.jpg', 'bb_mainard_engraving.jpg'
 FERRIS_BATTLE_POS, BB_MAYNARD_FIGHT_POS, BB_MAINARD_POS = '50% 50%', '50% 27%', '50% 57%'
+# Measured 2026-11-30 (min8-9 photo pass, same cover-fit method; origin o for a push z centred on target t: o = (t - 1/2z) / (1 - 1/z)):
+#   public_gaol 1500x940 (BPL postcard, CC BY 2.0): cover-fit height 1203, visible 90%; printed caption + handwritten number
+#     y 0-10%, white border y 98-100% -> pos 100% shows y 10-100%; push from 1.06 trims 2.8% per edge = border + caption gone.
+#   williamsburg_1740 4800x3855 (Bodleian plate, 3 rows): middle row (Capitol #4, church #5) y 35-61%; cover-fit visible 70%;
+#     pos y = (0.48*3855 - 0.70*3855/2) / (3855*0.30) ~ 43% centres y 48% at frame y 50%; push 2.4 shows 42% width,
+#     target x 29% (Capitol + church, paper margin x < 7% excluded) -> origin x (0.29 - 0.208) / 0.583 ~ 14%. Saved at
+#     1920*2.5 wide so the push stays at native resolution.
+#   pieces_of_eight 1920x1280 (replica cobs in a hand, USFWS, PD): visible 84%; coins y 20-82% -> pos 40% shows y 6-90%.
+PUBLIC_GAOL = 'public_gaol.jpg'   # public_gaol CC BY 2.0 (Boston Public Library): credit in description
+WILLIAMSBURG_1740, PIECES_OF_EIGHT = 'williamsburg_1740.jpg', 'pieces_of_eight.jpg'
+PIECES_OF_EIGHT_POS = '50% 40%'
+PUBLIC_GAOL_CROP = PH(PUBLIC_GAOL, pos='50% 100%', push=(1.06, 1.14))
+WILLIAMSBURG_CROP = {**PH(WILLIAMSBURG_1740, pos='50% 43%', push=(2.4, 2.5)), 'origin': '14% 50%'}
 
 # ---------- shot plan: beat id -> one builder per timeline shot ----------
 P = {
@@ -828,7 +852,8 @@ P = {
     # b61 powder room, lit fuse
     'b61': [lambda t, d: CARD_SHOT(t, HERO('barrel', 'THE POWDER ROOM', t + 3), TG('HE RAISED THIS MAN', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_scared'),
             lambda t, d: S(t, SC(M7B, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('LIT FUSE', t + 10, x=R, y=240), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: CARD_SHOT(t, BN(1, 'SPARK', t + 3, 24), TG('AND THE SHIP IS GONE', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_lantern')],
+            # min7 pass: BN -> transform so min7 reaches SPLIT_RANGE (was 1 split/transform card)
+            lambda t, d: CARD_SHOT(t, POINT(TF(('barrel', 'ONE SPARK'), ('sloop', 'NO SHIP'), t + LEAD, 22), 'b', t, d), cast='crew_lantern')],
     # b62 blow the ship up
     'b62': [lambda t, d: S(t, SC(M7F, ZOOM_WIDE, origin=ORIGIN_CENTRE), ST('BLOW THE SHIP UP', t + 12, x=R, y=TEXT_LOW_Y, rot=STAMP_LEVEL_ROT), cam=PULL(960, 540, CAM_GENTLE))],
     # b63 pistols
@@ -851,23 +876,23 @@ P = {
             lambda t, d: S(t, SC(M8A, ZOOM_WIDE, origin=ORIGIN_CENTRE), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: S(t, SC(M7E, ZOOM_WIDE, origin=ORIGIN_CENTRE), CS('crew_exp_oh', t + 3, x=L, y=SPRITE_LOW_Y), W('OVER THE SIDE', t + 8, x=R, y=240, size=110), cam=PUSH(960, 540, CAM_GENTLE))],
     # b69 head to Virginia: pics or it didn't happen
-    'b69': [lambda t, d: S(t, SC(M8A, ZOOM_MID, origin=ORIGIN_LEFT), W('TO VIRGINIA', t + 10, x=L, y=TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE)),
+    'b69': [lambda t, d: S(t, SC(M8D, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('TO VIRGINIA', t + 10, x=L, y=TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(MAPE(t, d, (330, 640, 'OCRACOKE'), (310, 520, 'VIRGINIA'), 'THE PROOF'), 'to', t, d), cast='bb_exp_grin'),
             lambda t, d: S(t, PH(PYLE_BN, pos='50% 28%'), O("PICS OR IT DIDN'T HAPPEN", t + 10, x=R, y=TEXT_LOW_Y, size=70))],
     # b70 legend: headless swim
     'b70': [lambda t, d: CARD_SHOT(t, POINT(SPL(('sloop', 'LEGEND: SWIMS'), ('newspaper', 'FACT: SANK'), t + LEAD, 18, vs='?'), 'left', t, d), cast='bb_stand'),
-            lambda t, d: S(t, SC(M8A, ZOOM_CLOSE, origin=ORIGIN_RIGHT), TG('JUST A LEGEND', t + 10, L, TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE))],
+            lambda t, d: S(t, SC(M8G, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('JUST A LEGEND', t + 10, L, TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE))],
     # b71 fuse stopped in time
     'b71': [lambda t, d: CARD_SHOT(t, XO('clock', 'THE FUSE', t + 3, t + 30), TG('NEVER TOUCHES POWDER', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_point'),
-            lambda t, d: S(t, SC(M8B, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('IN TIME', t + 10, x=L, y=240), cam=PUSH(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, SC(M8E, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('IN TIME', t + 10, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE))],
     # b72 no gold: cocoa, cotton, letters
     'b72': [lambda t, d: CARD_SHOT(t, CHK(t, d, [('GOLD', 'cross'), ('COCOA', 'tick'), ('COTTON', 'tick'),
                                                ('LETTERS IN CABIN', 'tick')]), TG('MAYNARD SEARCHES', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_stand'),
-            lambda t, d: S(t, SC(M8B, ZOOM_MID, origin=ORIGIN_LEFT), O('NO GOLD', t + 10, x=L, y=240), cam=PUSH(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, SC(M8B, ZOOM_MID, origin=ORIGIN_LEFT), O('NO GOLD', t + 10, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE))],
     # b73 Tobias Knight: in the pirate's DMs
     'b73': [lambda t, d: CARD_SHOT(t, DOC(t, d, 'A LETTER', ['TO: BLACKBEARD', 'FROM: TOBIAS KNIGHT'], kind='certificate',
                                         mark=(1, 'circle'), h=DOC_H_RINGED), TG('TOP GOVERNMENT OFFICIAL', t + LEAD, STAGE_W/2, STAGE_H/2), cast=None),
-            lambda t, d: S(t, SC(M8B, ZOOM_CLOSE, origin=ORIGIN_RIGHT), TG("IN THE PIRATE'S DMS", t + 10, L, 240), cam=PAN(600, 1300, CAM_GENTLE))],
+            lambda t, d: S(t, SC(M8F, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG("IN THE PIRATE'S DMS", t + 10, L, TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE))],
     # b74 accused, never stuck; nobody important jailed
     'b74': [lambda t, d: CARD_SHOT(t, POINT(TF(('pen', 'ACCUSED'), ('key', 'WALKS FREE'), t + LEAD, 30), 'b', t, d), cast=None),
             lambda t, d: S(t, SC(M8C, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('NOBODY IMPORTANT JAILED', t + 10, size=80, x=960, y=240), cam=PUSH(960, 540, CAM_GENTLE))],
@@ -879,36 +904,36 @@ P = {
     'b77': [lambda t, d: CARD_SHOT(t, CNT('handcuffs', 16, t + LEAD, 4, '16 TAKEN TO VIRGINIA', 960, 520, 1300), TG('FOR TRIAL', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_scared'),
             lambda t, d: S(t, SC(M9A, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('DEAD BY NOON OR CHAINS', t + 10, size=SMALL_WORD_SIZE, x=R, y=TEXT_LOW_Y), cam=PUSH(960, 540, CAM_GENTLE))],
     # b78 jail almost four months
-    'b78': [lambda t, d: CARD_SHOT(t, TL(t, d, 'NOV 1718', 'MAR 1719', 'ALMOST 4 MONTHS IN JAIL'), TG('WHOLE WINTER WAITING', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_neutral')],
+    'b78': [lambda t, d: S(t, PUBLIC_GAOL_CROP, W('ALMOST 4 MONTHS IN JAIL', t + 10, size=SMALL_WORD_SIZE, x=STAGE_W/2, y=TEXT_LOW_Y))],
     # b79 March, no jury, 14 sentenced, about 12 hang
     'b79': [lambda t, d: S(t, SC(M9B, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('NO JURY', t + 10, R, TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, DOC(t, d, 'THE SENTENCE', ['14 SENTENCED', 'ABOUT 12 HANG'], kind='certificate',
                                         stamp='GUILTY'), TG('JUST JUDGES', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_thinking'),
-            lambda t, d: S(t, SC(M9A, ZOOM_MID, origin=ORIGIN_LEFT), cam=PUSH(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, WILLIAMSBURG_CROP, W('OFF TO TRIAL', t + 8, x=R, y=TOP_SLOT_Y))],
     # b80 two men walk away (46 frames)
     'b80': [lambda t, d: S(t, SC(M9C, ZOOM_WIDE, origin=ORIGIN_CENTRE), CS('crew_exp_surprised', t + 2), W('TWO WALK AWAY', t + 6, x=STAGE_W/2, y=TEXT_LOW_Y, size=HEADLINE_SIZE), cam=PUSH(960, 540, CAM_GENTLE))],
     # b81 Samuel Odel, the party guest, freed
-    'b81': [lambda t, d: S(t, SC(M9D, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('SAMUEL ODEL', t + 8, R, 240), cam=PAN(600, 1300, CAM_GENTLE)),
-            lambda t, d: S(t, SC(M9C, ZOOM_MID, origin=ORIGIN_LEFT), CS('bath_gent_sly', t + 3), W('PARTY GUEST: FREED', t + 10, x=STAGE_W/2, y=TEXT_LOW_Y, size=HEADLINE_SIZE), cam=PUSH(960, 540, CAM_GENTLE))],
+    'b81': [lambda t, d: S(t, SC(M9F, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('SAMUEL ODEL', t + 8, R, TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE)),
+            lambda t, d: S(t, SC(M9G, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('PARTY GUEST: FREED', t + 10, x=STAGE_W/2, y=TEXT_LOW_Y, size=HEADLINE_SIZE), cam=PUSH(960, 540, CAM_GENTLE))],
     # b82 Israel Hands pardoned
     'b82': [lambda t, d: S(t, SC(M9D, ZOOM_MID, origin=ORIGIN_LEFT), W('ISRAEL HANDS', t + 8, x=L, y=TEXT_LOW_Y), cam=PAN(600, 1300, CAM_GENTLE)),
-            lambda t, d: CARD_SHOT(t, HERO('pen', 'PARDONED', t + 3, burst=True), TG('NOT ON THE SHIP', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_point')],
+            lambda t, d: CARD_SHOT(t, POINT(TF(('chain', 'GUILTY'), ('pen', 'PARDONED'), t + LEAD, 30), 'b', t, d), cast='crew_point')],
     # b83 don't be on it
     'b83': [lambda t, d: S(t, SC(S01, ZOOM_WIDE, origin=ORIGIN_CENTRE), O("DON'T BE ON IT", t + 12, x=L, y=TOP_SLOT_Y), cam=PULL(960, 540, CAM_GENTLE))],
     # b84 400 pounds promised; waited four years
     'b84': [lambda t, d: CARD_SHOT(t, BN(400, 'POUNDS SPLIT', t + 3, 30), TG('HIS CREWS', t + LEAD, STAGE_W/2, STAGE_H/2), cast=None),
             lambda t, d: S(t, SC(M10A, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('WAITED 4 YEARS', t + 10, x=L, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE))],
     # b85 kept 90, no promotion
-    'b85': [lambda t, d: CARD_SHOT(t, HERO('coin', 'KEPT ABOUT 90 POUNDS', t + LEAD), TG('GOT HIM IN TROUBLE', t + LEAD, STAGE_W/2, STAGE_H/2), cast=None),
-            lambda t, d: S(t, SC(M10A, ZOOM_MID, origin=ORIGIN_LEFT), O('NO PROMOTION', t + 8, x=L, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE)),
-            lambda t, d: CARD_SHOT(t, XO('badge', 'PROMOTION', t + 3, t + 30), TG('PIRATE LOOT', t + LEAD, STAGE_W/2, STAGE_H/2), cast=None)],
+    'b85': [lambda t, d: S(t, PH(PIECES_OF_EIGHT, pos=PIECES_OF_EIGHT_POS), W('KEPT ABOUT 90 POUNDS', t + 10, x=L, y=TEXT_LOW_Y)),
+            lambda t, d: S(t, SC(M10C, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('NO PROMOTION', t + 8, x=L, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE)),
+            lambda t, d: CARD_SHOT(t, POINT(SPL(('coin', 'KEPT PIRATE LOOT'), ('badge', 'LOST PROMOTION'), t + LEAD, 20, vs='='), 'right', t, d), cast=None)],
     # b86 paid four years late; work never changes
-    'b86': [lambda t, d: S(t, SC(M10A, ZOOM_CLOSE, origin=ORIGIN_RIGHT), W('PAID 4 YEARS LATE', t + 10, x=L, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE)),
+    'b86': [lambda t, d: S(t, SC(M10D, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('PAID 4 YEARS LATE', t + 10, x=L, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(TF(('flag', 'KILL FAMOUS PIRATE'), ('bill', 'PAID FOUR YEARS LATE'), t + LEAD, 30), 'b', t, d), cast=None)],
     # b87 CTA: at the party, in town, on deck?
     'b87': [lambda t, d: S(t, SC(M10B, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('WHERE WOULD YOU BE?', t + 8, 960, 240), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, CHK(t, d, [('AT THE PARTY', 'none'), ('IN TOWN', 'none'), ('ON DECK', 'none')]), TG('WITH A SWORD', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bath_farmer_stand'),
-            lambda t, d: S(t, SC(M10B, ZOOM_MID, origin=ORIGIN_LEFT), W('TELL US IN COMMENTS', t + 8, size=80, x=960, y=240), cam=PAN(600, 1300, CAM_GENTLE))],
+            lambda t, d: S(t, SC(M10E, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('TELL US IN COMMENTS', t + 8, size=80, x=960, y=240), cam=PAN(600, 1300, CAM_GENTLE))],
     # b88 when a deck looks empty, ask who's hiding
     'b88': [lambda t, d: CARD_SHOT(t, GRID(t, d, 'barrel', 4, 2, 6, 'flag', "WHO'S HIDING?"), TG('DECK LOOKS EMPTY', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_scared')],
 }

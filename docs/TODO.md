@@ -136,13 +136,16 @@
         - [x] pipeline jobs m3e/m3f/m3g -> PNGs hand-audited, picked
         - [x] wired M3E/M3F/M3G into b29/b30/b33, gates green, stills read (61f7597)
       - [x] min5 (b34-b41): m4d/m4e/m4f/m4g plates + Nicholls 1734 print at b40[1] (recrop 45% 42%), b38[2] BN card, stills read, gates green (61f7597)
-      - [ ] min6-min11 (scenes_min6b.py ..., fix min7/min9 split-card lint, drop b69 BB reuse, fight photos + Pyle Barbe Noire w/ SOURCES row)
+      - [x] min6-min11 (scenes_min6b.py ..., fix min7/min9 split-card lint, drop b69 BB reuse, fight photos + Pyle Barbe Noire w/ SOURCES row)
         - [x] min7 (b51-b59): m6e-m6h plates + photos wired, gates green
         - [x] min8 (b60-b67): m7f/m7g/m7h plates + Ferris / Maynard-fight / Mainard photos (35c304d), gates green
-        - [ ] min9b-min11 (b69-b88): manifests 8319fd5; chain3 runs 10 jobs after Codex reset 02:13 (m8d-m8g, m9e-m9g, m10c-m10e)
+        - [x] min9b-min11 (b69-b88): manifests 8319fd5; chain3 runs 10 jobs after Codex reset 02:13 (m8d-m8g, m9e-m9g, m10c-m10e)
 - [x] hand-audit each plate, take passes (m8e 556093c, m8f d6ca8d4, m9e caa0d1e, m9f 46f24e3, m9g b9ca52e, m10d + m10e (this commit) taken; m8d failed x2, brief 391a075, rerun chain4; m8g failed (jib sail in tag slot), brief 8b5b280, rerun TAKEN 7d2462a; m8d brief fix 2 8fb4f5f rerun chain7 TAKEN (this commit; officer front-facing, minor); m10c rerun TAKEN 11a3815; m10c failed x2 (Sol feet in tag slot + looks up, Astra dark breeches), brief b8f8f74, rerun chain6 after m8g)
-          - [ ] wire: b69[0] M8D, b70[1] M8G, b71[1] M8E, b73[1] M8F, b79[2] M9E, b81[0] M9F, b81[1] M9G, b85[1] M10C, b86[0] M10D, b87[2] M10E; fix min9 split lint (b82[1] TF chain/pen); old minute strings updated
+          - [x] wire: b69[0] M8D, b70[1] M8G, b71[1] M8E, b73[1] M8F, b81[0] M9F, b81[1] M9G, b85[1] M10C, b86[0] M10D, b87[2] M10E (9/10; b79[2] took williamsburg_1740 photo for min9 photo balance, m9e = spare plate); min9 split lint fixed (b82[1] TF, b85[2] SPL, b61[2] TF min7); old minute strings updated; no plate reuse min8-10; photos public_gaol b78, williamsburg b79[2], pieces_of_eight b85[0]; all gates green, polish PINNED +3
     - [ ] FULL render + 720p + contact sheet + still per text shot read -> send
+    - [ ] open: bb_engraving_1724 used 2x (lint baseline known error) -> swap one
+    - [ ] open: photo top-up min2 (1), min5 (1), min8 (1), min10 (0) toward ~4-5/min
+    - [ ] open: pyle_burying.jpg on disk, uncommitted, candidate for min8 (needs SOURCES row)
 - [ ] 5 baseline-red tests on main: ep02-card-content + ep02-context-card stale one-shot contracts (timing snapshot, content-fitted sheet, card @276 bg.under, shot @153 sprite) -> refresh contracts or fix data
 - [ ] 3 ep02 thumbs (if time)
 - [ ] ep02 explain cards redo (Zen 11-24 "white card no design ... should explain according to context")

@@ -4,7 +4,7 @@ Every human is a cast stickman. Min1 review lessons applied (no birds, few props
 no glow). Nothing gory: the 'proof' is only a tiny dark cloth bundle far off on the bowsprit (same as m7e)."""
 NOTES = 'Min1 review lessons applied up front (no birds, props cut, counts exact, flags furled, no glow). See scenes_min8_review.md.'
 SCENES = [
-    {'id': 'm8a_virginia_harbour', 'minute': 'minute 9 (b69: the proof sails all the way back to Virginia, slow pan; text top right)',
+    {'id': 'm8a_virginia_harbour', 'minute': 'minute 9 (b68: the proof sails all the way back to Virginia, slow pan; text top right; the "to Virginia" beat shows m8d_sail_north since the min9b pass)',
      'goal': 'the navy sloop coming in to a small Virginia harbour town after the fight, townsfolk on the dock pointing at it.',
      'cast': [('navy', 3), ('merchant', 1), ('farmer', 1)],
      'palette': 'Bright overcast morning: pale dusty blue sky, slate-blue harbour water, worn brown dock planks and grey-brown wooden houses; soft diffused daylight, gentle soft shadows, no glow.',
@@ -12,7 +12,7 @@ SCENES = [
      'action': 'The navy sloop glides in under one small sail. Two navy sailors on the sloop throw mooring ropes; a third on the dock ties one to a post. The merchant and the farmer stand on the dock, the farmer pointing at the sloop, the merchant holding his hat on his head. At the very tip of the bowsprit hangs a small dark cloth bundle on a short rope, tiny at this distance, no detail.',
      'props': 'the long wooden dock with mooring posts, coiled ropes, three barrels, two crates, a hand cart, the navy sloop with one small sail and a bowsprit, a row of small wooden houses, one far steeple. No birds. All flags furled tight. No signs.',
      'scale': 'dock about two men wide; the sloop about five men long; houses two storeys.'},
-    {'id': 'm8b_cabin_letters', 'minute': 'minute 9 (b72: he searches your ship, no gold, push in; b73: the letter from Tobias Knight, slow pan; text on the left)',
+    {'id': 'm8b_cabin_letters', 'minute': 'minute 9 (b72: he searches your ship, no gold, push in; text on the left; the Tobias Knight letter beat shows m8f_knight_letter since the min9b pass)',
      'goal': 'Maynard searching Blackbeard\'s cramped cabin: an open sea chest with no gold in it, only sacks of cocoa and bales of cotton around, and he holds up a folded letter with a red wax seal.',
      'cast': [('officer', 1)],
      'palette': 'Dim cabin interior: dusty blue-grey shadows, worn brown wood walls, cream paper. Main light = soft cool grey daylight from a small square stern window; matte surfaces, no glow, no candles lit.',
