@@ -62,6 +62,11 @@ M3F = 'm3f_articles'       # b30 pirate articles
 M4A = 'm4a_twenty_vs_sixty'
 M4B = 'm4b_the_look'
 M4C = 'm4c_ships_surrender'
+M3G = 'm3g_local_pilot'    # min4 plate pass 11-29: b33 local guides
+M4D = 'm4d_night_anchor'   # min5 plate pass 11-29: b34 stopped last night
+M4E = 'm4e_maynard_anyway' # b35 no legal right, came anyway
+M4F = 'm4f_forty_men'      # b38 claims forty men
+M4G = 'm4g_pistol_sash'    # b40 three pairs of pistols
 M5A = 'm5a_cut_anchor'
 M5B = 'm5b_both_stuck'
 M5C = 'm5c_closing_gap'
@@ -710,14 +715,13 @@ P = {
                            cam=PUSH(960, 540, CAM_GENTLE))],
     # b33 two boats, about 60 sailors, local guides
     'b33': [lambda t, d: CARD_SHOT(t, CNT('sloop', 2, t + LEAD, 12, '2 BOATS / ABOUT 60 SAILORS', 960, 520, 900), TG('BORROWED FROM NAVY WARSHIPS', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_thinking'),
-            lambda t, d: S(t, SC(M3D, ZOOM_MID, origin=ORIGIN_LEFT), TG('LOCAL GUIDES ON BOARD', t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, SC(M3G, ZOOM_MID, origin=ORIGIN_LEFT), TG('LOCAL GUIDES ON BOARD', t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE))],
     # b34 stopped last night, sandbanks
-    'b34': [lambda t, d: S(t, SC(M4A, ZOOM_CLOSE, origin=ORIGIN_RIGHT), CS('crew_spyglass', t + 3), W('STOPPED LAST NIGHT', t + 12, x=R, y=TEXT_LOW_Y, size=HEADLINE_SIZE), cam=PAN(600, 1300, CAM_GENTLE)),
-            lambda t, d: S(t, PH(MAP, pos='50% 45%', push=(1.0, 1.15)), chip='SANDBANKS EVERYWHERE', chipAt=t + 6,
-                           chipPos='tl')],
+    'b34': [lambda t, d: S(t, SC(M4D, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('STOPPED LAST NIGHT', t + 12, x=R, y=TEXT_LOW_Y, size=HEADLINE_SIZE), cam=PAN(600, 1300, CAM_GENTLE)),
+            lambda t, d: S(t, PH(MAP, pos='50% 45%', push=(1.0, 1.15)), chip='SANDBANKS EVERYWHERE', chipAt=t + 6, chipPos='tl')],
     # b35 Lt Robert Maynard; no legal right
     'b35': [lambda t, d: CARD_SHOT(t, HERO('anchor', 'ROYAL NAVY', t + LEAD), TG('LT. ROBERT MAYNARD', t + LEAD, STAGE_W/2, STAGE_H/2), cast=None),
-            lambda t, d: S(t, SC(M4A, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('NO LEGAL RIGHT', t + 10, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
+            lambda t, d: S(t, SC(M4E, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('NO LEGAL RIGHT', t + 10, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, XO('pen', 'PERMISSION', t + 3, t + 30), TG('VIRGINIA HAS NO POWER', t + LEAD, STAGE_W/2, STAGE_H/2), cast=None)],
     # b36 twenty of you, sixty of them
     'b36': [lambda t, d: S(t, SC(M4A, ZOOM_MID, origin=ORIGIN_LEFT), W('20 OF YOU', t + 8, x=L, y=240), O('60 OF THEM', t + 50, x=R, y=TEXT_LOW_Y),
@@ -727,15 +731,15 @@ P = {
             lambda t, d: S(t, PH(BB, pos='50% 28%', push=(1.06, 1.0)), W('EDWARD TEACH', t + 10, x=R, y=TEXT_LOW_Y, size=MEDIUM_WORD_SIZE))],
     # b38 claims 40 men, has 20: buying followers
     'b38': [lambda t, d: CARD_SHOT(t, POINT(SPL(('newspaper', 'CLAIMS 40'), ('chair', 'REALLY 20'), t + LEAD, 16), 'right', t, d), cast='bb_exp_grin'),
-            lambda t, d: S(t, SC(M4B, ZOOM_CLOSE, origin=ORIGIN_RIGHT), TG('BUYING FOLLOWERS', t + 10, R, 240), cam=PUSH(560, 540, CAM_GENTLE)),
-            lambda t, d: S(t, SC(M4A, ZOOM_REVERSE, origin=ORIGIN_CENTRE), CS('bb_exp_smirk', t + 3, x=L, y=SPRITE_LOW_Y), W('FAKE FOLLOWERS', t + 12, x=960, y=240, size=110), cam=PULL(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, SC(M4F, ZOOM_MID, origin=ORIGIN_LEFT), TG('BUYING FOLLOWERS', t + 10, R, TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
+            lambda t, d: CARD_SHOT(t, BN(40, 'MEN, HE SAYS', t + 3, 24), TG('FAKE FOLLOWERS', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_exp_smirk')],
     # b39 the look
     'b39': [lambda t, d: S(t, SC(M4B, ZOOM_MID, origin=ORIGIN_LEFT), O('THE LOOK', t + 14, x=R, y=240), cam=PUSH(560, 540, CAM_GENTLE))],
     # b40 slow fuses under his hat, three pairs of pistols
     'b40': [lambda t, d: CARD_SHOT(t, HERO('cannon', 'FUSES UNDER HIS HAT', t + 3, x=1120),
-                           TG('SMOKE AROUND HIS FACE', t + LEAD, 1120, 820), cast='bb_stand'),
-            lambda t, d: S(t, SC(M4A, ZOOM_CLOSE, origin=ORIGIN_RIGHT), cam=PUSH(560, 540, CAM_GENTLE)),
-            lambda t, d: S(t, SC(M4B, ZOOM_DETAIL, origin=ORIGIN_UPPER), CS('bb_hand_hilt', t + 3), W('3 PAIRS OF PISTOLS', t + 12, x=R, y=TEXT_LOW_Y, size=HEADLINE_SIZE), cam=PUSH(560, 540, CAM_GENTLE))],
+                           TG('SLOW-BURNING', t + LEAD, 1120, 820), cast='bb_stand'),
+            lambda t, d: S(t, PH(BB_PRINT, pos='45% 42%', push=(1.0, 1.08)), W('SMOKE AROUND HIS FACE', t + 10, x=R, y=TEXT_LOW_Y, size=MEDIUM_WORD_SIZE)),
+            lambda t, d: S(t, SC(M4G, ZOOM_MID, origin=ORIGIN_CENTRE), W('3 PAIRS OF PISTOLS', t + 12, x=R, y=TEXT_LOW_Y, size=HEADLINE_SIZE), cam=PUSH(960, 540, CAM_GENTLE))],
     # b41 look terrifying so people give up
     'b41': [lambda t, d: S(t, SC(M4C, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('LOOK TERRIFYING', t + 10, x=R, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(TF(('flag', 'THE LOOK'), ('key', 'THEY GIVE UP'), t + LEAD, 26), 'b', t, d), cast='bb_arms_crossed')],
