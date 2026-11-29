@@ -2,15 +2,19 @@
 
 Checks, on engine/ink/parts/shots_ep02full/full.json and the committed sources:
  1. the Python punch constants mirror meter.mjs (and derive from METER_TWEEN / METER_CELLS);
- 2. meter.punch is set iff the change is BIG and the shot lasts >= 2 * PUNCH_FRAMES;
+ 2. meter.punch is set iff the change is CRITICAL and the shot lasts >= 2 * PUNCH_FRAMES. CRITICAL (Zen
+    2026-11-29 "not always ... only when it critical or important"): a move of >= two cells, the FIRST crossing
+    from above METER_DANGER into it (later crossings stay quiet; the meter starts red at 12, which is not a
+    crossing), or a drop onto the floor; at most a quarter of all meter changes are punched;
  3. punch = [scale, fx, fy] with (fx, fy) = METER_BOX centre and scale = PUNCH_FILL * STAGE_W / box width,
     scale in [1.25, 1.7];
  4. the clamped, scaled METER_BOX lies inside the 1920x1080 frame;
  5. a punched shot's chip, if any, is not top-right;
  6. no non-sprite element starts before f0 + PUNCH_FRAMES on a punched shot;
  7. make_meter_sfx.py, run into a temp dir here, writes 3 non-empty wavs within their length limits, and the
-    smallest gap between meter cues exceeds the longest clip;
- 8. InkEp02Full mounts MeterSfx.
+    smallest gap between meter cues exceeds the longest clip. Cues = punched shots ONLY (quiet changes are silent);
+ 8. InkEp02Full mounts MeterSfx, and MeterSfx keys its cues on meter.punch;
+ 9. no sticker pop: meter.mjs exports no POP / meterPop.
 Run after: python tools/ink/ep02_full_shots.py --draft
 """
 import json
@@ -50,7 +54,7 @@ def js_const(name):
 # 1. constants mirror meter.mjs
 cells = int(re.search(r'const METER_CELLS = (\d+)', DOODLE)[1])
 want = {'METER_DANGER': 25, 'METER_TWEEN': 18}
-want.update(PUNCH_DELTA=100 / cells, PUNCH_FLOOR=100 / cells / 2, PUNCH_IN=want['METER_TWEEN'] / 3,
+want.update(PUNCH_DELTA=2 * 100 / cells, PUNCH_FLOOR=100 / cells / 2, PUNCH_IN=want['METER_TWEEN'] / 3,
             PUNCH_OUT=want['METER_TWEEN'] / 3, PUNCH_FRAMES=want['METER_TWEEN'] * 4 / 3, PUNCH_FILL=0.4)
 for name, val in want.items():
     py = getattr(M, name, None)
@@ -60,10 +64,15 @@ P = {k: getattr(M, k, v) for k, v in want.items()}
 GAP = 2 * P['PUNCH_FRAMES']
 
 
-def big(frm, val):
+def crosses(frm, val):
+    return frm is not None and frm > P['METER_DANGER'] >= val
+
+
+def big(frm, val, crossed_before):
     if frm is None or frm == val:
         return False
-    return (abs(val - frm) >= P['PUNCH_DELTA'] or frm > P['METER_DANGER'] >= val or val <= P['PUNCH_FLOOR'] < frm)
+    return (abs(val - frm) >= P['PUNCH_DELTA'] or (crosses(frm, val) and not crossed_before)
+            or val <= P['PUNCH_FLOOR'] < frm)
 
 
 check(FULL.exists(), f'{FULL} missing (run the generator with --draft first)')
@@ -71,20 +80,21 @@ shots = json.loads(FULL.read_text(encoding='utf-8'))['shots'] if FULL.exists() e
 x0, y0, x1, y1 = M.METER_BOX
 bw, cx, cy = x1 - x0, (x0 + x1) / 2, (y0 + y1) / 2
 want_scale = P['PUNCH_FILL'] * M.STAGE_W / bw
-punched, cues = 0, []
-for s in shots:
+punched, cues, crossed, changes = 0, [], False, 0
+for s in sorted(shots, key=lambda s: s['f0']):
     m = s.get('meter')
     if not m:
         continue
     f0, dur = s['f0'], s['f1'] - s['f0']
-    if m.get('from') is not None and m['from'] != m['value']:
-        cues.append(f0)
-    should = big(m.get('from'), m['value']) and dur >= GAP
+    changes += m.get('from') is not None and m['from'] != m['value']
+    should = big(m.get('from'), m['value'], crossed) and dur >= GAP and 'card' not in s.get('bg', '')
+    crossed = crossed or crosses(m.get('from'), m['value'])
     has = 'punch' in m
     check(has == should, f'2: shot {f0} ({m.get("from")}->{m["value"]}, {dur} f): punch {has}, want {should}')
     if not has:
         continue
     punched += 1
+    cues.append(f0)
     sc, fx, fy = m['punch']
     # 3. geometry
     check(SCALE_RANGE[0] <= sc <= SCALE_RANGE[1], f'3: shot {f0} punch scale {sc} outside {SCALE_RANGE}')
@@ -106,6 +116,7 @@ for s in shots:
         t0 = min(M.el_times(e), default=f0 + P['PUNCH_FRAMES'])
         check(t0 >= f0 + P['PUNCH_FRAMES'], f'6: shot {f0} {e["t"]} starts at {t0} < {f0 + P["PUNCH_FRAMES"]}')
 check(punched > 0, '2: no shot is punched')
+check(punched * 4 <= changes, f'2: {punched} of {changes} changes punched; critical-only means at most a quarter')
 
 # 7. SFX script + cue spacing
 script = ROOT / 'tools/ink/make_meter_sfx.py'
@@ -132,6 +143,12 @@ check(not gaps or min(gaps) / FPS > longest, f'7: closest cues {min(gaps, defaul
 
 # 8. composition
 check(re.search(r'InkEp02Full[^\n]*<MeterSfx\b', PARTS_TSX) is not None, '8: InkEp02Full does not mount <MeterSfx>')
+sfx_body = re.search(r'const MeterSfx\b[\s\S]*?\n\};', PARTS_TSX)
+check(sfx_body is not None and re.search(r'\.punch\b', sfx_body[0]) is not None,
+      '8: MeterSfx must emit cues only for punched meters (no .punch test in its body)')
+
+# 9. no sticker pop
+check(js_const('POP') is None and 'meterPop' not in METER_JS, '9: meter.mjs still has POP / meterPop')
 
 if fails:
     print('\n'.join(fails[:60]))
