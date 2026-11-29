@@ -124,10 +124,11 @@
       - [ ] design spec docs/specs/2026-11-29-meter-punch-sfx-design.md + free-leg cross-check
         - [x] REVISED critical-only (Zen 11-29 "not always ... only when it critical"): 6 punches (495 7548 13141 16447 17041 17657), no pop, cues = punched only; gates + spec + brief rewritten
         - [x] Codex sol recheck + free legs -> plan_check -> commit tests/spec/brief (free legs: gemini+cohere PASS; nemotron FIX = "the difference" wording, already defined in context; llama-3b noise)
-      - [ ] pipeline brief -> build (punch field, renderer, sfx synth, audio cues, gates)
+      - [x] pipeline brief -> build (punch field, renderer, sfx synth, audio cues, gates)
         - [x] cp874 crash fixed (948082b); gate skips 5 baseline-red names (6cc24a0, main 140/0)
-        - [ ] job ink-ep02-meter-punch-20261129081852 running
-      - [ ] gates green + stills of 3 punches + loudness check -> merge
+        - [x] job ink-ep02-meter-punch-20261129081852 PASS (gpt-6.1-sol rung 1, review PASS) -> merged 7d56b05
+      - [x] gates green + stills of 3 punches (sheet read: in +6, hold +18, out +24, box in frame) + loudness (vol 0.6, ~14 dB under VO) -> merge
+      - [ ] 720p audio preview of punches 495 + 7548 -> read + send
     - [ ] min4-min10 plate passes (min3 pattern: slot plan, scenes_minNb.py, spec review, jobs, read, wire, gates)
     - [ ] FULL render + 720p + contact sheet + still per text shot read -> send
 - [ ] 5 baseline-red tests on main: ep02-card-content + ep02-context-card stale one-shot contracts (timing snapshot, content-fitted sheet, card @276 bg.under, shot @153 sprite) -> refresh contracts or fix data

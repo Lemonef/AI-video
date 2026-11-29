@@ -182,7 +182,7 @@ const ShotPlayer: React.FC<{shot: Shot; effects?: boolean}> = ({shot, effects = 
   return <AbsoluteFill style={{overflow: 'hidden'}}>{layer}{(!('card' in bg) || bg.under) && <Vignette/>}{!effects && <Watermark/>}{punch ? <AbsoluteFill style={punchStyle}>{meter}</AbsoluteFill> : meter}{effects && <Watermark/>}{shot.chip && <AbsoluteFill style={{opacity: chip, transform: `translateX(${-100 * (1 - chip)}px)`}}><BoiledChip text={shot.chip} pos={shot.chipPos}/></AbsoluteFill>}</AbsoluteFill>;
 };
 export const InkParts: React.FC<{parts: Part[]; effects?: boolean}> = ({parts, effects = false}) => <AbsoluteFill style={{background: PAPER}}><BoilDefs/>{parts.flatMap(part => part.shots.map(shot => <Sequence key={`${part.part}-${shot.f0}`} from={shot.f0} durationInFrames={shot.f1 - shot.f0}><ShotPlayer shot={shot} effects={effects}/></Sequence>))}</AbsoluteFill>;
-const METER_SFX_VOLUME = 0.3; // provisional; calibrated after merge by tools/ink/meter_sfx_loudness.py (SFX >= 6 dB under the voice at every cue); change together
+const METER_SFX_VOLUME = 0.6; // ~14 dB under the voice peak at every cue (meter_sfx_loudness.py 2026-11-29: limit 1.496 for the 6 dB rule; 0.3 measured -20 dB, too quiet to hear the up/down); re-run that script if the wavs or master change
 const MeterSfx: React.FC<{parts: Part[]}> = ({parts}) => {
   return <>{parts.flatMap(part => part.shots.map(shot => {
     const meter = shot.meter;
