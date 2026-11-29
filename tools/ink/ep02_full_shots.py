@@ -573,6 +573,7 @@ CHARLESTON_1739 = 'charleston_1739.jpg'   # Roberts/Toms 1739 plan, NYPL, public
 #     y 11-48%. Wall graffiti (a name) sits x 57-90%, y 14-26%: the min4 tag goes in the right top slot over it.
 #   pyle_dividing 1920x1297 (Pyle 1905, dividing the loot): visible 83%; figures y 10-60% -> pos 20% shows y 3-87%.
 PYLE_PUB, PYLE_DIVIDING = 'pyle_pub_1920.jpg', 'pyle_dividing_1920.jpg'   # Howard Pyle, public domain
+PYLE_BN = 'pyle_barbe_noire.jpg'   # Pyle 1894 last fight, 1920x3007: visible 1080/3007 = 36%; BB head/sword y 20-35% -> pos y 0.18*3007/(3007-1080) ~ 28%
 BB_PIRATE_POS, SPOTSWOOD_POS, CHARLESTON_POS = '50% 23%', '50% 20%', '50% 85%'
 PYLE_PUB_POS, PYLE_DIVIDING_POS = '50% 18%', '50% 20%'
 TEACH_LOC_CROP = {**PH(TEACH_LOC, pos='62% 30%', push=(1.64, 1.72)), 'origin': '62% 39%'}
@@ -842,7 +843,7 @@ P = {
     # b69 head to Virginia: pics or it didn't happen
     'b69': [lambda t, d: S(t, SC(M8A, ZOOM_MID, origin=ORIGIN_LEFT), W('TO VIRGINIA', t + 10, x=L, y=TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(MAPE(t, d, (330, 640, 'OCRACOKE'), (310, 520, 'VIRGINIA'), 'THE PROOF'), 'to', t, d), cast='bb_exp_grin'),
-            lambda t, d: S(t, PH(BB, pos='50% 20%'), O("PICS OR IT DIDN'T HAPPEN", t + 10, x=R, y=TEXT_LOW_Y, size=70))],
+            lambda t, d: S(t, PH(PYLE_BN, pos='50% 28%'), O("PICS OR IT DIDN'T HAPPEN", t + 10, x=R, y=TEXT_LOW_Y, size=70))],
     # b70 legend: headless swim
     'b70': [lambda t, d: CARD_SHOT(t, POINT(SPL(('sloop', 'LEGEND: SWIMS'), ('newspaper', 'FACT: SANK'), t + LEAD, 18, vs='?'), 'left', t, d), cast='bb_stand'),
             lambda t, d: S(t, SC(M8A, ZOOM_CLOSE, origin=ORIGIN_RIGHT), TG('JUST A LEGEND', t + 10, L, TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE))],
