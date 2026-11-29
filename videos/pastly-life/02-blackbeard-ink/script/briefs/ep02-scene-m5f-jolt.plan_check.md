@@ -1,5 +1,5 @@
 # Plan check: ep02-scene-m5f-jolt
-brief-sha256: 60661305bf9d7d8731bf67ed888466776fda678642c28c50fd0ec2b166641db5
+brief-sha256: da994e63dcab66088e09b17d62906d16f0a944203d825ba1c952988e9600c8e8
 
 Min6 plate pass (full auto 11-29, same rules as min1-min5): four new plates so no plate repeats in the minute and each picture matches its words; the 1852 Coast Survey Ocracoke chart takes the sandbar slot. m0c lessons: mid-size subjects, packed props, real sloop anatomy; no birds, exact counts, flags furled, no glow. m3g lessons: never ask for mist or fog; text zones empty of masts, ropes, heads, hats and arms; officer hat is the bicorne from CAST. Light matches m5a-m5d: overcast grey morning, slate-green water. Free-leg review (groq, openrouter, gemini) applied: m5g count fixed to ten, m5f camera from the port side so the mast stays right, simpler barrel pose, m5h hands empty (no cup). Smoke/fuse and flag-pointing suggestions rejected: no smoke/glow rule, and b49 carries the we-are-no-pirates line on a quote card.
 

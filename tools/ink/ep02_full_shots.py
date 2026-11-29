@@ -71,6 +71,10 @@ M5A = 'm5a_cut_anchor'
 M5B = 'm5b_both_stuck'
 M5C = 'm5c_closing_gap'
 M5D = 'm5d_shouted_challenge'
+M5E = 'm5e_today_changes'  # b42 today that changes
+M5F = 'm5f_jolt'           # b43 the jolt
+M5G = 'm5g_traffic_jam'    # b46 beach traffic jam
+M5H = 'm5h_who_are_you'    # b48 "who are you?"
 M6A = 'm6a_broadside'
 M6B = 'm6b_navy_hurting'
 M6C = 'm6c_empty_deck_grapple'
@@ -571,6 +575,16 @@ PYLE_PUB, PYLE_DIVIDING = 'pyle_pub_1920.jpg', 'pyle_dividing_1920.jpg'   # Howa
 BB_PIRATE_POS, SPOTSWOOD_POS, CHARLESTON_POS = '50% 23%', '50% 20%', '50% 85%'
 PYLE_PUB_POS, PYLE_DIVIDING_POS = '50% 18%', '50% 20%'
 TEACH_LOC_CROP = {**PH(TEACH_LOC, pos='62% 30%', push=(1.64, 1.72)), 'origin': '62% 39%'}
+# Measured 2026-11-29 (same cover-fit method):
+#   ocracoke_coast_survey 1536x1402: visible 1536*9/16/1402 = 62%; cartouche top right y 0-25%, text block x 0-20% y 63-85%;
+#     pos 78% shows y 30-92%, push 1.3 ~ 1 / 0.77 trims the left text block (origin 55% 50%).
+#   vandevelde_cannon_shot 1920x2282: visible 47%; hull and smoke y 40-87% -> pos 76%.
+#   schoonover_smoke_flame 1920x2342: visible 46%; figure y 3-49% -> pos 6%.
+#   ceramic_grenades_ingolstadt 1920x1592: visible 68%; grenades centred -> pos 50%.
+OCRACOKE_COAST, VANDEVELDE = 'ocracoke_coast_survey.jpg', 'vandevelde_cannon_shot.jpg'
+SCHOONOVER, GRENADES = 'schoonover_smoke_flame.jpg', 'ceramic_grenades_ingolstadt.jpg'
+OCRACOKE_COAST_CROP = {**PH(OCRACOKE_COAST, pos='55% 78%', push=(1.3, 1.38)), 'origin': '55% 50%'}
+VANDEVELDE_POS, SCHOONOVER_POS, GRENADES_POS = '50% 76%', '50% 6%', '50% 50%'
 
 # ---------- shot plan: beat id -> one builder per timeline shot ----------
 P = {
@@ -746,25 +760,25 @@ P = {
     'b41': [lambda t, d: S(t, SC(M4C, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('LOOK TERRIFYING', t + 10, x=R, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(TF(('flag', 'THE LOOK'), ('key', 'THEY GIVE UP'), t + LEAD, 26), 'b', t, d), cast='bb_arms_crossed')],
     # b42 may never have killed anyone
-    'b42': [lambda t, d: S(t, SC(M5A, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('NEVER KILLED ANYONE?', t + 10, size=SMALL_WORD_SIZE, x=R, y=TEXT_LOW_Y), cam=PAN(600, 1300, CAM_GENTLE)),
+    'b42': [lambda t, d: S(t, SC(M5E, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('NEVER KILLED ANYONE?', t + 10, size=SMALL_WORD_SIZE, x=R, y=TEXT_LOW_Y), cam=PAN(600, 1300, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, QT('He may never have killed anyone.', None, t + LEAD), TG('TODAY THAT CHANGES', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_hand_hilt')],
     # b43 cut the anchor, jolt
-    'b43': [lambda t, d: S(t, SC(M5B, ZOOM_MID, origin=ORIGIN_LEFT), ST('CUT THE ANCHOR', t + 10, x=STAGE_W/2, y=TOP_SLOT_Y, rot=STAMP_LEVEL_ROT), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: S(t, SC(M5A, ZOOM_WIDE, origin=ORIGIN_CENTRE), CS('crew_haul_rope', t + 3), W('JOLT!', t + 10, color='orange', x=L, y=TOP_SLOT_Y, size=110), cam=PUSH(960, 540, CAM_GENTLE))],
+    'b43': [lambda t, d: S(t, SC(M5A, ZOOM_MID, origin=ORIGIN_LEFT), ST('CUT THE ANCHOR', t + 10, x=STAGE_W/2, y=TOP_SLOT_Y, rot=STAMP_LEVEL_ROT), cam=PUSH(960, 540, CAM_GENTLE)),
+            lambda t, d: S(t, SC(M5F, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('JOLT!', t + 10, color='orange', x=L, y=TOP_SLOT_Y, size=110), cam=PUSH(960, 540, CAM_GENTLE))],
     # b44 sandbar; so are they
-    'b44': [lambda t, d: S(t, SC(M5B, ZOOM_MID, origin=ORIGIN_LEFT), W('STUCK', t + 10, x=R, y=240), cam=PAN(600, 1300, CAM_GENTLE)),
+    'b44': [lambda t, d: S(t, OCRACOKE_COAST_CROP, W('STUCK', t + 10, x=R, y=240)),
             lambda t, d: CARD_SHOT(t, POINT(SPL(('chain', 'US: STUCK'), ('chain', 'THEM: STUCK'), t + LEAD, 18, vs='='), 'right', t, d), cast='crew_exp_worried')],
     # b45 navy dumps ballast and water barrels
     'b45': [lambda t, d: S(t, SC(M5B, ZOOM_CLOSE, origin=ORIGIN_RIGHT), TG('NAVY DUMPS WEIGHT', t + 10, R, 240), cam=PULL(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, FLOW(t, d, ['BALLAST', 'WATER BARRELS', 'AFLOAT']), TG('ONE BOAT', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_shrug')],
     # b46 beach traffic jam
-    'b46': [lambda t, d: S(t, SC(M5C, ZOOM_DETAIL, origin=ORIGIN_UPPER), O('TRAFFIC JAM', t + 10, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: S(t, SC(M5B, ZOOM_WIDE, origin=ORIGIN_CENTRE), CS('crew_exp_deadpan', t + 3, x=R, y=SPRITE_LOW_Y), W('BEACH TRAFFIC', t + 12, x=R, y=240, size=110), cam=PAN(600, 1300, CAM_GENTLE))],
+    'b46': [lambda t, d: S(t, SC(M5G, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('GROWN MEN. CANNONS.', t + 10, x=L, y=TOP_SLOT_Y, size=110), cam=PUSH(960, 540, CAM_GENTLE)),
+            lambda t, d: CARD_SHOT(t, HERO('cannon', 'ALL STUCK IN SAND', t + 3), TG('BEACH TRAFFIC JAM', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_deadpan')],
     # b47 gap closing, still alive
     'b47': [lambda t, d: S(t, SC(M5C, ZOOM_MID, origin=ORIGIN_LEFT), W('GAP CLOSING', t + 10, x=R, y=TEXT_LOW_Y), cam=PUSH(1100, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(TF(('clock', 'GAP CLOSING'), ('key', 'STILL ALIVE'), t + LEAD, 26), 'b', t, d), cast='crew_turn_34')],
     # b48 "Damn you for villains, who are you?"
-    'b48': [lambda t, d: S(t, SC(M5D, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('"WHO ARE YOU?"', t + 20, R, TEXT_LOW_Y), cam=PUSH(560, 540, CAM_GENTLE))],
+    'b48': [lambda t, d: S(t, SC(M5H, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('"WHO ARE YOU?"', t + 20, R, TEXT_LOW_Y), cam=PUSH(560, 540, CAM_GENTLE))],
     # b49 "we're no pirates"
     'b49': [lambda t, d: CARD_SHOT(t, QT("We're no pirates.", 'MAYNARD', t + LEAD), TG('POINTS AT HIS FLAG', t + LEAD, STAGE_W/2, STAGE_H/2), cast=None)],
     # b50 no mercy, no prisoners
@@ -774,7 +788,7 @@ P = {
     'b51': [lambda t, d: S(t, SC(M6A, ZOOM_WIDE, origin=ORIGIN_CENTRE), ST('BROADSIDE!', t + 8, x=L, y=TOP_SLOT_Y, rot=STAMP_LEVEL_ROT), cam=PUSH(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, HERO('sloop', 'ALL GUNS AT ONCE', t + 3, burst=True), TG('ONE SIDE OF THE SHIP', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_neutral')],
     # b52 about 20 navy hit, 9 on the other boat, its captain dead
-    'b52': [lambda t, d: S(t, SC(M6A, ZOOM_MID, origin=ORIGIN_LEFT), cam=PULL(960, 540, CAM_GENTLE)),
+    'b52': [lambda t, d: S(t, PH(VANDEVELDE, pos=VANDEVELDE_POS), O('A MASSACRE', t + 10, x=R, y=TOP_SLOT_Y)),
             lambda t, d: CARD_SHOT(t, BARS(t, d, [('NAVY HIT', 20, '~20'), ('OTHER BOAT', 9, '9')]), TG('HEAVY LOSSES', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_thinking'),
             lambda t, d: S(t, SC(M6B, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('THEIR CAPTAIN: DEAD', t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE))],
     # b53 a third down
@@ -782,10 +796,10 @@ P = {
             lambda t, d: S(t, SC(M6B, ZOOM_MID, origin=ORIGIN_LEFT), W('THEY ARE HURTING', t + 10, x=L, y=TOP_SLOT_Y), cam=PAN(600, 1300, CAM_GENTLE))],
     # b54 might live to see lunch
     'b54': [lambda t, d: CARD_SHOT(t, POINT(TF(('clock', 'DEAD BY NOON?'), ('coin', 'LUNCH, MAYBE'), t + LEAD, 22), 'b', t, d), cast='crew_stand'),
-            lambda t, d: S(t, SC(M6B, ZOOM_CLOSE, origin=ORIGIN_RIGHT), O('ODDS GOING UP', t + 10, x=R, y=240), cam=PUSH(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, PH(SCHOONOVER, pos=SCHOONOVER_POS), O('ODDS GOING UP', t + 10, x=R, y=TEXT_LOW_Y))],
     # b55 deck looks empty
     'b55': [lambda t, d: S(t, SC(M6A, ZOOM_CLOSE, origin=ORIGIN_RIGHT), CS('crew_hide_barrel', t + 3, x=L, y=SPRITE_LOW_Y), W('DECK LOOKS EMPTY', t + 12, x=L, y=TOP_SLOT_Y, size=110), cam=PUSH(960, 540, CAM_GENTLE)),
-            lambda t, d: S(t, SC(M6C, ZOOM_CLOSE, origin=ORIGIN_RIGHT), cam=PUSH(960, 540, CAM_GENTLE))],
+            lambda t, d: S(t, PH(GRENADES, pos=GRENADES_POS), TG('BOTTLES OF GUNPOWDER', t + 10, R, TEXT_LOW_Y))],
     # b56 grenades, hooks pull the boats together
     'b56': [lambda t, d: CARD_SHOT(t, FLOW(t, d, ['GRENADES', 'HOOKS', 'PULLED TOGETHER']), TG('BOTTLES STUFFED WITH GUNPOWDER', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_exp_worried'),
             lambda t, d: S(t, SC(M6C, ZOOM_MID, origin=ORIGIN_LEFT), ST('GRAPPLE!', t + 10, x=STAGE_W/2, y=TOP_SLOT_Y, rot=STAMP_LEVEL_ROT), cam=PULL(960, 540, CAM_GENTLE))],

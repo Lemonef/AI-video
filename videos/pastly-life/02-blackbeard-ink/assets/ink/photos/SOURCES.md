@@ -19,5 +19,8 @@
 | pyle_dividing_1920.jpg | Howard Pyle, "So the Treasure Was Divided" (painting 1905, Delaware Art Museum). https://commons.wikimedia.org/wiki/File:Pyle_pirates_dividing.jpg | Public domain |
 | pyle_pub_1920.jpg | Howard Pyle, "He Led Jack up to a Man Who Sat upon a Barrel", Jack Ballister's Fortunes, 1894. https://commons.wikimedia.org/wiki/File:Pyle_pirates_pub.jpg | Public domain |
 | ocracoke_coast_survey.jpg | U.S. Coast Survey, "Sketch of Ocracoke Inlet, North Carolina" (A.D. Bache, Superintendent; triangulation by A.S. Wadsworth), 1852. https://commons.wikimedia.org/wiki/File:Sketch_of_Ocracoke_Inlet,_North_Carolina._U.S._Coast_Survey,_A.D._Bache,_Superintendent._Triangulation_by_A.S._Wadsworth_(IA_dr_sketch-of-ocracoke-inlet-north-carolina-us-coast-survey-ad-bache-su-2470031).jpg | Public domain |
+| vandevelde_cannon_shot.jpg | Willem van de Velde the Younger, "The Cannon Shot" (Het kanonschot), c. 1680-1707, Rijksmuseum SK-C-244. https://commons.wikimedia.org/wiki/File:Het_kanonschot_Rijksmuseum_SK-C-244.jpeg | Public domain |
+| schoonover_smoke_flame.jpg | Frank E. Schoonover, "Blackbeard in Smoke and Flames", 1922. https://commons.wikimedia.org/wiki/File:Blackbeard_in_Smoke_and_Flames.jpg | Public domain |
+| ceramic_grenades_ingolstadt.jpg | Seven 17th-century ceramic hand grenades found in the moat of Ingolstadt, photo by User:Bullenwächter. https://commons.wikimedia.org/wiki/File:Handgrenades_Ingolstadt.jpg | CC BY-SA 3.0 |
 
-CC BY-SA 4.0 files (teachs_hole_marker.jpg, qar_model_ncmh.jpg): credit the author + licence in the video description; any edit of them is shared under the same licence.
+CC BY-SA files (teachs_hole_marker.jpg, qar_model_ncmh.jpg: 4.0; ceramic_grenades_ingolstadt.jpg: 3.0): credit the author + licence in the video description; any edit of them is shared under the same licence.

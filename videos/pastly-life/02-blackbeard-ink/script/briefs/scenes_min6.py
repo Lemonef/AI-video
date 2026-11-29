@@ -5,7 +5,7 @@ Battle is cartoon-safe: nobody bleeding, hits shown as men knocked flat or ducki
 Min1 review lessons applied (no birds, few props, exact figure counts, flags furled, no glow)."""
 NOTES = 'Min1 review lessons applied up front (no birds, props cut, counts exact, flags furled, no glow). See scenes_min6_review.md.'
 SCENES = [
-    {'id': 'm6a_broadside', 'minute': 'minute 7 (b51: BROADSIDE, push in; b52: about twenty navy hit, their captain down, pull back; text on the right)',
+    {'id': 'm6a_broadside', 'minute': 'minute 7 (b51: BROADSIDE, push in; text on the right; the next beat moved to the van de Velde painting and m6b, see scenes_min7b.py)',
      'goal': 'Blackbeard\'s small sloop fires all its little cannons at once at a navy sloop close by: thick grey smoke '
              'rolls across the water and the navy sailors are knocked flat on their own deck like bowling pins.',
      'cast': [('bb', 1), ('crew', 3), ('officer', 1), ('navy', 5)],
@@ -20,7 +20,7 @@ SCENES = [
               'flying officer hat, a toppled barrel, a few wood splinters in the air, rigging, a low sandy shore. No birds, '
               'no fire, no flashes. All flags furled tight.',
      'scale': 'each sloop only about four men long; cannon barrel at knee height; gap between boats about one boat-length.'},
-    {'id': 'm6b_navy_hurting', 'minute': 'minute 7 (b53: a third of them down, they are hurting, slow pan; b54: the odds going up, push in on the pirates at the left; text on the right)',
+    {'id': 'm6b_navy_hurting', 'minute': 'minute 7 (b52: and its captain is dead, push in on the pirates at the left; text on the right; the "third of them down" beat moved to m6e, the odds beat to the Schoonover painting, see scenes_min7b.py)',
      'goal': 'aftermath on the pirate side: Blackbeard\'s crew cheering on their smoky sloop while across the water the '
              'battered navy sloop drifts with only a few sailors still standing, the rest sitting dazed.',
      'cast': [('bb', 1), ('crew', 3), ('navy', 5)],
@@ -34,7 +34,7 @@ SCENES = [
               'cracked rail, plain cloth bandages, a few floating wood planks on the water, a low sandy shore. No birds. '
               'All flags furled tight.',
      'scale': 'rail at a standing man\'s waist; cannon barrel at knee height; gap between boats about one boat-length.'},
-    {'id': 'm6c_empty_deck_grapple', 'minute': 'minute 7 (b55: the deck looks empty, slow push in; b56: grenades and grappling hooks, pull back; text on the right)',
+    {'id': 'm6c_empty_deck_grapple', 'minute': 'minute 7 (b56: grenades and grappling hooks, pull back; text on the right; the empty-deck beat moved to m6g, see scenes_min7b.py)',
      'goal': 'the trick: the navy sloop drifting alongside with its deck looking completely empty (just a lone officer '
              'at the tiller), while Blackbeard\'s crew throw grappling hooks and small round grenade pots across.',
      'cast': [('bb', 1), ('crew', 3), ('officer', 1)],
@@ -49,7 +49,7 @@ SCENES = [
               'with a furled sail, two closed square deck hatches, a tiller, rigging, a low shore. No birds. All flags '
               'furled tight.',
      'scale': 'rail at a standing man\'s waist; grapple about hand-and-forearm sized; hatch about one man wide; gap between boats about two arm-lengths.'},
-    {'id': 'm6d_hatches_burst', 'minute': 'minute 7 (b58: never trust a free win, he jumps across, push in; b59: hatches burst, men hidden below, pull back; text on the right)',
+    {'id': 'm6d_hatches_burst', 'minute': 'minute 7 (b59: hatches burst, men hidden below, pull back; text on the right; the jump-across beat moved to m6h, see scenes_min7b.py)',
      'goal': 'Blackbeard leaps onto the navy deck, and at that exact moment the hatches fly open and navy sailors burst '
              'up out of the hold with swords raised. Blackbeard freezes mid-landing, surprised.',
      'cast': [('bb', 1), ('crew', 2), ('officer', 1), ('navy', 5)],

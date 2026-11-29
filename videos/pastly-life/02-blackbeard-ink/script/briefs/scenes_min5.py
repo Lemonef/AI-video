@@ -4,7 +4,7 @@ beats of THIS minute with different camera moves (pairs listed in 'minute'). b49
 Min1 review lessons applied (no birds, few props, exact figure counts, flags furled)."""
 NOTES = 'Min1 review lessons applied up front (no birds, props cut, counts exact, flags furled). See scenes_min5_review.md.'
 SCENES = [
-    {'id': 'm5a_cut_anchor', 'minute': 'minute 6 (b42: maybe he never killed anyone, slow pan; b43: cut the anchor, push in; text on the right)',
+    {'id': 'm5a_cut_anchor', 'minute': 'minute 6 (b43: cut the anchor, push in; text on the right; the earlier "maybe he never killed anyone" beat moved to m5e in scenes_min6b.py, no reuse in a minute)',
      'goal': 'dawn on Blackbeard\'s small sloop: a crewman chops the anchor cable with an axe at the bow so the boat can '
              'run, while Blackbeard stands calmly at the tiller, more thoughtful than bloodthirsty.',
      'cast': [('bb', 1), ('crew', 3)],
@@ -16,7 +16,7 @@ SCENES = [
      'props': 'the small one-mast sloop deck, a tiller, a thick anchor rope over the bow, an axe, a half-raised sail, '
               'rigging, a coil of rope, mist on the water, two faint distant sails. No birds. All flags furled tight.',
      'scale': 'the sloop only about four men long; rail at a standing man\'s waist; axe about arm length.'},
-    {'id': 'm5b_both_stuck', 'minute': 'minute 6 (b44: the sandbar, and so are they, slow pan; b45: the navy dumps ballast and water barrels, pull back)',
+    {'id': 'm5b_both_stuck', 'minute': 'minute 6 (b45: the navy dumps ballast and water barrels, pull back; the earlier "and so are they" beat now shows the Ocracoke survey chart)',
      'goal': 'shallow inlet: a navy sloop stuck on a pale sandbar, its sailors heaving water barrels and ballast stones '
              'overboard to float free, while Blackbeard\'s sloop sits stuck on another sandbar in the background.',
      'cast': [('officer', 1), ('navy', 4), ('bb', 1)],
@@ -30,7 +30,7 @@ SCENES = [
               'dropping into the water with dull matte splashes (no shine, no droplet sparkle), a long pole, Blackbeard\'s small sloop with a furled sail, pale sandbars showing through '
               'shallow water, a low wooded shore. No birds. All flags furled tight.',
      'scale': 'each sloop only about four men long; barrel reaches a man\'s hip; ballast stone about the size of a head.'},
-    {'id': 'm5c_closing_gap', 'minute': 'minute 6 (b46: a traffic jam in the shallows, push in; b47: the gap closing, push in toward the right; text left or right)',
+    {'id': 'm5c_closing_gap', 'minute': 'minute 6 (b47: the gap closing, push in toward the right; text left or right; the traffic-jam beat moved to m5g in scenes_min6b.py)',
      'goal': 'the navy sloop, now afloat, crawling toward Blackbeard\'s sloop: navy sailors rowing hard with long sweeps, '
              'the strip of water between the two boats getting narrow.',
      'cast': [('officer', 1), ('navy', 4), ('bb', 1), ('crew', 2)],
@@ -44,7 +44,7 @@ SCENES = [
               'small cannon on wheels, rigging, shallow water with sand showing, low sandy shore with scrub. No birds, '
               'no smoke. All flags furled tight.',
      'scale': 'each sloop only about four men long; oars about two men long; gap between boats about one boat-length.'},
-    {'id': 'm5d_shouted_challenge', 'minute': 'minute 6 (b48: "who are you?", push in on Blackbeard at the left; b50: no mercy, pull back toward the right; text centre or right)',
+    {'id': 'm5d_shouted_challenge', 'minute': 'minute 6 (b50: no mercy, pull back toward the right; text centre or right; the "who are you?" beat moved to m5h in scenes_min6b.py)',
      'goal': 'the shouting match across the water: Blackbeard on his rail roaring a challenge with a raised tankard, the '
              'navy officer shouting back from his own bow a short distance away.',
      'cast': [('bb', 1), ('crew', 2), ('officer', 1), ('navy', 3)],
