@@ -125,9 +125,12 @@
         - [x] REVISED critical-only (Zen 11-29 "not always ... only when it critical"): 6 punches (495 7548 13141 16447 17041 17657), no pop, cues = punched only; gates + spec + brief rewritten
         - [x] Codex sol recheck + free legs -> plan_check -> commit tests/spec/brief (free legs: gemini+cohere PASS; nemotron FIX = "the difference" wording, already defined in context; llama-3b noise)
       - [ ] pipeline brief -> build (punch field, renderer, sfx synth, audio cues, gates)
+        - [x] cp874 crash fixed (948082b); gate skips 5 baseline-red names (6cc24a0, main 140/0)
+        - [ ] job ink-ep02-meter-punch-20261129081852 running
       - [ ] gates green + stills of 3 punches + loudness check -> merge
     - [ ] min4-min10 plate passes (min3 pattern: slot plan, scenes_minNb.py, spec review, jobs, read, wire, gates)
     - [ ] FULL render + 720p + contact sheet + still per text shot read -> send
+- [ ] 5 baseline-red tests on main: ep02-card-content + ep02-context-card stale one-shot contracts (timing snapshot, content-fitted sheet, card @276 bg.under, shot @153 sprite) -> refresh contracts or fix data
 - [ ] 3 ep02 thumbs (if time)
 - [ ] ep02 explain cards redo (Zen 11-24 "white card no design ... should explain according to context")
   - [x] brief 1 surface merged (59a19f4)
