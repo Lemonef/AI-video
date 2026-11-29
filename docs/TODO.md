@@ -142,7 +142,9 @@
         - [x] min9b-min11 (b69-b88): manifests 8319fd5; chain3 runs 10 jobs after Codex reset 02:13 (m8d-m8g, m9e-m9g, m10c-m10e)
 - [x] hand-audit each plate, take passes (m8e 556093c, m8f d6ca8d4, m9e caa0d1e, m9f 46f24e3, m9g b9ca52e, m10d + m10e (this commit) taken; m8d failed x2, brief 391a075, rerun chain4; m8g failed (jib sail in tag slot), brief 8b5b280, rerun TAKEN 7d2462a; m8d brief fix 2 8fb4f5f rerun chain7 TAKEN (this commit; officer front-facing, minor); m10c rerun TAKEN 11a3815; m10c failed x2 (Sol feet in tag slot + looks up, Astra dark breeches), brief b8f8f74, rerun chain6 after m8g)
           - [x] wire: b69[0] M8D, b70[1] M8G, b71[1] M8E, b73[1] M8F, b81[0] M9F, b81[1] M9G, b85[1] M10C, b86[0] M10D, b87[2] M10E (9/10; b79[2] took williamsburg_1740 photo for min9 photo balance, m9e = spare plate); min9 split lint fixed (b82[1] TF, b85[2] SPL, b61[2] TF min7); old minute strings updated; no plate reuse min8-10; photos public_gaol b78, williamsburg b79[2], pieces_of_eight b85[0]; all gates green, polish PINNED +3
-    - [ ] FULL render + 720p + contact sheet + still per text shot read -> send
+    - [x] FULL render + 720p + contact sheet read -> send (2026-11-30 04:26: 10:19, 1280x720, D:/AI-video/videos/pastly-life/02-blackbeard-ink/draft/previews/ep02_full_min9b_720p.mp4; 540p share copy sent; 3 sheets @5 s read, plates/photos/meter OK)
+    - [ ] open: chibi overlaps card label on 2 cards: "1717" timeline (min3, BB sprite over left year) and "MEN IN CHARGE" split (min9, sprite over "M") -> move sprite or shift label
+    - [ ] open: Zen review of the full cut when back
     - [ ] open: bb_engraving_1724 used 2x (lint baseline known error) -> swap one
     - [ ] open: photo top-up min2 (1), min5 (1), min8 (1), min10 (0) toward ~4-5/min
     - [ ] open: pyle_burying.jpg on disk, uncommitted, candidate for min8 (needs SOURCES row)
