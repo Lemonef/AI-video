@@ -1,7 +1,8 @@
 """Minutes 9-11 (b69-b87) plate pass, full auto 2026-11-29 under the min1-min8 rules. The old wiring used m8a three
 times (b68-b70), m8b three times (b71-b73), m9a/m9c/m9d twice each, m10a three times (b84-b86) and m10b twice (b87).
-After this pass each plate appears once per minute, on the beat whose words it shows. Nine new plates:
+After this pass each plate appears once per minute, on the beat whose words it shows. Ten new plates:
   b69[0] "to Virginia"                         -> m8d_sail_north
+  b70[1] "just a legend" (headless swim)        -> m8g_swim_legend
   b71[1] "in time" (fuse stopped)               -> m8e_fuse_stopped
   b73[1] "in the pirate's DMs" (Knight letter)  -> m8f_knight_letter
   b79[2] the crew led off to trial              -> m9e_led_away
@@ -18,7 +19,7 @@ _m = importlib.util.spec_from_file_location('min1c', pathlib.Path(__file__).with
 _min1c = importlib.util.module_from_spec(_m)
 _m.loader.exec_module(_min1c)
 BOAT = _min1c.BOAT
-NOTES = ('Min9-11 plate pass (full auto 11-29, same rules as min1-min8): nine new plates so no plate repeats in a '
+NOTES = ('Min9-11 plate pass (full auto 11-29, same rules as min1-min8): ten new plates so no plate repeats in a '
          'minute and each picture matches its words. m0c lessons: mid-size subjects, packed props, real sloop anatomy; '
          'no birds, exact counts, flags furled, no glow. m3g lessons: never ask for mist, fog or smoke; text zones empty '
          'of masts, ropes, heads, hats and arms; officer hat is the bicorne from CAST. No gore: no blood, no wounds, no '
@@ -165,4 +166,18 @@ SCENES = [
      'props': 'deck planks, the rail, the mast with a furled sail at the far left edge, a barrel, a coil of rope. No '
               'birds. Flag furled tight. No smoke, no glow.',
      'scale': 'figures about half the frame height, heads below the top quarter.'},
+    {'id': 'm8g_swim_legend', 'minute': 'minute 9 (b70: the legend says the body swam around the ship; slow pan left to right; text upper left)',
+     'goal': 'the tall tale, no body shown: three navy sailors lean over the rail of the small navy sloop (' + BOAT + '), '
+             'eyes wide and jaws dropped, staring down at a ring of ripples circling the hull in the water below.',
+     'cast': [('navy', 3)],
+     'palette': OVERCAST,
+     'camera': 'HIGH view from up the mast looking down at the rail and the water beside the hull, the three sailors '
+               'along the rail in the RIGHT half, the ripple rings in the water in the centre and lower half. The upper '
+               'LEFT quarter is plain slate-grey water with nothing in it (no rope, no head, no hat, no arm), for a text tag.',
+     'action': 'Exactly three figures. All three lean over the rail pointing down, eyes huge, one with his hat lifting '
+               'off in surprise, one clutching the sleeve of the next man. In the water a neat ring of small ripples and a '
+               'thin wake curve circle the hull. Nothing in the water: no body, no head, no hands, no fish, no blood.',
+     'props': 'the rail, deck planks, a coil of rope, the slate-grey sea with ripple rings and a thin curving wake. No '
+              'birds. Flag furled tight. No smoke, no glow.',
+     'scale': 'figures about one third of the frame height.'},
 ]
