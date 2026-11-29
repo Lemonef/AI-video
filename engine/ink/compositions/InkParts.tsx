@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Dust, FONT, INK, LINE, PAPER, RED, Vignette, Watermark, useIn} from './InkProof';
 import {BoilDefs, DoodleChip, DoodleMeter, HAND_RADIUS, METER_SHADOW, useBoil} from '../parts/doodle';
-import {meterAt} from '../parts/meter.mjs';
+import {meterAt, punchEnvelope} from '../parts/meter.mjs';
 import {Element} from '../parts/elements';
 import type {Cam, Part, Shot} from '../parts/schema';
 import ep02m1Hybrid from '../parts/shots_ep02min1/hybrid.json';
@@ -119,19 +119,22 @@ const Elements: React.FC<{shot: Shot}> = ({shot}) => {
   })}</>;
 };
 const BoiledChip: React.FC<{text: string; pos?: 'tl' | 'bl'}> = ({text, pos}) => <AbsoluteFill style={{filter: useBoil()}}><DoodleChip text={text} font={FONT} ink={INK} paper={PAPER} pos={pos}/></AbsoluteFill>;
-const BoiledMeter: React.FC<{meter: NonNullable<Shot['meter']>}> = ({meter}) => {
+const BoiledMeter: React.FC<{meter: NonNullable<Shot['meter']>; effects?: boolean}> = ({meter}) => {
   const frame = useCurrentFrame();
   return <AbsoluteFill style={{filter: useBoil()}}><DoodleMeter label={meter.label} value={meterAt(meter, frame)} font={FONT} ink={INK} paper={PAPER} red={RED}/></AbsoluteFill>;
 };
 const STAGE_W = 1920, STAGE_H = 1080; // composition size (Root.tsx); the camera frames this stage
+const clampFocus = (s: number, fx: number, fy: number): [number, number] => [
+  Math.min(0, Math.max(STAGE_W * (1 - s), STAGE_W / 2 - s * fx)),
+  Math.min(0, Math.max(STAGE_H * (1 - s), STAGE_H / 2 - s * fy)),
+];
 // Holds the eased focus point at frame centre at the eased scale; translate is clamped to [stage*(1-s), 0]
 // so a zoomed stage never exposes its edge.
 const Camera: React.FC<{cam: Cam; len: number; children: React.ReactNode}> = ({cam, len, children}) => {
   const f = useCurrentFrame();
   const t = interpolate(f, [0, Math.max(1, (len - 1) * (cam.span ?? 1))], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
   const [s, fx, fy] = cam.from.map((a, i) => a + (cam.to[i] - a) * t);
-  const tx = Math.min(0, Math.max(STAGE_W * (1 - s), STAGE_W / 2 - s * fx));
-  const ty = Math.min(0, Math.max(STAGE_H * (1 - s), STAGE_H / 2 - s * fy));
+  const [tx, ty] = clampFocus(s, fx, fy);
   return <AbsoluteFill style={{transform: `translate(${tx}px, ${ty}px) scale(${s})`, transformOrigin: '0 0'}}>{children}</AbsoluteFill>;
 };
 // Context-card surface: scene remains visible around and through the paper.
@@ -148,7 +151,7 @@ const PHOTO_FILTER = 'sepia(0.35) contrast(1.08)'; // legacy grade (ep01)
 const ARCHIVE_SEPIA = 0.7, ARCHIVE_SAT = 0.75, ARCHIVE_CONTRAST = 1.05, ARCHIVE_BRIGHT = 0.95;
 const ARCHIVE_FILTER = `sepia(${ARCHIVE_SEPIA}) saturate(${ARCHIVE_SAT}) contrast(${ARCHIVE_CONTRAST}) brightness(${ARCHIVE_BRIGHT})`;
 const ARCHIVE_VIGNETTE = `inset 0 0 ${STAGE_H / 5}px ${STAGE_H / 20}px ${INK}66`; // a fifth of stage height feather, ~40% ink
-const ShotPlayer: React.FC<{shot: Shot}> = ({shot}) => {
+const ShotPlayer: React.FC<{shot: Shot; effects?: boolean}> = ({shot, effects = false}) => {
   const f = useCurrentFrame(); const bg = shot.bg; const len = shot.f1 - shot.f0;
   const chip = useIn((shot.chipAt ?? shot.f0) - shot.f0);
   let layer: React.ReactNode;
@@ -169,9 +172,27 @@ const ShotPlayer: React.FC<{shot: Shot}> = ({shot}) => {
     </AbsoluteFill> : <AbsoluteFill style={{background: PAPER}}><Elements shot={shot}/></AbsoluteFill>;
   } else throw new Error(`Unknown background kind: ${Object.keys(bg).join(', ')}`);
   if (shot.cam) layer = <Camera cam={shot.cam} len={len}>{layer}</Camera>;
-  return <AbsoluteFill style={{overflow: 'hidden'}}>{layer}{(!('card' in bg) || bg.under) && <Vignette/>}<Watermark/>{shot.meter && <BoiledMeter meter={shot.meter}/>}{shot.chip && <AbsoluteFill style={{opacity: chip, transform: `translateX(${-100 * (1 - chip)}px)`}}><BoiledChip text={shot.chip} pos={shot.chipPos}/></AbsoluteFill>}</AbsoluteFill>;
+  const punch = effects ? shot.meter?.punch : undefined;
+  const e = punchEnvelope(f);
+  const s = punch ? 1 + (punch[0] - 1) * e : 1;
+  const [tx, ty] = punch ? clampFocus(s, punch[1], punch[2]) : [0, 0];
+  const punchStyle = {transform: `translate(${tx}px, ${ty}px) scale(${s})`, transformOrigin: '0 0'};
+  if (punch) layer = <AbsoluteFill style={punchStyle}>{layer}</AbsoluteFill>;
+  const meter = shot.meter && <BoiledMeter meter={shot.meter} effects={effects}/>;
+  return <AbsoluteFill style={{overflow: 'hidden'}}>{layer}{(!('card' in bg) || bg.under) && <Vignette/>}{!effects && <Watermark/>}{punch ? <AbsoluteFill style={punchStyle}>{meter}</AbsoluteFill> : meter}{effects && <Watermark/>}{shot.chip && <AbsoluteFill style={{opacity: chip, transform: `translateX(${-100 * (1 - chip)}px)`}}><BoiledChip text={shot.chip} pos={shot.chipPos}/></AbsoluteFill>}</AbsoluteFill>;
 };
-export const InkParts: React.FC<{parts: Part[]}> = ({parts}) => <AbsoluteFill style={{background: PAPER}}><BoilDefs/>{parts.flatMap(part => part.shots.map(shot => <Sequence key={`${part.part}-${shot.f0}`} from={shot.f0} durationInFrames={shot.f1 - shot.f0}><ShotPlayer shot={shot}/></Sequence>))}</AbsoluteFill>;
+export const InkParts: React.FC<{parts: Part[]; effects?: boolean}> = ({parts, effects = false}) => <AbsoluteFill style={{background: PAPER}}><BoilDefs/>{parts.flatMap(part => part.shots.map(shot => <Sequence key={`${part.part}-${shot.f0}`} from={shot.f0} durationInFrames={shot.f1 - shot.f0}><ShotPlayer shot={shot} effects={effects}/></Sequence>))}</AbsoluteFill>;
+const METER_SFX_VOLUME = 0.3; // provisional; calibrated after merge by tools/ink/meter_sfx_loudness.py (SFX >= 6 dB under the voice at every cue); change together
+const MeterSfx: React.FC<{parts: Part[]}> = ({parts}) => {
+  return <>{parts.flatMap(part => part.shots.map(shot => {
+    const meter = shot.meter;
+    if (!meter?.punch) return null;
+    return <Sequence key={`${part.part}-${shot.f0}`} from={shot.f0} durationInFrames={shot.f1 - shot.f0}>
+      <Audio src={staticFile(meter.value > (meter.from ?? meter.value) ? 'sfx/meter_up.wav' : 'sfx/meter_down.wav')} volume={METER_SFX_VOLUME}/>
+      <Audio src={staticFile('sfx/meter_punch.wav')} volume={METER_SFX_VOLUME}/>
+    </Sequence>;
+  }))}</>;
+};
 // Episode mix Zen picked 2026-11-17 ("ok no sound"): voice + pad + sparse SFX, no music. Copy of .build/.../remix-v4sound/final_nomusic.wav.
 const EPISODE_AUDIO = 'ink60full/master_v4nomusic.wav';
 export const InkFirstMin: React.FC = () => <><InkParts parts={[part01, part02]}/><Audio src={staticFile('ink60full/master.wav')}/></>;
@@ -211,4 +232,4 @@ export const InkEp02Min1Straight: React.FC = () => <><InkParts parts={EP02_MIN1_
 // ep02 Blackbeard full episode, hybrid cut (tools/ink/ep02_full_shots.py); audio under ep02 public dir.
 export const EP02_FULL_PARTS = [ep02Full] as unknown as Part[];
 export const INK_EP02_FULL_FRAMES = EP02_FULL_PARTS[EP02_FULL_PARTS.length - 1].f1;
-export const InkEp02Full: React.FC = () => <><InkParts parts={EP02_FULL_PARTS}/><Audio src={staticFile('full-hybrid/master.wav')}/></>;
+export const InkEp02Full: React.FC = () => <><InkParts parts={EP02_FULL_PARTS} effects/><MeterSfx parts={EP02_FULL_PARTS}/><Audio src={staticFile('full-hybrid/master.wav')}/></>;

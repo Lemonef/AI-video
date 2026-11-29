@@ -25,7 +25,7 @@ from make_ep02_min1_shots import (ASSETS, ROOT, CARD, TEXT_ELS, ICON_H, CARD_WOR
                                   FRAMINGS_MIN, SPRITE_MAX, ICON_USES_MAX, WORD_CARD_SHARE, SPLIT_RANGE,
                                   ONE_OBJECT_MIN, MIN1_CUTS, TYPE_CAP, TYPE_CAP_ANY, TAIL, MIN_SHOT, COUNT_MAX,
                                   bg_key, framing, text_only, layout_of, icons_of, fit_words, fit_sprites,
-                                  add_meters, clear_meter, meter_hits)
+                                  add_meters, add_punches, clear_meter, meter_hits)
 
 OUT = ROOT / 'engine/ink/parts/shots_ep02full'
 AUDIO = 'full-hybrid'
@@ -998,6 +998,9 @@ def build():
             if e['t'] == 'words' and e['y'] == TEXT_LOW_Y and e['size'] > LOW_SIZE:
                 raise SystemExit(f"f0 {shot['start']}: low-band words exceed LOW_SIZE")
     add_meters(shots, tl)
+    punch_log = add_punches(shots, total, times=el_times)
+    if '--draft' not in sys.argv:
+        print('PUNCHES:', *punch_log, sep='\n  ')
     add_card_underlays(shots)
 
     out, prev_bg = [], None
