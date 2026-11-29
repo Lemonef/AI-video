@@ -717,8 +717,10 @@ P = {
     'b33': [lambda t, d: CARD_SHOT(t, CNT('sloop', 2, t + LEAD, 12, '2 BOATS / ABOUT 60 SAILORS', 960, 520, 900), TG('BORROWED FROM NAVY WARSHIPS', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_thinking'),
             lambda t, d: S(t, SC(M3G, ZOOM_MID, origin=ORIGIN_LEFT), TG('LOCAL GUIDES ON BOARD', t + 10, R, 240), cam=PUSH(960, 540, CAM_GENTLE))],
     # b34 stopped last night, sandbanks
-    'b34': [lambda t, d: S(t, SC(M4D, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('STOPPED LAST NIGHT', t + 12, x=R, y=TEXT_LOW_Y, size=HEADLINE_SIZE), cam=PAN(600, 1300, CAM_GENTLE)),
-            lambda t, d: S(t, PH(MAP, pos='50% 45%', push=(1.0, 1.15)), chip='SANDBANKS EVERYWHERE', chipAt=t + 6, chipPos='tl')],
+    # 11-29: the card was the Moseley map again (already in min1; the archive-reuse lint wants each photo once);
+    # card first so b33's plate and b35's ROYAL NAVY card are never two cards in a row
+    'b34': [lambda t, d: CARD_SHOT(t, POINT(TF(('sloop', 'SANDBANKS: UNKNOWN'), ('anchor', 'WAIT FOR LIGHT'), t + LEAD, 26), 'b', t, d), cast='crew_exp_worried'),
+            lambda t, d: S(t, SC(M4D, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('STOPPED LAST NIGHT', t + 12, x=R, y=TEXT_LOW_Y, size=HEADLINE_SIZE), cam=PAN(600, 1300, CAM_GENTLE))],
     # b35 Lt Robert Maynard; no legal right
     'b35': [lambda t, d: CARD_SHOT(t, HERO('anchor', 'ROYAL NAVY', t + LEAD), TG('LT. ROBERT MAYNARD', t + LEAD, STAGE_W/2, STAGE_H/2), cast=None),
             lambda t, d: S(t, SC(M4E, ZOOM_WIDE, origin=ORIGIN_CENTRE), O('NO LEGAL RIGHT', t + 10, x=L, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),

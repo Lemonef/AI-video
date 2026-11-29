@@ -24,7 +24,8 @@ import ep02_full_shots as full  # noqa: E402
 SCENES = {f'ink/scenes/{n}.png' for n in (
     's01_deck_party', 's02_inlet_lookout', 's03_deck_haul', 's04_hold_cower', 's05_rail_thinking', 's06_bb_calm',
     's07_guests_toast', 's08_rail_whisper', 's09_hold_carry', 's10_bb_hips', 's11_inlet_spyglass')}
-PHOTOS = {'ink/photos/bb_engraving_1724.jpg': 4, 'ink/photos/moseley_map_1733.jpg': 3}
+# ratchet: ceilings only fall (11-29 moseley fixed at b34; bb_engraving b69 drop is next)
+PHOTOS = {'ink/photos/bb_engraving_1724.jpg': 3}
 SPLIT_MINUTES = {7, 9}
 
 
