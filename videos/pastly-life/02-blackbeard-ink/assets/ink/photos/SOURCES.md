@@ -23,5 +23,9 @@
 | vandevelde_cannon_shot.jpg | Willem van de Velde the Younger, "The Cannon Shot" (Het kanonschot), c. 1680-1707, Rijksmuseum SK-C-244. https://commons.wikimedia.org/wiki/File:Het_kanonschot_Rijksmuseum_SK-C-244.jpeg | Public domain |
 | schoonover_smoke_flame.jpg | Frank E. Schoonover, "Blackbeard in Smoke and Flames", 1922. https://commons.wikimedia.org/wiki/File:Blackbeard_in_Smoke_and_Flames.jpg | Public domain |
 | ceramic_grenades_ingolstadt.jpg | Seven 17th-century ceramic hand grenades found in the moat of Ingolstadt, photo by User:Bullenwächter. https://commons.wikimedia.org/wiki/File:Handgrenades_Ingolstadt.jpg | CC BY-SA 3.0 |
+| public_gaol.jpg | "The Public Gaol, Williamsburg, Va.", postcard, Boston Public Library (Flickr 9257737588). https://commons.wikimedia.org/wiki/File:The_Public_Gaol,_Williamsburg,_Va._(9257737588).jpg | CC BY 2.0 |
+| williamsburg_1740.jpg | "Williamsburg, Virginia, ca. 1740" (the Bodleian Plate engraving), Library of Congress LCCN 2012649731. https://commons.wikimedia.org/wiki/File:Williamsburg,_Virginia,_ca._1740_LCCN2012649731.jpg | Public domain |
+| pieces_of_eight.jpg | "Pieces of Eight", U.S. Fish and Wildlife Service (Flickr 7264793792). https://commons.wikimedia.org/wiki/File:Pieces_of_Eight_(7264793792).jpg | Public domain |
 
 CC BY-SA files (teachs_hole_marker.jpg, qar_model_ncmh.jpg: 4.0; ceramic_grenades_ingolstadt.jpg: 3.0): credit the author + licence in the video description; any edit of them is shared under the same licence.
+CC BY file (public_gaol.jpg: 2.0, Boston Public Library): credit the source + licence in the video description.
