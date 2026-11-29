@@ -137,6 +137,11 @@
         - [x] wired M3E/M3F/M3G into b29/b30/b33, gates green, stills read (61f7597)
       - [x] min5 (b34-b41): m4d/m4e/m4f/m4g plates + Nicholls 1734 print at b40[1] (recrop 45% 42%), b38[2] BN card, stills read, gates green (61f7597)
       - [ ] min6-min11 (scenes_min6b.py ..., fix min7/min9 split-card lint, drop b69 BB reuse, fight photos + Pyle Barbe Noire w/ SOURCES row)
+        - [x] min7 (b51-b59): m6e-m6h plates + photos wired, gates green
+        - [x] min8 (b60-b67): m7f/m7g/m7h plates + Ferris / Maynard-fight / Mainard photos (35c304d), gates green
+        - [ ] min9b-min11 (b69-b88): manifests 8319fd5; chain3 runs 10 jobs after Codex reset 02:13 (m8d-m8g, m9e-m9g, m10c-m10e)
+          - [ ] hand-audit each plate, take passes
+          - [ ] wire: b69[0] M8D, b70[1] M8G, b71[1] M8E, b73[1] M8F, b79[2] M9E, b81[0] M9F, b81[1] M9G, b85[1] M10C, b86[0] M10D, b87[2] M10E; fix min9 split lint (b82[1] TF chain/pen); old minute strings updated
     - [ ] FULL render + 720p + contact sheet + still per text shot read -> send
 - [ ] 5 baseline-red tests on main: ep02-card-content + ep02-context-card stale one-shot contracts (timing snapshot, content-fitted sheet, card @276 bg.under, shot @153 sprite) -> refresh contracts or fix data
 - [ ] 3 ep02 thumbs (if time)
