@@ -130,12 +130,13 @@
       - [x] gates green + stills of 3 punches (sheet read: in +6, hold +18, out +24, box in frame) + loudness (vol 0.6, ~14 dB under VO) -> merge
       - [x] 720p audio preview of punches 495/7548/13141 -> null-test vs master (SFX only at cue frame) -> sent D:/AI-video/.tmp/punch/ep02_meter_punch_preview.mp4
     - [ ] min4-min10 plate passes (min3 pattern: slot plan, scenes_minNb.py, spec review, jobs, read, wire, gates)
-      - [ ] min4 (b27-b33)
+      - [x] min4 (b27-b33)
         - [x] slot plan: Pyle pub b27, Pyle dividing b28, m3a retired; new m3e/m3f/m3g for b29/b30/b33
         - [x] scenes_min4b.py + free-leg review (gemini, groq, openrouter) applied + stamped; gates green (7a7e7f9)
-        - [ ] pipeline jobs m3e/m3f/m3g (launched 09:00) -> read PNGs, pick
-        - [ ] wire M3E/M3F/M3G into b29/b30/b33, gates, min4 still check (pyle_pub graffiti under tag?)
-      - [ ] min5-min11
+        - [x] pipeline jobs m3e/m3f/m3g -> PNGs hand-audited, picked
+        - [x] wired M3E/M3F/M3G into b29/b30/b33, gates green, stills read (61f7597)
+      - [x] min5 (b34-b41): m4d/m4e/m4f/m4g plates + Nicholls 1734 print at b40[1] (recrop 45% 42%), b38[2] BN card, stills read, gates green (61f7597)
+      - [ ] min6-min11 (scenes_min6b.py ..., fix min7/min9 split-card lint, drop b69 BB reuse, fight photos + Pyle Barbe Noire w/ SOURCES row)
     - [ ] FULL render + 720p + contact sheet + still per text shot read -> send
 - [ ] 5 baseline-red tests on main: ep02-card-content + ep02-context-card stale one-shot contracts (timing snapshot, content-fitted sheet, card @276 bg.under, shot @153 sprite) -> refresh contracts or fix data
 - [ ] 3 ep02 thumbs (if time)
