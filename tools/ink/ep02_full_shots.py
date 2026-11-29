@@ -81,6 +81,7 @@ M6C = 'm6c_empty_deck_grapple'
 M6D = 'm6d_hatches_burst'
 M6E = 'm6e_navy_reeling'    # b53 "a third of them are down"
 M6G = 'm6g_deck_empty'      # b55 "deck looks empty": pirates point at a bare navy deck, sky upper left clear
+M6H = 'm6h_jump_across'     # b58 "you jump across": BB and crew mid-leap between sloops, sky upper right clear
 M7A = 'm7a_deck_brawl'
 M7B = 'm7b_powder_fuse'
 M7C = 'm7c_sword_snap'
@@ -122,7 +123,7 @@ CAM_GENTLE = 1.1
 # Reuse rules (Zen 2026-11-23, SKILL lines 12-14): every minute gets its own pictures. A scene plate may
 # appear in only one minute window unless it is a named story callback here {plate: why}; every photo
 # (background or pinned element) is used once in the whole video.
-CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m10a_pay_office.png': 'drawn for b84 and b86', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m6d_hatches_burst.png': 'drawn for b58 and b59', 'ink/scenes/m7d_still_standing.png': 'drawn for b65 and b67', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76'}
+CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m10a_pay_office.png': 'drawn for b84 and b86', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m7d_still_standing.png': 'drawn for b65 and b67', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76'}
 
 def reuse_errors(shots):
     """Scene plate in more than one minute (not a named callback), or any photo used twice."""
@@ -809,7 +810,7 @@ P = {
     # b57 "they're finished"
     'b57': [lambda t, d: CARD_SHOT(t, QT("They're finished.", 'BLACKBEARD', t + LEAD), TG("LAUGHS: LET'S GO", t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_shrug')],
     # b58 never trust a free win; jump across
-    'b58': [lambda t, d: S(t, SC(M6D, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('NEVER TRUST A FREE WIN', t + 10, size=SMALL_WORD_SIZE, x=R, y=TEXT_LOW_Y), cam=PUSH(960, 540, CAM_GENTLE)),
+    'b58': [lambda t, d: S(t, SC(M6H, ZOOM_WIDE, origin=ORIGIN_CENTRE), W('NEVER TRUST A FREE WIN', t + 10, size=SMALL_WORD_SIZE, x=R, y=TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
             lambda t, d: CARD_SHOT(t, POINT(TF(('coin', 'FREE WIN'), ('handcuffs', 'TRAP'), t + LEAD, 30), 'a', t, d), cast='crew_shrug')],
     # b59 hatches burst: men hidden below
     'b59': [lambda t, d: S(t, SC(M6D, ZOOM_MID, origin=ORIGIN_LEFT), O('HATCHES BURST', t + 8, x=R, y=TEXT_LOW_Y), cam=PULL(960, 540, CAM_GENTLE)),
