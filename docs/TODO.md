@@ -143,7 +143,7 @@
 - [x] hand-audit each plate, take passes (m8e 556093c, m8f d6ca8d4, m9e caa0d1e, m9f 46f24e3, m9g b9ca52e, m10d + m10e (this commit) taken; m8d failed x2, brief 391a075, rerun chain4; m8g failed (jib sail in tag slot), brief 8b5b280, rerun TAKEN 7d2462a; m8d brief fix 2 8fb4f5f rerun chain7 TAKEN (this commit; officer front-facing, minor); m10c rerun TAKEN 11a3815; m10c failed x2 (Sol feet in tag slot + looks up, Astra dark breeches), brief b8f8f74, rerun chain6 after m8g)
           - [x] wire: b69[0] M8D, b70[1] M8G, b71[1] M8E, b73[1] M8F, b81[0] M9F, b81[1] M9G, b85[1] M10C, b86[0] M10D, b87[2] M10E (9/10; b79[2] took williamsburg_1740 photo for min9 photo balance, m9e = spare plate); min9 split lint fixed (b82[1] TF, b85[2] SPL, b61[2] TF min7); old minute strings updated; no plate reuse min8-10; photos public_gaol b78, williamsburg b79[2], pieces_of_eight b85[0]; all gates green, polish PINNED +3
     - [x] FULL render + 720p + contact sheet read -> send (2026-11-30 04:26: 10:19, 1280x720, D:/AI-video/videos/pastly-life/02-blackbeard-ink/draft/previews/ep02_full_min9b_720p.mp4; 540p share copy sent; 3 sheets @5 s read, plates/photos/meter OK)
-    - [ ] open: chibi overlaps card label on 2 cards: "1717" timeline (min3, BB sprite over left year) and "MEN IN CHARGE" split (min9, sprite over "M") -> move sprite or shift label
+    - [x] chibi overlaps card label (b18 1717, b70 LEGEND, b75 MEN IN CHARGE): card cast alpha-mask vs ink boxes, left->right->drop (12dd84a)
     - [x] Zen review of the full cut (2026-11-30: NOT posted; "the hook at the start not that strong ... the scene doesn't look that hooking unlike the script")
     - [ ] HOOK upgrade BEFORE posting (Zen 11-30; scope = first 3-5 s, "like the first 5 sec or like 3 sec"):
       - [x] frames read (1 fps sheet): party plate under "LESS THAN A DAY TO LIVE" (no threat), calm dusk navy plate, two white cards (tombstones, key/chain) in first 15 s, tiny meter
@@ -156,7 +156,9 @@
       - [x] gates: tsc 0; node tests 153 pass / 9 fail = same 9 as baseline (stash diff); regen only known bb_engraving lint
       - [x] render 0-299 + frames read (no collisions after gap fix) + sent/opened D:/AI-video/.tmp/ep02_hook_v3_720.mp4
       - [x] Zen OK on hook v3 -> full re-render + send (11-30 13:04: ep02_full_v3hook_720p.mp4 + _share.mp4, 618.75 s, sent + opened)
-    - [ ] open: bb_engraving_1724 used 2x (lint baseline known error) -> swap one
+    - [x] bb_engraving_1724 used 2x: b37 second shot -> s06 calm-captain callback (12dd84a)
+    - [x] end-screen outro: 7 s dim sloop + "THANKS FOR WATCHING!" after VO, 10:18:22-10:25:22 (66ec0f5); post.md end-screen rows
+    - [ ] full re-render v3fix + 720p/share + contact sheet read -> send + open
     - [ ] open: photo top-up min2 (1), min5 (1), min8 (1), min10 (0) toward ~4-5/min
     - [ ] open: pyle_burying.jpg on disk, uncommitted, candidate for min8 (needs SOURCES row)
 - [ ] 5 baseline-red tests on main: ep02-card-content + ep02-context-card stale one-shot contracts (timing snapshot, content-fitted sheet, card @276 bg.under, shot @153 sprite) -> refresh contracts or fix data
