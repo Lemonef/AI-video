@@ -197,7 +197,11 @@ const CaptionPill: React.FC<{text: string}> = ({text}) => (
 // Size/opacity match the approved corner mockup (WM_HEIGHT=72, opacity 0.8 there); change together.
 const WM_SIZE = 72;
 const WM_OPACITY = 0.8;
-const Watermark: React.FC = () => (
+// Off (Zen 2026-11-30): the YouTube channel branding watermark already shows the logo in the
+// player, so a burned-in one doubles it. Flip to true only for platforms without a channel
+// watermark (e.g. a TikTok/IG export).
+const BURN_IN_WATERMARK = false;
+const Watermark: React.FC = () => !BURN_IN_WATERMARK ? null : (
   <Img
     src={staticFile('brand/wm_rewind.png')}
     style={{position: 'absolute', right: 36, bottom: 30, width: WM_SIZE, height: WM_SIZE, opacity: WM_OPACITY}}
