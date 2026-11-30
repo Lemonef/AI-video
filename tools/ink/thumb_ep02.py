@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 ROOT = Path('D:/AI-video/videos/pastly-life/02-blackbeard-ink')
 INK = ROOT / 'assets/ink'
 OUT = ROOT / 'thumbs'
+ART = ROOT / 'assets/thumbs_art'
 W, H = 1280, 720                      # YouTube thumbnail size
 PAD = W // 32
 OUTLINE = W // 160                    # white rim around the head so it pops off the plate
@@ -85,24 +86,25 @@ def save(img, name):
     return img
 
 
+def art(name):
+    """GPT-drawn whole-scene thumb art (Codex gpt-6.1-sol, 2026-11-30), filled to 1280x720.
+    Rule (Zen 2026-11-30, "look like cut out"): thumb art is ONE drawn scene; PIL adds text only."""
+    return ImageOps.fit(Image.open(ART / f'{name}_art.png').convert('RGB'), (W, H), Image.LANCZOS)
+
+
 def thumb_d():
-    # Cold open: "less than a day to live". BB toasting on the left = he has no idea; YOU do.
-    img = plate('s01_deck_party', flip=True, bright=1.35)
-    head(img, 'crew_exp_scared', 0.76, 0.82)
+    # Cold open: "less than a day to live". BB toasting behind = he has no idea; the scared crew face does.
+    img = art('thumbD')
     text_top(img, [('1 DAY', YELLOW), ('LEFT', WHITE)], PAD, int(W * 0.56))
     return save(img, 'thumbD_1_day_left')
 
 
 def thumb_a():
-    # MrBeast-style split: our 20 (left) vs Maynard's 60 (right), scared you-face in the middle.
-    img = Image.new('RGB', (W, H))
-    img.paste(plate('m1d_qar_deck', box=(0.45, 0, 1, 1), size=(W // 2, H)), (0, 0))
-    img.paste(plate('m1c_navy_dawn', box=(0.05, 0, 0.6, 1), size=(W // 2, H)), (W // 2, 0))
-    ImageDraw.Draw(img).rectangle((W // 2 - OUTLINE, 0, W // 2 + OUTLINE, H), fill=WHITE)
-    head(img, 'crew_exp_scared', 0.5, 0.62)
+    # Few pirates (left) vs two packed navy sloops (right), scared face in the foreground.
+    img = art('thumbA')
     d = ImageDraw.Draw(img)
     for txt, colour, cx in (('20', WHITE, 0.25), ('60', RED, 0.75)):
-        f, (l, t, r, b) = fit(d, txt, W // 3, int(H * 0.34))
+        f, (l, t, r, b) = fit(d, txt, W // 3, int(H * 0.30))
         d.text((int(W * cx) - (r - l) // 2 - l, PAD - t), txt, font=f, fill=colour,
                stroke_width=f.size // 12, stroke_fill=BLACK)
     f, (l, t, r, b) = fit(d, 'VS', W // 8, H // 7)
@@ -113,17 +115,17 @@ def thumb_a():
 
 def thumb_c():
     # Title says he dies today; the picture shows why: the navy is already coming and BB is grinning.
-    img = plate('m0a_navy_coming', flip=True, bright=1.45)   # flipped: near sloop lands left, clear of BB
-    head(img, 'bb_exp_angry_grin', 0.8, 0.72)
-    text_top(img, [("THEY'RE", WHITE), ('COMING', YELLOW)], PAD, int(W * 0.62), share=0.17)
+    img = art('thumbC')   # sloops left, BB grinning right: text column stops before his hat
+    text_top(img, [("THEY'RE", WHITE), ('COMING', YELLOW)], PAD, int(W * 0.62), share=0.24)
     badge(img, '1718', 'bl')
     return save(img, 'thumbC_he_dies_today')
 
 
-thumbs = [thumb_d(), thumb_a(), thumb_c()]
-sheet = Image.new('RGB', (640 * 2 + 10, 365 * 2), (24, 24, 24))
-for i, t in enumerate(thumbs):
-    sheet.paste(t.resize((640, 360)), ((i % 2) * 650, (i // 2) * 365))
-sheet.paste(thumbs[0].resize((210, 118)), (650 + 20, 365 + 20))   # phone-size check
-sheet.save(Path('D:/AI-video/.tmp/thumbs_ep02_sheet.jpg'), quality=90)
-print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
+if __name__ == '__main__':
+    thumbs = [thumb_d(), thumb_a(), thumb_c()]
+    sheet = Image.new('RGB', (640 * 2 + 10, 365 * 2), (24, 24, 24))
+    for i, t in enumerate(thumbs):
+        sheet.paste(t.resize((640, 360)), ((i % 2) * 650, (i // 2) * 365))
+    sheet.paste(thumbs[0].resize((210, 118)), (650 + 20, 365 + 20))   # phone-size check
+    sheet.save(Path('D:/AI-video/.tmp/thumbs_ep02_sheet.jpg'), quality=90)
+    print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
