@@ -6,6 +6,8 @@ export type SpriteEl = Position & Entry & {t: 'sprite'; src: string; h: number; 
 export type WordsEl = Position & Entry & {t: 'words'; text: string; size: number; color?: Color};
 export type UnderlineEl = Position & Entry & {t: 'underline'; w: number};
 export type StampEl = Position & Entry & {t: 'stamp'; text: string; rot: number; color: Color};
+// Slam: one huge paper-white word dropped onto a dark shot, cold-open style; `shake` jolts the whole shot on landing.
+export type SlamEl = Position & {t: 'slam'; text: string; size: number; at: number; shake?: boolean};
 export type TowerEl = Position & {t: 'tower'; h: number; build?: [number, number]; cut?: [number, number]};
 // Cross: square `size` box by default; w/h (when set) fit it to the word it strikes so stacked rows never overlap.
 export type CrossEl = Position & Entry & {t: 'cross'; size: number; w?: number; h?: number};
@@ -39,8 +41,8 @@ export type BignumEl = Position & {t: 'bignum'; value: number; prefix?: string; 
 export type DocEl = {t: 'doc'; x: number; y: number; w: number; h: number; kind: 'card' | 'memo' | 'certificate'; title: string; lines: string[]; at: number; step: number; rot?: number; mark?: {line: number; style: 'circle' | 'underline'}; redact?: number[]; stamp?: string};
 export type MapEl = {t: 'map'; region: 'europe' | 'atlantic'; from: {x: number; y: number; label: string}; to: {x: number; y: number; label: string}; at: number; dur: number; label?: string};
 export type GridEl = {t: 'grid'; x: number; y: number; w: number; icon: IconName; cols: number; rows: number; odd: {index: number; icon: IconName}; at: number; step: number; label?: string};
-export type El = SpriteEl | WordsEl | UnderlineEl | StampEl | TowerEl | CrossEl | TicketEl | TagEl | PhotoEl | RedactEl | TickEl | CircleEl | TimelineEl | ChimneyEl | RadioEl | BarsEl | FlowEl | IconEl | CountEl | SplitEl | HeroEl | CrossoutEl | ChecklistEl | QuoteEl | BignumEl | DocEl | MapEl | TransformEl | ScaleEl | RingEl | GridEl;
-export type Background = {plate: string; zoom: [number, number]; origin?: string} | {photo: string; push: [number, number]; origin?: string; pos?: string; grade?: 'archive'} | {card: true; under?: string; wash?: number; sheet?: [number, number, number, number]};
+export type El = SpriteEl | WordsEl | UnderlineEl | StampEl | TowerEl | CrossEl | TicketEl | TagEl | PhotoEl | RedactEl | TickEl | CircleEl | TimelineEl | ChimneyEl | RadioEl | BarsEl | FlowEl | IconEl | CountEl | SplitEl | HeroEl | CrossoutEl | ChecklistEl | QuoteEl | BignumEl | DocEl | MapEl | TransformEl | ScaleEl | RingEl | GridEl | SlamEl;
+export type Background = {plate: string; zoom: [number, number]; origin?: string} | {photo: string; push: [number, number]; origin?: string; pos?: string; grade?: 'archive'} | {card: true; under?: string; wash?: number; sheet?: [number, number, number, number]} | {dark: true; beat?: boolean};
 // Virtual camera over the whole shot (background + elements): [scale, focusX, focusY] in 1920x1080 stage px.
 // The focus point is held at frame centre (clamped so the stage always covers the frame), eased from -> to
 // across `span` (fraction of the shot, default 1). Shots without `cam` render exactly as before.

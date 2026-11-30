@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, use
 import {Dust, FONT, INK, LINE, PAPER, RED, Vignette, Watermark, useIn} from './InkProof';
 import {BoilDefs, DoodleChip, DoodleMeter, HAND_RADIUS, METER_SHADOW, useBoil} from '../parts/doodle';
 import {meterAt, punchEnvelope} from '../parts/meter.mjs';
-import {Element} from '../parts/elements';
+import {Element, SLAM_IN} from '../parts/elements';
 import type {Cam, Part, Shot} from '../parts/schema';
 import ep02m1Hybrid from '../parts/shots_ep02min1/hybrid.json';
 import ep02m1Straight from '../parts/shots_ep02min1/straight.json';
@@ -111,10 +111,10 @@ const Elements: React.FC<{shot: Shot}> = ({shot}) => {
   const boil = useBoil();
   return <>{shot.els.map((el, i) => {
     const content = <Element el={el} shotF0={shot.f0} shotF1={shot.f1}/>;
-    const onScene = !('card' in shot.bg);
+    const onScene = !('card' in shot.bg) && !('dark' in shot.bg);
     const accentWords = onScene && el.t === 'words' && 'color' in el && el.color !== undefined;
     const b = NO_BOIL.includes(el.t) ? undefined : boil;
-    if (['words', 'underline', 'stamp', 'tag', 'photo'].includes(el.t)) return <AbsoluteFill key={i} style={accentWords ? {...KEYLINE, filter: [b, HALO_FILTER].filter(Boolean).join(' ')} : {filter: b, textShadow: onScene && (el.t === 'words' || el.t === 'underline') ? HALO : undefined}}>{content}</AbsoluteFill>;
+    if (['words', 'underline', 'stamp', 'tag', 'photo', 'slam'].includes(el.t)) return <AbsoluteFill key={i} style={accentWords ? {...KEYLINE, filter: [b, HALO_FILTER].filter(Boolean).join(' ')} : {filter: b, textShadow: onScene && (el.t === 'words' || el.t === 'underline') ? HALO : undefined}}>{content}</AbsoluteFill>;
     return <svg key={i} width={1920} height={1080} style={{position: 'absolute', inset: 0}}><g filter={b}>{content}</g></svg>;
   })}</>;
 };
@@ -151,6 +151,17 @@ const PHOTO_FILTER = 'sepia(0.35) contrast(1.08)'; // legacy grade (ep01)
 const ARCHIVE_SEPIA = 0.7, ARCHIVE_SAT = 0.75, ARCHIVE_CONTRAST = 1.05, ARCHIVE_BRIGHT = 0.95;
 const ARCHIVE_FILTER = `sepia(${ARCHIVE_SEPIA}) saturate(${ARCHIVE_SAT}) contrast(${ARCHIVE_CONTRAST}) brightness(${ARCHIVE_BRIGHT})`;
 const ARCHIVE_VIGNETTE = `inset 0 0 ${STAGE_H / 5}px ${STAGE_H / 20}px ${INK}66`; // a fifth of stage height feather, ~40% ink
+// Slam shake: a decaying jolt of the whole shot when a `shake` slam lands. Amplitude is two ink strokes, so the
+// jolt is felt but the word stays readable; it rings for three slam-drops and starts as the drop lands.
+const SHAKE_AMP = LINE * 2, SHAKE_FRAMES = SLAM_IN * 3, SHAKE_CYCLES = 3;
+const shakeAt = (shot: Shot, f: number): [number, number] => {
+  const hit = shot.els.find(el => el.t === 'slam' && el.shake);
+  if (!hit || hit.t !== 'slam') return [0, 0];
+  const k = f - (hit.at - shot.f0) - SLAM_IN;
+  if (k < 0 || k >= SHAKE_FRAMES) return [0, 0];
+  const a = SHAKE_AMP * (1 - k / SHAKE_FRAMES), w = 2 * Math.PI * SHAKE_CYCLES * k / SHAKE_FRAMES;
+  return [a * Math.sin(w), a * Math.cos(w * 1.3) / 2];
+};
 const ShotPlayer: React.FC<{shot: Shot; effects?: boolean}> = ({shot, effects = false}) => {
   const f = useCurrentFrame(); const bg = shot.bg; const len = shot.f1 - shot.f0;
   const chip = useIn((shot.chipAt ?? shot.f0) - shot.f0);
@@ -170,8 +181,12 @@ const ShotPlayer: React.FC<{shot: Shot; effects?: boolean}> = ({shot, effects = 
         border: `${LINE}px solid ${INK}`, transform: `rotate(${SHEET_TILT}deg)`}}/>
       <Elements shot={shot}/>
     </AbsoluteFill> : <AbsoluteFill style={{background: PAPER}}><Elements shot={shot}/></AbsoluteFill>;
+  } else if ('dark' in bg) {
+    layer = <AbsoluteFill style={{background: INK}}><Elements shot={shot}/></AbsoluteFill>;
   } else throw new Error(`Unknown background kind: ${Object.keys(bg).join(', ')}`);
   if (shot.cam) layer = <Camera cam={shot.cam} len={len}>{layer}</Camera>;
+  const [jx, jy] = shakeAt(shot, f);
+  if (jx || jy) layer = <AbsoluteFill style={{transform: `translate(${jx}px, ${jy}px)`}}>{layer}</AbsoluteFill>;
   const punch = effects ? shot.meter?.punch : undefined;
   const e = punchEnvelope(f);
   const s = punch ? 1 + (punch[0] - 1) * e : 1;
@@ -193,6 +208,14 @@ const MeterSfx: React.FC<{parts: Part[]}> = ({parts}) => {
     </Sequence>;
   }))}</>;
 };
+// Cold-open cues: a thud on every slam that lands inside its own shot (a slam repeated into the next shot as
+// already-landed text has `at` before that shot's f0, so it stays silent), and a heartbeat when a dark shot asks.
+// Same level as the meter cues; both sit under 100 Hz, below the voice band.
+const SlamSfx: React.FC<{parts: Part[]}> = ({parts}) => <>{parts.flatMap(part => part.shots.flatMap(shot => [
+  ...('dark' in shot.bg && shot.bg.beat ? [<Sequence key={`${part.part}-${shot.f0}-beat`} from={shot.f0}><Audio src={staticFile('sfx/heartbeat.wav')} volume={METER_SFX_VOLUME}/></Sequence>] : []),
+  ...shot.els.flatMap(el => el.t === 'slam' && el.at >= shot.f0 && el.at < shot.f1
+    ? [<Sequence key={`${part.part}-${shot.f0}-${el.text}`} from={el.at + SLAM_IN}><Audio src={staticFile('sfx/slam_thud.wav')} volume={METER_SFX_VOLUME}/></Sequence>] : []),
+]))}</>;
 // Episode mix Zen picked 2026-11-17 ("ok no sound"): voice + pad + sparse SFX, no music. Copy of .build/.../remix-v4sound/final_nomusic.wav.
 const EPISODE_AUDIO = 'ink60full/master_v4nomusic.wav';
 export const InkFirstMin: React.FC = () => <><InkParts parts={[part01, part02]}/><Audio src={staticFile('ink60full/master.wav')}/></>;
@@ -232,4 +255,4 @@ export const InkEp02Min1Straight: React.FC = () => <><InkParts parts={EP02_MIN1_
 // ep02 Blackbeard full episode, hybrid cut (tools/ink/ep02_full_shots.py); audio under ep02 public dir.
 export const EP02_FULL_PARTS = [ep02Full] as unknown as Part[];
 export const INK_EP02_FULL_FRAMES = EP02_FULL_PARTS[EP02_FULL_PARTS.length - 1].f1;
-export const InkEp02Full: React.FC = () => <><InkParts parts={EP02_FULL_PARTS} effects/><MeterSfx parts={EP02_FULL_PARTS}/><Audio src={staticFile('full-hybrid/master.wav')}/></>;
+export const InkEp02Full: React.FC = () => <><InkParts parts={EP02_FULL_PARTS} effects/><MeterSfx parts={EP02_FULL_PARTS}/><SlamSfx parts={EP02_FULL_PARTS}/><Audio src={staticFile('full-hybrid/master.wav')}/></>;

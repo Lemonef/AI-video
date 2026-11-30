@@ -1,4 +1,4 @@
-"""Synthesize the full cut's procedural meter cues with ffmpeg."""
+"""Synthesize the full cut's procedural meter and cold-open cues with ffmpeg."""
 import argparse
 from pathlib import Path
 import re
@@ -25,6 +25,10 @@ def main():
     graphs = {
         'meter_up.wav': "aevalsrc=0.24*sin(2*PI*660*t)*exp(-35*t)+0.24*sin(2*PI*(660*3/2)*(t-0.12))*exp(-35*(t-0.12))*gte(t\\,0.12):d=0.32",
         'meter_down.wav': 'aevalsrc=0.3*sin(2*PI*(820*t-700*t*t))*exp(-12*t):d=0.36',
+        # Cold open (Zen 2026-11-30): a low falling-sine thud under each slammed word, and one lub-dub heartbeat
+        # on the black before the first word. Both sit below the voice band (<100 Hz) so they never mask it.
+        'slam_thud.wav': 'aevalsrc=0.8*sin(2*PI*(95*t-45*t*t))*exp(-9*t):d=0.45',
+        'heartbeat.wav': "aevalsrc=0.7*sin(2*PI*55*t)*exp(-18*t)+0.55*sin(2*PI*50*(t-0.22))*exp(-18*(t-0.22))*gte(t\\,0.22):d=0.6",
         'meter_punch.wav': f'anoisesrc=d={duration}:c=pink:a=0.4:seed=42,highpass=f=450,lowpass=f=3200,afade=t=in:d={swell},afade=t=out:st={swell}:d={duration-swell}',
     }
     # End one sample before the tween boundary so the whoosh is strictly under 0.6 s.

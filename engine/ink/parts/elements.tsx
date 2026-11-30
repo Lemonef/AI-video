@@ -9,7 +9,7 @@ import {GridElement} from './layouts/grid';
 import {Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Sprite, Tower, Words, Underline, useIn, INK, PAPER, ORANGE, RED, GREEN, TEAL, FONT, LINE} from '../compositions/InkProof';
 import {HAND_RADIUS, scribbleEllipse} from './doodle';
-import type {Color, El, SpriteEl, WordsEl, UnderlineEl, StampEl, TowerEl, CrossEl, TicketEl, TagEl, PhotoEl, RedactEl, TickEl, CircleEl, TimelineEl, ChimneyEl, RadioEl, BarsEl, FlowEl, DocEl, TransformEl, GridEl} from './schema';
+import type {Color, El, SpriteEl, WordsEl, UnderlineEl, StampEl, TowerEl, CrossEl, TicketEl, TagEl, PhotoEl, RedactEl, TickEl, CircleEl, TimelineEl, ChimneyEl, RadioEl, BarsEl, FlowEl, DocEl, TransformEl, GridEl, SlamEl} from './schema';
 const progress = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 const color = (c?: Color) => c ? ({orange: ORANGE, red: RED, green: GREEN, teal: TEAL}[c]) : INK;
 export {color};
@@ -27,6 +27,15 @@ export const UnderlineElement: React.FC<Props<UnderlineEl>> = ({el, shotF0}) => 
 export const StampElement: React.FC<Props<StampEl>> = ({el, shotF0}) => {
   const f = useCurrentFrame() - delay(el, shotF0); const p = useIn(delay(el, shotF0), 10);
   return <Center {...el}><div style={{border: `10px solid ${color(el.color)}`, borderRadius: HAND_RADIUS, fontFamily: FONT, fontWeight: 700, fontSize: 110, textTransform: 'uppercase', padding: '8px 28px', color: color(el.color), opacity: 0.92 * progress(f, 0, 4), transform: `translateX(${f >= 0 && f < 6 ? Math.sin(f * 4) * 6 : 0}px) rotate(${el.rot}deg) scale(${2.2 - 1.2 * p})`}}>{el.text}</div></Center>;
+};
+// Slam (cold open, Zen 2026-11-30 "make it impactful"): the word drops from SLAM_FROM x size to rest in SLAM_IN
+// frames with an ease-in, so it lands hard instead of floating; it is fully opaque by mid-drop. Paper-white
+// because it only ever sits on a dark shot. SLAM_IN is shared with the shot shake so both land on one frame.
+export const SLAM_IN = 4; // frames at 30 fps ~ 0.13 s: faster than any Words entry, reads as a hit
+const SLAM_FROM = 1.6;
+export const SlamElement: React.FC<Props<SlamEl>> = ({el, shotF0}) => {
+  const f = useCurrentFrame() - delay(el, shotF0); const p = progress(f, 0, SLAM_IN);
+  return <Center {...el}><div style={{fontFamily: FONT, fontWeight: 700, fontSize: el.size, lineHeight: 1, textTransform: 'uppercase', color: PAPER, opacity: f < 0 ? 0 : progress(f, 0, SLAM_IN / 2), transform: `scale(${1 + (SLAM_FROM - 1) * (1 - p * p)})`}}>{el.text}</div></Center>;
 };
 export const TowerElement: React.FC<Props<TowerEl>> = ({el, shotF0}) => {
   const f = useCurrentFrame(); const id = useId().replace(/:/g, '');
@@ -125,6 +134,7 @@ export const Element: React.FC<Props<El>> = props => {
     case 'scale': return <ScaleElement {...common} el={el}/>;
     case 'ring': return <RingElement {...common} el={el}/>;
     case 'grid': return <GridElement {...common} el={el}/>;
+    case 'slam': return <SlamElement {...common} el={el}/>;
     default: throw new Error(`Unknown element type: ${(el as {t: string}).t}`);
   }
 };
