@@ -77,6 +77,11 @@ def PH(name, pos='50% 35%', push=(1.0, 1.08)):
 
 
 CARD = {'card': True}
+
+
+def DARK(beat=False):
+    """Black stage for the cold open; beat=True plays one heartbeat at the shot start (InkParts SlamSfx)."""
+    return {'dark': True, 'beat': beat}
 S01, S02, S03, S04, S05 = 's01_deck_party', 's02_inlet_lookout', 's03_deck_haul', 's04_hold_cower', 's05_rail_thinking'
 S06, S07, S08, S09, S10 = 's06_bb_calm', 's07_guests_toast', 's08_rail_whisper', 's09_hold_carry', 's10_bb_hips'
 MAP, BB = 'moseley_map_1733.jpg', 'bb_engraving_1724.jpg'
@@ -102,6 +107,14 @@ def SP(name, at, x, h=680, flip=False, y=FLOOR):
     e = {'t': 'sprite', 'src': f'{CAST}/{name}.png', 'x': x, 'y': y, 'h': h, 'at': at}
     if flip:
         e['flip'] = True
+    return [e]
+
+
+def SLAM(text, at, x, y, size, shake=False):
+    """Paper-white word that drops in over SLAM_IN frames with a thud; shake=True jolts the shot as it lands."""
+    e = {'t': 'slam', 'text': text, 'x': x, 'y': y, 'size': size, 'at': at}
+    if shake:
+        e['shake'] = True
     return [e]
 
 
@@ -292,6 +305,8 @@ SPRITE_MAX = 4
 
 
 def bg_key(bg):
+    if bg.get('dark'):
+        return 'dark'
     return bg.get('plate') or bg.get('photo') or 'card'
 
 
@@ -299,6 +314,8 @@ def framing(shot):
     bg, cam = shot['bg'], shot.get('cam')
     if 'card' in bg:
         return 'card'
+    if 'dark' in bg:
+        return 'dark'
     if 'photo' in bg:
         return 'photo'
     if cam and cam['from'][0] == cam['to'][0]:
@@ -428,6 +445,10 @@ def fit_sprites(shot):
 _INSET = int(__import__('re').search(r'CHIP_INSET = (\d+)', (ROOT / 'engine/ink/parts/doodle.tsx').read_text(encoding='utf-8')).group(1))
 _LINE = int(__import__('re').search(r'const LINE = (\d+)', (ROOT / 'engine/ink/compositions/InkProof.tsx').read_text(encoding='utf-8')).group(1))
 _LH = 1.2                            # CSS normal line height for the hand font
+# SLAM_IN mirrors elements.tsx, SHAKE_FRAMES mirrors InkParts.tsx (read live, so they cannot drift)
+SLAM_IN = int(__import__('re').search(r'export const SLAM_IN = (\d+)', (ROOT / 'engine/ink/parts/elements.tsx').read_text(encoding='utf-8')).group(1))
+SLAM_FROM = float(__import__('re').search(r'const SLAM_FROM = ([\d.]+)', (ROOT / 'engine/ink/parts/elements.tsx').read_text(encoding='utf-8')).group(1))  # start scale of a slam
+SHAKE_FRAMES = SLAM_IN * int(__import__('re').search(r'SHAKE_FRAMES = SLAM_IN \* (\d+)', (ROOT / 'engine/ink/compositions/InkParts.tsx').read_text(encoding='utf-8')).group(1))
 _MW = 2 * 22 + 360 + 16 + GLYPH_BOX * 44 * len('100%') + 2 * 0.8 * _LINE
 _MH = 2 * 8 + _LH * 30 + _LH * 44 + 2 * 0.8 * _LINE
 METER_BOX = (STAGE_W - _INSET - 8 - _MW, _INSET, STAGE_W - _INSET - 8, _INSET + _MH)  # x0, y0, x1, y1
@@ -450,6 +471,8 @@ def _el_boxes(shot):
     for e in shot['els']:
         if e['t'] == 'words':
             hw, hh = GLYPH_BOX * e['size'] * len(e['text']) / 2, CAP_H * e['size']
+        elif e['t'] == 'slam':  # SlamElement: one line at lineHeight 1, centred on x, y
+            hw, hh = GLYPH_BOX * e['size'] * len(e['text']) / 2, e['size'] / 2
         elif e['t'] == 'tag':
             hw = GLYPH_BOX * TAG_FONT * len(e['text']) / 2 + TAG_PAD[0] + _LINE
             hh = _LH * TAG_FONT / 2 + TAG_PAD[1] + _LINE
@@ -553,7 +576,7 @@ def add_meters(shots, tl):
     spans = [(b['start'], b['start'] + b['dur'], b['id']) for b in tl['beats']]
     prev = None
     for s in shots:
-        if 'card' in s['bg']:
+        if 'card' in s['bg'] or 'dark' in s['bg']:  # the cold-open black carries no meter
             continue
         beat = next((bid for a, z, bid in spans if a <= s['start'] < z), None)
         if beat not in METER:

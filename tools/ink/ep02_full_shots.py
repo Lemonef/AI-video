@@ -137,7 +137,7 @@ CAM_GENTLE = 1.1
 # Reuse rules (Zen 2026-11-23, SKILL lines 12-14): every minute gets its own pictures. A scene plate may
 # appear in only one minute window unless it is a named story callback here {plate: why}; every photo
 # (background or pinned element) is used once in the whole video.
-CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76', 'ink/scenes/m7h_surrounded.png': 'b1 cold open flash-forward to b67', 'ink/scenes/m5c_closing_gap.png': 'b1 cold open flash-forward to b47'}
+CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76', 'ink/scenes/m5c_closing_gap.png': 'b1 cold open flash-forward to b47'}
 
 def reuse_errors(shots):
     """Scene plate in more than one minute (not a named callback), or any photo used twice."""
@@ -348,6 +348,44 @@ MEDIUM_WORD_SIZE = 90  # mirrors existing medium W size in this shot plan; chang
 LOW_SIZE = max(DEFAULT_WORD_SIZE, HEADLINE_SIZE, SMALL_WORD_SIZE, MEDIUM_WORD_SIZE)  # largest words size placed on the low band; change together with those lines
 TEXT_LOW_Y = m1.STAGE_H - m1.SAFE - round(m1.CAP_H * LOW_SIZE)  # low text band over deck/floor/water/street; derived from STAGE_H/SAFE/CAP_H in make_ep02_min1_shots.py; change together
 HOOK_MIN_SIZE = 80  # smallest readable hook words size at 1080p; owner asked for readable; change together
+# Cold open (Zen 2026-11-30 "you have less than a day to live ... is not impactful"): black stage + one heartbeat,
+# each phrase slams in paper-white on the frame its word starts in the VO, LIVE shakes the shot, then a hard cut
+# to the navy rowing in. Onsets measured from full-hybrid/vo/b1.wav at 30 fps; change together with that take.
+HOOK_ONSETS = {'YOU HAVE': 10, 'LESS THAN': 25, 'A DAY': 37, 'TO': 47, 'LIVE': 57}
+HOOK_SHAKE_WORD = 'LIVE'
+SLAM_BIG = 300                  # the threat rows; the widest ('TO LIVE') is asserted to fit the safe width below
+SLAM_SMALL = SLAM_BIG * 2 // 5  # the set-up row reads first but stays small so the threat dominates
+SLAM_GAP_EM = 0.2               # resting gap between words and between rows, as a fraction of that row's size
+HOOK_ROWS = [(('YOU HAVE', 'LESS THAN'), SLAM_SMALL), (('A DAY',), SLAM_BIG), (('TO', 'LIVE'), SLAM_BIG)]
+HOOK_CUT = HOOK_ONSETS[HOOK_SHAKE_WORD] + m1.SHAKE_FRAMES  # cut once the LIVE shake has rung out (shake starts as it lands)
+
+
+def hook_slams(t):
+    """HOOK_ROWS stacked and centred on the stage; each word lands (SLAM_IN after `at`) on its VO onset."""
+    sizes = [size for _, size in HOOK_ROWS]
+    y = m1.STAGE_H / 2 - (sum(sizes) + SLAM_GAP_EM * sum(sizes[1:])) / 2
+    out = []
+    for i, (words, size) in enumerate(HOOK_ROWS):
+        y += SLAM_GAP_EM * size if i else 0
+        widths = [m1.GLYPH_BOX * size * len(w) for w in words]
+        # a landing word starts at SLAM_FROM scale and spills (SLAM_FROM-1)/2 of its width past each side,
+        # so each gap also holds the wider neighbour's spill or the two words collide mid-slam
+        gaps = [SLAM_GAP_EM * size + (m1.SLAM_FROM - 1) / 2 * max(a, b) for a, b in zip(widths, widths[1:])]
+        x = (m1.STAGE_W - sum(widths) - sum(gaps)) / 2
+        assert x >= m1.SAFE, f'hook row {words} wider than the safe area'
+        for w, wd, gap in zip(words, widths, gaps + [0]):
+            out += SLAM(w, t + HOOK_ONSETS[w] - m1.SLAM_IN, round(x + wd / 2), round(y + size / 2), size, shake=w == HOOK_SHAKE_WORD)
+            x += wd + gap
+        y += size
+    return out
+
+
+def you_tag(shot):
+    """'YOU' tag floating MARK_GAP above the card's cast sprite head (sprite box from content_box)."""
+    sprite = next(e for e in shot['els'] if e['t'] == 'sprite')
+    hh = m1._LH * m1.TAG_FONT / 2 + m1.TAG_PAD[1] + m1._LINE
+    shot['els'] += TG('YOU', sprite['at'], sprite['x'], round(content_box(sprite)[1] - MARK_GAP - hh))
+    return shot
 STAMP_SETTLE_MAX = 1.04  # max StampElement scale after the slam: spring damping 10, 2.2 - 1.2*p, see InkProof useIn; change together
 STAMP_LEVEL_ROT = 0  # level stamp (no tilt) so its rotated box is smallest and fits under the camera; owner asked for readable
 SPRITE_LOW_Y = TEXT_LOW_Y  # side-third sprites stand over deck/floor below plate heads; change together with low text band
@@ -368,7 +406,6 @@ def b8_word_y():
     (_, (_, y0, _, _)), = m1._el_boxes({'els': W('GREAT LINE.', LEAD, x=R, y=0, size=MEDIUM_WORD_SIZE)})
     return stamp_top - STACK_GAP_LINES * m1._LINE + y0
 # hook split onto two lines in the left third: one centred line crossed BB's hat during the push
-HOOK_STACK_OFFSET = sum(b[3] - e['y'] for e, b in m1._el_boxes({'els': W('LESS THAN', LEAD, x=L, y=TOP_SLOT_Y) + W('A DAY TO LIVE', LEAD, x=L, y=TOP_SLOT_Y)})) + STACK_GAP_LINES * m1._LINE  # b8 pair stacked in the low band clear of the engraving face; same derivation as DAWN_STACK_OFFSET
 
 
 FONT_FILE = 'C:/Windows/Fonts/Inkfree.ttf'  # the face behind FONT = 'Ink Free' in compositions/InkProof.tsx; change together
@@ -625,17 +662,17 @@ WILLIAMSBURG_CROP = {**PH(WILLIAMSBURG_1740, pos='50% 43%', push=(2.4, 2.5)), 'o
 # ---------- shot plan: beat id -> one builder per timeline shot ----------
 P = {
     # b1 "You have less than a day to live."
-    # Zen 11-30 "the first 5 sec ... not that hooking unlike the script": the party plate read as fun under
-    # "less than a day to live". Cold open is now a flash-forward to the end (BB walled in by navy, hard push),
-    # then the navy rowing in; the party moves to b2 so the b83 callback still lands.
-    'b1': [lambda t, d: S(t, SC(M7H), W('LESS THAN', t + 10, x=L, y=TOP_SLOT_Y, color='red'), W('A DAY TO LIVE', t + 22, x=L, y=TOP_SLOT_Y + HOOK_STACK_OFFSET, color='red'),
-                          TG('OCRACOKE, NOV 1718', t + d // 2, STAGE_W/2, TEXT_LOW_Y), cam=PUSH(960, 500, 1.3)),
-           lambda t, d: S(t, SC(M5C, ZOOM_MID, origin=ORIGIN_CENTRE), TG('2 NAVY SLOOPS', t + 10, STAGE_W/2, TEXT_LOW_Y), cam=PUSH(1100, 540, 1.2))],
+    # Zen 11-30 v3 "is not impactful": black + heartbeat, the line slams in word by word, LIVE shakes, then a hard
+    # cut (no tag) to the navy rowing in. The second slot's builder starts at HOOK_CUT, not its timeline start.
+    'b1': [lambda t, d: S(t, DARK(beat=True), hook_slams(t)),
+           lambda t, d: S(HOOK_CUT, SC(M5C, ZOOM_MID, origin=ORIGIN_CENTRE), cam=PUSH(1100, 540, 1.2))],
     # b2 one of about twenty men ... dead or hanged
-    'b2': [lambda t, d: S(t, SC(S02), TG("BLACKBEARD'S SHIP", t + 19, 960, 330), cam=PUSH(960, 470, 1.3)),
-           lambda t, d: S(t, SC(S01), TG('ABOUT 20 MEN', t + 20, L, TOP_SLOT_Y), cam=PUSH(1300, 480, 1.22)),  # party deck shows the crew (moved from b1, Zen 11-30)
+    # first shot starts MIN_SHOT after the hook cut so the navy shot keeps a legal length
+    'b2': [lambda t, d: (lambda s: S(s, SC(S02), TG("BLACKBEARD'S SHIP", s + 19, 960, 330), cam=PUSH(960, 470, 1.3)))(max(t, HOOK_CUT + MIN_SHOT)),
+           # Zen 11-30 v3: the party plate under 'ABOUT 20 MEN' showed nothing the line says; the explain card is back
+           lambda t, d: you_tag(CARD_SHOT(t, BN(20, 'MEN ON THE SHIP', t + 3, 30), cast='crew_turn_front')),
            lambda t, d: S(t, PH(FERRIS_CAPTURE, pos='50% 40%', push=(1.0, 1.1))),  # real painting: how it ends
-           lambda t, d: CARD_SHOT(t, GRID(t, d, 'grave', 4, 2, 6, 'noose', 'DEAD OR HANGED'), TG('BY NEXT SUMMER', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_scared')],  # Zen 11-25: dead/hanged shown, not a '20' card
+           lambda t, d: CARD_SHOT(t, GRID(t, d, 'grave', 4, 2, 6, 'chain', 'DEAD OR HANGED'), TG('BY NEXT SUMMER', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_scared')],  # Zen 11-25: dead/hanged shown, not a '20' card
     # b3 only two kinds walk away; stay to the end
     'b3': [lambda t, d: S(t, SC(S04, (1.0, 1.1)), O('ONLY 2 KINDS', t + 15, x=R, y=260)),
            lambda t, d: CARD_SHOT(t, POINT(SPL(('key', 'KIND ONE'), ('chain', 'KIND TWO'), t + 3, 14, vs='?'), 'right', t, d), cast='crew_point'),
@@ -1100,7 +1137,9 @@ def build():
         fits += [f'{tag} {m}' for m in fit_sprites(s)]
         fits += [f'{tag} {m}' for m in clear_meter(s)]
         check_overlap(s)
-        if s['start'] == 0 and next(e['size'] for e in s['els'] if e['t'] == 'words') < HOOK_MIN_SIZE:
+        if key == 'dark' and s['start'] != 0:
+            errors.append(f'{tag}: dark stage is only for the cold open at f0 0')
+        if s['start'] == 0 and min(e['size'] for e in s['els'] if e['t'] in ('words', 'slam')) < HOOK_MIN_SIZE:
             raise SystemExit('f0 0: hook below minimum readable size')
         errors += [f'{tag}: "{t}" runs under the meter box' for t in meter_hits(s)]
         for e in s['els']:

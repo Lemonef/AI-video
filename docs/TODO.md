@@ -150,7 +150,12 @@
       - [x] scope set by Zen: first 3-5 s only (b1)
       - [x] rebuild: b1 = m7h surrounded (hard push, red text) + m5c navy rowing in; party moved to b2 "ABOUT 20 MEN"; CALLBACKS += m7h, m5c; generator OK (only known bb_engraving lint)
       - [x] render 0-6 s + read frames (text legible over crowd) + sent/opened draft/previews/ep02_hook6s_v2_720p.mp4
-      - [ ] Zen OK on hook v2 -> full re-render + send
+      - [x] Zen v2 review: "not impactful" + "the one of the 20 men ... look bad ... before it was a explain card" -> v3
+      - [x] v3 engine: slam element (scale-in, thud sfx), dark stage + heartbeat, shake on LIVE (elements.tsx, InkParts.tsx, schema.ts, make_meter_sfx.py)
+      - [x] v3 generator: b1 = black + 5 slams on VO onsets + hard cut at 69 to m5c; b2:0 at 99; b2:1 = BN(20 MEN ON THE SHIP) card + crew + YOU tag; noose->chain; slam gaps hold landing spill; m7h callback dropped
+      - [x] gates: tsc 0; node tests 153 pass / 9 fail = same 9 as baseline (stash diff); regen only known bb_engraving lint
+      - [x] render 0-299 + frames read (no collisions after gap fix) + sent/opened D:/AI-video/.tmp/ep02_hook_v3_720.mp4
+      - [ ] Zen OK on hook v3 -> full re-render + send
     - [ ] open: bb_engraving_1724 used 2x (lint baseline known error) -> swap one
     - [ ] open: photo top-up min2 (1), min5 (1), min8 (1), min10 (0) toward ~4-5/min
     - [ ] open: pyle_burying.jpg on disk, uncommitted, candidate for min8 (needs SOURCES row)
