@@ -144,7 +144,8 @@
           - [x] wire: b69[0] M8D, b70[1] M8G, b71[1] M8E, b73[1] M8F, b81[0] M9F, b81[1] M9G, b85[1] M10C, b86[0] M10D, b87[2] M10E (9/10; b79[2] took williamsburg_1740 photo for min9 photo balance, m9e = spare plate); min9 split lint fixed (b82[1] TF, b85[2] SPL, b61[2] TF min7); old minute strings updated; no plate reuse min8-10; photos public_gaol b78, williamsburg b79[2], pieces_of_eight b85[0]; all gates green, polish PINNED +3
     - [x] FULL render + 720p + contact sheet read -> send (2026-11-30 04:26: 10:19, 1280x720, D:/AI-video/videos/pastly-life/02-blackbeard-ink/draft/previews/ep02_full_min9b_720p.mp4; 540p share copy sent; 3 sheets @5 s read, plates/photos/meter OK)
     - [ ] open: chibi overlaps card label on 2 cards: "1717" timeline (min3, BB sprite over left year) and "MEN IN CHARGE" split (min9, sprite over "M") -> move sprite or shift label
-    - [ ] open: Zen review of the full cut when back
+    - [x] Zen review of the full cut (2026-11-30: Zen posting ep02 as-is himself; verdict "the scene card not that strong or the cut or idk it doesn't seem so")
+    - [ ] open (next ep, Zen 11-30): scene cards + cut rhythm feel weak -> diagnose which (card design vs cut pacing) on ep02 before ep03 build; compare vs reference channels
     - [ ] open: bb_engraving_1724 used 2x (lint baseline known error) -> swap one
     - [ ] open: photo top-up min2 (1), min5 (1), min8 (1), min10 (0) toward ~4-5/min
     - [ ] open: pyle_burying.jpg on disk, uncommitted, candidate for min8 (needs SOURCES row)
