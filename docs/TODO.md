@@ -145,10 +145,12 @@
     - [x] FULL render + 720p + contact sheet read -> send (2026-11-30 04:26: 10:19, 1280x720, D:/AI-video/videos/pastly-life/02-blackbeard-ink/draft/previews/ep02_full_min9b_720p.mp4; 540p share copy sent; 3 sheets @5 s read, plates/photos/meter OK)
     - [ ] open: chibi overlaps card label on 2 cards: "1717" timeline (min3, BB sprite over left year) and "MEN IN CHARGE" split (min9, sprite over "M") -> move sprite or shift label
     - [x] Zen review of the full cut (2026-11-30: NOT posted; "the hook at the start not that strong ... the scene doesn't look that hooking unlike the script")
-    - [ ] HOOK upgrade (0-20 s, b1-b4) BEFORE posting (Zen 11-30):
+    - [ ] HOOK upgrade BEFORE posting (Zen 11-30; scope = first 3-5 s, "like the first 5 sec or like 3 sec"):
       - [x] frames read (1 fps sheet): party plate under "LESS THAN A DAY TO LIVE" (no threat), calm dusk navy plate, two white cards (tombstones, key/chain) in first 15 s, tiny meter
-      - [ ] plan approved by Zen
-      - [ ] rebuild + render hook + read frames + send
+      - [x] scope set by Zen: first 3-5 s only (b1)
+      - [x] rebuild: b1 = m7h surrounded (hard push, red text) + m5c navy rowing in; party moved to b2 "ABOUT 20 MEN"; CALLBACKS += m7h, m5c; generator OK (only known bb_engraving lint)
+      - [x] render 0-6 s + read frames (text legible over crowd) + sent/opened draft/previews/ep02_hook6s_v2_720p.mp4
+      - [ ] Zen OK on hook v2 -> full re-render + send
     - [ ] open: bb_engraving_1724 used 2x (lint baseline known error) -> swap one
     - [ ] open: photo top-up min2 (1), min5 (1), min8 (1), min10 (0) toward ~4-5/min
     - [ ] open: pyle_burying.jpg on disk, uncommitted, candidate for min8 (needs SOURCES row)

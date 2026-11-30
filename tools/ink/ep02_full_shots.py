@@ -137,7 +137,7 @@ CAM_GENTLE = 1.1
 # Reuse rules (Zen 2026-11-23, SKILL lines 12-14): every minute gets its own pictures. A scene plate may
 # appear in only one minute window unless it is a named story callback here {plate: why}; every photo
 # (background or pinned element) is used once in the whole video.
-CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76'}
+CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76', 'ink/scenes/m7h_surrounded.png': 'b1 cold open flash-forward to b67', 'ink/scenes/m5c_closing_gap.png': 'b1 cold open flash-forward to b47'}
 
 def reuse_errors(shots):
     """Scene plate in more than one minute (not a named callback), or any photo used twice."""
@@ -625,13 +625,15 @@ WILLIAMSBURG_CROP = {**PH(WILLIAMSBURG_1740, pos='50% 43%', push=(2.4, 2.5)), 'o
 # ---------- shot plan: beat id -> one builder per timeline shot ----------
 P = {
     # b1 "You have less than a day to live."
-    'b1': [lambda t, d: S(t, SC(S01), W('LESS THAN', t + 10, x=L, y=TOP_SLOT_Y, color='red'), W('A DAY TO LIVE', t + 22, x=L, y=TOP_SLOT_Y + HOOK_STACK_OFFSET, color='red'),
-                          TG('OCRACOKE, NOV 1718', t + d // 2, STAGE_W/2, TEXT_LOW_Y), cam=PUSH(1300, 480, 1.22)),
-           # Zen 11-25 card spam: clock card cut; new graded plate m0a fills the slot (v7), the threat already on its way
-           lambda t, d: S(t, SC(M0A, ZOOM_WIDE, origin=ORIGIN_CENTRE), TG('2 NAVY SLOOPS', t + 10, STAGE_W/2, TEXT_LOW_Y), cam=PAN(1300, 600, CAM_GENTLE))],
+    # Zen 11-30 "the first 5 sec ... not that hooking unlike the script": the party plate read as fun under
+    # "less than a day to live". Cold open is now a flash-forward to the end (BB walled in by navy, hard push),
+    # then the navy rowing in; the party moves to b2 so the b83 callback still lands.
+    'b1': [lambda t, d: S(t, SC(M7H), W('LESS THAN', t + 10, x=L, y=TOP_SLOT_Y, color='red'), W('A DAY TO LIVE', t + 22, x=L, y=TOP_SLOT_Y + HOOK_STACK_OFFSET, color='red'),
+                          TG('OCRACOKE, NOV 1718', t + d // 2, STAGE_W/2, TEXT_LOW_Y), cam=PUSH(960, 500, 1.3)),
+           lambda t, d: S(t, SC(M5C, ZOOM_MID, origin=ORIGIN_CENTRE), TG('2 NAVY SLOOPS', t + 10, STAGE_W/2, TEXT_LOW_Y), cam=PUSH(1100, 540, 1.2))],
     # b2 one of about twenty men ... dead or hanged
     'b2': [lambda t, d: S(t, SC(S02), TG("BLACKBEARD'S SHIP", t + 19, 960, 330), cam=PUSH(960, 470, 1.3)),
-           lambda t, d: S(t, SC(S03, (1.0, 1.06)), TG('ABOUT 20 MEN', t + 20, L, TOP_SLOT_Y), cam=PULL(700, 500, 1.18)),  # plate already shows the crew
+           lambda t, d: S(t, SC(S01), TG('ABOUT 20 MEN', t + 20, L, TOP_SLOT_Y), cam=PUSH(1300, 480, 1.22)),  # party deck shows the crew (moved from b1, Zen 11-30)
            lambda t, d: S(t, PH(FERRIS_CAPTURE, pos='50% 40%', push=(1.0, 1.1))),  # real painting: how it ends
            lambda t, d: CARD_SHOT(t, GRID(t, d, 'grave', 4, 2, 6, 'noose', 'DEAD OR HANGED'), TG('BY NEXT SUMMER', t + LEAD, STAGE_W/2, STAGE_H/2), cast='crew_scared')],  # Zen 11-25: dead/hanged shown, not a '20' card
     # b3 only two kinds walk away; stay to the end
