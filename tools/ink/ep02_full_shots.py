@@ -137,7 +137,7 @@ CAM_GENTLE = 1.1
 # Reuse rules (Zen 2026-11-23, SKILL lines 12-14): every minute gets its own pictures. A scene plate may
 # appear in only one minute window unless it is a named story callback here {plate: why}; every photo
 # (background or pinned element) is used once in the whole video.
-CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76', 'ink/scenes/m5c_closing_gap.png': 'b1 cold open flash-forward to b47'}
+CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76', 'ink/scenes/m5c_closing_gap.png': 'b1 cold open flash-forward to b47', 'ink/scenes/s06_bb_calm.png': 'b37 callback: the calm captain from b8 gets ready'}
 
 def reuse_errors(shots):
     """Scene plate in more than one minute (not a named callback), or any photo used twice."""
@@ -568,8 +568,63 @@ def CARD_SHOT(t, *content, cast=None, name=None):
     if name:
         shot['els'] += TG(name, t+LEAD, STAGE_W/2, STAGE_H/2)
     place_card_marks(shot, layout)
-    if cast: shot['els'] += CS(cast, t+LEAD, x=STAGE_W*.1, y=STAGE_H-ICON_H/4)
+    if cast: shot['els'] += card_cast(shot, layout, cast, t+LEAD)
     return shot
+
+
+CARD_CAST_X = (STAGE_W*.1, STAGE_W*.9)  # bottom corners, left first (the original spot); right faces inward (flip)
+CARD_CAST_Y = STAGE_H-ICON_H/4  # feet a quarter icon below the stage edge, the original card cast line
+CARD_CAST_CLEAR = LABEL/2  # breathing room between the figure and any ink: half a label line (Zen 11-30: hat touching 'SANK' still reads crowded)
+
+
+def card_ink_boxes(shot, layout):
+    """Boxes of real ink on a card: per-side icon + label for split/transform (their content_box is the whole sheet), else
+    the layout box; plus every ring, tag, stamp and word already placed."""
+    k = layout['t']
+    if k in ('split', 'transform'):
+        icon_y, size, label_y = ((SPLIT_Y, SPLIT_SIZE, SPLIT_LABEL_Y) if k == 'split'
+                                 else (TRANSFORM_ICON_Y, TRANSFORM_ICON, TRANSFORM_LABEL_Y))
+        sides = ('left', 'right') if k == 'split' else ('a', 'b')
+        boxes = []
+        for side, x in zip(sides, (STAGE_W/4, STAGE_W*3/4)):
+            w = text_width(layout[side]['label'])
+            boxes += [box(x, icon_y, size, size), (x-w/2, label_y-LABEL, x+w/2, label_y+CAP_DESCENT)]
+    else:
+        boxes = [content_box(layout)]
+    boxes += [b for e in shot['els'] if e is not layout and e['t'] != 'sprite' and (b := content_box(e))]
+    # scale/map report the whole sheet (no measured geometry): a placeholder, not ink, so it never blocks a corner
+    sheet = (SHEET_INSET, SHEET_INSET, STAGE_W-SHEET_INSET, STAGE_H-SHEET_INSET)
+    return [b for b in boxes if b != sheet]
+
+
+def sprite_touches(e, boxes):
+    """True when an opaque pixel of the drawn sprite lands in any box; the PNG's transparent margin never counts."""
+    x0, _, x1, y1 = content_box(e)
+    im = Image.open(ASSETS / e['src'])
+    pw, ph = im.size
+    alpha = im.convert('RGBA').getchannel('A')
+    if e.get('flip'): alpha = alpha.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    scale = pw / (x1-x0)  # contain fit: one scale on both axes, feet on y1
+    y0 = y1 - ph/scale
+    for bx0, by0, bx1, by1 in boxes:
+        cx0, cy0, cx1, cy1 = max(bx0, x0), max(by0, y0), min(bx1, x1), min(by1, y1)
+        if cx0 >= cx1 or cy0 >= cy1: continue
+        crop = alpha.crop((math.floor((cx0-x0)*scale), math.floor((cy0-y0)*scale),
+                           math.ceil((cx1-x0)*scale), math.ceil((cy1-y0)*scale)))
+        if crop.getbbox(): return True
+    return False
+
+
+def card_cast(shot, layout, cast, at):
+    """Cast on the first bottom corner whose drawn figure clears all ink (Zen 11-30: chibi sat on 'LEGEND: SWIMS');
+    none if both hit."""
+    ink = card_ink_boxes(shot, layout)
+    for x in CARD_CAST_X:
+        sprite = CS(cast, at, x=x, y=CARD_CAST_Y, flip=x > STAGE_W/2)
+        if not sprite_touches(sprite[0], [(x0-CARD_CAST_CLEAR, y0-CARD_CAST_CLEAR, x1+CARD_CAST_CLEAR, y1+CARD_CAST_CLEAR)
+                                          for x0, y0, x1, y1 in ink]):
+            return sprite
+    return []
 
 
 def add_card_sheets(shots):
@@ -819,7 +874,9 @@ P = {
                            cam=PUSH(960, 540, CAM_GENTLE))],
     # b37 Edward Teach, two years a pirate
     'b37': [lambda t, d: CARD_SHOT(t, BN(2, 'YEARS AS A PIRATE', t + 3, 24), TG('PROBABLY EDWARD TEACH', t + LEAD, STAGE_W/2, STAGE_H/2), cast='bb_hands_hips'),
-            lambda t, d: S(t, PH(BB, pos='50% 28%', push=(1.06, 1.0)), W('EDWARD TEACH', t + 10, x=R, y=TEXT_LOW_Y, size=MEDIUM_WORD_SIZE))],
+            # b8 owns the 1724 engraving (a second use broke no-reuse, Zen 11-30); every minute-4 plate is taken,
+            # so the calm captain from minute 1 comes back as a declared callback
+            lambda t, d: S(t, SC(S06, ZOOM_MID, origin=ORIGIN_LEFT), W('ONLY 2 YEARS', t + 10, x=R, y=TOP_SLOT_Y, size=HEADLINE_SIZE), cam=PUSH(560, 540, CAM_GENTLE))],
     # b38 claims 40 men, has 20: buying followers
     'b38': [lambda t, d: CARD_SHOT(t, POINT(SPL(('newspaper', 'CLAIMS 40'), ('chair', 'REALLY 20'), t + LEAD, 16), 'right', t, d), cast='bb_exp_grin'),
             lambda t, d: S(t, SC(M4F, ZOOM_MID, origin=ORIGIN_LEFT), TG('BUYING FOLLOWERS', t + 10, R, TOP_SLOT_Y), cam=PUSH(960, 540, CAM_GENTLE)),
