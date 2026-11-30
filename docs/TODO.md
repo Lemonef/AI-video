@@ -160,7 +160,8 @@
     - [x] end-screen outro: 7 s dim sloop + "THANKS FOR WATCHING!" after VO, 10:18:22-10:25:22 (66ec0f5); post.md end-screen rows
     - [x] full re-render v3fix + 720p/share + contact sheet read -> send + open (sent 11-30; outro tail silent)
     - [x] master copied to final/02-v3fix.mp4 (Zen 11-30 "forgot to put it in final")
-    - [ ] ep02 thumbs: A "20 VS 60" + C "HE DIES TODAY." made + sent (c8a0d16); Zen picks -> copy to final/
+    - [x] ep02 packaging: 3 thumbs (D "1 DAY LEFT" main, A "20 VS 60", C "HE DIES TODAY.") + 3 locked titles + full post pack in final/ (11-30)
+    - [ ] Zen confirms main thumb + uploads; Test & Compare winner after ~24-48 h
     - [ ] later: ep01 thumb test with "SOLD X2" text (Zen 11-30 idea)
     - [ ] open: photo top-up min2 (1), min5 (1), min8 (1), min10 (0) toward ~4-5/min
     - [ ] open: pyle_burying.jpg on disk, uncommitted, candidate for min8 (needs SOURCES row)

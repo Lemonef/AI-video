@@ -59,6 +59,9 @@ thumbs = [
     make('thumbA_20_vs_60', 'm5e_today_changes', [('20', WHITE, .30), ('VS 60', YELLOW, .30)], 'right'),
     make('thumbC_he_dies_today', 'm0a_navy_coming', [('HE DIES', WHITE, .24), ('TODAY.', RED, .26)], 'left',
          sprite='bb_arms_crossed.png', sprite_h=0.95),
+    # Cold open says "less than a day to live"; BB toasting = he has no idea (the irony sells the click).
+    make('thumbD_1_day_left', 'm1d_qar_deck', [('1 DAY', YELLOW, .32), ('LEFT', WHITE, .30)], 'left',
+         sprite='bb_raise_tankard.png', sprite_h=0.95),
 ]
 sheet = Image.new('RGB', (640, 365 * len(thumbs)), (24, 24, 24))
 for i, t in enumerate(thumbs):
