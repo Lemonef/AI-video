@@ -1,4 +1,4 @@
-import {InkShortEp01S01, INK_SHORT_EP01_S01_FRAMES, InkShortEp01S02, INK_SHORT_EP01_S02_FRAMES} from './compositions/InkShort';
+import {InkShortEp01S01, INK_SHORT_EP01_S01_FRAMES, InkShortEp01S02, INK_SHORT_EP01_S02_FRAMES, InkShortEp02S01, INK_SHORT_EP02_S01_FRAMES, InkShortEp02S02, INK_SHORT_EP02_S02_FRAMES, InkShortEp02S03, INK_SHORT_EP02_S03_FRAMES} from './compositions/InkShort';
 import {Composition} from 'remotion';
 import {CardLibrary, CARD_LIBRARY_FRAMES} from './compositions/CardLibrary';
 import {CardLibrary2, CARD_LIBRARY2_FRAMES} from './compositions/CardLibrary2';
@@ -13,6 +13,9 @@ export const Root = () => (
   <>
     <Composition id="InkShortEp01S01" component={InkShortEp01S01} width={1080} height={1920} fps={30} durationInFrames={INK_SHORT_EP01_S01_FRAMES}/>
     <Composition id="InkShortEp01S02" component={InkShortEp01S02} width={1080} height={1920} fps={30} durationInFrames={INK_SHORT_EP01_S02_FRAMES}/>
+    <Composition id="InkShortEp02S01" component={InkShortEp02S01} width={1080} height={1920} fps={30} durationInFrames={INK_SHORT_EP02_S01_FRAMES}/>
+    <Composition id="InkShortEp02S02" component={InkShortEp02S02} width={1080} height={1920} fps={30} durationInFrames={INK_SHORT_EP02_S02_FRAMES}/>
+    <Composition id="InkShortEp02S03" component={InkShortEp02S03} width={1080} height={1920} fps={30} durationInFrames={INK_SHORT_EP02_S03_FRAMES}/>
     <Composition id="CardLibrary" component={CardLibrary} width={1920} height={1080} fps={30} durationInFrames={CARD_LIBRARY_FRAMES}/>
     <Composition id="CardLibrary2" component={CardLibrary2} width={1920} height={1080} fps={30} durationInFrames={CARD_LIBRARY2_FRAMES}/>
     <Composition id="InkFirstMin" component={InkFirstMin} width={1920} height={1080} fps={30} durationInFrames={INK_FIRSTMIN_FRAMES}/>

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def build(spec_path):
     spec = json.loads((ROOT / spec_path).read_text(encoding='utf-8'))
     assets = ROOT / spec['episode_assets']
-    timeline = json.loads((assets / 'timeline_full.json').read_text(encoding='utf-8'))
+    timeline = json.loads((assets / spec.get('timeline', 'timeline_full.json')).read_text(encoding='utf-8'))
     beats = {b['id']: b for b in timeline['beats']}
     words = [w for p in sorted((assets / 'words').glob('*.json'))
              for w in json.loads(p.read_text(encoding='utf-8'))['words']
@@ -41,7 +41,7 @@ def build(spec_path):
             group['f1'] = nxt['words'][0]['f0']
     end = dst + round(spec['end_card']['seconds'] * timeline['fps'])
     return dict(id=spec['id'], fps=timeline['fps'], hook=spec['hook'], vo=spec['vo'],
-                music=spec['music'], clips=clips, captions=groups,
+                music=spec.get('music'), clips=clips, captions=groups,
                 endCard=dict(f0=dst, f1=end, lines=spec['end_card']['lines']), totalFrames=end)
 
 

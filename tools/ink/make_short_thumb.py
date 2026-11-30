@@ -5,6 +5,8 @@ Text self-measures to fit its box (fit_font from make_thumbs, no hand-tuned font
   python tools/ink/make_short_thumb.py <short spec.json>
 
 Reads the spec's "thumb" block: out (file name, written next to the spec), plate, sprite, and
+lines [...]. Episodes drawn as full scenes (ep02 on) give "scene" (path from the repo root) and
+optional "focus_x" (0-1, horizontal centre of the 9:16 crop) instead of plate + sprite; then
 lines [text, "white"|"yellow", share of the text block height]."""
 import sys
 from pathlib import Path
@@ -24,15 +26,18 @@ SINK = 0.14                   # share of sprite height pushed below the frame ed
                               # so he is framed from the shins up instead of floating on the plate (Zen 2026-11-19)
 
 
-def cover(img, w, h):
-    """Scale to cover w x h, centre crop (plates are 16:9, frame is 9:16)."""
+def cover(img, w, h, focus_x=0.5):
+    """Scale to cover w x h, crop around focus_x (plates are 16:9, frame is 9:16)."""
     s = max(w / img.width, h / img.height)
     img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
-    x, y = (img.width - w) // 2, (img.height - h) // 2
+    x = min(max(round(img.width * focus_x - w / 2), 0), img.width - w)
+    y = (img.height - h) // 2
     return img.crop((x, y, x + w, y + h))
 
 
-bg = cover(Image.open(PLATES + THUMB['plate']).convert('RGB'), W, H)
+ROOT = Path(__file__).resolve().parents[2]
+src = ROOT / THUMB['scene'] if 'scene' in THUMB else Path(PLATES + THUMB['plate'])
+bg = cover(Image.open(src).convert('RGB'), W, H, THUMB.get('focus_x', 0.5))
 bg = ImageEnhance.Brightness(bg).enhance(0.8)               # text pops off a darker plate
 # dark gradient behind the text block (top), fading out below it
 shade = Image.new('L', (W, H), 0)
@@ -42,11 +47,12 @@ for y in range(fade_end):
     sd.line([(0, y), (W, y)], fill=int(180 * (1 - y / fade_end)))
 bg.paste(Image.new('RGB', (W, H), BLACK), (0, 0), shade)
 
-sp = Image.open(CAST + THUMB['sprite']).convert('RGBA')
-sp = sp.crop(sp.getbbox())
-sh = int(H * SPRITE_H)
-sp = sp.resize((int(sp.width * sh / sp.height), sh), Image.LANCZOS)
-bg.paste(sp, ((W - sp.width) // 2, H - sp.height + int(sp.height * SINK)), sp)
+if 'sprite' in THUMB:
+    sp = Image.open(CAST + THUMB['sprite']).convert('RGBA')
+    sp = sp.crop(sp.getbbox())
+    sh = int(H * SPRITE_H)
+    sp = sp.resize((int(sp.width * sh / sp.height), sh), Image.LANCZOS)
+    bg.paste(sp, ((W - sp.width) // 2, H - sp.height + int(sp.height * SINK)), sp)
 
 d = ImageDraw.Draw(bg)
 lines = [(text, COLORS[col], share) for text, col, share in THUMB['lines']]

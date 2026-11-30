@@ -1,0 +1,68 @@
+{
+  "_doc": "Short s02 of ep02 (Blackbeard). Read by tools/ink/make_short.py -> engine/ink/parts/shorts/ep02-s02.json. Beats are ep02 timeline ids (assets/full-hybrid/timeline.json), played back to back. thumb.scene = full drawn scene (repo-root path) for tools/ink/make_short_thumb.py, focus_x = crop centre.",
+  "id": "ep02-s02",
+  "episode_assets": "videos/pastly-life/02-blackbeard-ink/assets/full-hybrid",
+  "timeline": "timeline.json",
+  "beats": [
+    "b18",
+    "b19",
+    "b20",
+    "b21",
+    "b22",
+    "b23",
+    "b24"
+  ],
+  "hook": [
+    {
+      "text": "HE SANK HIS"
+    },
+    {
+      "text": "OWN FLAGSHIP"
+    },
+    {
+      "text": "ON PURPOSE",
+      "color": "orange"
+    }
+  ],
+  "end_card": {
+    "seconds": 2.5,
+    "lines": [
+      {
+        "text": "WHAT HAPPENS"
+      },
+      {
+        "text": "TO THE 20?",
+        "color": "orange"
+      },
+      {
+        "text": "FULL STORY BELOW"
+      }
+    ]
+  },
+  "vo": "full-hybrid/master.wav",
+  "music": {
+    "src": "music/music_475737.mp3",
+    "volume": 0.12
+  },
+  "captions": {
+    "max_words": 3,
+    "hold_gap_frames": 10
+  },
+  "thumb": {
+    "out": "thumb_s02_sank_ship.jpg",
+    "scene": "videos/pastly-life/02-blackbeard-ink/assets/ink/scenes/m2c_sandbank.png",
+    "focus_x": 0.5,
+    "lines": [
+      [
+        "SANK IT",
+        "white",
+        0.24
+      ],
+      [
+        "ON PURPOSE",
+        "yellow",
+        0.42
+      ]
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "_doc": "Short s01 of ep02 (Blackbeard). Read by tools/ink/make_short.py -> engine/ink/parts/shorts/ep02-s01.json. Beats are ep02 timeline ids (assets/full-hybrid/timeline.json), played back to back. thumb.scene = full drawn scene (repo-root path) for tools/ink/make_short_thumb.py, focus_x = crop centre.",
+  "id": "ep02-s01",
+  "episode_assets": "videos/pastly-life/02-blackbeard-ink/assets/full-hybrid",
+  "timeline": "timeline.json",
+  "beats": [
+    "b9",
+    "b10",
+    "b11",
+    "b12",
+    "b13"
+  ],
+  "hook": [
+    {
+      "text": "MOST FEARED PIRATE"
+    },
+    {
+      "text": "RAN A"
+    },
+    {
+      "text": "CHOCOLATE DELIVERY",
+      "color": "orange"
+    }
+  ],
+  "end_card": {
+    "seconds": 2.5,
+    "lines": [
+      {
+        "text": "WHO CAME"
+      },
+      {
+        "text": "FOR HIM?",
+        "color": "orange"
+      },
+      {
+        "text": "FULL STORY BELOW"
+      }
+    ]
+  },
+  "vo": "full-hybrid/master.wav",
+  "music": {
+    "src": "music/music_475737.mp3",
+    "volume": 0.12
+  },
+  "captions": {
+    "max_words": 3,
+    "hold_gap_frames": 10
+  },
+  "thumb": {
+    "out": "thumb_s01_chocolate.jpg",
+    "scene": "videos/pastly-life/02-blackbeard-ink/assets/ink/scenes/m1g_hammock.png",
+    "focus_x": 0.62,
+    "lines": [
+      [
+        "PIRATE",
+        "white",
+        0.24
+      ],
+      [
+        "ON VACATION",
+        "yellow",
+        0.42
+      ]
+    ]
+  }
+}

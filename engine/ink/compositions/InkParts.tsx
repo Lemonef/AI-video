@@ -198,7 +198,7 @@ const ShotPlayer: React.FC<{shot: Shot; effects?: boolean}> = ({shot, effects = 
 };
 export const InkParts: React.FC<{parts: Part[]; effects?: boolean}> = ({parts, effects = false}) => <AbsoluteFill style={{background: PAPER}}><BoilDefs/>{parts.flatMap(part => part.shots.map(shot => <Sequence key={`${part.part}-${shot.f0}`} from={shot.f0} durationInFrames={shot.f1 - shot.f0}><ShotPlayer shot={shot} effects={effects}/></Sequence>))}</AbsoluteFill>;
 const METER_SFX_VOLUME = 0.6; // ~14 dB under the voice peak at every cue (meter_sfx_loudness.py 2026-11-29: limit 1.496 for the 6 dB rule; 0.3 measured -20 dB, too quiet to hear the up/down); re-run that script if the wavs or master change
-const MeterSfx: React.FC<{parts: Part[]}> = ({parts}) => {
+export const MeterSfx: React.FC<{parts: Part[]}> = ({parts}) => {
   return <>{parts.flatMap(part => part.shots.map(shot => {
     const meter = shot.meter;
     if (!meter?.punch) return null;
@@ -211,7 +211,7 @@ const MeterSfx: React.FC<{parts: Part[]}> = ({parts}) => {
 // Cold-open cues: a thud on every slam that lands inside its own shot (a slam repeated into the next shot as
 // already-landed text has `at` before that shot's f0, so it stays silent), and a heartbeat when a dark shot asks.
 // Same level as the meter cues; both sit under 100 Hz, below the voice band.
-const SlamSfx: React.FC<{parts: Part[]}> = ({parts}) => <>{parts.flatMap(part => part.shots.flatMap(shot => [
+export const SlamSfx: React.FC<{parts: Part[]}> = ({parts}) => <>{parts.flatMap(part => part.shots.flatMap(shot => [
   ...('dark' in shot.bg && shot.bg.beat ? [<Sequence key={`${part.part}-${shot.f0}-beat`} from={shot.f0}><Audio src={staticFile('sfx/heartbeat.wav')} volume={METER_SFX_VOLUME}/></Sequence>] : []),
   ...shot.els.flatMap(el => el.t === 'slam' && el.at >= shot.f0 && el.at < shot.f1
     ? [<Sequence key={`${part.part}-${shot.f0}-${el.text}`} from={el.at + SLAM_IN}><Audio src={staticFile('sfx/slam_thud.wav')} volume={METER_SFX_VOLUME}/></Sequence>] : []),

@@ -7,7 +7,9 @@ word_time * fps. Local faster-whisper is blocked by Windows Application
 Control (ctranslate2 DLL), so this calls Groq's hosted Whisper via curl.
 
 Key: ~/.secrets/groq_api_key (never committed).
-Usage: python -I tools/ink/word_times.py <ink60full dir> <part id>
+Usage: python -I tools/ink/word_times.py <ink60full dir> <part id> [<first beat> <last beat>]
+With first/last beats the range is given directly (episodes without parts.json,
+e.g. ep02 full-hybrid); the timeline is timeline_full.json, else timeline.json.
 Writes <ink60full dir>/words/<part id>.json: {fps, part, words:[{beat, w, f0, f1}]}.
 """
 import json, os, re, subprocess, sys, time
@@ -19,9 +21,13 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'  # Cloudflare blocks default cl
 
 d, pid = sys.argv[1], sys.argv[2]
 key = (Path.home() / '.secrets' / 'groq_api_key').read_text(encoding='utf-8').strip()
-t = json.load(open(os.path.join(d, 'timeline_full.json'), encoding='utf-8'))
+tl = 'timeline_full.json' if os.path.exists(os.path.join(d, 'timeline_full.json')) else 'timeline.json'
+t = json.load(open(os.path.join(d, tl), encoding='utf-8'))
 fps = t['fps']
-part = [p for p in json.load(open(os.path.join(d, 'parts.json'), encoding='utf-8'))['parts'] if p['id'] == pid][0]
+if len(sys.argv) > 4:
+    part = {'first': sys.argv[3], 'last': sys.argv[4]}
+else:
+    part = [p for p in json.load(open(os.path.join(d, 'parts.json'), encoding='utf-8'))['parts'] if p['id'] == pid][0]
 ids = [b['id'] for b in t['beats']]
 beats = t['beats'][ids.index(part['first']):ids.index(part['last']) + 1]
 
