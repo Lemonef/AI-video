@@ -137,7 +137,7 @@ CAM_GENTLE = 1.1
 # Reuse rules (Zen 2026-11-23, SKILL lines 12-14): every minute gets its own pictures. A scene plate may
 # appear in only one minute window unless it is a named story callback here {plate: why}; every photo
 # (background or pinned element) is used once in the whole video.
-CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76', 'ink/scenes/m5c_closing_gap.png': 'b1 cold open flash-forward to b47', 'ink/scenes/s06_bb_calm.png': 'b37 callback: the calm captain from b8 gets ready'}
+CALLBACKS = {'ink/scenes/s01_deck_party.png': 'b83 callback: back on the party deck', 'ink/scenes/m1d_qar_deck.png': 'b18 spans two windows', 'ink/scenes/m2d_roll_call.png': 'drawn for b25 and b26', 'ink/scenes/m8c_bound_on_deck.png': 'drawn for b75 and b76', 'ink/scenes/m5c_closing_gap.png': 'b1 cold open flash-forward to b47', 'ink/scenes/s06_bb_calm.png': 'b37 callback: the calm captain from b8 gets ready', 'ink/scenes/m0b_lone_sloop.png': 'end-screen callback: the cold-open sloop sails off'}
 
 def reuse_errors(shots):
     """Scene plate in more than one minute (not a named callback), or any photo used twice."""
@@ -1134,11 +1134,25 @@ def add_card_underlays(shots):
             shot['bg'] = {'card': True}  # full-screen white paper, no dimmed scene behind (Zen 2026-11-25)
 
 
+# End-screen tail (Zen 2026-11-19 rule, 11-30 "don't forget the last second spare thingy endscreen"): a quiet plate
+# after the last VO line, centre left empty for ONE big YouTube Video element, one short line on the low band.
+OUTRO_SECONDS = 7   # middle of the 6-8 s rule in skills/pastly-explainer (YouTube needs every element >= 5 s)
+OUTRO_DIM = .45     # black wash so the end-screen tile reads on top; plate still visible behind
+OUTRO_LINE = 'THANKS FOR WATCHING!'
+
+
+def OUTRO_SHOT(t):
+    """The lone sloop from the cold-open minute sails off, dimmed, as the closing plate."""
+    shot = S(t, {**SC(M0B, ZOOM_WIDE), 'dim': OUTRO_DIM}, W(OUTRO_LINE, t + LEAD, y=TEXT_LOW_Y, size=SMALL_WORD_SIZE))
+    return shot
+
+
 def build():
     tl = json.loads((ASSETS / AUDIO / 'timeline.json').read_text(encoding='utf-8'))
-    total = tl['totalFrames']
+    vo_end = tl['totalFrames']
+    total = vo_end + OUTRO_SECONDS * tl['fps']
     errors, fits = [], []
-    starts = [s['start'] for b in tl['beats'] for s in b['shots']] + [total]
+    starts = [s['start'] for b in tl['beats'] for s in b['shots']] + [vo_end]
     shots, k = [], 0
     for b in tl['beats']:
         fns = P.get(b['id'], [])
@@ -1162,6 +1176,7 @@ def build():
     if '--draft' not in sys.argv:
         print('PUNCHES:', *punch_log, sep='\n  ')
     add_card_underlays(shots)
+    shots.append(OUTRO_SHOT(vo_end))  # after meters/punches: the end screen carries no survival meter
 
     out, prev_bg = [], None
     for i, s in enumerate(shots):
