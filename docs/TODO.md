@@ -161,7 +161,8 @@
     - [x] full re-render v3fix + 720p/share + contact sheet read -> send + open (sent 11-30; outro tail silent)
     - [x] master copied to final/02-v3fix.mp4 (Zen 11-30 "forgot to put it in final")
     - [x] ep02 packaging: 3 thumbs (D "1 DAY LEFT" main, A "20 VS 60", C "HE DIES TODAY.") + 3 locked titles + full post pack in final/ (11-30)
-    - [ ] Zen confirms main thumb + uploads; Test & Compare winner after ~24-48 h
+    - [x] thumbs v2 (Zen 11-30 "bad thumb nial"): rebuilt to brain thumbnail study (huge scared you-face / grinning BB head, visible danger, brightened plate, 1-3 words, 1718 badge); A now a 20|60 split; C text now "THEY'RE COMING". Bug fixed: plates never resized (canvas 1672x941). Sheet read full + phone size; copied to final/ (157d01d)
+    - [ ] Zen confirms v2 thumbs (GATE before any video) + uploads; Test & Compare winner after ~24-48 h
     - [ ] later: ep01 thumb test with "SOLD X2" text (Zen 11-30 idea)
     - [ ] open: photo top-up min2 (1), min5 (1), min8 (1), min10 (0) toward ~4-5/min
     - [ ] open: pyle_burying.jpg on disk, uncommitted, candidate for min8 (needs SOURCES row)
