@@ -1,0 +1,532 @@
+{
+ "voice": "Charon",
+ "gapSeconds": 0.3,
+ "phraseCuts": true,
+ "beats": [
+  {
+   "id": "b1",
+   "shots": 2,
+   "text": "You're about to become the accomplice in one of the biggest gold heists in history.",
+   "tag": null,
+   "section": 1
+  },
+  {
+   "id": "b2",
+   "shots": 2,
+   "text": "Six armed men. One inside man. A vault nobody was ever supposed to open.",
+   "tag": null,
+   "section": 1
+  },
+  {
+   "id": "b3",
+   "shots": 4,
+   "text": "Pull it off, and London's toughest police squad will hunt you down. Men linked to this gold will end up shot dead. And someone on your own team has already sealed your fate.",
+   "tag": null,
+   "section": 1
+  },
+  {
+   "id": "b4",
+   "shots": 1,
+   "text": "You've got ten days.",
+   "tag": null,
+   "section": 1
+  },
+  {
+   "id": "b5",
+   "shots": 1,
+   "text": "True story. London, 1983. I checked. Twice.",
+   "tag": "ASIDE",
+   "section": 1
+  },
+  {
+   "id": "b6",
+   "shots": 4,
+   "text": "It's Saturday, the 26th of November. 6:40 in the morning. You're in a van with five other blokes in balaclavas, outside Unit 7, a warehouse next to Heathrow owned by a security company called Brink's-Mat.",
+   "tag": null,
+   "section": 2
+  },
+  {
+   "id": "b7",
+   "shots": 1,
+   "text": "Okay. Be cool. You've watched films. How hard can it be?",
+   "tag": "YOU THINK",
+   "section": 2
+  },
+  {
+   "id": "b8",
+   "shots": 1,
+   "text": "You don't even have to break in. The door just... opens.",
+   "tag": null,
+   "section": 2
+  },
+  {
+   "id": "b9",
+   "shots": 4,
+   "text": "That's Anthony Black. He's a security guard here. He's also your inside man. He gave your crew a copy of the key, the guards' routine, and the names of the two senior guards who know the vault codes.",
+   "tag": null,
+   "section": 2
+  },
+  {
+   "id": "b10",
+   "shots": 2,
+   "text": "Pause. Look at this guy. He's literally holding the door for you. That's not a heist. That's customer service.",
+   "tag": "ASIDE",
+   "section": 2
+  },
+  {
+   "id": "b11",
+   "shots": 2,
+   "text": "Inside, the guards get tied up and threatened. Badly. We're not showing that part. Your crew wants one thing: the vault code.",
+   "tag": null,
+   "section": 3
+  },
+  {
+   "id": "b12",
+   "shots": 3,
+   "text": "And here's where it goes wrong. One guard can't remember his half of the code. Not because he's a hero. Because he's terrified and his brain just... blue-screens.",
+   "tag": null,
+   "section": 3
+  },
+  {
+   "id": "b13",
+   "shots": 3,
+   "text": "You know when the cashier says \"enter your PIN\" and suddenly you've never seen numbers before in your life? That. But with six men in balaclavas staring at you.",
+   "tag": "ASIDE",
+   "section": 3
+  },
+  {
+   "id": "b14",
+   "shots": 1,
+   "text": "You're standing there sweating into your woolly hat.",
+   "tag": null,
+   "section": 3
+  },
+  {
+   "id": "b15",
+   "shots": 2,
+   "text": "We have a key, an inside man, a plan... and we're stuck on a forgotten password.",
+   "tag": "YOU THINK",
+   "section": 3
+  },
+  {
+   "id": "b16",
+   "shots": 2,
+   "text": "Eventually you're through. You were promised cash. Lots of it. You open it up.",
+   "tag": null,
+   "section": 3
+  },
+  {
+   "id": "b17",
+   "shots": 1,
+   "text": "It's not cash.",
+   "tag": null,
+   "section": 4
+  },
+  {
+   "id": "b18",
+   "shots": 3,
+   "text": "It's gold. Around seven thousand bars of it, packed in plain cardboard boxes, like a Black Friday order. Three tons. It was due to fly to Hong Kong the next day.",
+   "tag": null,
+   "section": 4
+  },
+  {
+   "id": "b19",
+   "shots": 2,
+   "text": "So, technically, you just intercepted the most expensive parcel in history. Somebody in Hong Kong is about to leave a one-star review.",
+   "tag": "ASIDE",
+   "section": 4
+  },
+  {
+   "id": "b20",
+   "shots": 4,
+   "text": "And it keeps going. A thousand carats of diamonds. Some platinum. And a quarter of a million dollars in traveller's cheques, which is like robbing a bank and also taking the free pens.",
+   "tag": null,
+   "section": 4
+  },
+  {
+   "id": "b21",
+   "shots": 1,
+   "text": "Total: about twenty-six million pounds. Today, that's many times more.",
+   "tag": null,
+   "section": 4
+  },
+  {
+   "id": "b22",
+   "shots": 1,
+   "text": "Lads... how are we getting this home?",
+   "tag": "YOU THINK",
+   "section": 4
+  },
+  {
+   "id": "b23",
+   "shots": 3,
+   "text": "Good question. One bar weighs about as much as a can of beans. Now picture thousands of cans. Your heist just turned into a house move.",
+   "tag": null,
+   "section": 4
+  },
+  {
+   "id": "b24",
+   "shots": 2,
+   "text": "So you load it. Box after box into a van, back aching, while the guards sit tied up on the floor.",
+   "tag": null,
+   "section": 5
+  },
+  {
+   "id": "b25",
+   "shots": 2,
+   "text": "Then, on the way out, one of your crew turns to the guards and says: \"Merry Christmas.\"",
+   "tag": null,
+   "section": 5
+  },
+  {
+   "id": "b26",
+   "shots": 2,
+   "text": "It's November the 26th. That's not festive. That's a man who just found out he's rich and lost all chill.",
+   "tag": "ASIDE",
+   "section": 5
+  },
+  {
+   "id": "b27",
+   "shots": 2,
+   "text": "The van pulls out. Nobody's chasing you. Right now, you're the luckiest people in Britain.",
+   "tag": null,
+   "section": 5
+  },
+  {
+   "id": "b28",
+   "shots": 1,
+   "text": "We did it. We actually did it. ...Why do I feel sick?",
+   "tag": "YOU THINK",
+   "section": 5
+  },
+  {
+   "id": "b29",
+   "shots": 3,
+   "text": "Here's the thing the movies skip. Cash, you can spend. A gold bar with a serial number on it? Try buying a meal deal with that.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b30",
+   "shots": 1,
+   "text": "\"Do you take gold?\" \"Sir, this is a Tesco.\"",
+   "tag": "ASIDE",
+   "section": 6
+  },
+  {
+   "id": "b31",
+   "shots": 2,
+   "text": "You're sitting on three tons of the most famous metal in Britain, and you can't use one gram of it.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b32",
+   "shots": 3,
+   "text": "So the gold has to change shape. Melted down, mixed with other metal so it looks like ordinary scrap, then sold back into the market bit by bit.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b33",
+   "shots": 2,
+   "text": "For that, your crew needs new people. Someone with a furnace. Someone who sells stolen stuff. Someone who knows banks.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b34",
+   "shots": 2,
+   "text": "Every new person is another name in the group chat. And group chats always leak.",
+   "tag": "ASIDE",
+   "section": 6
+  },
+  {
+   "id": "b35",
+   "shots": 3,
+   "text": "Two days after the robbery, a couple near Bath look over at a garden hut. Inside, a crucible is glowing white-hot. In a shed. In November.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b36",
+   "shots": 1,
+   "text": "They do the right thing and call the police.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b37",
+   "shots": 1,
+   "text": "The police say: that's just outside our area.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b38",
+   "shots": 1,
+   "text": "And that's it. Nobody comes. Nobody even takes a statement.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b39",
+   "shots": 3,
+   "text": "One of the biggest robberies in British history is being melted down in a garden shed, and the police said \"wrong postcode\". Honestly? Legendary.",
+   "tag": "ASIDE",
+   "section": 7
+  },
+  {
+   "id": "b40",
+   "shots": 3,
+   "text": "Back at Heathrow, the police ask one simple question. The robbers had a key. They knew the routine. They knew which guards had the codes. So who helped from the inside?",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b41",
+   "shots": 2,
+   "text": "They look at the guards, one by one. And one name keeps popping up: Anthony Black.",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b42",
+   "shots": 4,
+   "text": "Because the police find a family link. One account says Black's sister was living with one of your crew. Another says Black lived with the sister of another. Either way, the man who opened the door is family to a man the Flying Squad already has a file on.",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b43",
+   "shots": 4,
+   "text": "So that's your one mistake. Not the guns. Not the van. Not the gold. You hired a guy whose family tree points straight at you. That's like robbing a bank and leaving your mum's phone number on the counter.",
+   "tag": "ASIDE",
+   "section": 8
+  },
+  {
+   "id": "b44",
+   "shots": 3,
+   "text": "The police bring Black in. And he does what inside men do when the walls close in. He talks. He confesses, and he names names.",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b45",
+   "shots": 1,
+   "text": "He wouldn't. He... absolutely would.",
+   "tag": "YOU THINK",
+   "section": 8
+  },
+  {
+   "id": "b46",
+   "shots": 2,
+   "text": "Day one, you're rich. Day five, you're checking the window. Day ten, there's a knock.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b47",
+   "shots": 1,
+   "text": "Brian Robinson and Micky McAvoy, the two men leading your crew, are arrested.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b48",
+   "shots": 4,
+   "text": "Within weeks of the robbery they'd moved out of small south London council houses into a big house in Kent. Rumour says McAvoy even bought two Rottweilers and named them Brinks and Mat.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b49",
+   "shots": 1,
+   "text": "If that's true, that is the worst-kept secret in dog history.",
+   "tag": "ASIDE",
+   "section": 9
+  },
+  {
+   "id": "b50",
+   "shots": 1,
+   "text": "Next year at the Old Bailey, both get twenty-five years.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b51",
+   "shots": 4,
+   "text": "And McAvoy's share of the money? One account says that while he's sitting in a cell, it vanishes. The people he trusted to look after it, didn't. You steal three tons of gold, and somebody steals it right back from you.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b52",
+   "shots": 3,
+   "text": "So that's your answer. If you're one of the bosses, you last ten days. The inside man becomes an informant and has to start his life over with a new name.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b53",
+   "shots": 2,
+   "text": "But here's the twist. Locking you up doesn't stop the gold. The gold has its own crew now.",
+   "tag": null,
+   "section": 10
+  },
+  {
+   "id": "b54",
+   "shots": 3,
+   "text": "Melted down, it flows through banks around Bristol. One account says about thirteen million pounds moves through local branches. People start to notice. Money doesn't usually do that in Bristol.",
+   "tag": null,
+   "section": 10
+  },
+  {
+   "id": "b55",
+   "shots": 4,
+   "text": "Police start watching the people handling it. One of them is Kenneth Noye. In January 1985, an undercover detective, John Fordham, is hiding in the grounds of Noye's house. He's killed. Noye says self-defence, and a jury finds him not guilty of murder.",
+   "tag": null,
+   "section": 10
+  },
+  {
+   "id": "b56",
+   "shots": 2,
+   "text": "A year later he's convicted of handling the gold and gets fourteen years. Police find eleven gold bars at his place.",
+   "tag": null,
+   "section": 10
+  },
+  {
+   "id": "b57",
+   "shots": 2,
+   "text": "Eleven. Out of thousands. That's like finding eleven chips and calling it a fish supper.",
+   "tag": "ASIDE",
+   "section": 10
+  },
+  {
+   "id": "b58",
+   "shots": 4,
+   "text": "Back in December 1983, just weeks after the robbery, police in Vienna arrest five men with gold bars stamped with the stolen serial numbers. Except they're not gold. They're tungsten, painted gold.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b59",
+   "shots": 2,
+   "text": "Somebody made knock-offs of the stolen gold. That's a fake of a fake. Crime has a counterfeit market.",
+   "tag": "ASIDE",
+   "section": 11
+  },
+  {
+   "id": "b60",
+   "shots": 3,
+   "text": "And remember the shed near Bath? In 1985, police finally raid it. They find the furnace. The man who owns it, John Palmer? On holiday in Tenerife.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b61",
+   "shots": 2,
+   "text": "He's later tried and cleared of all charges. His nickname, by the way? \"Goldfinger.\"",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b62",
+   "shots": 1,
+   "text": "You cannot make this up. I didn't. It's on the record.",
+   "tag": "ASIDE",
+   "section": 11
+  },
+  {
+   "id": "b63",
+   "shots": 1,
+   "text": "So. Three tons of gold. Where did it go?",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b64",
+   "shots": 4,
+   "text": "Some say about half was melted back into the market. Which means, legend says, if you own British gold jewellery bought after 1983, a bit of it might be from this robbery.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b65",
+   "shots": 1,
+   "text": "Go on. Check your ring. I'll wait.",
+   "tag": "ASIDE",
+   "section": 12
+  },
+  {
+   "id": "b66",
+   "shots": 2,
+   "text": "Some say the money went into new buildings in London's Docklands. Some say the rest is still buried somewhere.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b67",
+   "shots": 4,
+   "text": "The insurers paid out a record twenty-six million pounds and offered a two million pound reward. Years later, a court ordered the inside man, a security guard, to pay back all twenty-six million.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b68",
+   "shots": 1,
+   "text": "Good luck with that payment plan.",
+   "tag": "ASIDE",
+   "section": 12
+  },
+  {
+   "id": "b69",
+   "shots": 2,
+   "text": "One man charged with handling the money had his case thrown out after twenty-five seconds. Shorter than this sentence about it.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b70",
+   "shots": 3,
+   "text": "And over the years, men said to be linked to the money kept turning up dead. The underworld calls it the curse of Brink's-Mat. Even Goldfinger was shot dead in 2015.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b71",
+   "shots": 1,
+   "text": "By most accounts, most of the gold was never found.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b72",
+   "shots": 3,
+   "text": "So, how long would you last? If you ran the job: ten days. If you were the inside man: you'd have to stop being you.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b73",
+   "shots": 1,
+   "text": "Should've just stayed in bed.",
+   "tag": "YOU THINK",
+   "section": 13
+  },
+  {
+   "id": "b74",
+   "shots": 4,
+   "text": "They even made a film about it in 1992, with Sean Bean as McAvoy. And forty years later, the gold is still out there. Maybe in a field. Maybe in a bank. Maybe on your finger.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b75",
+   "shots": 3,
+   "text": "Next time, you're on a London rooftop with a walkie-talkie, keeping watch while your mates dig a tunnel into a bank. Don't fall asleep.",
+   "tag": null,
+   "section": 13
+  }
+ ]
+}
