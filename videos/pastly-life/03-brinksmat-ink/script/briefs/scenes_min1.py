@@ -77,4 +77,49 @@ SCENES = [
      'props': 'a metal side door with a push bar, a door frame, a doormat, a concrete step, a plain empty corridor inside with '
               'bare painted walls and a coat hook with one navy jacket.',
      'scale': 'figures about three fifths of the frame height; the door is a normal person-size door.'},
+    # balance pass 12-03: minute 1 had 5 plates vs ~19 cards (Zen 11-25: never spam explain cards); 3 more plates
+    {'id': 'm0d_crew_six', 'minute': 'minute 1 (b2: "Six armed men.")',
+     'goal': 'six robbers in balaclavas standing in a loose huddle behind the open back doors of a dark van at grey '
+             'dawn, getting ready. No weapons shown.',
+     'cast': [('boss', 1), ('you', 1), ('crew', 4)],
+     'palette': 'Cold grey-blue dawn, slate-grey concrete, the navy van; soft flat overcast light, no lamps lit.',
+     'camera': 'eye-level 3/4 view from behind the van, the six figures in an overlapping semicircle in the centre, '
+               'the van\'s open back doors framing them on the right. The lower LEFT quarter is plain concrete with '
+               'nothing on it. FOREGROUND = a concrete bollard cut by the left frame edge; MIDDLE = the six; BACK = the '
+               'corrugated warehouse wall.',
+     'action': 'The boss in the centre, one hand raised giving quiet orders. YOU at the right edge of the huddle, '
+               'pulling your balaclava down, eyes wide. The four crewmen (one each in bottle green, charcoal, brown, '
+               'dark red jackets) pull gloves tight, check a wristwatch, crouch to tie a shoe, glance around. MASK '
+               'DOWN for all except YOU (halfway). Hands empty: no guns, no tools in hand.',
+     'props': 'a plain dark navy van with both back doors open (no markings), a canvas holdall on the ground, a coil of '
+              'rope, the warehouse wall behind (no signs).',
+     'scale': 'figures about half the frame height; the van roof is a head above them.'},
+    {'id': 'm0e_gold_haul', 'minute': 'minute 1 (b3: "Pull it off")',
+     'goal': 'YOU staggering toward the open back of a van, hugging a heavy plain cardboard box with gold bars poking '
+             'out of the open top, straining and grinning nervously, inside a dim warehouse loading bay.',
+     'cast': [('you', 1)],
+     'palette': 'Dim warehouse grey and steel blue; flat grey daylight from the open roller shutter; gold bars dull '
+                'matte mustard.',
+     'camera': 'low 3/4 view at knee height, YOU in the centre-left walking right toward the van\'s open back doors '
+               'on the right. The lower RIGHT quarter is plain concrete floor with nothing on it. FOREGROUND = a stack '
+               'of plain boxes cut by the left frame edge; MIDDLE = YOU; BACK = the van and the open shutter.',
+     'action': 'YOU lean back under the weight, knees bent, cheeks puffed, one sweat drop, a nervous grin, MASK rolled '
+               'up. Gaze RIGHT toward the van.',
+     'props': 'plain unprinted cardboard boxes, a few plain gold bars poking out of the open box, the open back of a '
+              'plain navy van with more boxes inside, a raised roller shutter.',
+     'scale': 'YOU about three fifths of the frame height; the box is the size of a microwave oven.'},
+    {'id': 'm1c_inside_desk', 'minute': 'minute 1 (b9: "That\'s Anthony Black. He\'s a security guard here.")',
+     'goal': 'the inside man (a guard with a thin moustache) sitting at a small security desk in a warehouse corridor, '
+             'looking nervously sideways at the camera, sweating.',
+     'cast': [('inside', 1)],
+     'palette': 'Flat grey early daylight from a high window; slate greys, navy uniform, worn brown desk; no lamps lit.',
+     'camera': 'MEDIUM eye-level view, the desk and the inside man in the centre-right, his eyes turned LEFT toward the '
+               'camera side. The lower LEFT quarter is plain floor and the plain side of the desk with nothing on it. '
+               'FOREGROUND = the corner of a filing cabinet cut by the left frame edge; MIDDLE = the man at the desk; '
+               'BACK = the corridor wall and a high window.',
+     'action': 'He sits stiffly, both white-gloved hands flat on the desk, a forced polite smile, two sweat drops, eyes '
+               'sliding sideways; a big plain key ring on the desk by his hand.',
+     'props': 'a small wooden desk, a plain mug, a big key ring, a desk telephone, a blank clipboard (no writing), a '
+              'plain wall coat hook with a navy cap, a high window.',
+     'scale': 'the man seated fills about half the frame height.'},
 ]
