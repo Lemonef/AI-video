@@ -23,7 +23,7 @@ Build the shot list for MINUTE 1 (beats b1-b9, frames 0 to the end of b9) of Pas
 |---|---|---|---|
 | b1 | 1 | "You're about to become the accomplice" | DARK + heartbeat, hook slam rows like ep02 b1 (`hook_slams`): row 1 `YOU'RE ABOUT TO BECOME`, row 2 `THE ACCOMPLICE` with ACCOMPLICE in red; each word lands on its VO onset (word onsets from `full/batches/act0.words.json`, act0 starts at frame 0); shake on ACCOMPLICE. |
 | b1 | 2 | "in one of the biggest gold heists in history." | plate m0a, PUSH toward the open door; tag `BIGGEST GOLD HEISTS EVER` in the empty quarter (hard cut, no fade). |
-| b2 | 1 | "Six armed men." | plate m0d, gentle PUSH; big number card overlay or tag `6 ARMED MEN` in its empty quarter. |
+| b2 | 1 | "Six armed men." | plate m0d, PUSH to at least 1.25 centred on the crew (x about 1150): the plate has an inaccurate Big Ben in its top-left corner that MUST stay out of frame for the whole shot; tag `6 ARMED MEN` low-centre on the concrete, clear of feet. |
 | b2 | 2 | "One inside man." | CARD_SHOT: hero sprite `guard_inside_glance` with tag `INSIDE MAN`. |
 | b2 | 3 | "A vault nobody was ever supposed to open." | CARD_SHOT: icon `vault` with a red stamp `NEVER OPENED` (or crossout layout). |
 | b3 | 1 | "Pull it off," | plate m0e, PUSH; words `PULL IT OFF...` in its empty quarter. |
