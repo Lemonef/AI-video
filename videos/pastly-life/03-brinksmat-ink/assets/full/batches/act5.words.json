@@ -1,0 +1,1342 @@
+[
+{
+"word": "Back",
+"start": 0.14,
+"end": 0.34
+},
+{
+"word": "in",
+"start": 0.34,
+"end": 0.54
+},
+{
+"word": "December",
+"start": 0.54,
+"end": 1.04
+},
+{
+"word": "1983,",
+"start": 1.04,
+"end": 1.74
+},
+{
+"word": "just",
+"start": 1.74,
+"end": 2.66
+},
+{
+"word": "weeks",
+"start": 2.66,
+"end": 3.04
+},
+{
+"word": "after",
+"start": 3.04,
+"end": 3.36
+},
+{
+"word": "the",
+"start": 3.36,
+"end": 3.5
+},
+{
+"word": "robbery,",
+"start": 3.5,
+"end": 4.08
+},
+{
+"word": "police",
+"start": 4.36,
+"end": 4.64
+},
+{
+"word": "in",
+"start": 4.64,
+"end": 4.88
+},
+{
+"word": "Vienna",
+"start": 4.88,
+"end": 5.26
+},
+{
+"word": "arrest",
+"start": 5.26,
+"end": 5.78
+},
+{
+"word": "five",
+"start": 5.78,
+"end": 6.1
+},
+{
+"word": "men",
+"start": 6.1,
+"end": 6.54
+},
+{
+"word": "with",
+"start": 6.54,
+"end": 6.82
+},
+{
+"word": "gold",
+"start": 6.82,
+"end": 7.14
+},
+{
+"word": "bars,",
+"start": 7.14,
+"end": 7.72
+},
+{
+"word": "stamped",
+"start": 8.06,
+"end": 8.36
+},
+{
+"word": "with",
+"start": 8.36,
+"end": 8.68
+},
+{
+"word": "the",
+"start": 8.68,
+"end": 8.8
+},
+{
+"word": "stolen",
+"start": 8.8,
+"end": 9.18
+},
+{
+"word": "serial",
+"start": 9.18,
+"end": 9.62
+},
+{
+"word": "numbers.",
+"start": 9.62,
+"end": 10.22
+},
+{
+"word": "Except",
+"start": 10.82,
+"end": 11.18
+},
+{
+"word": "they're",
+"start": 11.18,
+"end": 11.7
+},
+{
+"word": "not",
+"start": 11.7,
+"end": 12
+},
+{
+"word": "gold.",
+"start": 12,
+"end": 12.44
+},
+{
+"word": "They're",
+"start": 12.98,
+"end": 13.16
+},
+{
+"word": "tungsten,",
+"start": 13.16,
+"end": 14
+},
+{
+"word": "painted",
+"start": 14,
+"end": 14.6
+},
+{
+"word": "gold.",
+"start": 14.6,
+"end": 15.02
+},
+{
+"word": "Somebody",
+"start": 15.78,
+"end": 16.12
+},
+{
+"word": "made",
+"start": 16.12,
+"end": 16.46
+},
+{
+"word": "knockoffs",
+"start": 16.46,
+"end": 17.02
+},
+{
+"word": "of",
+"start": 17.02,
+"end": 17.34
+},
+{
+"word": "the",
+"start": 17.34,
+"end": 17.5
+},
+{
+"word": "stolen",
+"start": 17.5,
+"end": 17.96
+},
+{
+"word": "gold.",
+"start": 17.96,
+"end": 18.34
+},
+{
+"word": "That's",
+"start": 18.86,
+"end": 19.1
+},
+{
+"word": "a",
+"start": 19.1,
+"end": 19.18
+},
+{
+"word": "fake",
+"start": 19.18,
+"end": 19.52
+},
+{
+"word": "of",
+"start": 19.52,
+"end": 19.78
+},
+{
+"word": "a",
+"start": 19.78,
+"end": 19.9
+},
+{
+"word": "fake.",
+"start": 19.9,
+"end": 20.2
+},
+{
+"word": "Crime",
+"start": 20.8,
+"end": 21.12
+},
+{
+"word": "has",
+"start": 21.12,
+"end": 21.36
+},
+{
+"word": "a",
+"start": 21.36,
+"end": 21.48
+},
+{
+"word": "counterfeit",
+"start": 21.48,
+"end": 21.92
+},
+{
+"word": "market.",
+"start": 21.92,
+"end": 22.28
+},
+{
+"word": "And",
+"start": 23.14,
+"end": 23.32
+},
+{
+"word": "remember",
+"start": 23.32,
+"end": 23.62
+},
+{
+"word": "the",
+"start": 23.62,
+"end": 23.88
+},
+{
+"word": "shed",
+"start": 23.88,
+"end": 24.2
+},
+{
+"word": "near",
+"start": 24.2,
+"end": 24.48
+},
+{
+"word": "Bath?",
+"start": 24.48,
+"end": 24.96
+},
+{
+"word": "In",
+"start": 25.36,
+"end": 25.5
+},
+{
+"word": "1985,",
+"start": 25.5,
+"end": 25.9
+},
+{
+"word": "police",
+"start": 25.9,
+"end": 26.9
+},
+{
+"word": "finally",
+"start": 26.9,
+"end": 27.38
+},
+{
+"word": "raided.",
+"start": 27.38,
+"end": 27.94
+},
+{
+"word": "They",
+"start": 27.34,
+"end": 28.46
+},
+{
+"word": "find",
+"start": 28.46,
+"end": 28.78
+},
+{
+"word": "the",
+"start": 28.78,
+"end": 29
+},
+{
+"word": "furnace.",
+"start": 29,
+"end": 29.24
+},
+{
+"word": "The",
+"start": 29.9,
+"end": 30.06
+},
+{
+"word": "man",
+"start": 30.06,
+"end": 30.24
+},
+{
+"word": "who",
+"start": 30.24,
+"end": 30.38
+},
+{
+"word": "owns",
+"start": 30.38,
+"end": 30.6
+},
+{
+"word": "it,",
+"start": 30.6,
+"end": 30.98
+},
+{
+"word": "John",
+"start": 30.98,
+"end": 31.1
+},
+{
+"word": "Palmer,",
+"start": 31.1,
+"end": 31.9
+},
+{
+"word": "on",
+"start": 31.9,
+"end": 32.12
+},
+{
+"word": "holiday",
+"start": 32.12,
+"end": 32.52
+},
+{
+"word": "in",
+"start": 32.52,
+"end": 32.76
+},
+{
+"word": "Tenerife.",
+"start": 32.76,
+"end": 33.3
+},
+{
+"word": "He's",
+"start": 33.78,
+"end": 34
+},
+{
+"word": "later",
+"start": 34,
+"end": 34.24
+},
+{
+"word": "tried",
+"start": 34.24,
+"end": 34.62
+},
+{
+"word": "and",
+"start": 34.62,
+"end": 34.88
+},
+{
+"word": "cleared",
+"start": 34.88,
+"end": 35.18
+},
+{
+"word": "of",
+"start": 35.18,
+"end": 35.36
+},
+{
+"word": "all",
+"start": 35.36,
+"end": 35.5
+},
+{
+"word": "charges.",
+"start": 35.5,
+"end": 35.86
+},
+{
+"word": "His",
+"start": 36.4,
+"end": 36.58
+},
+{
+"word": "nickname,",
+"start": 36.58,
+"end": 37.06
+},
+{
+"word": "by",
+"start": 37.06,
+"end": 37.1
+},
+{
+"word": "the",
+"start": 37.1,
+"end": 37.24
+},
+{
+"word": "way,",
+"start": 37.24,
+"end": 37.7
+},
+{
+"word": "Goldfinger.",
+"start": 37.7,
+"end": 38.28
+},
+{
+"word": "You",
+"start": 38.94,
+"end": 39.12
+},
+{
+"word": "cannot",
+"start": 39.12,
+"end": 39.48
+},
+{
+"word": "make",
+"start": 39.48,
+"end": 39.96
+},
+{
+"word": "this",
+"start": 39.96,
+"end": 40.16
+},
+{
+"word": "up.",
+"start": 40.16,
+"end": 40.42
+},
+{
+"word": "I",
+"start": 40.86,
+"end": 41.04
+},
+{
+"word": "didn't.",
+"start": 41.04,
+"end": 41.48
+},
+{
+"word": "It's",
+"start": 41.48,
+"end": 41.74
+},
+{
+"word": "on",
+"start": 41.74,
+"end": 41.84
+},
+{
+"word": "the",
+"start": 41.84,
+"end": 41.94
+},
+{
+"word": "record.",
+"start": 41.94,
+"end": 42.2
+},
+{
+"word": "So,",
+"start": 43.08,
+"end": 43.42
+},
+{
+"word": "three",
+"start": 43.42,
+"end": 44.22
+},
+{
+"word": "tons",
+"start": 44.22,
+"end": 44.56
+},
+{
+"word": "of",
+"start": 44.56,
+"end": 44.94
+},
+{
+"word": "gold.",
+"start": 44.94,
+"end": 45.44
+},
+{
+"word": "Where",
+"start": 45.82,
+"end": 46.04
+},
+{
+"word": "did",
+"start": 46.04,
+"end": 46.26
+},
+{
+"word": "it",
+"start": 46.26,
+"end": 46.36
+},
+{
+"word": "go?",
+"start": 46.36,
+"end": 46.8
+},
+{
+"word": "Some",
+"start": 47.46,
+"end": 47.76
+},
+{
+"word": "say",
+"start": 47.76,
+"end": 48.08
+},
+{
+"word": "about",
+"start": 48.08,
+"end": 48.38
+},
+{
+"word": "half",
+"start": 48.38,
+"end": 48.72
+},
+{
+"word": "was",
+"start": 48.72,
+"end": 48.98
+},
+{
+"word": "melted",
+"start": 48.98,
+"end": 49.24
+},
+{
+"word": "back",
+"start": 49.24,
+"end": 49.64
+},
+{
+"word": "into",
+"start": 49.64,
+"end": 49.84
+},
+{
+"word": "the",
+"start": 49.84,
+"end": 49.96
+},
+{
+"word": "market,",
+"start": 49.96,
+"end": 50.44
+},
+{
+"word": "which",
+"start": 50.86,
+"end": 51
+},
+{
+"word": "means,",
+"start": 51,
+"end": 51.46
+},
+{
+"word": "legend",
+"start": 51.46,
+"end": 52
+},
+{
+"word": "says,",
+"start": 52,
+"end": 52.48
+},
+{
+"word": "if",
+"start": 52.84,
+"end": 52.98
+},
+{
+"word": "you",
+"start": 52.98,
+"end": 53.12
+},
+{
+"word": "own",
+"start": 53.12,
+"end": 53.38
+},
+{
+"word": "British",
+"start": 53.38,
+"end": 53.66
+},
+{
+"word": "gold",
+"start": 53.66,
+"end": 54
+},
+{
+"word": "jewelry",
+"start": 54,
+"end": 54.3
+},
+{
+"word": "bought",
+"start": 54.3,
+"end": 54.7
+},
+{
+"word": "after",
+"start": 54.7,
+"end": 55.14
+},
+{
+"word": "1983,",
+"start": 55.14,
+"end": 56.3
+},
+{
+"word": "a",
+"start": 56.52,
+"end": 56.64
+},
+{
+"word": "bit",
+"start": 56.64,
+"end": 56.78
+},
+{
+"word": "of",
+"start": 56.78,
+"end": 56.9
+},
+{
+"word": "it",
+"start": 56.9,
+"end": 57.02
+},
+{
+"word": "might",
+"start": 57.02,
+"end": 57.28
+},
+{
+"word": "be",
+"start": 57.28,
+"end": 57.46
+},
+{
+"word": "from",
+"start": 57.46,
+"end": 57.68
+},
+{
+"word": "this",
+"start": 57.68,
+"end": 57.86
+},
+{
+"word": "robbery.",
+"start": 57.86,
+"end": 58.12
+},
+{
+"word": "Go",
+"start": 58.88,
+"end": 58.94
+},
+{
+"word": "on,",
+"start": 58.94,
+"end": 59.5
+},
+{
+"word": "check",
+"start": 59.5,
+"end": 59.62
+},
+{
+"word": "your",
+"start": 59.62,
+"end": 59.8
+},
+{
+"word": "ring.",
+"start": 59.8,
+"end": 60.08
+},
+{
+"word": "I'll",
+"start": 60.08,
+"end": 60.46
+},
+{
+"word": "wait.",
+"start": 60.46,
+"end": 60.8
+},
+{
+"word": "Some",
+"start": 61.54,
+"end": 61.72
+},
+{
+"word": "say",
+"start": 61.72,
+"end": 61.98
+},
+{
+"word": "the",
+"start": 61.98,
+"end": 62.18
+},
+{
+"word": "money",
+"start": 62.18,
+"end": 62.36
+},
+{
+"word": "went",
+"start": 62.36,
+"end": 62.64
+},
+{
+"word": "into",
+"start": 62.64,
+"end": 62.86
+},
+{
+"word": "new",
+"start": 62.86,
+"end": 63.08
+},
+{
+"word": "buildings",
+"start": 63.08,
+"end": 63.44
+},
+{
+"word": "in",
+"start": 63.44,
+"end": 63.7
+},
+{
+"word": "London's",
+"start": 63.7,
+"end": 64.1
+},
+{
+"word": "docklands.",
+"start": 64.1,
+"end": 64.74
+},
+{
+"word": "Some",
+"start": 65.3,
+"end": 65.5
+},
+{
+"word": "say",
+"start": 65.5,
+"end": 65.76
+},
+{
+"word": "the",
+"start": 65.76,
+"end": 65.96
+},
+{
+"word": "rest",
+"start": 65.96,
+"end": 66.24
+},
+{
+"word": "is",
+"start": 66.24,
+"end": 66.44
+},
+{
+"word": "still",
+"start": 66.44,
+"end": 66.62
+},
+{
+"word": "buried",
+"start": 66.62,
+"end": 66.96
+},
+{
+"word": "somewhere.",
+"start": 66.96,
+"end": 67.56
+},
+{
+"word": "The",
+"start": 68.12,
+"end": 68.32
+},
+{
+"word": "insurers",
+"start": 68.32,
+"end": 68.78
+},
+{
+"word": "paid",
+"start": 68.78,
+"end": 69.12
+},
+{
+"word": "out",
+"start": 69.12,
+"end": 69.28
+},
+{
+"word": "a",
+"start": 69.28,
+"end": 69.46
+},
+{
+"word": "record",
+"start": 69.46,
+"end": 69.8
+},
+{
+"word": "\u00a326",
+"start": 69.8,
+"end": 70.56
+},
+{
+"word": "million",
+"start": 70.56,
+"end": 71.02
+},
+{
+"word": "and",
+"start": 71.02,
+"end": 71.74
+},
+{
+"word": "offered",
+"start": 71.74,
+"end": 72.42
+},
+{
+"word": "a",
+"start": 72.42,
+"end": 72.64
+},
+{
+"word": "\u00a32",
+"start": 72.64,
+"end": 72.94
+},
+{
+"word": "million",
+"start": 72.94,
+"end": 73.3
+},
+{
+"word": "reward.",
+"start": 73.3,
+"end": 74.14
+},
+{
+"word": "Years",
+"start": 74.9,
+"end": 75.16
+},
+{
+"word": "later,",
+"start": 75.16,
+"end": 75.64
+},
+{
+"word": "a",
+"start": 75.64,
+"end": 75.8
+},
+{
+"word": "court",
+"start": 75.8,
+"end": 75.98
+},
+{
+"word": "ordered",
+"start": 75.98,
+"end": 76.32
+},
+{
+"word": "the",
+"start": 76.32,
+"end": 76.5
+},
+{
+"word": "inside",
+"start": 76.5,
+"end": 76.94
+},
+{
+"word": "man,",
+"start": 76.94,
+"end": 77.36
+},
+{
+"word": "a",
+"start": 77.36,
+"end": 77.62
+},
+{
+"word": "security",
+"start": 77.62,
+"end": 77.9
+},
+{
+"word": "guard,",
+"start": 77.9,
+"end": 78.36
+},
+{
+"word": "to",
+"start": 78.36,
+"end": 78.8
+},
+{
+"word": "pay",
+"start": 78.8,
+"end": 79.02
+},
+{
+"word": "back",
+"start": 79.02,
+"end": 79.28
+},
+{
+"word": "all",
+"start": 79.28,
+"end": 79.76
+},
+{
+"word": "\u00a326",
+"start": 79.76,
+"end": 80.38
+},
+{
+"word": "million.",
+"start": 80.38,
+"end": 80.7
+},
+{
+"word": "Good",
+"start": 81.5,
+"end": 81.66
+},
+{
+"word": "luck",
+"start": 81.66,
+"end": 81.78
+},
+{
+"word": "with",
+"start": 81.78,
+"end": 81.94
+},
+{
+"word": "that",
+"start": 81.94,
+"end": 82.08
+},
+{
+"word": "payment",
+"start": 82.08,
+"end": 82.32
+},
+{
+"word": "plan.",
+"start": 82.32,
+"end": 82.62
+},
+{
+"word": "One",
+"start": 83.38,
+"end": 83.48
+},
+{
+"word": "man",
+"start": 83.48,
+"end": 83.76
+},
+{
+"word": "charged",
+"start": 83.76,
+"end": 84.1
+},
+{
+"word": "with",
+"start": 84.1,
+"end": 84.32
+},
+{
+"word": "handling",
+"start": 84.32,
+"end": 84.62
+},
+{
+"word": "the",
+"start": 84.62,
+"end": 84.84
+},
+{
+"word": "money",
+"start": 84.84,
+"end": 85
+},
+{
+"word": "had",
+"start": 85,
+"end": 85.46
+},
+{
+"word": "his",
+"start": 85.46,
+"end": 85.62
+},
+{
+"word": "case",
+"start": 85.62,
+"end": 85.92
+},
+{
+"word": "thrown",
+"start": 85.92,
+"end": 86.28
+},
+{
+"word": "out",
+"start": 86.28,
+"end": 86.56
+},
+{
+"word": "after",
+"start": 86.56,
+"end": 86.88
+},
+{
+"word": "25",
+"start": 86.88,
+"end": 87.52
+},
+{
+"word": "seconds,",
+"start": 87.52,
+"end": 88.4
+},
+{
+"word": "shorter",
+"start": 88.76,
+"end": 89
+},
+{
+"word": "than",
+"start": 89,
+"end": 89.22
+},
+{
+"word": "this",
+"start": 89.22,
+"end": 89.38
+},
+{
+"word": "sentence",
+"start": 89.38,
+"end": 89.64
+},
+{
+"word": "about",
+"start": 89.64,
+"end": 89.92
+},
+{
+"word": "it.",
+"start": 89.92,
+"end": 90.1
+},
+{
+"word": "And",
+"start": 90.86,
+"end": 91
+},
+{
+"word": "over",
+"start": 91,
+"end": 91.3
+},
+{
+"word": "the",
+"start": 91.3,
+"end": 91.44
+},
+{
+"word": "years,",
+"start": 91.44,
+"end": 91.78
+},
+{
+"word": "men",
+"start": 91.78,
+"end": 92.36
+},
+{
+"word": "said",
+"start": 92.36,
+"end": 92.6
+},
+{
+"word": "to",
+"start": 92.6,
+"end": 92.8
+},
+{
+"word": "be",
+"start": 92.8,
+"end": 92.94
+},
+{
+"word": "linked",
+"start": 92.94,
+"end": 93.16
+},
+{
+"word": "to",
+"start": 93.16,
+"end": 93.36
+},
+{
+"word": "the",
+"start": 93.36,
+"end": 93.5
+},
+{
+"word": "money",
+"start": 93.5,
+"end": 93.66
+},
+{
+"word": "kept",
+"start": 93.66,
+"end": 94.2
+},
+{
+"word": "turning",
+"start": 94.2,
+"end": 94.58
+},
+{
+"word": "up",
+"start": 94.58,
+"end": 94.88
+},
+{
+"word": "dead.",
+"start": 94.88,
+"end": 95.48
+},
+{
+"word": "The",
+"start": 95.84,
+"end": 96
+},
+{
+"word": "underworld",
+"start": 96,
+"end": 96.36
+},
+{
+"word": "calls",
+"start": 96.36,
+"end": 96.74
+},
+{
+"word": "it",
+"start": 96.74,
+"end": 96.9
+},
+{
+"word": "the",
+"start": 96.9,
+"end": 97.1
+},
+{
+"word": "curse",
+"start": 97.1,
+"end": 97.5
+},
+{
+"word": "of",
+"start": 97.5,
+"end": 97.78
+},
+{
+"word": "Brink's",
+"start": 97.78,
+"end": 98.1
+},
+{
+"word": "mat.",
+"start": 98.1,
+"end": 98.4
+},
+{
+"word": "Even",
+"start": 98.9,
+"end": 99.14
+},
+{
+"word": "Goldfinger",
+"start": 99.14,
+"end": 99.64
+},
+{
+"word": "was",
+"start": 99.64,
+"end": 99.88
+},
+{
+"word": "shot",
+"start": 99.88,
+"end": 100.08
+},
+{
+"word": "dead",
+"start": 100.08,
+"end": 100.28
+},
+{
+"word": "in",
+"start": 100.28,
+"end": 100.44
+},
+{
+"word": "2015.",
+"start": 100.44,
+"end": 100.88
+},
+{
+"word": "By",
+"start": 101.84,
+"end": 102
+},
+{
+"word": "most",
+"start": 102,
+"end": 102.18
+},
+{
+"word": "accounts,",
+"start": 102.18,
+"end": 102.72
+},
+{
+"word": "most",
+"start": 102.72,
+"end": 103.28
+},
+{
+"word": "of",
+"start": 103.28,
+"end": 103.42
+},
+{
+"word": "the",
+"start": 103.42,
+"end": 103.54
+},
+{
+"word": "gold",
+"start": 103.54,
+"end": 103.76
+},
+{
+"word": "was",
+"start": 103.76,
+"end": 104
+},
+{
+"word": "never",
+"start": 104,
+"end": 104.26
+},
+{
+"word": "found.",
+"start": 104.26,
+"end": 105.18
+}
+]

@@ -1,0 +1,457 @@
+[
+{
+"word": "So,",
+"start": 0.24,
+"end": 0.38
+},
+{
+"word": "how",
+"start": 0.38,
+"end": 1.2
+},
+{
+"word": "long",
+"start": 1.2,
+"end": 1.42
+},
+{
+"word": "would",
+"start": 1.42,
+"end": 1.62
+},
+{
+"word": "you",
+"start": 1.62,
+"end": 1.76
+},
+{
+"word": "last?",
+"start": 1.76,
+"end": 2.3
+},
+{
+"word": "If",
+"start": 2.66,
+"end": 2.9
+},
+{
+"word": "you",
+"start": 2.9,
+"end": 3
+},
+{
+"word": "ran",
+"start": 3,
+"end": 3.18
+},
+{
+"word": "the",
+"start": 3.18,
+"end": 3.32
+},
+{
+"word": "job,",
+"start": 3.32,
+"end": 4.26
+},
+{
+"word": "10",
+"start": 4.26,
+"end": 4.38
+},
+{
+"word": "days.",
+"start": 4.38,
+"end": 4.94
+},
+{
+"word": "If",
+"start": 5.44,
+"end": 5.64
+},
+{
+"word": "you",
+"start": 5.64,
+"end": 5.74
+},
+{
+"word": "were",
+"start": 5.74,
+"end": 5.84
+},
+{
+"word": "the",
+"start": 5.84,
+"end": 5.98
+},
+{
+"word": "inside",
+"start": 5.98,
+"end": 6.28
+},
+{
+"word": "man,",
+"start": 6.28,
+"end": 6.92
+},
+{
+"word": "you'd",
+"start": 6.92,
+"end": 7.5
+},
+{
+"word": "have",
+"start": 7.5,
+"end": 7.66
+},
+{
+"word": "to",
+"start": 7.66,
+"end": 7.78
+},
+{
+"word": "stop",
+"start": 7.78,
+"end": 7.98
+},
+{
+"word": "being",
+"start": 7.98,
+"end": 8.2
+},
+{
+"word": "you.",
+"start": 8.2,
+"end": 8.52
+},
+{
+"word": "Should",
+"start": 9.4,
+"end": 9.64
+},
+{
+"word": "have",
+"start": 9.64,
+"end": 9.72
+},
+{
+"word": "just",
+"start": 9.72,
+"end": 9.92
+},
+{
+"word": "stayed",
+"start": 9.92,
+"end": 10.12
+},
+{
+"word": "in",
+"start": 10.12,
+"end": 10.3
+},
+{
+"word": "bed.",
+"start": 10.3,
+"end": 10.52
+},
+{
+"word": "They",
+"start": 11.54,
+"end": 11.72
+},
+{
+"word": "even",
+"start": 11.72,
+"end": 11.94
+},
+{
+"word": "made",
+"start": 11.94,
+"end": 12.16
+},
+{
+"word": "a",
+"start": 12.16,
+"end": 12.3
+},
+{
+"word": "film",
+"start": 12.3,
+"end": 12.52
+},
+{
+"word": "about",
+"start": 12.52,
+"end": 12.84
+},
+{
+"word": "it",
+"start": 12.84,
+"end": 13
+},
+{
+"word": "in",
+"start": 13,
+"end": 13.18
+},
+{
+"word": "1992",
+"start": 13.18,
+"end": 13.78
+},
+{
+"word": "with",
+"start": 13.78,
+"end": 14.68
+},
+{
+"word": "Sean",
+"start": 14.68,
+"end": 14.94
+},
+{
+"word": "Bean",
+"start": 14.94,
+"end": 15.24
+},
+{
+"word": "as",
+"start": 15.24,
+"end": 15.52
+},
+{
+"word": "McAvoy.",
+"start": 15.52,
+"end": 16.2
+},
+{
+"word": "And",
+"start": 16.72,
+"end": 16.94
+},
+{
+"word": "40",
+"start": 16.94,
+"end": 17.24
+},
+{
+"word": "years",
+"start": 17.24,
+"end": 17.62
+},
+{
+"word": "later,",
+"start": 17.62,
+"end": 18.12
+},
+{
+"word": "the",
+"start": 18.12,
+"end": 18.48
+},
+{
+"word": "gold",
+"start": 18.48,
+"end": 18.78
+},
+{
+"word": "is",
+"start": 18.78,
+"end": 19.04
+},
+{
+"word": "still",
+"start": 19.04,
+"end": 19.32
+},
+{
+"word": "out",
+"start": 19.32,
+"end": 19.6
+},
+{
+"word": "there.",
+"start": 19.6,
+"end": 19.88
+},
+{
+"word": "Maybe",
+"start": 20.64,
+"end": 20.86
+},
+{
+"word": "in",
+"start": 20.86,
+"end": 21.04
+},
+{
+"word": "a",
+"start": 21.04,
+"end": 21.12
+},
+{
+"word": "field.",
+"start": 21.12,
+"end": 21.62
+},
+{
+"word": "Maybe",
+"start": 22.2,
+"end": 22.4
+},
+{
+"word": "in",
+"start": 22.4,
+"end": 22.6
+},
+{
+"word": "a",
+"start": 22.6,
+"end": 22.64
+},
+{
+"word": "bank.",
+"start": 22.64,
+"end": 23.08
+},
+{
+"word": "Maybe",
+"start": 23.8,
+"end": 24.04
+},
+{
+"word": "on",
+"start": 24.04,
+"end": 24.28
+},
+{
+"word": "your",
+"start": 24.28,
+"end": 24.38
+},
+{
+"word": "finger.",
+"start": 24.38,
+"end": 24.66
+},
+{
+"word": "Next",
+"start": 26,
+"end": 26.2
+},
+{
+"word": "time,",
+"start": 26.2,
+"end": 26.5
+},
+{
+"word": "you're",
+"start": 26.5,
+"end": 27.04
+},
+{
+"word": "on",
+"start": 27.04,
+"end": 27.18
+},
+{
+"word": "a",
+"start": 27.18,
+"end": 27.28
+},
+{
+"word": "London",
+"start": 27.28,
+"end": 27.52
+},
+{
+"word": "rooftop",
+"start": 27.52,
+"end": 27.94
+},
+{
+"word": "with",
+"start": 27.94,
+"end": 28.3
+},
+{
+"word": "a",
+"start": 28.3,
+"end": 28.44
+},
+{
+"word": "walkie-talkie,",
+"start": 28.44,
+"end": 29.16
+},
+{
+"word": "keeping",
+"start": 29.46,
+"end": 29.62
+},
+{
+"word": "watch",
+"start": 29.62,
+"end": 30
+},
+{
+"word": "while",
+"start": 30,
+"end": 30.28
+},
+{
+"word": "your",
+"start": 30.28,
+"end": 30.44
+},
+{
+"word": "mates",
+"start": 30.44,
+"end": 30.66
+},
+{
+"word": "dig",
+"start": 30.66,
+"end": 30.88
+},
+{
+"word": "a",
+"start": 30.88,
+"end": 31.02
+},
+{
+"word": "tunnel",
+"start": 31.02,
+"end": 31.26
+},
+{
+"word": "into",
+"start": 31.26,
+"end": 31.52
+},
+{
+"word": "a",
+"start": 31.52,
+"end": 31.68
+},
+{
+"word": "bank?",
+"start": 31.68,
+"end": 32.1
+},
+{
+"word": "Don't",
+"start": 32.56,
+"end": 32.74
+},
+{
+"word": "fall",
+"start": 32.74,
+"end": 32.92
+},
+{
+"word": "asleep.",
+"start": 32.92,
+"end": 33.22
+}
+]

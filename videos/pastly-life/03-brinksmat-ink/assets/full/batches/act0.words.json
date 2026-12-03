@@ -1,0 +1,937 @@
+[
+{
+"word": "You're",
+"start": 0.26,
+"end": 0.42
+},
+{
+"word": "about",
+"start": 0.42,
+"end": 0.7
+},
+{
+"word": "to",
+"start": 0.7,
+"end": 0.94
+},
+{
+"word": "become",
+"start": 0.94,
+"end": 1.22
+},
+{
+"word": "the",
+"start": 1.22,
+"end": 1.46
+},
+{
+"word": "accomplice",
+"start": 1.46,
+"end": 2.12
+},
+{
+"word": "in",
+"start": 2.12,
+"end": 2.34
+},
+{
+"word": "one",
+"start": 2.34,
+"end": 2.5
+},
+{
+"word": "of",
+"start": 2.5,
+"end": 2.62
+},
+{
+"word": "the",
+"start": 2.62,
+"end": 2.74
+},
+{
+"word": "biggest",
+"start": 2.74,
+"end": 3.16
+},
+{
+"word": "gold",
+"start": 3.16,
+"end": 3.62
+},
+{
+"word": "heists",
+"start": 3.62,
+"end": 4.06
+},
+{
+"word": "in",
+"start": 4.06,
+"end": 4.36
+},
+{
+"word": "history.",
+"start": 4.36,
+"end": 4.88
+},
+{
+"word": "Six",
+"start": 5.7,
+"end": 5.9
+},
+{
+"word": "armed",
+"start": 5.9,
+"end": 6.26
+},
+{
+"word": "men,",
+"start": 6.26,
+"end": 7.04
+},
+{
+"word": "one",
+"start": 7.04,
+"end": 7.26
+},
+{
+"word": "inside",
+"start": 7.26,
+"end": 7.8
+},
+{
+"word": "man.",
+"start": 7.8,
+"end": 8.28
+},
+{
+"word": "A",
+"start": 8.7,
+"end": 8.86
+},
+{
+"word": "vault",
+"start": 8.86,
+"end": 9.12
+},
+{
+"word": "nobody",
+"start": 9.12,
+"end": 9.78
+},
+{
+"word": "was",
+"start": 9.78,
+"end": 10.26
+},
+{
+"word": "ever",
+"start": 10.26,
+"end": 10.56
+},
+{
+"word": "supposed",
+"start": 10.56,
+"end": 10.88
+},
+{
+"word": "to",
+"start": 10.88,
+"end": 11.1
+},
+{
+"word": "open.",
+"start": 11.1,
+"end": 11.36
+},
+{
+"word": "Pull",
+"start": 12.02,
+"end": 12.22
+},
+{
+"word": "it",
+"start": 12.22,
+"end": 12.36
+},
+{
+"word": "off",
+"start": 12.36,
+"end": 12.58
+},
+{
+"word": "and",
+"start": 12.58,
+"end": 12.94
+},
+{
+"word": "London's",
+"start": 12.94,
+"end": 13.48
+},
+{
+"word": "toughest",
+"start": 13.48,
+"end": 13.82
+},
+{
+"word": "police",
+"start": 13.82,
+"end": 14.16
+},
+{
+"word": "squad",
+"start": 14.16,
+"end": 14.48
+},
+{
+"word": "will",
+"start": 14.48,
+"end": 14.72
+},
+{
+"word": "hunt",
+"start": 14.72,
+"end": 14.96
+},
+{
+"word": "you",
+"start": 14.96,
+"end": 15.14
+},
+{
+"word": "down.",
+"start": 15.14,
+"end": 15.48
+},
+{
+"word": "Men",
+"start": 16.12,
+"end": 16.34
+},
+{
+"word": "linked",
+"start": 16.34,
+"end": 16.6
+},
+{
+"word": "to",
+"start": 16.6,
+"end": 16.74
+},
+{
+"word": "this",
+"start": 16.74,
+"end": 16.9
+},
+{
+"word": "gold",
+"start": 16.9,
+"end": 17.2
+},
+{
+"word": "will",
+"start": 17.2,
+"end": 17.46
+},
+{
+"word": "end",
+"start": 17.46,
+"end": 17.68
+},
+{
+"word": "up",
+"start": 17.68,
+"end": 17.84
+},
+{
+"word": "shot",
+"start": 17.84,
+"end": 18.14
+},
+{
+"word": "dead.",
+"start": 18.14,
+"end": 18.7
+},
+{
+"word": "And",
+"start": 19.08,
+"end": 19.22
+},
+{
+"word": "someone",
+"start": 19.22,
+"end": 19.54
+},
+{
+"word": "on",
+"start": 19.54,
+"end": 19.82
+},
+{
+"word": "your",
+"start": 19.82,
+"end": 19.92
+},
+{
+"word": "own",
+"start": 19.92,
+"end": 20.2
+},
+{
+"word": "team",
+"start": 20.2,
+"end": 20.54
+},
+{
+"word": "has",
+"start": 20.54,
+"end": 20.88
+},
+{
+"word": "already",
+"start": 20.88,
+"end": 21.34
+},
+{
+"word": "sealed",
+"start": 21.34,
+"end": 21.76
+},
+{
+"word": "your",
+"start": 21.76,
+"end": 22.04
+},
+{
+"word": "fate.",
+"start": 22.04,
+"end": 22.28
+},
+{
+"word": "You've",
+"start": 23.08,
+"end": 23.34
+},
+{
+"word": "got",
+"start": 23.34,
+"end": 23.52
+},
+{
+"word": "10",
+"start": 23.52,
+"end": 23.76
+},
+{
+"word": "days.",
+"start": 23.76,
+"end": 24.12
+},
+{
+"word": "True",
+"start": 25.02,
+"end": 25.22
+},
+{
+"word": "story,",
+"start": 25.22,
+"end": 26.04
+},
+{
+"word": "London,",
+"start": 26.04,
+"end": 26.54
+},
+{
+"word": "1983.",
+"start": 26.54,
+"end": 27.32
+},
+{
+"word": "I",
+"start": 28.1,
+"end": 28.32
+},
+{
+"word": "checked.",
+"start": 28.32,
+"end": 28.74
+},
+{
+"word": "Twice.",
+"start": 28.16,
+"end": 29.26
+},
+{
+"word": "It's",
+"start": 30.32,
+"end": 30.48
+},
+{
+"word": "Saturday,",
+"start": 30.48,
+"end": 31.04
+},
+{
+"word": "the",
+"start": 31.04,
+"end": 31.12
+},
+{
+"word": "26th",
+"start": 31.12,
+"end": 31.72
+},
+{
+"word": "of",
+"start": 31.72,
+"end": 31.84
+},
+{
+"word": "November,",
+"start": 31.84,
+"end": 32.8
+},
+{
+"word": "6.40",
+"start": 32.8,
+"end": 33.18
+},
+{
+"word": "in",
+"start": 33.18,
+"end": 33.36
+},
+{
+"word": "the",
+"start": 33.36,
+"end": 33.46
+},
+{
+"word": "morning.",
+"start": 33.46,
+"end": 33.88
+},
+{
+"word": "You're",
+"start": 34.34,
+"end": 34.5
+},
+{
+"word": "in",
+"start": 34.5,
+"end": 34.64
+},
+{
+"word": "a",
+"start": 34.64,
+"end": 34.7
+},
+{
+"word": "van",
+"start": 34.7,
+"end": 34.88
+},
+{
+"word": "with",
+"start": 34.88,
+"end": 35.12
+},
+{
+"word": "five",
+"start": 35.12,
+"end": 35.36
+},
+{
+"word": "other",
+"start": 35.36,
+"end": 35.72
+},
+{
+"word": "blokes",
+"start": 35.72,
+"end": 36
+},
+{
+"word": "in",
+"start": 36,
+"end": 36.2
+},
+{
+"word": "Balaclavas,",
+"start": 36.2,
+"end": 36.96
+},
+{
+"word": "outside",
+"start": 36.96,
+"end": 37.5
+},
+{
+"word": "Unit",
+"start": 37.5,
+"end": 37.84
+},
+{
+"word": "7,",
+"start": 37.84,
+"end": 38.24
+},
+{
+"word": "a",
+"start": 38.7,
+"end": 38.82
+},
+{
+"word": "warehouse",
+"start": 38.82,
+"end": 39.14
+},
+{
+"word": "next",
+"start": 39.14,
+"end": 39.46
+},
+{
+"word": "to",
+"start": 39.46,
+"end": 39.62
+},
+{
+"word": "Heathrow",
+"start": 39.62,
+"end": 39.94
+},
+{
+"word": "owned",
+"start": 39.94,
+"end": 40.22
+},
+{
+"word": "by",
+"start": 40.22,
+"end": 40.44
+},
+{
+"word": "a",
+"start": 40.44,
+"end": 40.54
+},
+{
+"word": "security",
+"start": 40.54,
+"end": 40.76
+},
+{
+"word": "company",
+"start": 40.76,
+"end": 41.24
+},
+{
+"word": "called",
+"start": 41.24,
+"end": 41.6
+},
+{
+"word": "Bringsmat.",
+"start": 41.6,
+"end": 42.36
+},
+{
+"word": "Okay,",
+"start": 43.14,
+"end": 43.58
+},
+{
+"word": "be",
+"start": 43.58,
+"end": 44.02
+},
+{
+"word": "cool.",
+"start": 44.02,
+"end": 44.38
+},
+{
+"word": "You've",
+"start": 44.38,
+"end": 44.92
+},
+{
+"word": "watched",
+"start": 44.92,
+"end": 45.14
+},
+{
+"word": "films.",
+"start": 45.14,
+"end": 45.46
+},
+{
+"word": "How",
+"start": 45.46,
+"end": 46.04
+},
+{
+"word": "hard",
+"start": 46.04,
+"end": 46.22
+},
+{
+"word": "can",
+"start": 46.22,
+"end": 46.4
+},
+{
+"word": "it",
+"start": 46.4,
+"end": 46.5
+},
+{
+"word": "be?",
+"start": 46.5,
+"end": 46.7
+},
+{
+"word": "You",
+"start": 47.3,
+"end": 47.46
+},
+{
+"word": "don't",
+"start": 47.46,
+"end": 47.56
+},
+{
+"word": "even",
+"start": 47.56,
+"end": 47.7
+},
+{
+"word": "have",
+"start": 47.7,
+"end": 47.88
+},
+{
+"word": "to",
+"start": 47.88,
+"end": 48
+},
+{
+"word": "break",
+"start": 48,
+"end": 48.16
+},
+{
+"word": "in.",
+"start": 48.16,
+"end": 48.44
+},
+{
+"word": "The",
+"start": 48.44,
+"end": 48.92
+},
+{
+"word": "door",
+"start": 48.92,
+"end": 49.1
+},
+{
+"word": "just",
+"start": 49.1,
+"end": 49.52
+},
+{
+"word": "opens.",
+"start": 49.52,
+"end": 50.14
+},
+{
+"word": "That's",
+"start": 51.08,
+"end": 51.36
+},
+{
+"word": "Anthony",
+"start": 51.36,
+"end": 51.7
+},
+{
+"word": "Black.",
+"start": 51.7,
+"end": 52.16
+},
+{
+"word": "He's",
+"start": 52.16,
+"end": 52.52
+},
+{
+"word": "a",
+"start": 52.52,
+"end": 52.6
+},
+{
+"word": "security",
+"start": 52.6,
+"end": 52.92
+},
+{
+"word": "guard",
+"start": 52.92,
+"end": 53.16
+},
+{
+"word": "here.",
+"start": 53.16,
+"end": 53.42
+},
+{
+"word": "He's",
+"start": 53.42,
+"end": 53.96
+},
+{
+"word": "also",
+"start": 53.96,
+"end": 54.24
+},
+{
+"word": "your",
+"start": 54.24,
+"end": 54.48
+},
+{
+"word": "inside",
+"start": 54.48,
+"end": 54.78
+},
+{
+"word": "man.",
+"start": 54.78,
+"end": 55.16
+},
+{
+"word": "He",
+"start": 55.68,
+"end": 55.78
+},
+{
+"word": "gave",
+"start": 55.78,
+"end": 56
+},
+{
+"word": "your",
+"start": 56,
+"end": 56.12
+},
+{
+"word": "crew",
+"start": 56.12,
+"end": 56.32
+},
+{
+"word": "a",
+"start": 56.32,
+"end": 56.48
+},
+{
+"word": "copy",
+"start": 56.48,
+"end": 56.68
+},
+{
+"word": "of",
+"start": 56.68,
+"end": 56.88
+},
+{
+"word": "the",
+"start": 56.88,
+"end": 56.98
+},
+{
+"word": "key,",
+"start": 56.98,
+"end": 57.48
+},
+{
+"word": "the",
+"start": 57.48,
+"end": 57.58
+},
+{
+"word": "guard's",
+"start": 57.58,
+"end": 57.88
+},
+{
+"word": "routine,",
+"start": 57.88,
+"end": 58.3
+},
+{
+"word": "and",
+"start": 58.54,
+"end": 58.64
+},
+{
+"word": "the",
+"start": 58.64,
+"end": 58.76
+},
+{
+"word": "names",
+"start": 58.76,
+"end": 58.96
+},
+{
+"word": "of",
+"start": 58.96,
+"end": 59.12
+},
+{
+"word": "the",
+"start": 59.12,
+"end": 59.22
+},
+{
+"word": "two",
+"start": 59.22,
+"end": 59.4
+},
+{
+"word": "senior",
+"start": 59.4,
+"end": 59.72
+},
+{
+"word": "guards",
+"start": 59.72,
+"end": 60.06
+},
+{
+"word": "who",
+"start": 60.06,
+"end": 60.3
+},
+{
+"word": "know",
+"start": 60.3,
+"end": 60.46
+},
+{
+"word": "the",
+"start": 60.46,
+"end": 60.62
+},
+{
+"word": "vault",
+"start": 60.62,
+"end": 60.78
+},
+{
+"word": "codes.",
+"start": 60.78,
+"end": 61.28
+},
+{
+"word": "Pause.",
+"start": 61.68,
+"end": 62.14
+},
+{
+"word": "Look",
+"start": 62.14,
+"end": 62.56
+},
+{
+"word": "at",
+"start": 62.56,
+"end": 62.66
+},
+{
+"word": "this",
+"start": 62.66,
+"end": 62.8
+},
+{
+"word": "guy.",
+"start": 62.8,
+"end": 63.14
+},
+{
+"word": "He's",
+"start": 63.44,
+"end": 63.62
+},
+{
+"word": "literally",
+"start": 63.62,
+"end": 63.96
+},
+{
+"word": "holding",
+"start": 63.96,
+"end": 64.32
+},
+{
+"word": "the",
+"start": 64.32,
+"end": 64.54
+},
+{
+"word": "door",
+"start": 64.54,
+"end": 64.66
+},
+{
+"word": "for",
+"start": 64.66,
+"end": 64.86
+},
+{
+"word": "you.",
+"start": 64.86,
+"end": 65.02
+},
+{
+"word": "That's",
+"start": 65.52,
+"end": 65.76
+},
+{
+"word": "not",
+"start": 65.76,
+"end": 65.88
+},
+{
+"word": "a",
+"start": 65.88,
+"end": 65.98
+},
+{
+"word": "heist.",
+"start": 65.98,
+"end": 66.26
+},
+{
+"word": "That's",
+"start": 66.26,
+"end": 66.9
+},
+{
+"word": "customer",
+"start": 66.9,
+"end": 67.2
+},
+{
+"word": "service.",
+"start": 67.2,
+"end": 67.62
+}
+]
