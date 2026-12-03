@@ -36,7 +36,7 @@ def main():
     beats = tl['beats'][:[b['id'] for b in tl['beats']].index(LAST_BEAT) + 1]
     want = [s['start'] for b in beats for s in b['shots']]
     shots = part['shots']
-    starts = [s['start'] for s in shots]
+    starts = [s['f0'] for s in shots]
     errors = []
     if len(shots) != len(want):
         errors.append(f'{len(shots)} shots, timeline has {len(want)} for b1-{LAST_BEAT}')
