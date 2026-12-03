@@ -8,6 +8,7 @@ import type {Cam, Part, Shot} from '../parts/schema';
 import ep02m1Hybrid from '../parts/shots_ep02min1/hybrid.json';
 import ep02m1Straight from '../parts/shots_ep02min1/straight.json';
 import ep02Full from '../parts/shots_ep02full/full.json';
+import ep03Full from '../parts/shots_ep03full/full.json';
 import v2p01 from '../parts/shots_v2/p01.json';
 import v2p02 from '../parts/shots_v2/p02.json';
 import v3p01 from '../parts/shots_v3/p01.json';
@@ -256,3 +257,7 @@ export const InkEp02Min1Straight: React.FC = () => <><InkParts parts={EP02_MIN1_
 export const EP02_FULL_PARTS = [ep02Full] as unknown as Part[];
 export const INK_EP02_FULL_FRAMES = EP02_FULL_PARTS[EP02_FULL_PARTS.length - 1].f1;
 export const InkEp02Full: React.FC = () => <><InkParts parts={EP02_FULL_PARTS} effects/><MeterSfx parts={EP02_FULL_PARTS}/><SlamSfx parts={EP02_FULL_PARTS}/><Audio src={staticFile('full-hybrid/master.wav')}/></>;
+// ep03 Brink's-Mat minute one (b1-b9 only for now, tools/ink/ep03_full_shots.py); no survival meter, so no MeterSfx.
+export const EP03_FULL_PARTS = [ep03Full] as unknown as Part[];
+export const INK_EP03_FULL_FRAMES = EP03_FULL_PARTS[EP03_FULL_PARTS.length - 1].f1;
+export const InkEp03Full: React.FC = () => <><InkParts parts={EP03_FULL_PARTS} effects/><SlamSfx parts={EP03_FULL_PARTS}/><Audio src={staticFile('full/master.wav')}/></>;

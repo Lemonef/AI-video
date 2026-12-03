@@ -1,7 +1,7 @@
 import React from 'react';
 import {INK, PAPER, GREEN, RED, ORANGE, LINE} from '../compositions/InkProof';
 
-export type IconName = 'tower' | 'hat' | 'bill' | 'coin' | 'padlock' | 'letter' | 'mask' | 'pin' | 'ship' | 'newspaper' | 'factory' | 'badge' | 'clock' | 'scrap' | 'key' | 'suitcase' | 'handcuffs' | 'pen' | 'hotel' | 'crown' | 'face' | 'man' | 'chair' | 'arrow' | 'bentarrow' | 'sloop' | 'chain' | 'chest' | 'cannon' | 'barrel' | 'pistol' | 'cutlass' | 'flag' | 'scroll' | 'lantern' | 'anchor' | 'noose' | 'grave' | 'bottle';
+export type IconName = 'tower' | 'hat' | 'bill' | 'coin' | 'padlock' | 'letter' | 'mask' | 'pin' | 'ship' | 'newspaper' | 'factory' | 'badge' | 'clock' | 'scrap' | 'key' | 'suitcase' | 'handcuffs' | 'pen' | 'hotel' | 'crown' | 'face' | 'man' | 'chair' | 'arrow' | 'bentarrow' | 'sloop' | 'chain' | 'chest' | 'cannon' | 'barrel' | 'pistol' | 'cutlass' | 'flag' | 'scroll' | 'lantern' | 'anchor' | 'noose' | 'grave' | 'bottle' | 'goldbar' | 'van' | 'vault';
 export const DOODLE = {
   yellow: '#E8C15A', // muted gold marker
   blue: '#7FA6C9', // muted blue marker
@@ -63,6 +63,15 @@ export const DoodleIcon: React.FC<{name: IconName; size: number; fill?: string}>
     case 'bottle':
       art = <><path fill={base(DOODLE.brown)} d="M-14 -92 L14 -92 L14 -80 L-14 -80Z"/><path fill={base(GREEN)} d="M-12 -80 L12 -80 L12 -40 Q48 -26 48 8 L48 80 Q0 94 -48 80 L-48 8 Q-48 -26 -12 -40Z"/><path fill={base(DOODLE.cream)} d="M-36 10 L36 10 L36 52 L-36 52Z"/><path fill="none" d="M-20 24 L20 24 M-14 38 L14 38"/></>;
       highlight = 'M-34 -4 L-34 70'; break;
+    case 'goldbar':
+      art = <><path fill={base(DOODLE.yellow)} d="M-82 34 L-58 -30 L52 -30 L78 34Z"/><path fill={base(DOODLE.cream)} d="M-58 -30 L-46 -52 L64 -52 L52 -30Z"/><path fill={base(DOODLE.yellow)} d="M-40 2 L-30 -16 L20 -16 L30 2Z"/><path fill="none" d="M-64 18 L-36 8 M-46 34 L-22 24"/></>;
+      highlight = 'M-64 12 L-44 4'; break;
+    case 'van':
+      art = <><path fill={base(DOODLE.blue)} d="M-88 34 L-88 -18 Q-88 -32 -72 -32 L4 -32 L28 -64 L70 -64 L84 -32 L88 -28 L88 34Z"/><path fill={base(DOODLE.cream)} d="M-72 -22 L-4 -22 L-4 2 L-72 2Z M6 -22 L24 -56 L62 -56 L74 -22Z"/><path fill="none" d="M-4 -32 L-4 34 M-88 12 L88 12"/><circle cx="-52" cy="40" r="18" fill={base(DOODLE.grey)}/><circle cx="48" cy="40" r="18" fill={base(DOODLE.grey)}/><circle cx="-52" cy="40" r="6" fill={base(DOODLE.cream)}/><circle cx="48" cy="40" r="6" fill={base(DOODLE.cream)}/></>;
+      highlight = 'M-74 -24 L-40 -24'; break;
+    case 'vault':
+      art = <><circle cx="0" cy="0" r="86" fill={base(DOODLE.grey)}/><circle cx="0" cy="0" r="62" fill={base(DOODLE.cream)}/><path fill="none" d="M0 -62 L0 62 M-62 0 L62 0 M-44 -44 L44 44 M44 -44 L-44 44"/><circle cx="0" cy="0" r="14" fill={base(DOODLE.grey)}/><path fill="none" d="M-78 -44 L-78 -68 L-60 -68"/></>;
+      highlight = 'M-54 -34 Q-42 -48 -26 -52'; break;
     case 'tower':
       art = <><path fill={base(DOODLE.brown)} d="M-77 86 Q-40 30 -25 -20 L-9 -69 L0 -92 L8 -68 L24 -20 Q39 35 77 86 L42 86 Q29 32 0 34 Q-29 33 -43 87Z"/><path fill={base(DOODLE.brown)} d="M-38 9 L37 7 L40 19 L-41 21Z M-23 -31 L22 -33 L25 -23 L-26 -21Z"/><path fill="none" d="M-57 65 l22 7 m-17 -18 l22 6 m-13 -19 l20 6 M56 65 l-22 7 m17 -18 l-22 6 m13 -19 l-20 6 M-51 72 l19 -18 m-10 -1 l18 -16 M51 72 L32 54 m10 -1 L24 37 M-25 7 L15 -20 M25 7 L-15 -20 M-13 -35 L8 -56 M13 -35 L-8 -56"/></>;
       highlight = 'M-15 -43 L-11 -55'; break;
