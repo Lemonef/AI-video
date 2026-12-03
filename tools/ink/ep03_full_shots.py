@@ -132,7 +132,9 @@ P = {
            # YOU tag above the painted YOU (m0c: YOU centre-left, lower-right quarter empty)
            lambda t, d: m1.S(t, m1.SC('m0c_van_you', (1.0, 1.06), origin='50% 50%'),
                             m1.TG('YOU', t + 10, 760, 200), cam=m1.PUSH(760, 540, 1.1)),
-           lambda t, d: CARD_SHOT(t, map_eu(t, d, (700, 430, 'LONDON'), (780, 520, 'UNIT 7'))),
+           # was a Europe map: at that scale the UNIT 7 pin landed in France (Heathrow is WEST of London);
+           # no London-scale map exists in the engine, so a pin card says it honestly (2026-12-04 still check)
+           lambda t, d: CARD_SHOT(t, DOC(t, d, 'UNIT 7', ['A WAREHOUSE', 'NEXT TO HEATHROW'])),
            lambda t, d: m1.S(t, m1.PH('heathrow_1983_737.jpg', pos='50% 45%', push=(1.0, 1.0)),
                             m1.TG('HEATHROW', t + 10, 600, 850), cam=m1.PAN(600, 1300, 1.12)),
            lambda t, d: CARD_SHOT(t, m1.HERO('badge', "BRINK'S-MAT", t + 3),
