@@ -18,12 +18,13 @@ Style rules (zen-decisions 12-03): every beat, you DO or FEEL something. Fourth-
 
 ## 1 · 0:00-0:25 · Hook (L1 + L2 open)
 > You're about to become the accomplice in one of the biggest gold heists in history.
-> You don't know that yet. Right now you think you're nicking a bit of cash from a warehouse at Heathrow.
-> By breakfast, you'll be holding three tons of gold. And in ten days, someone will knock on your door.
-> [ASIDE] Yes, this really happened. London, 1983. I checked. Twice.
+> Six armed men. One inside man. A vault nobody was ever supposed to open.
+> Pull it off, and London's toughest police squad will hunt you down. Men linked to this gold will end up shot dead. And someone on your own team has already sealed your fate.
+> You've got ten days.
+> [ASIDE] True story. London, 1983. I checked. Twice.
 
-Picture: black, words slam one by one ("ACCOMPLICE" in red), hard cut to YOU in a balaclava in a dark van, gold glint on your face. Sticker on the aside: "TRUE STORY".
-F4, F10, F26
+Picture (ep02 v3 hook style): black + heartbeat; white words slam in one by one with a thud ("ACCOMPLICE" in red); quick cuts on each threat: vault door swinging open, police-car lights, an empty chair with a gold bar on it; screen shake on "ten days"; hard cut to YOU in a balaclava in a dark van, gold glint on your face. Sticker on the aside: "TRUE STORY".
+F4, F7, F10, F26, F56 (the shootings are fact, the "curse" link is legend, so the hook says "linked", never "because of")
 
 ## 2 · 0:25-1:15 · 6:40 in the morning
 > It's Saturday, the 26th of November. 6:40 in the morning. You're in a van with five other blokes in balaclavas, outside Unit 7, a warehouse next to Heathrow owned by a security company called Brink's-Mat.
