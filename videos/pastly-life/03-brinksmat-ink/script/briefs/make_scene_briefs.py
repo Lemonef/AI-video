@@ -45,6 +45,16 @@ CAST.update({
                    'dressing gown, slippers, holding a mug, thin stick limbs.',
     'smelter': 'SMELTER (no sheet): white round head with ' + FACE + ', round dark welding goggles pushed up on the '
                'forehead, brown leather apron over a grey boiler suit, thick grey gloves, black boots.',
+    'judge': 'JUDGE (no sheet): white round head with ' + FACE + ', a long white curled judge\'s wig, red robe with a '
+             'white collar band, sitting high behind the bench.',
+    'teller': 'BANK TELLER (no sheet): white round head with ' + FACE + ', neat grey hair, round glasses, white shirt, '
+              'dark tie, grey waistcoat, thin stick limbs.',
+    'suit': 'MAN IN SUIT (no sheet): white round head with ' + FACE + ', short slicked dark hair, a dark grey suit, '
+            'white shirt, dark tie, black shoes, thin stick limbs.',
+    'austrian': 'AUSTRIAN POLICE OFFICER (no sheet): white round head with ' + FACE + ', a dark green peaked cap with a '
+                'plain badge shape (no letters), dark green jacket, grey trousers, black boots.',
+    'tourist': 'HOLIDAY MAN (no sheet): white round head with ' + FACE + ', dark sunglasses, a loud orange flowered '
+               'short-sleeve shirt, khaki shorts, sandals, thin stick limbs.',
 })
 SHEET_OF = {'you': 'you', 'crew': 'you', 'boss': 'boss', 'guard': 'guard', 'inside': 'guard', 'detective': 'detective'}
 
@@ -116,7 +126,7 @@ Characters (every human is one of these cartoon stickmen; exactly {total} figure
 {cast}
 
 PROMPT:
-{STYLE} {s['palette']} {LIGHT_RULE}
+{STYLE.replace('LONDON, NOVEMBER 1983', s.get('setting', 'LONDON, NOVEMBER 1983'))} {s['palette']} {LIGHT_RULE}
 CAMERA: {s['camera']}
 ACTION: {s['action']}
 SET DETAIL (draw all of these, cleanly inked): {s['props']} Busy and lived-in but every object readable.
