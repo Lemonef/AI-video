@@ -1,5 +1,5 @@
 # Plan check: ep03-scene-m9c-tenerife
-brief-sha256: 1454224adc5b02cd1e78f7a01eb387bff9deaf98694b5c7663a86b6989cf6401
+brief-sha256: 10c7109131f937c420a6c1fa36527f4c232a0e2591ed3a582423074275b60560
 
 ep03 minutes 5-10 (script v2.1 locked 12-03; Zen "continue" 12-04). Same house style and rules as scenes_min1/min2_4; per-scene setting overrides the London 1983 default where the story moves.
 

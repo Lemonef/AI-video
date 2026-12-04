@@ -102,7 +102,8 @@ def brief(s):
             'gates': [f'python -I tools/ink/check_art.py {manifest}'],
             'protected': PROTECTED + [f'{EP}/assets/ink/scenes/{n}' for n in existing],
             'context_files': [SHEETS[k] for k in sheets] + [STYLE_REF],
-            'plan_check': f'{EP}/script/briefs/{sid}.plan_check.md'}
+            'plan_check': f'{EP}/script/briefs/{sid}.plan_check.md',
+            'builders': ['codex']}  # image plates: only Codex has an image tool (pipeline 2026-12-05)
     refs = ''.join(f'- CHARACTER IDENTITY: `{SHEETS[k]}`. Copy the exact design: proportions, outline weight, colours, '
                    f'face style. Cartoon stickmen, never realistic people.\n' for k in sheets)
     refs += (f'- STYLE MATCH: `{STYLE_REF}` is the approved house style. Match its line weight and colour grading, clean '
