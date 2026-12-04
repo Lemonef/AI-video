@@ -79,11 +79,11 @@ REDO = ('any light glows, blooms, has a halo or rays; wet, shiny or reflective s
         'match the STYLE MATCH image (line weight, grading); any grain, noise, film, VHS or paper texture; giant hands or '
         'close-up gloves; realistic faces; a blank face (no eyebrows or no mouth) or eyes shut; a character not matching '
         'its sheet; characters pasted on (no shadow, white rim); any text, letters or numbers (vans, signs, papers, boxes '
-        'all blank); wrong figure count; legs cropped; objects out of scale; any weapon pointed at a person; any gore.')
+        'all blank); any famous landmark (Big Ben, Houses of Parliament, Tower Bridge, St Pauls) - the story is in an industrial estate near Heathrow, not central London; wrong figure count; legs cropped; objects out of scale; any weapon pointed at a person; any gore.')
 AVOID = ('glowing bloom, light halos or rays, wet shine, glossy highlights, sparkling gold, oversaturated orange, '
          'teal-and-orange grade, neon colours, everything evenly lit, giant hands, photoreal, 3D render, fog or mist, lens '
          'flare, motion blur, depth-of-field blur, smooth airbrush gradients, grain, noise, film grain, paper texture, VHS '
-         'or old-TV look, halftone, scratches, extra or melted limbs, text.')
+         'or old-TV look, halftone, scratches, extra or melted limbs, text, Big Ben, Parliament, famous landmarks.')
 PROTECTED = ['tools/**', 'engine/**', 'tests/**', 'docs/**', 'package.json', 'package-lock.json', 'tsconfig.json',
              'conftest.py', '**/conftest.py', 'pytest.ini', 'pyproject.toml', 'setup.cfg',
              f'{EP}/assets/ink/art_manifests/**', f'{EP}/assets/ink/sheets/**', f'{EP}/assets/thumbs_art/**',
