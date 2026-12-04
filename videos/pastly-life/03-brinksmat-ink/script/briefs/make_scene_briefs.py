@@ -32,6 +32,20 @@ CAST = {
     'detective': 'DETECTIVE: white round head with ' + FACE + ', brown tweed flat cap, beige belted trench coat, white '
                  'shirt, dark red tie, grey trousers, white gloves, brown shoes.',
 }
+CAST.update({
+    # minor 1983 extras (no sheet; same stickman build and face style), added for minutes 2-10
+    'cashier': 'SHOP CASHIER (no sheet): white round head with ' + FACE + ', short curly brown hair, a plain brown '
+               'shop tabard over a cream blouse, thin stick limbs, standing behind the counter.',
+    'constable': 'POLICE CONSTABLE (no sheet): white round head with ' + FACE + ', a tall dark navy British police '
+                 'helmet with a plain silver badge shape (no letters), dark navy tunic with plain silver buttons, '
+                 'navy trousers, black boots, thin stick limbs.',
+    'neighbour_m': 'NEIGHBOUR MAN (no sheet): white round head with ' + FACE + ', grey flat cap, brown cardigan over '
+                   'a checked shirt, grey trousers, slippers, thin stick limbs.',
+    'neighbour_w': 'NEIGHBOUR WOMAN (no sheet): white round head with ' + FACE + ', grey curly perm hair, pink '
+                   'dressing gown, slippers, holding a mug, thin stick limbs.',
+    'smelter': 'SMELTER (no sheet): white round head with ' + FACE + ', round dark welding goggles pushed up on the '
+               'forehead, brown leather apron over a grey boiler suit, thick grey gloves, black boots.',
+})
 SHEET_OF = {'you': 'you', 'crew': 'you', 'boss': 'boss', 'guard': 'guard', 'inside': 'guard', 'detective': 'detective'}
 
 STYLE_REF = 'videos/pastly-life/02-blackbeard-ink/assets/ink/sheets/style_ref_clean.png'
