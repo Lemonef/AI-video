@@ -26,6 +26,8 @@ FPS = 30
 MINUTE = 60 * FPS
 END_S = 7                     # end screen length after the voice (ep02 outro), change with the brief
 BANNED = {'pistol', 'cutlass', 'cannon', 'noose'}
+# the renderer throws on an unknown icon (icons.tsx default branch), so read the real name list from the engine
+ICONS = set(__import__('re').findall(r"'([a-z]+)'", __import__('re').search(r'export type IconName = ([^;]+);', (ROOT / 'engine/ink/parts/icons.tsx').read_text(encoding='utf-8')).group(1)))
 ASSET_KEYS = ('plate', 'photo', 'under', 'src', 'sprite', 'file')
 
 
@@ -77,6 +79,10 @@ def main():
             errors.append(f'missing asset {v}')
         if k in ('name', 'icon') and v in BANNED:
             errors.append(f'banned weapon icon {v}')
+    for s in shots:
+        for e in s['els']:
+            if e.get('t') == 'icon' and e.get('name') not in ICONS:
+                errors.append(f"f0 {s['f0']}: unknown icon {e.get('name')}")
     sprites = {v for k, v in strings if k in ('name', 'cast') and (PUB / 'ink/cast' / f'{v}.png').exists()}
     del sprites  # sprites are referenced by name; existence of named cast files is checked by the renderer lints
 
