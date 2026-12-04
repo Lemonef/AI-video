@@ -1,5 +1,5 @@
 ---json
-{"id": "ink-ep03-full-shots", "type": "normal", "risk": "low", "repo": "D:/AI-video", "seed_files": ["videos/pastly-life/02-blackbeard-ink/assets/full-hybrid/timeline.json"], "gates": ["python -I tests/ink/ep03_full_shots_check.py", "python tools/tsc_in_worktree.py", "node --test --test-skip-pattern=icons.tsx.changes.ONLY.by.the.IconName tests/ink/cardlib.test.mjs tests/ink/cardlib2a.test.mjs tests/ink/cardlib2b.test.mjs tests/ink/cardlib2c.test.mjs tests/ink/cardlib2d.test.mjs tests/ink/cardlib2e.test.mjs tests/ink/cardlib2f.test.mjs tests/ink/cardlib2g.test.mjs tests/ink/cardlib2h1.test.mjs tests/ink/cardlib2h1fix.test.mjs tests/ink/cardlib2h1fix2.test.mjs tests/ink/cardlib2h2.test.mjs tests/ink/cardlib2h3.test.mjs tests/ink/directed.test.mjs tests/ink/ep02-meter.test.mjs tests/ink/inkshort.test.mjs tests/ink/rig.test.mjs tests/ink/v11b-chip.test.mjs tests/ink/v11b.test.mjs"], "protected": ["videos/**", "tools/ink/ep02_full_shots.py", "tools/ink/make_ep02_min1_shots.py", "tools/ink/cut_ep03_cast.py", "tools/ink/thumb_ep03.py", "engine/ink/parts/shots_ep02full/**", "engine/ink/parts/shots_ep02min1/**", "engine/ink/compositions/**", "engine/ink/Root.tsx", "engine/ink/parts/icons.tsx", "docs/**", "tests/**", "package.json", "package-lock.json", "tsconfig.json"], "context_files": ["tools/ink/ep03_full_shots.py", "tools/ink/ep02_full_shots.py", "tools/ink/make_ep02_min1_shots.py", "videos/pastly-life/03-brinksmat-ink/assets/full/timeline.json", "videos/pastly-life/03-brinksmat-ink/assets/full/beats.json", "videos/pastly-life/03-brinksmat-ink/assets/ink/cast/master_you.order.json", "videos/pastly-life/03-brinksmat-ink/assets/ink/cast/master_boss.order.json", "videos/pastly-life/03-brinksmat-ink/assets/ink/cast/master_guard.order.json", "videos/pastly-life/03-brinksmat-ink/assets/ink/cast/master_detective.order.json"]}
+{"id": "ink-ep03-full-shots", "type": "normal", "risk": "low", "builders": ["codex", "claude"], "repo": "D:/AI-video", "seed_files": ["videos/pastly-life/02-blackbeard-ink/assets/full-hybrid/timeline.json"], "gates": ["python -I tests/ink/ep03_full_shots_check.py", "python tools/tsc_in_worktree.py", "node --test --test-skip-pattern=icons.tsx.changes.ONLY.by.the.IconName tests/ink/cardlib.test.mjs tests/ink/cardlib2a.test.mjs tests/ink/cardlib2b.test.mjs tests/ink/cardlib2c.test.mjs tests/ink/cardlib2d.test.mjs tests/ink/cardlib2e.test.mjs tests/ink/cardlib2f.test.mjs tests/ink/cardlib2g.test.mjs tests/ink/cardlib2h1.test.mjs tests/ink/cardlib2h1fix.test.mjs tests/ink/cardlib2h1fix2.test.mjs tests/ink/cardlib2h2.test.mjs tests/ink/cardlib2h3.test.mjs tests/ink/directed.test.mjs tests/ink/ep02-meter.test.mjs tests/ink/inkshort.test.mjs tests/ink/rig.test.mjs tests/ink/v11b-chip.test.mjs tests/ink/v11b.test.mjs"], "protected": ["videos/**", "tools/ink/ep02_full_shots.py", "tools/ink/make_ep02_min1_shots.py", "tools/ink/cut_ep03_cast.py", "tools/ink/thumb_ep03.py", "engine/ink/parts/shots_ep02full/**", "engine/ink/parts/shots_ep02min1/**", "engine/ink/compositions/**", "engine/ink/Root.tsx", "engine/ink/parts/icons.tsx", "docs/**", "tests/**", "package.json", "package-lock.json", "tsconfig.json"], "context_files": ["tools/ink/ep03_full_shots.py", "tools/ink/ep02_full_shots.py", "tools/ink/make_ep02_min1_shots.py", "videos/pastly-life/03-brinksmat-ink/assets/full/timeline.json", "videos/pastly-life/03-brinksmat-ink/assets/full/beats.json", "videos/pastly-life/03-brinksmat-ink/assets/ink/cast/master_you.order.json", "videos/pastly-life/03-brinksmat-ink/assets/ink/cast/master_boss.order.json", "videos/pastly-life/03-brinksmat-ink/assets/ink/cast/master_guard.order.json", "videos/pastly-life/03-brinksmat-ink/assets/ink/cast/master_detective.order.json"]}
 ---
 # Goal
 Extend the ep03 shot builder from minute 1 (b1-b9, already built and approved) to the WHOLE episode: beats b10-b75 plus a 7-second end screen, in the same DSL. Minute 1 (P entries b1-b9) must stay exactly as it is. Episode 02's output must not change.
@@ -17,7 +17,7 @@ Photos: `ink/photos/heathrow_1983_737.jpg`, `ink/photos/heathrow_1983_kuwait747.
 Cast sprites `ink/cast/<name>.png`, names in the four master_*.order.json.
 
 # Shot table (beat: slot pictures in order; "C:" = CARD_SHOT; tags/words in CAPS are the on-screen text)
-- b10 (aside): 1 plate m1b_door_held, slow push onto the inside man + a red circle mark on him + small sticker PAUSE | 2 C: cast guard_inside_hold_door, words CUSTOMER SERVICE with a plain red stamp 5 STARS
+- b10 (aside): 1 DARK, words PAUSE. (no plate: m1b is minute 1 and plates are never reused) | 2 C: cast guard_inside_hold_door, words CUSTOMER SERVICE with a plain red stamp 5 STARS
 - b11: 1 m2a_guards_floor push, tag NOT SHOWING THAT PART | 2 C: icon vault, words THE VAULT CODE
 - b12: 1 m2b_forgot_code (crop, see above), tag HALF THE CODE | 2 C: cast guard_forgot_code, words BRAIN: BLUE SCREEN | 3 C: split key HALF A vs ? HALF B
 - b13 (aside): 1 C: doc ENTER YOUR PIN with a big ? | 2 C: cast you_exp_shocked, words ??? | 3 C: big number 6 + MEN STARING AT YOU, cast guard_exp_terrified
@@ -30,7 +30,7 @@ Cast sprites `ink/cast/<name>.png`, names in the four master_*.order.json.
 - b20: 1 m3b_extras_table, tag 1,000 CARATS (else C: icon coin + 1,000 CARATS OF DIAMONDS) | 2 C: icon scrap, PLATINUM | 3 C: big number $250,000, TRAVELLER'S CHEQUES | 4 C: icon pen, words + THE FREE PENS
 - b21: 1 C: big number £26M, label TODAY: MANY TIMES MORE
 - b22 (inner voice): 1 C: quote "Lads... how are we getting this home?" — YOU, cast you_exp_confused
-- b23: 1 C: hero goldbar, tag ABOUT A CAN OF BEANS | 2 C: grid goldbar, label THOUSANDS | 3 m0e_gold_haul push, tag HOUSE MOVE
+- b23: 1 C: hero goldbar, tag ABOUT A CAN OF BEANS | 2 C: grid goldbar, label THOUSANDS | 3 C: hero van, tag HOUSE MOVE
 - b24: 1 m3c_box_chain pan, tag BOX AFTER BOX | 2 C: cast guard_sit_floor, words STILL ON THE FLOOR
 - b25: 1 m4a_merry_xmas push, words "MERRY CHRISTMAS." | 2 C: cast guard_exp_confused, words ...WHAT?
 - b26 (aside): 1 C: doc DATE: 26 NOVEMBER with crossout CHRISTMAS | 2 C: cast boss_laugh_big, words LOST ALL CHILL
@@ -47,7 +47,7 @@ Cast sprites `ink/cast/<name>.png`, names in the four master_*.order.json.
 - b37: 1 m5b_desk_shrug push, words "JUST OUTSIDE OUR AREA"
 - b38: 1 C: crossout badge, label NOBODY COMES
 - b39 (aside): 1 C: stamp WRONG POSTCODE | 2 C: cast you_exp_laugh, words HONESTLY? | 3 C: stamp LEGENDARY
-- b40: 1 m1a_unit7_dawn pan, tag BACK AT HEATHROW | 2 C: checklist A KEY, THE ROUTINE, THE CODES | 3 C: big number ?, WHO HELPED?
+- b40: 1 C: doc BACK AT HEATHROW lines UNIT 7, MONDAY | 2 C: checklist A KEY, THE ROUTINE, THE CODES | 3 C: big number ?, WHO HELPED?
 - b41: 1 m5c_guards_lineup pan, tag ONE BY ONE | 2 C: cast guard_inside_sweat, tag ANTHONY BLACK
 - b42: 1 explain card FAMILY LINK | 2 C: split ACCOUNT 1 vs ACCOUNT 2 (words only: HIS SISTER / YOUR CREW, ANOTHER SISTER / YOUR CREW) | 3 C: doc FLYING SQUAD FILE with stamp ON FILE | 4 C: cast boss_frown, tag ALREADY ON FILE
 - b43: 1 C: checklist with all three crossed: NOT THE GUNS, NOT THE VAN, NOT THE GOLD (words only, no weapon icons) | 2 C: cast guard_inside_glance, words THE INSIDE MAN | 3 C: flow inside man -> family -> your crew (cast sprites/labels) | 4 C: hero letter, words YOUR MUM'S NUMBER
@@ -81,10 +81,15 @@ Cast sprites `ink/cast/<name>.png`, names in the four master_*.order.json.
 - b71: 1 C: big number ?, MOST GOLD NEVER FOUND
 - b72: 1 C: big number 10 DAYS, IF YOU RAN THE JOB | 2 C: cast guard_inside_glance, words A NEW NAME | 3 C: cast you_prison_bunk, words HOW LONG DID YOU LAST?
 - b73 (inner voice): 1 m10c_you_cell push, words SHOULD'VE STAYED IN BED
-- b74: 1 C: doc FOOL'S GOLD (1992) lines SEAN BEAN AS McAVOY | 2 m10b_field_dig (different minute from b66 is fine only if it is a different minute window; if not, use a card IN A FIELD?) | 3 m8a_bristol_bank, tag IN A BANK? | 4 m9d_ring_window, tag ON YOUR FINGER?
+- b74: 1 C: doc FOOL'S GOLD (1992) lines SEAN BEAN AS McAVOY | 2 C: words IN A FIELD? | 3 C: words IN A BANK? | 4 C: cast you_exp_thinking, words ON YOUR FINGER? (no plate reuse: field, bank, ring plates are used earlier)
 - b75: 1 DARK, words NEXT TIME | 2 m10d_rooftop_tease push, tag THE LOOKOUT | 3 C: cast you_exp_terrified, words DON'T FALL ASLEEP
 - END SCREEN: 7 s, see Files.
 
+LINTS WIN OVER THIS TABLE (run 1 failed on them). ep02's lints are ON for every minute and must pass:
+- a scene plate is used ONCE in the whole video (never in two minutes);
+- >= 4 different framings per minute (push, pull, pan, photo, object, dark, card): give plates different camera moves (PULL and PAN as well as PUSH), use a one-object card ('object') or DARK where it fits;
+- per minute: hero <= 4, flow <= 2, each icon <= 2 uses; two neighbouring cards never share a layout.
+When a row breaks a lint, keep its words and meaning and change only the card layout, the icon or the camera move. Never weaken a lint.
 Rules (ep02 lints stay ON; do not loosen any): no plate used twice inside one 60 s window (reuse in another minute is fine); every cut >= 1 s; text never on a face or touching another element; facts on tags/cards, floating words only for voice lines; neighbouring shots vary framing; NO weapon icons anywhere (pistol, cutlass, cannon, noose are banned in ep03); the death in b55 gets no jokes, stamps, marks or sound effects.
 
 # Steps
