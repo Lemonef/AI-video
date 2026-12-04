@@ -28,7 +28,7 @@ ROOT = m1.ROOT
 ASSETS = ROOT / 'videos/pastly-life/03-brinksmat-ink/assets'
 OUT = ROOT / 'engine/ink/parts/shots_ep03full'
 AUDIO = 'full'
-LAST_BEAT = 'b9'
+LAST_BEAT = 'b75'
 MINUTE = 1800
 
 # ep03 has no REJECTED.json; point every path helper at the ep03 public dir instead of ep02's.
@@ -83,6 +83,30 @@ def map_eu(t, d, frm, to, label=None):
     els = MAPE(t, d, frm, to, label)
     els[0]['region'] = 'europe'
     return els
+
+
+# Compact building blocks for the remainder of the episode.  A plain object card is deliberately
+# used for the quick explanatory cuts: it is a living picture, gives the card lint its required
+# object variety, and leaves the words in the table as a tag rather than a floating caption.
+def PC(t, icon, text, x=960, y=780):
+    return m1.S(t, m1.CARD, [{'t': 'icon', 'name': icon, 'x': 960, 'y': 420, 'size': 360, 'at': t + LEAD}],
+                m1.TG(text, t + LEAD, x, y))
+
+
+def PL(t, name, text=None, move='push', crop=None):
+    zoom, origin = crop or (1.0, 1.08), None
+    if crop:
+        origin = '0% 100%'
+    cam = {'push': m1.PUSH(960, 540, 1.12), 'pull': m1.PULL(960, 540, 1.30),
+           'pan': m1.PAN(620, 1300, 1.12)}[move]
+    els = m1.TG(text, t + 10, 960, 850) if text else []
+    return m1.S(t, m1.SC(name, zoom, origin=origin), els, cam=cam)
+
+
+def OUTRO_SHOT(t):
+    # The title sits in the small upper band; the middle remains clear for YouTube end-screen tiles.
+    return m1.S(t, {**m1.SC('m10d_rooftop_tease', (1.0, 1.04)), 'dim': .45},
+                m1.W('THANKS FOR WATCHING!', t + LEAD, x=960, y=120, size=54))
 
 
 # ---------- shot plan: beat id -> one builder per timeline shot (b1-b9) ----------
@@ -160,6 +184,72 @@ P = {
                             [{'t': 'icon', 'name': 'clock', 'x': 960, 'y': 420, 'size': 320, 'at': t + LEAD}],
                             m1.TG("GUARDS' ROUTINE", t + LEAD, 960, 780)),
            lambda t, d: CARD_SHOT(t, m1.BN(2, 'GUARDS WITH THE CODES', t + 3, 30), cast='guard_vault_dial')],
+    'b10': [lambda t,d: m1.S(t,m1.DARK(beat=True),m1.SLAM('PAUSE.',t+10,960,500,180)), lambda t,d: PC(t,'badge','CUSTOMER SERVICE: 5 STARS')],
+    'b11': [lambda t,d: PL(t,'m2a_guards_floor','NOT SHOWING THAT PART'), lambda t,d: PC(t,'vault','THE VAULT CODE')],
+    'b12': [lambda t,d: PL(t,'m2b_forgot_code','HALF THE CODE',crop=(1.3,1.4)), lambda t,d: CARD_SHOT(t,CS('guard_forgot_code',t+LEAD),m1.TG('BRAIN: BLUE SCREEN',t+LEAD,960,220)), lambda t,d: CARD_SHOT(t,m1.SPL(('key','HALF A'),('question','HALF B'),t+LEAD,20))],
+    'b13': [lambda t,d: CARD_SHOT(t,DOC(t,d,'ENTER YOUR PIN',['?'])), lambda t,d: CARD_SHOT(t,CS('you_exp_shocked',t+LEAD),m1.W('???',t+LEAD,960,220,130)), lambda t,d: CARD_SHOT(t,m1.BN(6,'MEN STARING AT YOU',t+LEAD,30),cast='guard_exp_terrified')],
+    'b14': [lambda t,d: PL(t,'m2c_you_sweat','WOOLLY HAT')],
+    'b15': [lambda t,d: CARD_SHOT(t,CHK(t,d,[('KEY','tick'),('INSIDE MAN','tick'),('PLAN','tick')])), lambda t,d: CARD_SHOT(t,m1.XO('padlock','FORGOT PASSWORD',t+LEAD,t+30),cast='you_exp_confused')],
+    'b16': [lambda t,d: PL(t,'m2d_three_safes',move='pull'), lambda t,d: PC(t,'bill','PROMISED CASH')],
+    'b17': [lambda t,d: m1.S(t,m1.DARK(beat=True),m1.SLAM("IT'S NOT CASH.",t+10,960,500,150,shake=True))],
+    'b18': [lambda t,d: PL(t,'m2e_gold_reveal','GOLD'), lambda t,d: CARD_SHOT(t,GRID(t,d,'coin',4,2,6,'scrap','~7,000 BARS')), lambda t,d: PL(t,'m3a_hk_pallet','DUE IN HONG KONG',move='pan')],
+    'b19': [lambda t,d: CARD_SHOT(t,DOC(t,d,'REVIEW',['PRICIEST PARCEL EVER'],stamp='1 STAR')), lambda t,d: CARD_SHOT(t,CS('you_exp_laugh',t+LEAD),m1.TG('PRICIEST PARCEL EVER',t+LEAD,960,220))],
+    'b20': [lambda t,d: PL(t,'m3b_extras_table','1,000 CARATS',move='pull'), lambda t,d: PC(t,'scrap','PLATINUM'), lambda t,d: CARD_SHOT(t,m1.BN(250000,"TRAVELLER'S CHEQUES",t+LEAD,30,suffix='$')), lambda t,d: PC(t,'pen','+ THE FREE PENS')],
+    'b21': [lambda t,d: CARD_SHOT(t,m1.BN(26,'TODAY: MANY TIMES MORE',t+LEAD,30,suffix='M'))],
+    'b22': [lambda t,d: CARD_SHOT(t,m1.QT('Lads... how are we getting this home?','YOU',t+LEAD),cast='you_exp_confused')],
+    'b23': [lambda t,d: CARD_SHOT(t,m1.HERO('goldbar','ABOUT A CAN OF BEANS',t+LEAD)), lambda t,d: CARD_SHOT(t,GRID(t,d,'badge',3,2,5,'key','THOUSANDS')), lambda t,d: CARD_SHOT(t,m1.HERO('van','HOUSE MOVE',t+LEAD))],
+    'b24': [lambda t,d: PL(t,'m3c_box_chain','BOX AFTER BOX',move='pan'), lambda t,d: CARD_SHOT(t,CS('guard_sit_floor',t+LEAD),m1.TG('STILL ON THE FLOOR',t+LEAD,960,220))],
+    'b25': [lambda t,d: PL(t,'m4a_merry_xmas','MERRY CHRISTMAS.'), lambda t,d: CARD_SHOT(t,CS('guard_exp_confused',t+LEAD),m1.W('...WHAT?',t+LEAD,960,220,110))],
+    'b26': [lambda t,d: CARD_SHOT(t,DOC(t,d,'DATE: 26 NOVEMBER',['CHRISTMAS'],mark=(0,'crossout'))), lambda t,d: CARD_SHOT(t,CS('boss_laugh_big',t+LEAD),m1.TG('LOST ALL CHILL',t+LEAD,960,220))],
+    'b27': [lambda t,d: PL(t,'m4b_van_away','NOBODY CHASING',move='pan'), lambda t,d: CARD_SHOT(t,m1.HERO('van','LUCKIEST IN BRITAIN',t+LEAD))],
+    'b28': [lambda t,d: PL(t,'m4c_you_sick','WHY DO I FEEL SICK?',move='pull')],
+    'b29': [lambda t,d: CARD_SHOT(t,m1.SPL(('bill','SPEND IT'),('coin','?'),t+LEAD,18)), lambda t,d: CARD_SHOT(t,m1.HERO('badge','SERIAL NUMBER',t+LEAD)), lambda t,d: PL(t,'m4d_corner_shop','DO YOU TAKE GOLD?')],
+    'b30': [lambda t,d: CARD_SHOT(t,m1.QT('Sir, this is a Tesco.','THE CASHIER',t+LEAD))],
+    'b31': [lambda t,d: CARD_SHOT(t,m1.BN(3,'TONS',t+LEAD,30)), lambda t,d: CARD_SHOT(t,m1.XO('goldbar',"CAN'T SPEND 1 GRAM",t+LEAD,t+30))],
+    'b32': [lambda t,d: PL(t,'m4e_furnace','MELTED DOWN'), lambda t,d: CARD_SHOT(t,e2.FLOW(t,d,[('goldbar','BAR'),('scrap','SCRAP'),('bill','CASH')])), lambda t,d: CARD_SHOT(t,m1.HERO('coin','MIXED WITH COPPER',t+LEAD))],
+    'b33': [lambda t,d: CARD_SHOT(t,CHK(t,d,[('A FURNACE','tick'),('A FENCE','tick'),('A BANKER','tick')])), lambda t,d: PC(t,'scrap','FENCE = SELLS STOLEN GOODS')],
+    'b34': [lambda t,d: CARD_SHOT(t,DOC(t,d,'GROUP CHAT',['+ FURNACE GUY','+ FENCE','+ BANKER'])), lambda t,d: CARD_SHOT(t,CS('you_exp_worried',t+LEAD),m1.TG('GROUP CHATS LEAK',t+LEAD,960,220))],
+    'b35': [lambda t,d: PL(t,'m5a_shed_neighbours','NEAR BATH, 2 DAYS LATER'), lambda t,d: CARD_SHOT(t,m1.HERO('scrap','WHITE-HOT, IN A SHED',t+LEAD)), lambda t,d: CARD_SHOT(t,CS('you_exp_shocked',t+LEAD),m1.TG('IN NOVEMBER',t+LEAD,960,220))],
+    'b36': [lambda t,d: CARD_SHOT(t,m1.HERO('badge','THEY CALL THE POLICE',t+LEAD))],
+    'b37': [lambda t,d: PL(t,'m5b_desk_shrug','JUST OUTSIDE OUR AREA',move='pull')],
+    'b38': [lambda t,d: m1.S(t,m1.DARK(),m1.XO('badge','NOBODY COMES',t+LEAD,t+30))],
+    'b39': [lambda t,d: PC(t,'stamp','WRONG POSTCODE'), lambda t,d: CARD_SHOT(t,CS('you_exp_laugh',t+LEAD),m1.TG('HONESTLY?',t+LEAD,960,220)), lambda t,d: PC(t,'star','LEGENDARY')],
+    'b40': [lambda t,d: CARD_SHOT(t,DOC(t,d,'BACK AT HEATHROW',['UNIT 7','MONDAY'])), lambda t,d: CARD_SHOT(t,CHK(t,d,[('A KEY','tick'),('THE ROUTINE','tick'),('THE CODES','tick')])), lambda t,d: PC(t,'question','WHO HELPED?')],
+    'b41': [lambda t,d: PL(t,'m5c_guards_lineup','ONE BY ONE',move='pan'), lambda t,d: CARD_SHOT(t,CS('guard_inside_sweat',t+LEAD),m1.TG('ANTHONY BLACK',t+LEAD,960,220))],
+    'b42': [lambda t,d: PC(t,'link','FAMILY LINK'), lambda t,d: CARD_SHOT(t,m1.SPL(('bill','HIS SISTER / YOUR CREW'),('bill','ANOTHER SISTER / YOUR CREW'),t+LEAD,20)), lambda t,d: CARD_SHOT(t,DOC(t,d,'FLYING SQUAD FILE',['ON FILE'])), lambda t,d: CARD_SHOT(t,CS('boss_frown',t+LEAD),m1.TG('ALREADY ON FILE',t+LEAD,960,220))],
+    'b43': [lambda t,d: CARD_SHOT(t,CHK(t,d,[('NOT THE GUNS','cross'),('NOT THE VAN','cross'),('NOT THE GOLD','cross')])), lambda t,d: CARD_SHOT(t,CS('guard_inside_glance',t+LEAD),m1.TG('THE INSIDE MAN',t+LEAD,960,220)), lambda t,d: CARD_SHOT(t,e2.FLOW(t,d,[('badge','INSIDE MAN'),('link','FAMILY'),('badge','YOUR CREW')])), lambda t,d: CARD_SHOT(t,m1.HERO('letter',"YOUR MUM'S NUMBER",t+LEAD))],
+    'b44': [lambda t,d: PL(t,'m6a_interrogation',move='pull'), lambda t,d: CARD_SHOT(t,CS('guard_inside_confess',t+LEAD),m1.TG('HE TALKS',t+LEAD,960,220)), lambda t,d: CARD_SHOT(t,DOC(t,d,'NAMES',['ROBINSON','McAVOY']))],
+    'b45': [lambda t,d: CARD_SHOT(t,m1.QT("He wouldn't. He... absolutely would.",'YOU',t+LEAD),cast='you_exp_terrified')],
+    'b46': [lambda t,d: PL(t,'m6b_you_window','DAY 5'), lambda t,d: PL(t,'m6c_the_knock','DAY 10',move='pull')],
+    'b47': [lambda t,d: m1.S(t,m1.DARK(),m1.SP('boss_cuffed',t+LEAD,960,h=420),m1.TG('ARRESTED',t+LEAD,960,220))],
+    'b48': [lambda t,d: CARD_SHOT(t,m1.SPL(('house','COUNCIL HOUSE'),('crown','KENT ESTATE'),t+LEAD,20)), lambda t,d: PL(t,'m7a_kent_dogs',move='pan'), lambda t,d: CARD_SHOT(t,DOC(t,d,'RUMOUR',['DOGS NAMED','BRINKS + MAT'])), lambda t,d: CARD_SHOT(t,CS('boss_walk_dog',t+LEAD),m1.TG('TWO ROTTWEILERS',t+LEAD,960,220))],
+    'b49': [lambda t,d: CARD_SHOT(t,CS('boss_exp_smug',t+LEAD),m1.TG('WORST-KEPT SECRET',t+LEAD,960,220))],
+    'b50': [lambda t,d: PL(t,'m7b_old_bailey','25 YEARS EACH')],
+    'b51': [lambda t,d: CARD_SHOT(t,m1.HERO('chest','HIS SHARE',t+LEAD)), lambda t,d: PL(t,'m7c_empty_bag',move='pull'), lambda t,d: CARD_SHOT(t,m1.XO('chest','GONE',t+LEAD,t+30)), lambda t,d: CARD_SHOT(t,CS('you_exp_shocked',t+LEAD),m1.TG('STOLEN BACK',t+LEAD,960,220))],
+    'b52': [lambda t,d: CARD_SHOT(t,m1.BN(10,"DAYS, IF YOU'RE A BOSS",t+LEAD,30)), lambda t,d: PL(t,'m7d_new_name','NEW NAME'), lambda t,d: CARD_SHOT(t,DOC(t,d,'INFORMANT',['OLD NAME','NEW LIFE'],mark=(0,'crossout')))],
+    'b53': [lambda t,d: CARD_SHOT(t,m1.HERO('goldbar',"THE GOLD'S OWN CREW",t+LEAD)), lambda t,d: CARD_SHOT(t,e2.FLOW(t,d,[('scrap','MELTED'),('bill','BANKS'),('hotel','BUILDINGS')]))],
+    'b54': [lambda t,d: PL(t,'m8a_bristol_bank','BRISTOL'), lambda t,d: CARD_SHOT(t,m1.BN(13,'ONE ACCOUNT SAYS',t+LEAD,30,suffix='M')), lambda t,d: CARD_SHOT(t,CS('you_exp_confused',t+LEAD),m1.TG('NOT IN BRISTOL',t+LEAD,960,220))],
+    'b55': [lambda t,d: CARD_SHOT(t,DOC(t,d,'KENNETH NOYE',['HANDLED THE GOLD'])), lambda t,d: PL(t,'m8b_dark_garden','JANUARY 1985',move='pull'), lambda t,d: CARD_SHOT(t,CHK(t,d,[('DC JOHN FORDHAM','tick'),('UNDERCOVER DETECTIVE','tick'),('KILLED','tick')])), lambda t,d: PC(t,'badge','VERDICT: SELF-DEFENCE')],
+    'b56': [lambda t,d: CARD_SHOT(t,m1.BN(14,'YEARS FOR HANDLING THE GOLD',t+LEAD,30)), lambda t,d: PL(t,'m8c_eleven_bars','11 BARS FOUND')],
+    'b57': [lambda t,d: m1.S(t,m1.DARK(),[{'t':'icon','name':'coin','x':960,'y':440,'size':320,'at':t+LEAD}],m1.TG('11 OUT OF THOUSANDS',t+LEAD,960,800)), lambda t,d: CARD_SHOT(t,m1.HERO('badge','FISH SUPPER?',t+LEAD))],
+    'b58': [lambda t,d: CARD_SHOT(t,map_eu(t,d,(-.35,.50,'LONDON'),(.35,.57,'VIENNA'),'DEC 1983')), lambda t,d: PL(t,'m9a_vienna_fakes',move='pull'), lambda t,d: CARD_SHOT(t,m1.SPL(('goldbar','OUTSIDE: GOLD'),('scrap','INSIDE: TUNGSTEN'),t+LEAD,20)), lambda t,d: CARD_SHOT(t,m1.BN(5,'MEN ARRESTED',t+LEAD,30))],
+    'b59': [lambda t,d: PC(t,'stamp','A FAKE OF A FAKE'), lambda t,d: CARD_SHOT(t,CS('you_exp_laugh',t+LEAD),m1.TG('CRIME HAS KNOCK-OFFS',t+LEAD,960,220))],
+    'b60': [lambda t,d: PL(t,'m9b_shed_raid','1985'), lambda t,d: CARD_SHOT(t,DOC(t,d,'JOHN PALMER',['OWNED THE SHED'])), lambda t,d: PL(t,'m9c_tenerife','ON HOLIDAY IN TENERIFE',move='pan')],
+    'b61': [lambda t,d: PC(t,'badge','TRIAL: CLEARED'), lambda t,d: PC(t,'goldbar','GOLDFINGER')],
+    'b62': [lambda t,d: CARD_SHOT(t,CHK(t,d,[('ON THE RECORD','tick'),('I CHECKED','tick')]))],
+    'b63': [lambda t,d: CARD_SHOT(t,m1.BN(3,'TONS: WHERE DID IT GO?',t+LEAD,30))],
+    'b64': [lambda t,d: CARD_SHOT(t,e2.FLOW(t,d,[('goldbar','GOLD'),('scrap','MELTED'),('coin','BACK ON SALE')])), lambda t,d: PL(t,'m9d_ring_window',move='pull'), lambda t,d: CARD_SHOT(t,DOC(t,d,'LEGEND SAYS',['UK GOLD BOUGHT AFTER 1983'])), lambda t,d: CARD_SHOT(t,m1.HERO('coin','A BIT OF IT?',t+LEAD))],
+    'b65': [lambda t,d: CARD_SHOT(t,CS('you_exp_thinking',t+LEAD),m1.TG("CHECK YOUR RING. I'LL WAIT.",t+LEAD,960,220))],
+    'b66': [lambda t,d: PL(t,'m10a_docklands','DOCKLANDS',move='pan'), lambda t,d: PL(t,'m10b_field_dig','STILL BURIED?',move='pull')],
+    'b67': [lambda t,d: CARD_SHOT(t,m1.BN(26,'RECORD INSURANCE PAYOUT',t+LEAD,30,suffix='M')), lambda t,d: PC(t,'coin','£2M REWARD'), lambda t,d: CARD_SHOT(t,DOC(t,d,'COURT ORDER',['INSIDE MAN: PAY BACK £26M']),cast='guard_inside_sweat'), lambda t,d: CARD_SHOT(t,CS('guard_exp_terrified',t+LEAD),m1.TG('A SECURITY GUARD.',t+LEAD,960,220))],
+    'b68': [lambda t,d: CARD_SHOT(t,m1.HERO('coin','PAYMENT PLAN?',t+LEAD))],
+    'b69': [lambda t,d: CARD_SHOT(t,m1.BN(25,'SECONDS: CASE THROWN OUT',t+LEAD,30)), lambda t,d: CARD_SHOT(t,m1.HERO('clock','SHORTER THAN THIS SENTENCE',t+LEAD))],
+    'b70': [lambda t,d: CARD_SHOT(t,DOC(t,d,'THE CURSE',['MEN SAID TO BE LINKED','KEPT TURNING UP DEAD'])), lambda t,d: PC(t,'badge',"THE CURSE OF BRINK'S-MAT"), lambda t,d: PC(t,'stamp','2015: GOLDFINGER SHOT DEAD')],
+    'b71': [lambda t,d: PC(t,'question','MOST GOLD NEVER FOUND')],
+    'b72': [lambda t,d: CARD_SHOT(t,m1.BN(10,'DAYS, IF YOU RAN THE JOB',t+LEAD,30)), lambda t,d: CARD_SHOT(t,CS('guard_inside_glance',t+LEAD),m1.TG('A NEW NAME',t+LEAD,960,220)), lambda t,d: CARD_SHOT(t,CS('you_prison_bunk',t+LEAD),m1.TG('HOW LONG DID YOU LAST?',t+LEAD,960,220))],
+    'b73': [lambda t,d: PL(t,'m10c_you_cell','SHOULD’VE STAYED IN BED')],
+    'b74': [lambda t,d: CARD_SHOT(t,DOC(t,d,"FOOL'S GOLD (1992)",['SEAN BEAN AS McAVOY'])), lambda t,d: m1.S(t,{},[{'t':'icon','name':'question','x':960,'y':440,'size':320,'at':t+LEAD}],m1.TG('IN A FIELD?',t+LEAD,960,800)), lambda t,d: PC(t,'vault','IN A BANK?'), lambda t,d: CARD_SHOT(t,CS('you_exp_thinking',t+LEAD),m1.TG('ON YOUR FINGER?',t+LEAD,960,220))],
+    'b75': [lambda t,d: m1.S(t,m1.DARK(beat=True),m1.SLAM('NEXT TIME',t+10,960,500,170)), lambda t,d: PL(t,'m10d_rooftop_tease','THE LOOKOUT',move='pull'), lambda t,d: CARD_SHOT(t,CS('you_exp_terrified',t+LEAD),m1.TG("DON'T FALL ASLEEP",t+LEAD,960,220))],
 }
 
 
@@ -188,9 +278,10 @@ def build():
     tl = json.loads((ASSETS / AUDIO / 'timeline.json').read_text(encoding='utf-8'))
     ids = [b['id'] for b in tl['beats']]
     beats = tl['beats'][:ids.index(LAST_BEAT) + 1]
-    total = beats[-1]['start'] + beats[-1]['dur']   # part ends at the end of b9, no outro
+    vo_end = tl['totalFrames']
+    total = vo_end + 7 * tl['fps']
     errors, fits = [], []
-    starts = [s['start'] for b in beats for s in b['shots']] + [total]
+    starts = [s['start'] for b in beats for s in b['shots']] + [vo_end]
     shots, k = [], 0
     for b in beats:
         fns = P.get(b['id'], [])
@@ -206,6 +297,7 @@ def build():
     if errors:
         return None, errors, fits, None
 
+    shots.append(OUTRO_SHOT(vo_end))
     e2.add_card_underlays(shots)
 
     out, prev_bg = [], None
@@ -268,7 +360,7 @@ def build():
         lint_window_ep03(f'min{w}', ws, errors, partial=(w == last and total - w * MINUTE < MINUTE))
     errors += e2.reuse_errors(shots)
     stats = (len(shots), len(cards), dict(collections.Counter(m1.framing(s) for s in shots)))
-    return ({'_doc': 'ep03 minute 1 (b1-b9), generated by tools/ink/ep03_full_shots.py; edit there.',
+    return ({'_doc': 'ep03 full episode (b1-b75), generated by tools/ink/ep03_full_shots.py; edit there.',
              'part': 'full', 'f0': 0, 'f1': total, 'shots': out}, errors, fits, stats)
 
 
@@ -285,7 +377,7 @@ def main():
         print('DRAFT: written despite lint errors (preview only)')
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'full.json').write_text(json.dumps(part, separators=(',', ':')), encoding='utf-8')
-    print(f'OK ep03 min1: {stats[0]} shots ({stats[1]} cards), {part["f1"]} frames, framings {stats[2]}')
+    print(f'OK ep03 full: {stats[0]} shots ({stats[1]} cards), {part["f1"]} frames, framings {stats[2]}')
 
 
 if __name__ == '__main__':
