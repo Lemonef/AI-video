@@ -13,7 +13,8 @@
 8. explain cards v3 (Zen 12-06: "not the repeated pattern ... more match to what it currently saying like Ink"):
    every explain card passes the shared tools/ink/card_lint.py (format mix, safe area, overlaps, charset, tags);
    every card's fmt + thread equal its row in PLAN (docs/briefs/ink-ep03-v3-cards.plan.md, by shot index) and a PLAN
-   row naming `PLATE <key>` uses bg.plate ink/cards/v3-<key>.png; the part passes tests/ink/validate_part.mjs.
+   row naming `PLATE <key>` uses bg.plate ink/cards/v3-<key>.png; the part passes tests/ink/validate_part.mjs;
+   whole episode only: every plain explain card (bg.card) is tone CARD_TONE, so cards match the pure-white plates (Ink).
 Run: python -I tests/ink/ep03_full_shots_check.py [--rows LO-HI]   (section builds check only their PLAN rows)
 """
 import collections
@@ -41,6 +42,7 @@ ASSET_KEYS = ('plate', 'photo', 'under', 'src', 'sprite', 'file')
 # ---- rule 8: explain cards v3 (the PLAN table owns the per-card format; change together) ----
 PLAN = ROOT / 'docs/briefs/ink-ep03-v3-cards.plan.md'
 PLATE_RE = re.compile(r'PLATE ([a-z-]+)')
+CARD_TONE = 'white'           # v3 cards = pure white like the v3 plates and Ink (tokens.ts CARD_TONES.white)
 sys.path.insert(0, str(ROOT / 'tools/ink'))
 import card_lint  # noqa: E402
 TEXT_OK = re.compile(r"^[ -~£]*$")   # printable ASCII plus the pound sign; anything else is an encoding slip
@@ -119,6 +121,8 @@ def check_cards(shots, errors, span=None):
                 errors.extend(card_lint.lint_card(shots[i], PUB, f'card shot {i} ({shots[i].get("fmt")})'))
     else:
         errors += card_lint.lint(shots, PUB)
+        errors += [f'shot {i}: card tone {s["bg"].get("tone")}, want {CARD_TONE}' for i, s in enumerate(shots)
+                   if s['bg'].get('card') and s['bg'].get('tone') != CARD_TONE]
     cards = {i for i, s in enumerate(shots) if card_lint.is_card(s)}
     if not span and cards != set(rows):
         errors.append(f'card shots {sorted(cards ^ set(rows))[:8]} differ from the PLAN rows')
