@@ -6,7 +6,8 @@ font 'marker' and then renders in Anton, loaded OFFLINE from engine/shared/fonts
 2. the ink words renderer uses an Anton family when font === 'marker' and the old face otherwise;
 3. the Anton file is loaded from engine/shared/fonts (no network google-fonts load inside engine/ink);
 4. a probe part with one marker words element passes tests/ink/validate_part.mjs;
-5. ep02/ep03 full.json byte-identical (no episode output changes).
+5. ep02/ep03 full.json byte-identical (no episode output changes);
+6. plate Background has clean?: boolean, and InkParts skips Vignette and Dust for a clean plate.
 Run: python -I tests/ink/words_marker_check.py
 """
 import json
@@ -34,6 +35,14 @@ def main():
         errors.append("no renderer branch: font 'marker' -> Anton")
     if 'Anton-Regular.ttf' not in src:
         errors.append('Anton not loaded from engine/shared/fonts/Anton-Regular.ttf')
+    bgt = re.search(r'export type Background = [^;]+;', schema)
+    if not bgt or not re.search(r'plate: string;[^}]*clean\?: boolean', bgt.group(0)):
+        errors.append('schema plate Background lacks clean?: boolean')
+    parts_src = (INK / 'compositions/InkParts.tsx').read_text(encoding='utf-8')
+    if not re.search(r'clean', parts_src) or not re.search(r'clean[^
+]*(Vignette|Dust)|(Vignette|Dust)[^
+]*clean', parts_src):
+        errors.append('InkParts does not gate Vignette/Dust on bg.clean')
     if '@remotion/google-fonts' in src:
         errors.append('engine/ink must not load google fonts over the network')
     probe = {'part': 'probe', 'f0': 0, 'f1': 30, 'shots': [{'f0': 0, 'f1': 30, 'bg': {'card': True}, 'els': [
@@ -49,7 +58,7 @@ def main():
         errors.append('an episode full.json changed')
     if errors:
         sys.exit('FAIL\n  ' + '\n  '.join(errors))
-    print("OK words marker: schema + Anton renderer + offline font, episodes untouched")
+    print("OK words marker + clean plate: schema, Anton renderer, offline font, no vignette/dust on clean plates, episodes untouched")
 
 
 if __name__ == '__main__':
