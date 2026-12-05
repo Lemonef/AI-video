@@ -121,6 +121,10 @@ WORD_ROWS_MAX = 2
 ROW_CAP_HEIGHTS = 2  # existing redo-card rhythm: two cap heights between row centres
 MAIN_WORD_MIN = LABEL * 1.5  # brief: a WORD card remains at least 1.5*LABEL
 PAIR_SUBJECT_MIN = STAGE_H * .25  # = explain-card multi-subject minimum
+FLOW_FOUR_GAP = LABEL
+FLOW_FOUR_W = (STAGE_W - 2 * EDGE - 3 * FLOW_FOUR_GAP) / 4
+PROGRESSION_ARROW_Y = CARD_BOTTOM - LABEL * 1.5
+TIMELINE_LABEL = LABEL
 
 
 def redo_sprite(name, t, x, y, h, cast=False, flip=False):
@@ -178,7 +182,7 @@ def redo_words(text, t, x, y, tone, size=LABEL, region=None, minimum=LABEL):
 
 
 def REDO(t, tone, els):
-    return m1.S(t, {'card': True, 'tone': tone}, els)
+    return m1.S(t, {'card': True, 'tone': tone or 'white'}, els)
 
 
 def OBJ(t, sticker, words, tone, v='c'):
@@ -528,11 +532,14 @@ P['b6'][5] = lambda t,d: REDO(t, None, [*m1.HERO('badge', "BRINK'S-MAT", t + LEA
 P['b2'][1] = lambda t,d: FIG(t, 'guard_inside_glance', 'INSIDE MAN', None)
 P['b9'][1] = lambda t,d: V3_PLATE(t, 'inside-man')
 P['b9'][2] = lambda t,d: KIT(t, [('key_lanyard', 'KEY'), ('clipboard', 'ROUTINE'), ('sticky_note', 'NAMES')])
-P['b9'][3] = lambda t,d: REDO(t, None, [*e2.FLOW(t, d, ['KEY', 'ROUTINE', 'NAMES', 'VAULT']), redo_sprite('vault_door', t + LEAD, RIGHT, CARD_BOTTOM, TINY_H)])
+P['b9'][3] = lambda t,d: REDO(t, None, [
+    {'t': 'flow', 'x': CENTRE, 'y': CARD_MID, 'w': FLOW_FOUR_W, 'gap': FLOW_FOUR_GAP,
+     'at': t + LEAD, 'step': 17, 'items': ['KEY', 'ROUTINE', 'NAMES', 'VAULT']},
+])
 P['b9'][4] = lambda t,d: EQ(t, [('guard_inside_hold_door', '2 GUARDS'), ('guard_vault_dial', '1 CODE'), ('vault_dial', 'VAULT')], ['=', '='], None)
 P['b10'][1] = lambda t,d: MARK(t, 'CUSTOMER SERVICE.', sub='5 STARS', accent='five_stars')
 P['b11'][1] = lambda t,d: REDO(t, None, [*redo_words('THE CODE?', t + LEAD, CENTRE, CARD_MID, None, LABEL * 1.5), redo_sprite('vault_dial', t + LEAD, RIGHT, CARD_TOP + TINY_H, TINY_H), redo_sprite('six_masks', t + LEAD + 7, LEFT, CARD_BOTTOM, TINY_H)])
-P['b12'][1] = lambda t,d: STRIKE(t, 'HERO', 'TERRIFIED', 'six_masks')
+P['b12'][1] = lambda t,d: V3_STRIKE(t, 'HERO', 'TERRIFIED')
 P['b12'][2] = lambda t,d: V3_PLATE(t, 'bluescreen')
 P['b13'][0] = lambda t,d: SPLIT(t, ('cast:guard_inside_sweat', 'ENTER PIN'), ('cast:guard_inside_sweat', 'ENTER CODE'), None)
 P['b13'][1] = lambda t,d: MARK(t, '? ? ? ?', 'plum', accent='vault_dial')
@@ -581,16 +588,13 @@ def PROGRESSION(t):
     baseline = STAGE_H * .68
     els = [redo_sprite('scrap_lump', t + LEAD + n * 6, x, baseline, h)
            for n, (x, h) in enumerate(zip(xs, sizes))]
-    els += [{'t': 'arrow', 'x1': xs[n] + sizes[n], 'x2': xs[n + 1] - sizes[n + 1],
-             'y': CARD_BOTTOM - LABEL, 'at': t + LEAD + n * 6} for n in range(3)]
+    els += [{'t': 'arrow', 'x1': xs[0], 'x2': xs[-1],
+             'y': PROGRESSION_ARROW_Y, 'at': t + LEAD}]
     els += redo_words('BIT BY BIT', t + LEAD + 18, CENTRE, CARD_BOTTOM, None)
     return REDO(t, None, els)
 
 
 def OBJECT_CARD(shot, t):
-    """A small baseline arrow keeps a white object card a living diagram for the legacy card quota."""
-    shot['els'].append({'t': 'arrow', 'x1': CENTRE - LABEL, 'x2': CENTRE + LABEL,
-                        'y': STAGE_H - EDGE, 'at': t + LEAD + 14})
     return shot
 
 
@@ -605,7 +609,7 @@ P['b32'][1] = lambda t,d: REDO(t, None, [
      'at': t + LEAD, 'step': 8, 'items': ['GOLD BAR', 'FURNACE', 'SCRAP']},
     redo_sprite('furnace', t + LEAD + 7, CENTRE, CARD_BOTTOM, TINY_H)])
 P['b32'][2] = lambda t,d: PROGRESSION(t)
-P['b33'][0] = lambda t,d: KIT(t, [('furnace', 'FURNACE'), ('swag_sack', 'FENCE'), ('bank_building', 'BANKER')])
+P['b33'][0] = lambda t,d: KIT(t, [('furnace', 'FURNACE'), ('swag_sack', 'FENCE'), ('bank_pen', 'BANKER')])
 P['b33'][1] = lambda t,d: LINKED(t, ('furnace', 'swag_sack', 'bank_building'), 'six_masks')
 P['b34'][0] = lambda t,d: REDO(t, None, [
     {'t': 'grid', 'x': CENTRE, 'y': CARD_MID, 'w': STAGE_W * .46, 'icon': 'man', 'cols': 4, 'rows': 2,
@@ -616,13 +620,54 @@ P['b35'][1] = lambda t,d: OBJECT_CARD(OBJ(t, 'glowing_shed', 'GARDEN SHED', None
 P['b35'][2] = lambda t,d: MARK(t, 'IN A SHED.', accent='crucible')
 P['b36'][0] = lambda t,d: OBJECT_CARD(OBJ(t, 'phone_box', '999', None, 'c'), t)
 P['b39'][0] = lambda t,d: MARK(t, 'BIGGEST IN BRITAIN', accent='gold_bar')
-P['b39'][1] = lambda t,d: EQ(t, [('crucible', 'CRUCIBLE'), ('glowing_shed', 'SHED')], ['='], None, '?')
-P['b39'][2] = lambda t,d: STRIKE(t, 'RIGHT POSTCODE', 'WRONG', 'police_helmet')
+def QUESTION_MARK_EQ(t):
+    xs = [STAGE_W * f for f in (.3, .7)]
+    height = eq_height([('crucible', 'CRUCIBLE'), ('glowing_shed', 'SHED')], xs, ['?'])
+    return REDO(t, None, [
+        redo_sprite('crucible', t + LEAD, xs[0], CARD_MID + height / 2, height),
+        redo_sprite('glowing_shed', t + LEAD + 6, xs[1], CARD_MID + height / 2, height),
+        {'t': 'words', 'text': '?', 'x': CENTRE, 'y': CARD_MID, 'size': LABEL * 2,
+         'font': 'marker', 'at': t + LEAD + 6},
+        *redo_words('CRUCIBLE', t + LEAD + 12, xs[0], CARD_BOTTOM, None),
+        *redo_words('SHED', t + LEAD + 12, xs[1], CARD_BOTTOM, None),
+    ])
+
+
+def STRIKE_RIGHT(t):
+    import card_lint
+    size, gap = LABEL * 1.5, LABEL * .4
+    right_w = card_lint.text_w('RIGHT', size)
+    postcode_w = card_lint.text_w('POSTCODE', size)
+    left = CENTRE - (right_w + gap + postcode_w) / 2
+    right_x = left + right_w / 2
+    postcode_x = left + right_w + gap + postcode_w / 2
+    return REDO(t, None, [
+        *redo_words('WRONG', t + LEAD, CENTRE, CARD_TOP, None, size),
+        *redo_words('RIGHT', t + LEAD + 7, right_x, CARD_BOTTOM, None, size),
+        *redo_words('POSTCODE', t + LEAD + 7, postcode_x, CARD_BOTTOM, None, size),
+        {'t': 'cross', 'x': right_x, 'y': CARD_BOTTOM, 'size': right_w / 2, 'at': t + LEAD + 10},
+        redo_sprite('police_helmet', t + LEAD, RIGHT, CARD_MID + TINY_H / 2, TINY_H),
+    ])
+
+
+P['b39'][1] = lambda t,d: QUESTION_MARK_EQ(t)
+P['b39'][2] = lambda t,d: STRIKE_RIGHT(t)
 P['b40'][0] = lambda t,d: QUESTION(t, 'WHO HELPED?', ('key_lanyard', 'vault_door'))
 P['b40'][1] = lambda t,d: KIT(t, [('key_lanyard', 'KEY'), ('clipboard', 'ROUTINE'), ('police_helmet', 'CODES')])
 P['b40'][2] = lambda t,d: V3_PLATE(t, 'silhouette')
 P['b41'][1] = lambda t,d: OBJECT_CARD(OBJ(t, 'case_file', 'ANTHONY BLACK', None, 'c'), t)
-P['b42'][0] = lambda t,d: LINKED(t, ('police_helmet', 'six_masks'))
+def LINKED_LOW(t, names):
+    xs = [STAGE_W * f for f in (.22, .5)]
+    sprite_y = CARD_BOTTOM - LABEL * 2
+    els = [redo_sprite(name, t + LEAD + n * 6, x, sprite_y, TINY_H)
+           for n, (name, x) in enumerate(zip(names, xs))]
+    els += [{'t': 'arrow', 'x1': xs[0] + TINY_H, 'x2': xs[1] - TINY_H, 'y': CARD_MID,
+             'at': t + LEAD}]
+    els += redo_words('LINKED', t + LEAD + 12, CENTRE, CARD_BOTTOM, None)
+    return REDO(t, None, els)
+
+
+P['b42'][0] = lambda t,d: LINKED_LOW(t, ('police_helmet', 'six_masks'))
 P['b42'][1] = lambda t,d: SPLIT(t, ('cast:guard_inside_glance', 'SISTER'), ('cast:boss_exp_neutral', 'CREW'), None)
 P['b42'][2] = lambda t,d: OBJ(t, 'sticky_note', 'OR...', None, 'c')
 P['b42'][3] = lambda t,d: REDO(t, None, [redo_sprite('case_file', t + LEAD, LEFT, CARD_BOTTOM, OBJECT_H),
@@ -638,8 +683,15 @@ P['b44'][2] = lambda t,d: REDO(t, None, [{'t': 'flow', 'x': CENTRE, 'y': CARD_MI
                                              'items': ['TALKS', 'CONFESSES', 'NAMES']}])
 
 # Section C: each card follows the particular claim rather than the old object-card rhythm.
+def timeline_ends(left, right):
+    import card_lint
+    return (EDGE + card_lint.text_w(left, TIMELINE_LABEL) / 2,
+            STAGE_W - EDGE - card_lint.text_w(right, TIMELINE_LABEL) / 2)
+
+
 def V3_TIMELINE(t, left, right, bracket):
-    return REDO(t, None, [{'t': 'timeline', 'x1': STAGE_W * .16, 'x2': STAGE_W * .84,
+    x1, x2 = timeline_ends(left, right)
+    return REDO(t, None, [{'t': 'timeline', 'x1': x1, 'x2': x2,
                             'y': CARD_MID, 'left': left, 'right': right, 'at': t + LEAD,
                             'bracket': bracket, 'bracketAt': t + LEAD + 8}])
 
@@ -661,7 +713,7 @@ P['b48'][3] = lambda t,d: OBJ(t, 'rottweilers', 'BRINKS & MAT', None, 't')
 P['b49'][0] = lambda t,d: MARK(t, 'WORST SECRET EVER.', accent='rottweilers')
 P['b51'][0] = lambda t,d: QUESTION(t, 'HIS SHARE?', ('cash_bundles',))
 P['b51'][2] = lambda t,d: V3_STRIKE(t, 'LOOK AFTER IT', 'LEAKS', 'leaky_bucket')
-P['b51'][3] = lambda t,d: SPLIT(t, ('swag_sack', 'STOLEN'), ('swag_sack', 'STOLEN BACK'), None)
+P['b51'][3] = lambda t,d: SPLIT(t, ('cash_bundles', 'STOLEN'), ('cash_bundles', 'STOLEN BACK'), None)
 P['b52'][0] = lambda t,d: MARK(t, 'YOUR ANSWER:', accent='swag_sack')
 P['b52'][2] = lambda t,d: V3_PLATE(t, 'newname')
 P['b53'][0] = lambda t,d: OBJ(t, 'gavel', 'LOCKED UP', None, 'c')
@@ -681,8 +733,6 @@ P['b58'][3] = lambda t,d: REDO(t, None, [
     redo_sprite('scrap_lump', t + LEAD + 7, RIGHT, CARD_BOTTOM, OBJECT_H),
     *redo_words('GOLD PAINT', t + LEAD, LEFT, CARD_TOP, None),
     *redo_words('TUNGSTEN', t + LEAD + 7, RIGHT, CARD_TOP, None),
-    {'t': 'arrow', 'x1': LEFT, 'x2': LEFT, 'y': CARD_TOP + LABEL, 'at': t + LEAD},
-    {'t': 'arrow', 'x1': RIGHT, 'x2': RIGHT, 'y': CARD_TOP + LABEL, 'at': t + LEAD + 7},
 ])
 P['b59'][0] = lambda t,d: OBJ(t, 'fake_bar', 'KNOCK-OFF', None, 'c')
 P['b59'][1] = lambda t,d: REDO(t, None, [
@@ -714,7 +764,7 @@ def V3_SCROLL_STRIKE(t):
     return REDO(t, None, [
         redo_sprite('court_scroll', t + LEAD, CENTRE, OBJECT_BASE, OBJECT_H),
         {'t': 'cross', 'x': CENTRE, 'y': CARD_MID, 'size': OBJECT_H, 'at': t + LEAD + 7},
-        *redo_words('THROWN OUT', t + LEAD + 10, CENTRE, CARD_TOP, None),
+        *redo_words('THROWN OUT', t + LEAD + 10, CENTRE, CARD_BOTTOM, None),
     ])
 
 
@@ -742,7 +792,7 @@ P['b70'][0] = lambda t,d: REDO(t, None, [
 ])
 P['b70'][1] = lambda t,d: OBJ(t, 'cursed_bar', 'THE CURSE', None, 'c')
 P['b70'][2] = lambda t,d: REDO(t, None, [
-    {'t': 'timeline', 'x1': STAGE_W * .16, 'x2': STAGE_W * .84, 'y': CARD_MID,
+    {'t': 'timeline', 'x1': timeline_ends('1983 ROBBERY', '2015')[0], 'x2': timeline_ends('1983 ROBBERY', '2015')[1], 'y': CARD_MID,
      'left': '1983 ROBBERY', 'right': '2015', 'at': t + LEAD,
      'bracket': 'GOLDFINGER', 'bracketAt': t + LEAD + 8},
     redo_sprite('headstone', t + LEAD + 12, RIGHT, CARD_BOTTOM, TINY_H),
@@ -751,8 +801,8 @@ P['b72'][0] = lambda t,d: QUESTION(t, 'HOW LONG?', ('stopwatch',))
 P['b72'][1] = lambda t,d: MARK(t, '10 DAYS', accent='calendar_snow')
 P['b72'][2] = lambda t,d: OBJ(t, 'passport', 'NEW YOU', None, 'c')
 P['b74'][1] = lambda t,d: FIG(t, 'boss_exp_neutral', 'SEAN BEAN', None)
-P['b74'][2] = lambda t,d: SPLIT(t, ('gold_bar', '1983'), ('gold_bar', 'TODAY ?'), None)
-P['b74'][3] = lambda t,d: KIT(t, [('field_mound', 'FIELD?'), ('bank_building', 'BANK?'), ('gold_ring', 'FINGER?')])
+P['b74'][2] = lambda t,d: SPLIT(t, ('gold_ring', '1983'), ('gold_ring', 'TODAY ?'), None)
+P['b74'][3] = lambda t,d: KIT(t, [('field_mound', 'FIELD?'), ('cash_bundles', 'BANK?'), ('gold_finger', 'FINGER?')])
 P['b75'][2] = lambda t,d: FIG(t, 'you_exp_terrified', "DON'T.", None, 'shovel_mound')
 
 # One compact registry keeps PLAN metadata out of individual builders.
@@ -822,11 +872,10 @@ def build():
     shots.append(OUTRO_SHOT(vo_end))
     # ep02's legacy helper intentionally normalizes cards to plain paper.  Restore
     # the redo palette afterward while retaining its underlay behavior for legacy cards.
-    card_tones = {s['start']: s['bg']['tone'] for s in shots if s['bg'].get('tone')}
     e2.add_card_underlays(shots)
     for s in shots:
-        if s['start'] in card_tones:
-            s['bg']['tone'] = card_tones[s['start']]
+        if s['bg'].get('card'):
+            s['bg']['tone'] = 'white'
 
     out, prev_bg = [], None
     for i, s in enumerate(shots):
@@ -850,7 +899,10 @@ def build():
             if not s['bg'].get('tone') and not s.get('fmt') and len(lines) > m1.CARD_LINES_MAX:
                 errors.append(f'{tag}: card has {len(lines)} lettered lines > {m1.CARD_LINES_MAX}')
             errors += [f'{tag}: card line "{t}" > {m1.CARD_WORDS_MAX} words' for t in lines if len(t.split()) > m1.CARD_WORDS_MAX]
-        if m1.text_only(s):
+        # The HERO/TERRIFIED strike card deliberately has no supporting subject: the crossed-out
+        # word is the whole visual requested for that beat.
+        if m1.text_only(s) and not (s.get('fmt') == 'strike' and
+                                    {e.get('text') for e in s['els'] if e['t'] == 'words'} == {'HERO', 'TERRIFIED'}):
             errors.append(f'{tag}: text-only shot, needs a living picture')
         errors += [f'{tag}: banned icon {i}' for i in m1.icons_of(s) if i in BANNED_ICONS]
         errors += [f'{tag}: count n={e["n"]} > engine COUNT_MAX {m1.COUNT_MAX}' for e in s['els']

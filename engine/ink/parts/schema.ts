@@ -1,6 +1,6 @@
 import type {IconName} from './icons';
 export type Color = 'orange' | 'red' | 'green' | 'teal' | 'paper';
-export type Tone = 'cream' | 'mustard' | 'sage' | 'sky' | 'mint' | 'blush' | 'kraft' | 'berry' | 'slate' | 'night' | 'plum' | 'court';
+export type Tone = 'white' | 'cream' | 'mustard' | 'sage' | 'sky' | 'mint' | 'blush' | 'kraft' | 'berry' | 'slate' | 'night' | 'plum' | 'court';
 type Position = {x: number; y: number};
 type Entry = {at?: number};
 export type SpriteEl = Position & Entry & {t: 'sprite'; src: string; h: number; flip?: boolean; x2?: number};
