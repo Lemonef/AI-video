@@ -25,7 +25,7 @@ Minute 1 (shots 3-21) keeps its approved cards; only tags added (+ shot 18 boxed
 | 29 | not a heist, customer service | slam | | MARK "CUSTOMER SERVICE." black, tiny five_stars under |
 | 31 | the vault code | question | code | ink "THE CODE?" centre, vault_dial tiny top-right, six_masks tiny bottom-left |
 | 33 | his half of the code. not a hero | strike | code | ink "HERO" struck through (red line), ink "TERRIFIED" under it |
-| 34 | brain blue-screens | metaphor | code | PLATE card-bluescreen REDRAWN Ink-flat (stick-figure guard, CRT head, blue screen) |
+| 34 | brain blue-screens | metaphor | code | PLATE bluescreen (redrawn) Ink-flat (stick-figure guard, CRT head, blue screen) |
 | 35 | cashier says enter your PIN | thennow | code | split: left "CHECKOUT" PLATE-small pin pad sticker? -> use divider + ink "ENTER PIN" left, "ENTER CODE" right, same sweat drop guard sticker both sides |
 | 36 | never seen numbers before | slam | code | MARK "? ? ? ?" huge, dark maroon |
 | 37 | six men in balaclavas staring | compare | code | six_masks big left vs tiny guard sticker right; ink "6 vs 1" |
@@ -75,7 +75,7 @@ Minute 1 (shots 3-21) keeps its approved cards; only tags added (+ shot 18 boxed
 | 97 | family to a man the Squad has a file on | proof | family | case_file + police_helmet; ink "ON FILE" |
 | 98 | your one mistake. not guns not van | strike | family | checklist? -> ink "GUNS" "VAN" struck in a column |
 | 99 | not the gold. you hired a guy | strike | family | add "GOLD" struck (same column grows) |
-| 100 | family tree points at you | metaphor | family | PLATE card-familytree REDRAWN Ink-flat |
+| 100 | family tree points at you | metaphor | family | PLATE familytree (redrawn) Ink-flat |
 | 101 | leaving your mum's phone number | fused | family | PLATE mumsnumber: bank counter with a sticky note and a phone drawn on it, stick robber running away |
 | 103 | inside men when walls close in | metaphor | confess | PLATE walls: stick guard between two walls closing in, arrows |
 | 104 | he talks, names names | chain | confess | flow "TALKS" -> "CONFESSES" -> "NAMES" |

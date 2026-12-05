@@ -45,7 +45,7 @@ ep03 v3 explain cards, section A (shots 3-63): rebuild each listed card to its P
 | 29 | not a heist, customer service | slam | | MARK "CUSTOMER SERVICE." black, tiny five_stars under |
 | 31 | the vault code | question | code | ink "THE CODE?" centre, vault_dial tiny top-right, six_masks tiny bottom-left |
 | 33 | his half of the code. not a hero | strike | code | ink "HERO" struck through (red line), ink "TERRIFIED" under it |
-| 34 | brain blue-screens | metaphor | code | PLATE card-bluescreen REDRAWN Ink-flat (stick-figure guard, CRT head, blue screen) |
+| 34 | brain blue-screens | metaphor | code | PLATE bluescreen (redrawn) Ink-flat (stick-figure guard, CRT head, blue screen) |
 | 35 | cashier says enter your PIN | thennow | code | split: left "CHECKOUT" PLATE-small pin pad sticker? -> use divider + ink "ENTER PIN" left, "ENTER CODE" right, same sweat drop guard sticker both sides |
 | 36 | never seen numbers before | slam | code | MARK "? ? ? ?" huge, dark maroon |
 | 37 | six men in balaclavas staring | compare | code | six_masks big left vs tiny guard sticker right; ink "6 vs 1" |

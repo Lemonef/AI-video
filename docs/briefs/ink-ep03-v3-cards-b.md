@@ -54,7 +54,7 @@ ep03 v3 explain cards, section B (shots 65-105): rebuild each listed card to its
 | 97 | family to a man the Squad has a file on | proof | family | case_file + police_helmet; ink "ON FILE" |
 | 98 | your one mistake. not guns not van | strike | family | checklist? -> ink "GUNS" "VAN" struck in a column |
 | 99 | not the gold. you hired a guy | strike | family | add "GOLD" struck (same column grows) |
-| 100 | family tree points at you | metaphor | family | PLATE card-familytree REDRAWN Ink-flat |
+| 100 | family tree points at you | metaphor | family | PLATE familytree (redrawn) Ink-flat |
 | 101 | leaving your mum's phone number | fused | family | PLATE mumsnumber: bank counter with a sticky note and a phone drawn on it, stick robber running away |
 | 103 | inside men when walls close in | metaphor | confess | PLATE walls: stick guard between two walls closing in, arrows |
 | 104 | he talks, names names | chain | confess | flow "TALKS" -> "CONFESSES" -> "NAMES" |
