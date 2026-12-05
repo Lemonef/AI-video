@@ -262,6 +262,62 @@ def XO(t, sticker, words, tone):
     return REDO(t, tone, [redo_sprite(sticker, t + LEAD, CENTRE, CARD_MID + OBJECT_H / 2, OBJECT_H), {'t': 'cross', 'x': CENTRE, 'y': CARD_MID, 'size': OBJECT_H, 'at': t + LEAD + 14}, *redo_words(words, t + LEAD + 8, CENTRE, CARD_BOTTOM, tone)])
 
 
+# V3 card vocabulary.  The tagger is deliberately applied below, after all P overrides,
+# so a PLAN row can never lose its fmt/thread when its drawing changes.
+HUGE_FILL, TINY_H, KIT_H = .85, STAGE_H * .12, STAGE_H * .24
+MARK_MAX, MARK_MIN = STAGE_H * .32, LABEL
+
+
+def tagged(fn, fmt, thread=None):
+    def build(t, d):
+        shot = fn(t, d)
+        shot['fmt'] = fmt
+        if thread:
+            shot['thread'] = thread
+        else:
+            shot.pop('thread', None)
+        return shot
+    return build
+
+
+def MARK(t, text, tone=None, sub=None, accent=None):
+    import card_lint
+    size = MARK_MAX
+    while size > MARK_MIN and card_lint.text_w(text, size, 'marker') > STAGE_W * HUGE_FILL:
+        size -= 1
+    color = 'paper' if tone in DARK_TONES else None
+    els = [{'t': 'words', 'text': text, 'x': CENTRE, 'y': CARD_MID, 'size': size, 'at': t + LEAD, 'font': 'marker'}]
+    if color:
+        els[0]['color'] = color
+    if sub:
+        els += redo_words(sub, t + LEAD + 8, CENTRE, CARD_BOTTOM, tone)
+    if accent:
+        els.append(redo_sprite(accent, t + LEAD + 10, RIGHT, CARD_BOTTOM, TINY_H))
+    return REDO(t, tone, els)
+
+
+def V3_PLATE(t, key):
+    return m1.S(t, {'plate': f'ink/cards/v3-{key}.png', 'zoom': [1.0, 1.04], 'clean': True})
+
+
+def KIT(t, items, tone=None):
+    xs = [STAGE_W * f for f in (.25, .5, .75)]
+    els = []
+    for n, ((name, label), x) in enumerate(zip(items, xs)):
+        els += [redo_sprite(name, t + LEAD + n * 7, x, CARD_MID + KIT_H / 2, KIT_H),
+                *redo_words(label, t + LEAD + n * 7, x, CARD_BOTTOM, tone)]
+    return REDO(t, tone, els)
+
+
+def STRIKE(t, top, bottom, sticker=None):
+    els = [*redo_words(top, t + LEAD, CENTRE, CARD_TOP, None, LABEL * 1.5),
+           {'t': 'cross', 'x': CENTRE, 'y': CARD_TOP, 'size': LABEL * 2, 'at': t + LEAD + 7},
+           *redo_words(bottom, t + LEAD + 10, CENTRE, CARD_BOTTOM, None, LABEL * 1.5)]
+    if sticker:
+        els.append(redo_sprite(sticker, t + LEAD, RIGHT, CARD_MID + TINY_H / 2, TINY_H))
+    return REDO(t, None, els)
+
+
 # ---------- shot plan: beat id -> one builder per timeline shot (b1-b9) ----------
 P = {
     # b1 "You're about to become the accomplice in one of the biggest gold heists in history."
@@ -467,6 +523,47 @@ P['b74'][2] = lambda t,d: SPLIT(t,('field_mound','IN A FIELD?'),('safe_boxes','I
 P['b74'][3] = lambda t,d: FIG(t,'you_stare_gold','ON YOUR FINGER?','mustard','gold_ring')
 P['b75'][2] = lambda t,d: FIG(t,'you_exp_terrified',"DON'T FALL ASLEEP",'night','walkie_talkie')
 
+# V3 section A: drawings follow the spoken thought, rather than reusing the old object-card rhythm.
+P['b6'][5] = lambda t,d: REDO(t, None, [*m1.HERO('badge', "BRINK'S-MAT", t + LEAD), *redo_words('SECURITY COMPANY', t + LEAD + 8, CENTRE, CARD_BOTTOM, None)])
+P['b2'][1] = lambda t,d: FIG(t, 'guard_inside_glance', 'INSIDE MAN', None)
+P['b9'][1] = lambda t,d: V3_PLATE(t, 'inside-man')
+P['b9'][2] = lambda t,d: KIT(t, [('key_lanyard', 'KEY'), ('clipboard', 'ROUTINE'), ('sticky_note', 'NAMES')])
+P['b9'][3] = lambda t,d: REDO(t, None, [*e2.FLOW(t, d, ['KEY', 'ROUTINE', 'NAMES', 'VAULT']), redo_sprite('vault_door', t + LEAD, RIGHT, CARD_BOTTOM, TINY_H)])
+P['b9'][4] = lambda t,d: EQ(t, [('guard_inside_hold_door', '2 GUARDS'), ('guard_vault_dial', '1 CODE'), ('vault_dial', 'VAULT')], ['=', '='], None)
+P['b10'][1] = lambda t,d: MARK(t, 'CUSTOMER SERVICE.', sub='5 STARS', accent='five_stars')
+P['b11'][1] = lambda t,d: REDO(t, None, [*redo_words('THE CODE?', t + LEAD, CENTRE, CARD_MID, None, LABEL * 1.5), redo_sprite('vault_dial', t + LEAD, RIGHT, CARD_TOP + TINY_H, TINY_H), redo_sprite('six_masks', t + LEAD + 7, LEFT, CARD_BOTTOM, TINY_H)])
+P['b12'][1] = lambda t,d: STRIKE(t, 'HERO', 'TERRIFIED', 'six_masks')
+P['b12'][2] = lambda t,d: V3_PLATE(t, 'bluescreen')
+P['b13'][0] = lambda t,d: SPLIT(t, ('cast:guard_inside_sweat', 'ENTER PIN'), ('cast:guard_inside_sweat', 'ENTER CODE'), None)
+P['b13'][1] = lambda t,d: MARK(t, '? ? ? ?', 'plum', accent='vault_dial')
+P['b13'][2] = lambda t,d: REDO(t, None, [redo_sprite('six_masks', t + LEAD, EDGE + m1.SPRITE_BOX_W / 2, CARD_BOTTOM, PAIR_H), redo_sprite('guard_exp_terrified', t + LEAD + 7, RIGHT, CARD_BOTTOM, TINY_H, cast=True), *redo_words('6 vs 1', t + LEAD, CENTRE, CARD_TOP, None, LABEL * 1.4)])
+P['b15'][0] = lambda t,d: CARD_SHOT(t, CHK(t, d, [('KEY', 'tick'), ('INSIDE MAN', 'tick'), ('PLAN', 'tick'), ('CODE', 'cross')]))
+P['b15'][1] = lambda t,d: V3_PLATE(t, 'password')
+P['b16'][1] = lambda t,d: OBJ(t, 'swag_sack', 'CASH?', None, 'c')
+P['b18'][1] = lambda t,d: V3_PLATE(t, 'boxes')
+P['b19'][0] = lambda t,d: REDO(t, None, [*MARK(t, '\xa3' + '26,000,000')['els'], redo_sprite('parcel_gold', t + LEAD + 8, RIGHT, CARD_BOTTOM, TINY_H)])
+P['b19'][1] = lambda t,d: REDO(t, None, [redo_sprite('five_stars', t + LEAD, CENTRE, CARD_MID + OBJECT_H / 2, OBJECT_H), {'t': 'cross', 'x': CENTRE, 'y': CARD_MID, 'size': OBJECT_H, 'at': t + LEAD + 7}, *redo_words('1 STAR', t + LEAD + 10, CENTRE, CARD_BOTTOM, None)])
+P['b20'][1] = lambda t,d: KIT(t, [('diamonds', 'DIAMONDS'), ('platinum', 'PLATINUM'), ('gold_bar', 'GOLD')])
+P['b20'][2] = lambda t,d: MARK(t, '$250,000', sub='IN CHEQUES', accent='bank_pen')
+P['b20'][3] = lambda t,d: EQ(t, [('bank_building', 'BANK'), ('bank_pen', 'PENS')], ['+'], None, 'THE FREE PENS TOO')
+P['b23'][0] = lambda t,d: OBJ(t, 'gold_bar', '1 BAR', None, 'c')
+P['b23'][1] = lambda t,d: EQ(t, [('gold_bar', '1 GOLD BAR'), ('bean_can', '1 CAN')], ['='], None)
+P['b23'][2] = lambda t,d: V3_PLATE(t, 'housemove')
+P['b24'][1] = lambda t,d: FIG(t, 'guard_sit_floor', 'MEANWHILE...', None)
+P['b25'][1] = lambda t,d: REDO(t, None, [*m1.QT('Merry Christmas.', 'ONE ROBBER', t + LEAD), redo_sprite('gold_xmas_tree', t + LEAD, RIGHT, CARD_BOTTOM, TINY_H)])
+P['b26'][0] = lambda t,d: STRIKE(t, 'DECEMBER 25', 'NOVEMBER 26', 'calendar_snow')
+P['b26'][1] = lambda t,d: V3_PLATE(t, 'nochill')
+
+# One compact registry keeps PLAN metadata out of individual builders.
+V3_TAGS = {
+    ('b2', 1): ('object', 'hook'), ('b2', 2): ('object', 'hook'), ('b3', 2): ('grid', None), ('b3', 3): ('object', None), ('b3', 4): ('slam', None),
+    ('b5', 1): ('kit', None), ('b6', 1): ('hugenum', None), ('b6', 3): ('proof', 'unit7'), ('b6', 5): ('proof', 'unit7'), ('b7', 0): ('narrator', None), ('b7', 1): ('quote', None), ('b8', 0): ('strike', None),
+    ('b9', 1): ('fused', 'inside'), ('b9', 2): ('kit', 'inside'), ('b9', 3): ('chain', 'inside'), ('b9', 4): ('equation', 'inside'), ('b10', 1): ('slam', None), ('b11', 1): ('question', 'code'), ('b12', 1): ('strike', 'code'), ('b12', 2): ('metaphor', 'code'), ('b13', 0): ('thennow', 'code'), ('b13', 1): ('slam', 'code'), ('b13', 2): ('compare', 'code'),
+    ('b15', 0): ('kit', None), ('b15', 1): ('metaphor', None), ('b16', 1): ('object', 'gold'), ('b18', 1): ('fused', 'gold'), ('b19', 0): ('hugenum', 'gold'), ('b19', 1): ('object', 'gold'), ('b20', 1): ('kit', 'gold'), ('b20', 2): ('hugenum', 'gold'), ('b20', 3): ('equation', 'gold'), ('b21', 0): ('hugenum', 'gold'), ('b22', 0): ('quote', 'gold'), ('b23', 0): ('object', 'gold'), ('b23', 1): ('equation', 'gold'), ('b23', 2): ('metaphor', 'gold'), ('b24', 1): ('narrator', None), ('b25', 1): ('quote', None), ('b26', 0): ('strike', None), ('b26', 1): ('fused', None),
+}
+for (beat, index), (fmt, thread) in V3_TAGS.items():
+    P[beat][index] = tagged(P[beat][index], fmt, thread)
+
 
 def lint_window_ep03(name, shots, errors, partial):
     """m1.lint_window minus the split/transform quota (the locked table authors none)."""
@@ -539,7 +636,8 @@ def build():
                     if e['t'] == 'sprite':
                         e['h'] = min(e['h'], m1.ICON_H)
             lines = [e['text'] for e in s['els'] if e['t'] == 'words']
-            if not s['bg'].get('tone') and len(lines) > m1.CARD_LINES_MAX:
+            # V3 kit/equation cards deliberately put one short label under each item.
+            if not s['bg'].get('tone') and not s.get('fmt') and len(lines) > m1.CARD_LINES_MAX:
                 errors.append(f'{tag}: card has {len(lines)} lettered lines > {m1.CARD_LINES_MAX}')
             errors += [f'{tag}: card line "{t}" > {m1.CARD_WORDS_MAX} words' for t in lines if len(t.split()) > m1.CARD_WORDS_MAX]
         if m1.text_only(s):
@@ -561,8 +659,8 @@ def build():
                 if not s['start'] <= t <= end - m1.TAIL:
                     errors.append(f'{tag}-{end}: {e["t"]} {e.get("text", e.get("label", e.get("title", "")))} at {t} outside shot')
         shot = {'f0': s['start'], 'f1': end, 'bg': s['bg']}
-        for k2 in ('cam', 'chip', 'chipAt', 'chipPos', 'meter'):
-            if s[k2] is not None:
+        for k2 in ('cam', 'chip', 'chipAt', 'chipPos', 'meter', 'fmt', 'thread'):
+            if k2 in s and s[k2] is not None:
                 shot[k2] = s[k2]
         shot['els'] = s['els']
         out.append(shot)
