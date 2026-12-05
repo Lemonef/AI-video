@@ -37,7 +37,7 @@ STICKER_MAX = 2
 FORMATS = {
     'hugenum', 'slam', 'question', 'strike', 'split', 'thennow', 'compare', 'kit', 'chain', 'strip', 'equation',
     'timeline', 'progression', 'grid', 'map', 'xsection', 'graph', 'meter', 'metaphor', 'fused', 'narrator', 'proof',
-    'silhouette', 'linked', 'object',
+    'silhouette', 'linked', 'quote', 'object',
 }
 
 _FONTS = {}
