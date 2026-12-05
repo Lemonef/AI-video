@@ -3,7 +3,7 @@
 1. tools/ink/cardtest_shots.py runs clean and writes engine/ink/parts/shots_cardtest/test.json;
 2. the part has exactly N_CARDS shots of CARD_FRAMES each, back to back from frame 0;
 3. every referenced asset exists in the ep03 public dir; T6/T7 use the two whole-card plates;
-4. no boxed tag; every words box (real Ink Free measure) sits inside the EDGE safe area and off every sprite;
+4. no boxed tag; every words box (real Ink Free measure) and every sprite box sits inside the EDGE safe area; words off every sprite;
 5. composition InkCardTest is registered in engine/ink/Root.tsx;
 6. the ep03 episode output is untouched (engine/ink/parts/shots_ep03full/full.json byte-identical);
 7. every layout element passes the engine's own layout functions (tests/ink/validate_part.mjs), so the render cannot throw.
@@ -50,6 +50,10 @@ def main():
             if b[0] < g.EDGE or b[1] < g.EDGE or b[2] > g.STAGE_W - g.EDGE or b[3] > g.STAGE_H - g.EDGE:
                 errors.append(f'T{k + 1}: "{e["text"]}" leaves the safe area')
             errors += [f'T{k + 1}: "{e["text"]}" runs into {p["src"]}' for p in sprites if g.overlap(b, g.sprite_box(p))]
+        for p in sprites:   # sprite x = centre, y = feet: a corner sprite placed at the safe line sticks half out
+            b = g.sprite_box(p)
+            if b[0] < g.EDGE or b[1] < g.EDGE or b[2] > g.STAGE_W - g.EDGE or b[3] > g.STAGE_H - g.EDGE:
+                errors.append(f'T{k + 1}: sprite {p["src"]} leaves the safe area')
     plates = [s['bg'].get('plate') for s in shots[-2:]]
     if plates != WHOLE:
         errors.append(f'T6/T7 plates {plates}, want {WHOLE}')

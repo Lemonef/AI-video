@@ -17,6 +17,7 @@ N_CARDS = 7
 CARD_AT = 0
 BEAN_POP_FRAMES = 8
 GRID_STEP_FRAMES = 2
+HUGE_FILL = .85                        # playbook: a huge number fills the card width
 GRID_COLS, GRID_ROWS = 6, 4           # = COLS_MAX / ROWS_MAX in engine/ink/parts/layouts/gridLayout.ts, change together
 GRID_ODD = GRID_COLS * GRID_ROWS * 2 // 3   # the circled cell (engine draws the red circle round the odd item)
 GRID_ODD_ICON = 'coin'                # odd icon must differ from the grid icon (engine rule)
@@ -39,6 +40,18 @@ def sprite(src, x, y, h, at=0):
     return {'t': 'sprite', 'src': src, 'x': x, 'y': y, 'h': h, 'at': at}
 
 
+def sprite_half_w(src, h):
+    """Half the drawn width of a sprite fitted to height h (engine: width capped by SPRITE_BOX_W)."""
+    from PIL import Image
+    pw, ph = Image.open(e3.ASSETS / src).size
+    return min(m1.SPRITE_BOX_W, h * pw / ph) / 2
+
+
+def huge_size(text):
+    """Font size that makes text fill HUGE_FILL of the safe width (real Ink Free measure is linear in size)."""
+    return LABEL * HUGE_FILL * (STAGE_W - 2 * SAFE) / e3.e2.text_width(text, LABEL)
+
+
 def words(text, x, y, size, at=0):
     return {'t': 'words', 'text': text, 'x': x, 'y': y, 'size': size, 'at': at}
 
@@ -52,7 +65,7 @@ def shot(index, bg, els, cam=None):
 
 
 def build():
-    number_size = LABEL * 4
+    number_size = huge_size('6:40 AM')
     corner_h = STAGE_H * .13
     subject_h = STAGE_H * .42
     pair_h = STAGE_H * .30
@@ -63,8 +76,8 @@ def build():
         ]),
         shot(1, {'card': True}, [
             words('3 TONS?', CENTRE_X, CENTRE_Y, LABEL * 1.6, CARD_AT),
-            sprite(GOLD_BAR, STAGE_W - SAFE, SAFE + corner_h, corner_h, CARD_AT),
-            sprite(VAN, SAFE, STAGE_H - SAFE, corner_h, CARD_AT),
+            sprite(GOLD_BAR, STAGE_W - SAFE - sprite_half_w(GOLD_BAR, corner_h), SAFE + corner_h, corner_h, CARD_AT),
+            sprite(VAN, SAFE + sprite_half_w(VAN, corner_h), STAGE_H - SAFE, corner_h, CARD_AT),
         ]),
         shot(2, {'card': True, 'tone': 'mustard'}, [
             sprite(GOLD_BAR, CENTRE_X, STAGE_H * .63, subject_h, CARD_AT),
