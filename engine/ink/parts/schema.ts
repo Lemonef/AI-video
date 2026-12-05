@@ -4,7 +4,7 @@ export type Tone = 'cream' | 'mustard' | 'sage' | 'sky' | 'mint' | 'blush' | 'kr
 type Position = {x: number; y: number};
 type Entry = {at?: number};
 export type SpriteEl = Position & Entry & {t: 'sprite'; src: string; h: number; flip?: boolean; x2?: number};
-export type WordsEl = Position & Entry & {t: 'words'; text: string; size: number; color?: Color};
+export type WordsEl = Position & Entry & {t: 'words'; text: string; size: number; color?: Color; font?: 'marker'};
 export type UnderlineEl = Position & Entry & {t: 'underline'; w: number};
 export type StampEl = Position & Entry & {t: 'stamp'; text: string; rot: number; color: Color};
 // Slam: one huge paper-white word dropped onto a dark shot, cold-open style; `shake` jolts the whole shot on landing.
@@ -45,7 +45,7 @@ export type DocEl = {t: 'doc'; x: number; y: number; w: number; h: number; kind:
 export type MapEl = {t: 'map'; region: 'europe' | 'atlantic'; from: {x: number; y: number; label: string}; to: {x: number; y: number; label: string}; at: number; dur: number; label?: string};
 export type GridEl = {t: 'grid'; x: number; y: number; w: number; icon: IconName; cols: number; rows: number; odd: {index: number; icon: IconName}; at: number; step: number; label?: string};
 export type El = SpriteEl | WordsEl | UnderlineEl | StampEl | TowerEl | CrossEl | DividerEl | ArrowEl | TicketEl | TagEl | PhotoEl | RedactEl | TickEl | CircleEl | TimelineEl | ChimneyEl | RadioEl | BarsEl | FlowEl | IconEl | CountEl | SplitEl | HeroEl | CrossoutEl | ChecklistEl | QuoteEl | BignumEl | DocEl | MapEl | TransformEl | ScaleEl | RingEl | GridEl | SlamEl;
-export type Background = {plate: string; zoom: [number, number]; origin?: string; dim?: number} | {photo: string; push: [number, number]; origin?: string; pos?: string; grade?: 'archive'} | {card: true; under?: string; wash?: number; sheet?: [number, number, number, number]; tone?: Tone} | {dark: true; beat?: boolean};
+export type Background = {plate: string; zoom: [number, number]; origin?: string; dim?: number; clean?: boolean} | {photo: string; push: [number, number]; origin?: string; pos?: string; grade?: 'archive'} | {card: true; under?: string; wash?: number; sheet?: [number, number, number, number]; tone?: Tone} | {dark: true; beat?: boolean};
 // Virtual camera over the whole shot (background + elements): [scale, focusX, focusY] in 1920x1080 stage px.
 // The focus point is held at frame centre (clamped so the stage always covers the frame), eased from -> to
 // across `span` (fraction of the shot, default 1). Shots without `cam` render exactly as before.

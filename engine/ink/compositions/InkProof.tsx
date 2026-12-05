@@ -22,11 +22,11 @@ const useIn = (delay = 0, damping = 14) => {
   return spring({frame: frame - delay, fps, config: {damping}});
 };
 
-const Words: React.FC<{text: string; size: number; color?: string; delay?: number; step?: number}> = ({text, size, color = INK, delay = 0, step = 4}) => {
+const Words: React.FC<{text: string; size: number; color?: string; delay?: number; step?: number; fontFamily?: string; fontWeight?: number}> = ({text, size, color = INK, delay = 0, step = 4, fontFamily = FONT, fontWeight = 700}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <div style={{fontFamily: FONT, fontSize: size, fontWeight: 700, color, textAlign: 'center', lineHeight: 1.12, letterSpacing: 2, textTransform: 'uppercase'}}>
+    <div style={{fontFamily, fontSize: size, fontWeight, color, textAlign: 'center', lineHeight: 1.12, letterSpacing: 2, textTransform: 'uppercase'}}>
       {text.split(' ').map((w, i) => {
         const p = spring({frame: frame - delay - i * step, fps, config: {damping: 12}});
         return (

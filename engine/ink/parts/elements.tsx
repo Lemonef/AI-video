@@ -6,7 +6,7 @@ import {TransformElement} from './layouts/transform';
 import {ScaleElement} from './layouts/scale';
 import {RingElement} from './layouts/ring';
 import {GridElement} from './layouts/grid';
-import {Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {cancelRender, continueRender, delayRender, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Sprite, Tower, Words, Underline, useIn, INK, PAPER, ORANGE, RED, GREEN, TEAL, FONT, LINE} from '../compositions/InkProof';
 import {HAND_RADIUS, scribbleEllipse} from './doodle';
 import type {Color, El, SpriteEl, WordsEl, UnderlineEl, StampEl, TowerEl, CrossEl, DividerEl, ArrowEl, TicketEl, TagEl, PhotoEl, RedactEl, TickEl, CircleEl, TimelineEl, ChimneyEl, RadioEl, BarsEl, FlowEl, DocEl, TransformEl, GridEl, SlamEl} from './schema';
@@ -16,13 +16,21 @@ export {color};
 type Props<T> = {el: T; shotF0: number; shotF1: number};
 const delay = (el: {at?: number}, f0: number) => (el.at ?? f0) - f0;
 const Center: React.FC<{x: number; y: number; children: React.ReactNode}> = ({x, y, children}) => <div style={{position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)', whiteSpace: 'nowrap'}}>{children}</div>;
+const MARKER_FONT = 'Anton';
+const MARKER_FONT_URL = new URL('../../shared/fonts/Anton-Regular.ttf', import.meta.url).href;
+if (typeof FontFace !== 'undefined') {
+  const markerFontHandle = delayRender('Ink marker font');
+  new FontFace(MARKER_FONT, `url(${MARKER_FONT_URL})`, {weight: '400'}).load()
+    .then((face) => { document.fonts.add(face); continueRender(markerFontHandle); })
+    .catch((err) => cancelRender(err));
+}
 export const SpriteElement: React.FC<Props<SpriteEl>> = ({el, shotF0, shotF1}) => {
   const f = useCurrentFrame(); const d = delay(el, shotF0); const p = useIn(d);
   const moving = el.x2 !== undefined; const x = el.x + ((el.x2 ?? el.x) - el.x) * progress(f, d, shotF1 - shotF0);
   const bounce = moving && f >= d && f < shotF1 - shotF0 ? -Math.abs(Math.sin(f / 4)) * 10 : 0;
   return <g opacity={progress(f, d, d + 4)} transform={`translate(${x} ${el.y + bounce}) scale(${0.9 + 0.1 * p})`}><Sprite {...el} x={0} y={0}/></g>;
 };
-export const WordsElement: React.FC<Props<WordsEl>> = ({el, shotF0}) => <Center {...el}><Words text={el.text} size={el.size} color={color(el.color)} delay={delay(el, shotF0)}/></Center>;
+export const WordsElement: React.FC<Props<WordsEl>> = ({el, shotF0}) => <Center {...el}><Words text={el.text} size={el.size} color={color(el.color)} delay={delay(el, shotF0)} {...(el.font === 'marker' ? {fontFamily: MARKER_FONT, fontWeight: 400} : {})}/></Center>;
 export const UnderlineElement: React.FC<Props<UnderlineEl>> = ({el, shotF0}) => <Center {...el}><Underline w={el.w} delay={delay(el, shotF0)}/></Center>;
 export const StampElement: React.FC<Props<StampEl>> = ({el, shotF0}) => {
   const f = useCurrentFrame() - delay(el, shotF0); const p = useIn(delay(el, shotF0), 10);
