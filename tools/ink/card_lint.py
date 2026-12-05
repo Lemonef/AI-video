@@ -81,6 +81,30 @@ def outside(b):
     return b[0] < EDGE or b[1] < EDGE or b[2] > STAGE_W - EDGE or b[3] > STAGE_H - EDGE
 
 
+FLOW_H = .42                 # = elements.tsx FlowElement box height per box width, change together
+TL_LABEL, TL_DROP = 70, 100  # = elements.tsx TimelineElement label fontSize and label offset below the line
+ARROW_HEAD = 18              # = elements.tsx ArrowElement head half-height
+ARROW_MIN = 1.5 * 70        # shortest readable arrow: 1.5 x LABEL (tokens.ts LABEL = 70); shorter = a broken stub
+ARROW_BODY = .6              # only the middle of an arrow must stay clear (its ends may touch what it points at)
+
+
+def line_boxes(e):
+    """Boxes of drawn non-sprite parts the engine lays out itself: flow boxes, timeline end labels, arrow bodies."""
+    if e['t'] == 'flow':
+        n = len(e['items']); total = n * e['w'] + (n - 1) * e['gap']; h = e['w'] * FLOW_H
+        return [('flow', (e['x'] - total / 2, e['y'] - h / 2, e['x'] + total / 2, e['y'] + h / 2))]
+    if e['t'] == 'timeline':
+        out = []
+        for x, label in ((e['x1'], e['left']), (e['x2'], e['right'])):
+            w = text_w(label, TL_LABEL)
+            out.append((f'timeline "{label}"', (x - w / 2, e['y'] + TL_DROP - TL_LABEL, x + w / 2, e['y'] + TL_DROP + TL_LABEL * (LINE_H - 1))))
+        return out
+    if e['t'] == 'arrow':
+        a, b = sorted((e['x1'], e['x2'])); cut = (b - a) * (1 - ARROW_BODY) / 2
+        return [('arrow', (a + cut, e['y'] - ARROW_HEAD, b - cut, e['y'] + ARROW_HEAD))]
+    return []
+
+
 def is_card(shot):
     bg = shot['bg']
     return bool(bg.get('card')) or str(bg.get('plate', '')).startswith(WHOLE_CARD_DIR)
@@ -105,6 +129,11 @@ def lint_card(shot, pub, tag):
             errors.append(f'{tag}: "{e["text"]}" leaves the safe area')
         errors += [f'{tag}: "{e["text"]}" runs into {n}' for n, sb in sprites if overlap(b, sb)]
     errors += [f'{tag}: sprite {n} leaves the safe area' for n, b in sprites if outside(b)]
+    errors += [f'{tag}: arrow only {abs(e["x2"] - e["x1"]):.0f} px long' for e in els if e['t'] == 'arrow' and abs(e['x2'] - e['x1']) < ARROW_MIN]
+    lines = [lb for e in els for lb in line_boxes(e)]
+    errors += [f'{tag}: {n} leaves the safe area' for n, b in lines if outside(b)]
+    errors += [f'{tag}: {n} runs into {m}' for n, b in lines for m, sb in sprites if n.startswith(('arrow', 'flow')) and overlap(b, sb)]
+    errors += [f'{tag}: {n} runs into "{e["text"]}"' for n, b in lines for e in words if overlap(b, words_box(e))]
     errors += [f'{tag}: {a[0]} runs into {b[0]}' for j, a in enumerate(sprites) for b in sprites[j + 1:] if overlap(a[1], b[1])]
     return errors
 
