@@ -1,0 +1,199 @@
+{
+  "part": "cardtest",
+  "f0": 0,
+  "f1": 630,
+  "shots": [
+    {
+      "f0": 0,
+      "f1": 90,
+      "bg": {
+        "card": true,
+        "tone": "cream"
+      },
+      "els": [
+        {
+          "t": "words",
+          "text": "6:40 AM",
+          "x": 960.0,
+          "y": 388.8,
+          "size": 280,
+          "at": 0
+        },
+        {
+          "t": "sprite",
+          "src": "ink/stickers/removal_van.png",
+          "x": 960.0,
+          "y": 864.0,
+          "h": 151.20000000000002,
+          "at": 0
+        }
+      ]
+    },
+    {
+      "f0": 90,
+      "f1": 180,
+      "bg": {
+        "card": true
+      },
+      "els": [
+        {
+          "t": "words",
+          "text": "3 TONS?",
+          "x": 960.0,
+          "y": 540.0,
+          "size": 112.0,
+          "at": 0
+        },
+        {
+          "t": "sprite",
+          "src": "ink/stickers/gold_bar.png",
+          "x": 1866.0,
+          "y": 194.4,
+          "h": 140.4,
+          "at": 0
+        },
+        {
+          "t": "sprite",
+          "src": "ink/stickers/removal_van.png",
+          "x": 54.0,
+          "y": 1026.0,
+          "h": 140.4,
+          "at": 0
+        }
+      ]
+    },
+    {
+      "f0": 180,
+      "f1": 270,
+      "bg": {
+        "card": true,
+        "tone": "mustard"
+      },
+      "els": [
+        {
+          "t": "sprite",
+          "src": "ink/stickers/gold_bar.png",
+          "x": 960.0,
+          "y": 680.4,
+          "h": 453.59999999999997,
+          "at": 0
+        },
+        {
+          "t": "words",
+          "text": "1 BAR",
+          "x": 960.0,
+          "y": 907.1999999999999,
+          "size": 70,
+          "at": 0
+        }
+      ]
+    },
+    {
+      "f0": 270,
+      "f1": 360,
+      "bg": {
+        "card": true,
+        "tone": "mustard"
+      },
+      "els": [
+        {
+          "t": "sprite",
+          "src": "ink/stickers/gold_bar.png",
+          "x": 576.0,
+          "y": 680.4,
+          "h": 324.0,
+          "at": 0
+        },
+        {
+          "t": "words",
+          "text": "=",
+          "x": 960.0,
+          "y": 540.0,
+          "size": 140,
+          "at": 0
+        },
+        {
+          "t": "sprite",
+          "src": "ink/stickers/bean_can.png",
+          "x": 1344.0,
+          "y": 680.4,
+          "h": 324.0,
+          "at": 8
+        },
+        {
+          "t": "words",
+          "text": "1 BAR",
+          "x": 576.0,
+          "y": 907.1999999999999,
+          "size": 70,
+          "at": 0
+        },
+        {
+          "t": "words",
+          "text": "1 CAN OF BEANS",
+          "x": 1344.0,
+          "y": 907.1999999999999,
+          "size": 70,
+          "at": 0
+        }
+      ]
+    },
+    {
+      "f0": 360,
+      "f1": 450,
+      "bg": {
+        "card": true,
+        "tone": "mustard"
+      },
+      "els": [
+        {
+          "t": "grid",
+          "x": 960.0,
+          "y": 648.0,
+          "w": 1536.0,
+          "icon": "goldbar",
+          "cols": 10,
+          "rows": 4,
+          "odd": {
+            "index": 0,
+            "icon": "goldbar"
+          },
+          "at": 0,
+          "step": 2
+        },
+        {
+          "t": "words",
+          "text": "THOUSANDS",
+          "x": 960.0,
+          "y": 194.4,
+          "size": 112.0,
+          "at": 0
+        }
+      ]
+    },
+    {
+      "f0": 450,
+      "f1": 540,
+      "bg": {
+        "plate": "ink/cards/card-bluescreen.png",
+        "zoom": [
+          1.0,
+          1.05
+        ]
+      },
+      "els": []
+    },
+    {
+      "f0": 540,
+      "f1": 630,
+      "bg": {
+        "plate": "ink/cards/card-familytree.png",
+        "zoom": [
+          1.0,
+          1.05
+        ]
+      },
+      "els": []
+    }
+  ]
+}

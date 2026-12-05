@@ -10,6 +10,7 @@ import ep02m1Hybrid from '../parts/shots_ep02min1/hybrid.json';
 import ep02m1Straight from '../parts/shots_ep02min1/straight.json';
 import ep02Full from '../parts/shots_ep02full/full.json';
 import ep03Full from '../parts/shots_ep03full/full.json';
+import cardTest from '../parts/shots_cardtest/test.json';
 import v2p01 from '../parts/shots_v2/p01.json';
 import v2p02 from '../parts/shots_v2/p02.json';
 import v3p01 from '../parts/shots_v3/p01.json';
@@ -262,3 +263,6 @@ export const InkEp02Full: React.FC = () => <><InkParts parts={EP02_FULL_PARTS} e
 export const EP03_FULL_PARTS = [ep03Full] as unknown as Part[];
 export const INK_EP03_FULL_FRAMES = EP03_FULL_PARTS[EP03_FULL_PARTS.length - 1].f1;
 export const InkEp03Full: React.FC = () => <><InkParts parts={EP03_FULL_PARTS} effects/><SlamSfx parts={EP03_FULL_PARTS}/><Audio src={staticFile('full/master.wav')}/></>;
+// Standalone explain-card comparison; intentionally no episode audio or SFX.
+export const INK_CARDTEST_FRAMES = (cardTest as unknown as Part).f1;
+export const InkCardTest: React.FC = () => <InkParts parts={[cardTest] as unknown as Part[]}/>;
