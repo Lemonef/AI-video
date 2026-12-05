@@ -18,7 +18,9 @@ const entry = Object.entries(BY_TYPE)
   .map(([t, [mod, fn]]) => `export {${fn} as ${t}} from ${JSON.stringify(path.join(LAYOUTS, mod).replace(/\\/g, '/'))};`)
   .join('\n');
 const out = await build({stdin: {contents: entry, resolveDir: LAYOUTS, loader: 'ts'}, bundle: true, write: false,
-  format: 'esm', platform: 'node', logLevel: 'silent', external: ['react', 'remotion']});
+  format: 'esm', platform: 'node', logLevel: 'silent', external: ['react', 'remotion'],
+  // layouts never need font bytes; font files imported for the renderer load as empty modules here
+  loader: {'.ttf': 'empty', '.otf': 'empty', '.woff': 'empty', '.woff2': 'empty'}});
 // bundle lands under node_modules so its external imports (remotion, react) resolve from the repo
 const CACHE = path.join(ROOT, 'node_modules/.cache/validate_part');
 mkdirSync(CACHE, {recursive: true});
