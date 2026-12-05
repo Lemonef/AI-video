@@ -19,7 +19,7 @@ Final polish of the ep03 v3 explain cards so the WHOLE-episode gate passes: ever
 7. Shot 94: the arrow must not run through the masks (move the masks below the line or shorten the arrow to end at them).
 8. Shot 87: the "?" becomes a big marker-font "?" between the two pictures (replacing the "="), the tiny "?" goes.
 9. Shot 88: strike RIGHT (not POSTCODE): words RIGHT POSTCODE with the red cross over RIGHT only, WRONG above it.
-10. Shots 109 and 131 timelines: both end labels fully inside the safe area (move x1/x2 inward or shorten labels, keep the meaning: 131 = 1985 NOT GUILTY / 1986 14 YEARS).
+10. Shots 109, 131 and 164 timelines: both end labels fully inside the safe area (move x1/x2 inward or shorten labels, keep the meaning: 131 = 1985 NOT GUILTY / 1986 14 YEARS).
 11. Sticker cap (gate: a subject-size sticker on at most 2 threads/lone cards; corner accents under 15% of stage height are free): fix swag_sack, bank_building, gold_bar overuse by turning the extra uses into small corner accents or swapping to another fitting sticker from ink/stickers.
 12. Anything else the whole-episode gate reports.
 
