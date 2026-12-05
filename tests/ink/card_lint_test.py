@@ -54,6 +54,11 @@ def main():
     r.append(expect('text on sprite', s, 'runs into'))
     s = good(); s[4]['bg']['tone'] = 'night'; r.append(expect('dark tone needs paper', s, 'paper colour'))
     s = good(); s[4]['els'] = [word('ยฃ')]; r.append(expect('mojibake', s, 'bad characters'))
+    big = lambda x: {'t': 'sprite', 'src': 'ink/stickers/gold_bar.png', 'x': x, 'y': 900, 'h': 300}
+    tiny = lambda: {'t': 'sprite', 'src': 'ink/stickers/gold_bar.png', 'x': 1700, 'y': 200, 'h': 100}
+    s = good(); [s[i]['els'].__setitem__(0, big(400)) for i in (8, 10, 12)]; r.append(expect('sticker 3 lone cards', s, 'used 3x'))
+    s = good(); [s[i]['els'].__setitem__(0, big(400)) for i in (0, 1, 12)]; r.append(expect('thread counts once', s, None))
+    s = good(); [s[i]['els'].append(tiny()) for i in (8, 10, 12, 14)]; r.append(expect('tiny accents free', s, None))
     if not all(r):
         sys.exit('FAIL card_lint self-test')
     print(f'OK card_lint self-test: {len(r)} cases')

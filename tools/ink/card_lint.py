@@ -10,7 +10,8 @@ across cuts, a twist each cut).
 Per card : fmt known; no boxed tag; words charset; words + sprites inside the title-safe area; words off sprites;
            sprites off each other; paper-coloured words on dark tones.
 Episode  : no fmt on more than FMT_MAX of cards; at least FMT_MIN distinct fmts; no fmt twice in a row (unless both
-           cards share one thread); at least THREADS_MIN threads; each sticker used at most STICKER_MAX times.
+           cards share one thread); at least THREADS_MIN threads; each sticker at subject size (>= ACCENT_H) used by at
+           most STICKER_MAX threads/lone cards (tiny corner accents are free).
 Use      : errors = card_lint.lint(shots, public_dir)   -> list of strings, empty = pass.
 """
 import collections
@@ -32,7 +33,8 @@ WHOLE_CARD_DIR = 'ink/cards/'
 FMT_MAX = .15        # Zen 12-06: ep03 v2 had OBJ+FIG on 73% of cards = "repeated pattern"
 FMT_MIN = 10         # playbook: spread at least 10 catalog techniques per episode
 THREADS_MIN = 2      # playbook: at least 2 running threads
-STICKER_MAX = 2
+STICKER_MAX = 2      # subject-size uses per sticker; a running thread counts once (same drawing on purpose)
+ACCENT_H = .15 * STAGE_H   # smaller sprites are corner accents (playbook: stock icons OK as tiny accents), not counted
 
 # Catalog techniques (explain-cards.md section 2). 'object' = sticker + caption, the fallback.
 FORMATS = {
@@ -122,7 +124,11 @@ def lint(shots, pub):
     real = [t for t, c in threads.items() if c >= 2]
     if len(real) < THREADS_MIN:
         errors.append(f'{len(real)} running threads (2+ cards each), want {THREADS_MIN}+')
-    uses = collections.Counter(e['src'] for _, s in cards for e in s['els']
-                               if e['t'] == 'sprite' and e['src'].startswith('ink/stickers/'))
+    groups = collections.defaultdict(set)   # sticker -> thread ids / lone card ids that use it at subject size
+    for i, s in cards:
+        for e in s['els']:
+            if e['t'] == 'sprite' and e['src'].startswith('ink/stickers/') and e['h'] >= ACCENT_H:
+                groups[e['src']].add(s.get('thread') or f'card{i}')
+    uses = {k: len(v) for k, v in groups.items()}
     errors += [f'sticker {k} used {v}x > {STICKER_MAX}' for k, v in uses.items() if v > STICKER_MAX]
     return errors
