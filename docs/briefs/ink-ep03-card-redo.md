@@ -7,7 +7,10 @@ Redo 59 ep03 explain cards. Today they are ONE template 59 times (small icon or 
 # Files
 - `engine/ink/parts/schema.ts`, `engine/ink/parts/elements.tsx`, `engine/ink/parts/layouts/tokens.ts`, `engine/ink/compositions/InkParts.tsx`: small engine additions (below).
 - `tools/ink/ep03_full_shots.py`: new card helpers + the 59 P entries in the table. Regenerate `engine/ink/parts/shots_ep03full/full.json` by running it.
-- Nothing else. The gate `tests/ink/ep03_full_shots_check.py` is fixed (rule 8 is the acceptance test for this job; read it first).
+- Nothing else.
+
+# Acceptance
+The gate script in tests/ink (ep03 full shots check, given as a context file) is fixed and protected; its rule 8 is the acceptance test for this job. Read it first.
 
 # Engine additions (all values from named tokens; comment each token's derivation)
 1. Card tone: `Background` card variant gets optional `tone?: Tone`. `Tone` = 'cream' | 'mustard' | 'sage' | 'sky' | 'mint' | 'blush' | 'kraft' | 'berry' (light) | 'slate' | 'night' | 'plum' | 'court' (dark). One `CARD_TONES` map in tokens.ts (muted flat colours that sit inside the plates' low-chroma palette; cream = the existing PAPER). In `ShotPlayer` (InkParts.tsx) a card with `tone` and no `under` fills the whole frame with that flat colour. Cards without tone render exactly as before (ep01/ep02 byte-identical output).
