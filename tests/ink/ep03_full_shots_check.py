@@ -16,6 +16,7 @@
    lettering (a words element at least WORD_MIN px); words on a DARK tone are paper-coloured; every sticker is used at
    most STICKER_MAX times in the video; the redo cards use at least MIN_TONES tones and cream on at most CREAM_MAX of
    them; no layout signature covers more than SIG_MAX of the redo cards, and two neighbouring shots never share one.
+   8b. on redo cards: words only printable ASCII + '£'; no words box overlaps a sprite box; no two sprites overlap.
 Run: python -I tests/ink/ep03_full_shots_check.py
 """
 import collections
@@ -59,6 +60,28 @@ MIN_TONES = 6
 CREAM_MAX = .4
 SIG_MAX = .2                  # one layout signature on at most a fifth of the redo cards
 THIRD = 3                     # signature grid: stage cut in thirds both ways
+# 8b (smoke render 12-06: "£" came out as Thai mojibake, words ran under stickers, masks ran into the guard):
+TEXT_OK = re.compile(r"^[ -~£]*$")   # printable ASCII plus the pound sign; anything else is an encoding slip
+CHAR_WIDTH = .55              # = tokens.ts CHAR_WIDTH, hand lettering width per px of font size; change together
+LINE_H = 1.2                  # words box height per px of font size (ep02 content_box)
+SPRITE_BOX_W = 900            # = InkProof.tsx SPRITE_BOX_W, sprite fit width cap; change together
+CLEAR = 0                     # boxes may touch, never overlap
+
+
+def words_box(e):
+    w, h = len(e['text']) * e['size'] * CHAR_WIDTH, e['size'] * LINE_H
+    return (e['x'] - w / 2, e['y'] - h / 2, e['x'] + w / 2, e['y'] + h / 2)
+
+
+def sprite_box(e):
+    from PIL import Image
+    pw, ph = Image.open(PUB / e['src']).size
+    half = min(SPRITE_BOX_W, e['h'] * pw / ph) / 2
+    return (e['x'] - half, e['y'] - e['h'], e['x'] + half, e['y'])
+
+
+def overlap(a, b):
+    return min(a[2], b[2]) - max(a[0], b[0]) > CLEAR and min(a[3], b[3]) - max(a[1], b[1]) > CLEAR
 
 
 def run(script):
@@ -116,6 +139,11 @@ def check_redo(shots, index, errors):
             errors.append(f'{tag}: no hand lettering at least {WORD_MIN} px')
         if bg['tone'] in DARK_TONES and any(e.get('color') != 'paper' for e in words):
             errors.append(f'{tag}: dark tone needs paper-coloured words')
+        errors += [f'{tag}: bad characters in "{e["text"]}"' for e in words if not TEXT_OK.match(e['text'])]
+        sb = [(e['src'].split('/')[-1], sprite_box(e)) for e in sprites]
+        errors += [f'{tag}: "{e["text"]}" runs into {n}' for e in words if e['text'].strip() not in '+=~'
+                   for n, b in sb if overlap(words_box(e), b)]
+        errors += [f'{tag}: {a[0]} runs into {b[0]}' for j, a in enumerate(sb) for b in sb[j + 1:] if overlap(a[1], b[1])]
     if tones and len(tones) < MIN_TONES:
         errors.append(f'redo: only {len(tones)} tones {dict(tones)}, want {MIN_TONES}+')
     if tones and tones['cream'] > CREAM_MAX * len(redo):
