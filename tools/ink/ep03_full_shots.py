@@ -116,6 +116,11 @@ OBJECT_BASE, OBJECT_LABEL = STAGE_H * .66, STAGE_H * .82  # separates a 48%-high
 LEFT, CENTRE, RIGHT = STAGE_W * .25, STAGE_W / 2, STAGE_W * .75  # thirds keep paired drawings apart
 OBJECT_H, FIGURE_H, PAIR_H, PROP_H = STAGE_H * .48, STAGE_H * .5, STAGE_H * .32, STAGE_H * .27  # brief's 45-55%, 45%, 30%, 25% art targets
 DARK_TONES = {'slate', 'night', 'plum', 'court'}
+EDGE = STAGE_H * .05  # = ep03_full_shots_check title-safe inset
+WORD_ROWS_MAX = 2
+ROW_CAP_HEIGHTS = 2  # existing redo-card rhythm: two cap heights between row centres
+MAIN_WORD_MIN = LABEL * 1.5  # brief: a WORD card remains at least 1.5*LABEL
+PAIR_SUBJECT_MIN = STAGE_H * .25  # = explain-card multi-subject minimum
 
 
 def redo_sprite(name, t, x, y, h, cast=False, flip=False):
@@ -130,13 +135,46 @@ def redo_sprite(name, t, x, y, h, cast=False, flip=False):
     return e
 
 
-def redo_words(text, t, x, y, tone, size=LABEL):
-    # Two short hand-lettered rows preserve every table word while meeting the existing four-word line lint.
+def redo_rows(text, size, max_width):
+    """Wrap into the two readable redo rows, using the actual Ink Free advances."""
     words = text.split()
-    rows = [' '.join(words)] if len(words) <= 4 else [' '.join(words[:(len(words) + 1) // 2]), ' '.join(words[(len(words) + 1) // 2:])]
+    if len(words) > m1.CARD_WORDS_MAX:
+        splits = [(words[:i], words[i:]) for i in range(1, len(words))
+                  if len(words[:i]) <= m1.CARD_WORDS_MAX and len(words[i:]) <= m1.CARD_WORDS_MAX]
+        left, right = min(splits, key=lambda pair: max(e2.text_width(' '.join(row), size) for row in pair))
+        return [' '.join(left), ' '.join(right)]
+    rows = ['']
+    for word in words:
+        candidate = ' '.join(filter(None, (rows[-1], word)))
+        if rows[-1] and e2.text_width(candidate, size) > max_width:
+            rows.append(word)
+        else:
+            rows[-1] = candidate
+    return rows
+
+
+def redo_words(text, t, x, y, tone, size=LABEL, region=None, minimum=LABEL):
+    """Fit every redo caption inside its region and the broadcast-safe card area."""
+    x0, y0, x1, y1 = region or (EDGE, EDGE, STAGE_W - EDGE, STAGE_H - EDGE)
+    x0, x1 = max(x0, EDGE), min(x1, STAGE_W - EDGE)
+    y0, y1 = max(y0, EDGE), min(y1, STAGE_H - EDGE)
+    max_width = min(x - x0, x1 - x) * 2
+    if max_width <= 0:
+        raise SystemExit(f'redo text {text!r} has no horizontal safe region')
+    fitted = size
+    while fitted >= minimum:
+        rows = redo_rows(text, fitted, max_width)
+        row_gap = fitted * ROW_CAP_HEIGHTS
+        half_height = (len(rows) - 1) * row_gap / 2 + fitted * m1._LH / 2
+        if (len(rows) <= WORD_ROWS_MAX and all(e2.text_width(row, fitted) <= max_width for row in rows)
+                and y0 <= y - half_height and y + half_height <= y1):
+            break
+        fitted -= 1
+    else:
+        raise SystemExit(f'redo text {text!r} cannot fit its safe region')
     color = 'paper' if tone in DARK_TONES else None
-    row_gap = size * 2  # two full cap-height text boxes, derived from the lettering size
-    return [e for n, row in enumerate(rows) for e in m1.W(row, t + n * 7, x=x, y=y + (n - (len(rows) - 1) / 2) * row_gap, size=size, color=color)]
+    row_gap = fitted * ROW_CAP_HEIGHTS
+    return [e for n, row in enumerate(rows) for e in m1.W(row, t + n * 7, x=x, y=y + (n - (len(rows) - 1) / 2) * row_gap, size=fitted, color=color)]
 
 
 def REDO(t, tone, els):
@@ -155,13 +193,40 @@ def FIG(t, cast, words, tone, sticker=None, side='l', sticker_y=None):
     cx, tx = (LEFT, RIGHT) if side == 'l' else (RIGHT, LEFT)
     els = [redo_sprite(cast, t + LEAD, cx, CARD_BOTTOM, FIGURE_H, cast=True, flip=side == 'r'), *redo_words(words, t + LEAD + 7, tx, CARD_MID, tone)]
     if sticker:
-        els.append(redo_sprite(sticker, t + LEAD + 14, tx, sticker_y or CARD_TOP + PROP_H, PROP_H))
+        # A supporting sticker sits one label above the upper possible wrapped row.
+        els.append(redo_sprite(sticker, t + LEAD + 14, tx, sticker_y or CARD_TOP + PROP_H - LABEL, PROP_H))
     return REDO(t, tone, els)
 
 
 def split_src(src, t, x):
     cast = src.startswith('cast:')
     return redo_sprite(src.removeprefix('cast:'), t, x, CARD_MID + PAIR_H / 2, PAIR_H, cast=cast, flip=x == RIGHT)
+
+
+def redo_sprite_width(src, height):
+    """The same rendered sprite width used by the redo-card gate's sprite_box."""
+    from PIL import Image
+    name = src.removeprefix('cast:')
+    folders = ('ink/cast', 'ink/stickers') if src.startswith('cast:') else ('ink/stickers', 'ink/cast')
+    path = next((ASSETS / folder / f'{name}.png' for folder in folders if (ASSETS / folder / f'{name}.png').exists()), None)
+    if path is None:
+        raise SystemExit(f'missing redo sprite {name}')
+    width, height_px = Image.open(path).size
+    return min(m1.SPRITE_BOX_W, height * width / height_px)
+
+
+def eq_height(items, xs, ops):
+    """Leave each operator its measured clear gap; reduce the row only when necessary."""
+    limits = [PAIR_H]
+    for left, right, op, x0, x1 in zip(items, items[1:], ops, xs, xs[1:]):
+        left_aspect = redo_sprite_width(left[0], PAIR_H) / PAIR_H
+        right_aspect = redo_sprite_width(right[0], PAIR_H) / PAIR_H
+        required = e2.text_width(op, LABEL)
+        limits.append((x1 - x0) * 2 / (left_aspect + right_aspect) - required / (left_aspect + right_aspect))
+    height = min(limits)
+    if height < PAIR_SUBJECT_MIN:
+        raise SystemExit('EQ row cannot leave operators clear while keeping subjects readable')
+    return height
 
 
 def SPLIT(t, left, right, tone, cross=None):
@@ -175,11 +240,14 @@ def SPLIT(t, left, right, tone, cross=None):
 def EQ(t, items, ops, tone, label=None, wide=False):
     xs = ([LEFT, CENTRE + LABEL * 3, STAGE_W - LABEL * 3] if wide else
           [STAGE_W * f for f in ((.2, .5, .8) if len(items) == 3 else (.3, .7))])
-    els = [redo_sprite(src, t + LEAD + i * 6, x, CARD_MID + PAIR_H / 2, PAIR_H) for i, ((src, _), x) in enumerate(zip(items, xs))]
+    height = eq_height(items, xs, ops)
+    els = [redo_sprite(src, t + LEAD + i * 6, x, CARD_MID + height / 2, height) for i, ((src, _), x) in enumerate(zip(items, xs))]
     for i, op in enumerate(ops):
-        x = (xs[i] + xs[i + 1]) / 2
+        left = xs[i] + redo_sprite_width(items[i][0], height) / 2
+        right = xs[i + 1] - redo_sprite_width(items[i + 1][0], height) / 2
+        x = (left + right) / 2
         if op == '->': els.append({'t': 'arrow', 'x1': x - LABEL, 'x2': x + LABEL, 'y': CARD_MID, 'at': t + LEAD + i * 6, 'color': 'paper' if tone in DARK_TONES else None})
-        else: els += redo_words(op, t + LEAD + i * 6, x, CARD_MID, tone, LABEL * 1.4)
+        else: els += redo_words(op, t + LEAD + i * 6, x, CARD_MID, tone, LABEL * 1.4, region=(left, CARD_TOP, right, CARD_BOTTOM))
     els += [e for (src, text), x in zip(items, xs) for e in redo_words(text, t + LEAD + 12, x, CARD_BOTTOM, tone)]
     if label: els += redo_words(label, t + LEAD, CENTRE, CARD_TOP, tone)
     return REDO(t, tone, els)
@@ -187,7 +255,7 @@ def EQ(t, items, ops, tone, label=None, wide=False):
 
 def WORD(t, words, corner, tone, sub=None):
     # Reserve the right third for the corner sticker so it can never cover the lettering.
-    return REDO(t, tone, [*redo_words(words, t + LEAD, LEFT, CARD_MID, tone, LABEL * 2), *(redo_words(sub, t + LEAD + 8, LEFT, CARD_BOTTOM, tone) if sub else []), redo_sprite(corner, t + LEAD + 6, RIGHT, CARD_BOTTOM, OBJECT_H)])
+    return REDO(t, tone, [*redo_words(words, t + LEAD, LEFT, CARD_MID, tone, LABEL * 2, minimum=MAIN_WORD_MIN), *(redo_words(sub, t + LEAD + 8, LEFT, CARD_BOTTOM, tone) if sub else []), redo_sprite(corner, t + LEAD + 6, RIGHT, CARD_BOTTOM, OBJECT_H)])
 
 
 def XO(t, sticker, words, tone):
