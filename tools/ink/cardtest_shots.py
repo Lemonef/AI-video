@@ -17,10 +17,15 @@ N_CARDS = 7
 CARD_AT = 0
 BEAN_POP_FRAMES = 8
 GRID_STEP_FRAMES = 2
+GRID_COLS, GRID_ROWS = 6, 4           # = COLS_MAX / ROWS_MAX in engine/ink/parts/layouts/gridLayout.ts, change together
+GRID_ODD = GRID_COLS * GRID_ROWS * 2 // 3   # the circled cell (engine draws the red circle round the odd item)
+GRID_ODD_ICON = 'coin'                # odd icon must differ from the grid icon (engine rule)
 SAFE = STAGE_H * .05
 CENTRE_X, CENTRE_Y = STAGE_W / 2, STAGE_H / 2
 LEFT_X, RIGHT_X = STAGE_W * .3, STAGE_W * .7
 TOP_Y, BOTTOM_Y = STAGE_H * .18, STAGE_H * .84
+GRID_TOP, GRID_BOTTOM = STAGE_H * .30, STAGE_H - SAFE    # free band under the T5 headline
+GRID_PITCH = (GRID_BOTTOM - GRID_TOP) / GRID_ROWS
 INK = 'ink/stickers'
 GOLD_BAR = f'{INK}/gold_bar.png'
 VAN = f'{INK}/removal_van.png'
@@ -73,9 +78,9 @@ def build():
             words('1 CAN OF BEANS', RIGHT_X, STAGE_H * .84, LABEL, CARD_AT),
         ]),
         shot(4, {'card': True, 'tone': 'mustard'}, [
-            {'t': 'grid', 'x': CENTRE_X, 'y': STAGE_H * .60, 'w': STAGE_W * .80,
-             'icon': 'goldbar', 'cols': 10, 'rows': 4,
-             'odd': {'index': CARD_AT, 'icon': 'goldbar'}, 'at': CARD_AT, 'step': GRID_STEP_FRAMES},
+            {'t': 'grid', 'x': CENTRE_X, 'y': (GRID_TOP + GRID_BOTTOM) / 2, 'w': GRID_PITCH * GRID_COLS,
+             'icon': 'goldbar', 'cols': GRID_COLS, 'rows': GRID_ROWS,
+             'odd': {'index': GRID_ODD, 'icon': GRID_ODD_ICON}, 'at': CARD_AT, 'step': GRID_STEP_FRAMES},
             words('THOUSANDS', CENTRE_X, TOP_Y, LABEL * 1.6, CARD_AT),
         ]),
         shot(5, {'plate': BLUESCREEN, 'zoom': [1.0, 1.05]}, []),
