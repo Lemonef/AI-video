@@ -542,7 +542,7 @@ P['b11'][1] = lambda t,d: REDO(t, None, [*redo_words('THE CODE?', t + LEAD, CENT
 P['b12'][1] = lambda t,d: V3_STRIKE(t, 'HERO', 'TERRIFIED')
 P['b12'][2] = lambda t,d: V3_PLATE(t, 'bluescreen')
 P['b13'][0] = lambda t,d: SPLIT(t, ('cast:guard_inside_sweat', 'ENTER PIN'), ('cast:guard_inside_sweat', 'ENTER CODE'), None)
-P['b13'][1] = lambda t,d: MARK(t, '? ? ? ?', 'plum', accent='vault_dial')
+P['b13'][1] = lambda t,d: MARK(t, '? ? ? ?', accent='vault_dial')
 P['b13'][2] = lambda t,d: REDO(t, None, [redo_sprite('six_masks', t + LEAD, EDGE + m1.SPRITE_BOX_W / 2, CARD_BOTTOM, PAIR_H), redo_sprite('guard_exp_terrified', t + LEAD + 7, RIGHT, CARD_BOTTOM, TINY_H, cast=True), *redo_words('6 vs 1', t + LEAD, CENTRE, CARD_TOP, None, LABEL * 1.4)])
 P['b15'][0] = lambda t,d: CARD_SHOT(t, CHK(t, d, [('KEY', 'tick'), ('INSIDE MAN', 'tick'), ('PLAN', 'tick'), ('CODE', 'cross')]))
 P['b15'][1] = lambda t,d: V3_PLATE(t, 'password')

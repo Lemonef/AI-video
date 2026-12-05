@@ -123,6 +123,8 @@ def lint_card(shot, pub, tag):
     errors += [f'{tag}: bad characters in "{e["text"]}"' for e in words if not TEXT_OK.match(e['text'])]
     if shot['bg'].get('tone') in DARK_TONES:
         errors += [f'{tag}: "{e["text"]}" needs paper colour on a dark tone' for e in words if e.get('color') != 'paper']
+    elif shot['bg'].get('card'):   # v3 render: '? ? ? ?' kept paper colour after its card turned white = invisible
+        errors += [f'{tag}: "{e["text"]}" is paper colour on a light card (invisible)' for e in words if e.get('color') == 'paper']
     for e in words:
         b = words_box(e)
         if outside(b):

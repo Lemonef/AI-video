@@ -65,6 +65,7 @@ def main():
     s = good(); s[4]['els'] = [{'t': 'arrow', 'x1': 600, 'x2': 1300, 'y': CY}, word('MID')]; r.append(expect('arrow through words', s, 'runs into "MID"'))
     s = good(); s[4]['els'] = [{'t': 'timeline', 'x1': 100, 'x2': 1800, 'y': CY, 'left': 'LONG LEFT LABEL', 'right': 'R', 'at': 0, 'bracket': 'X', 'bracketAt': 0}]
     r.append(expect('timeline label off safe', s, 'timeline "LONG LEFT LABEL" leaves'))
+    s = good(); s[4]['els'] = [word('???', color='paper')]; r.append(expect('paper words on light card', s, 'invisible'))
     if not all(r):
         sys.exit('FAIL card_lint self-test')
     print(f'OK card_lint self-test: {len(r)} cases')
