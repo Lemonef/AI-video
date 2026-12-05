@@ -5,7 +5,8 @@
 3. every referenced asset exists in the ep03 public dir; T6/T7 use the two whole-card plates;
 4. no boxed tag; every words box (real Ink Free measure) sits inside the EDGE safe area and off every sprite;
 5. composition InkCardTest is registered in engine/ink/Root.tsx;
-6. the ep03 episode output is untouched (engine/ink/parts/shots_ep03full/full.json byte-identical).
+6. the ep03 episode output is untouched (engine/ink/parts/shots_ep03full/full.json byte-identical);
+7. every layout element passes the engine's own layout functions (tests/ink/validate_part.mjs), so the render cannot throw.
 Run: python -I tests/ink/cardtest_check.py
 """
 import json
@@ -56,9 +57,13 @@ def main():
         errors.append('InkCardTest not registered in Root.tsx')
     if EP03.read_bytes() != before:
         errors.append('ep03 full.json changed')
+    v = subprocess.run(['node', str(ROOT / 'tests/ink/validate_part.mjs'), str(OUT)], cwd=ROOT, capture_output=True,
+                       text=True, encoding='utf-8', errors='replace', stdin=subprocess.DEVNULL)
+    if v.returncode:
+        errors.append(v.stderr.strip()[-2000:])
     if errors:
         sys.exit('FAIL\n  ' + '\n  '.join(errors))
-    print(f'OK cardtest: {N_CARDS} cards, assets present, text safe, ep03 untouched')
+    print(f'OK cardtest: {N_CARDS} cards, assets present, text safe, layouts valid, ep03 untouched')
 
 
 if __name__ == '__main__':
