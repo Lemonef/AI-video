@@ -637,6 +637,67 @@ P['b44'][2] = lambda t,d: REDO(t, None, [{'t': 'flow', 'x': CENTRE, 'y': CARD_MI
                                              'gap': LABEL * 1.7, 'at': t + LEAD, 'step': 8,
                                              'items': ['TALKS', 'CONFESSES', 'NAMES']}])
 
+# Section C: each card follows the particular claim rather than the old object-card rhythm.
+def V3_TIMELINE(t, left, right, bracket):
+    return REDO(t, None, [{'t': 'timeline', 'x1': STAGE_W * .16, 'x2': STAGE_W * .84,
+                            'y': CARD_MID, 'left': left, 'right': right, 'at': t + LEAD,
+                            'bracket': bracket, 'bracketAt': t + LEAD + 8}])
+
+
+def V3_STRIKE(t, top, bottom, sticker=None):
+    import card_lint
+    size = LABEL * 1.35
+    els = [*redo_words(top, t + LEAD, CENTRE, CARD_TOP, None, size),
+           {'t': 'cross', 'x': CENTRE, 'y': CARD_TOP,
+            'size': max(size, card_lint.text_w(top, size) / 2), 'at': t + LEAD + 7},
+           *redo_words(bottom, t + LEAD + 10, CENTRE, CARD_BOTTOM, None, size)]
+    if sticker:
+        els.append(redo_sprite(sticker, t + LEAD, RIGHT, CARD_MID + TINY_H / 2, TINY_H))
+    return REDO(t, None, els)
+
+
+P['b48'][0] = lambda t,d: V3_TIMELINE(t, 'ROBBERY', 'WEEKS LATER', 'MOVED HOUSE')
+P['b48'][3] = lambda t,d: OBJ(t, 'rottweilers', 'BRINKS & MAT', None, 't')
+P['b49'][0] = lambda t,d: MARK(t, 'WORST SECRET EVER.', accent='rottweilers')
+P['b51'][0] = lambda t,d: QUESTION(t, 'HIS SHARE?', ('cash_bundles',))
+P['b51'][2] = lambda t,d: V3_STRIKE(t, 'LOOK AFTER IT', 'LEAKS', 'leaky_bucket')
+P['b51'][3] = lambda t,d: SPLIT(t, ('swag_sack', 'STOLEN'), ('swag_sack', 'STOLEN BACK'), None)
+P['b52'][0] = lambda t,d: MARK(t, 'YOUR ANSWER:', accent='swag_sack')
+P['b52'][2] = lambda t,d: V3_PLATE(t, 'newname')
+P['b53'][0] = lambda t,d: OBJ(t, 'gavel', 'LOCKED UP', None, 'c')
+P['b53'][1] = lambda t,d: OBJ(t, 'gold_walkers', 'ITS OWN CREW', None, 'c')
+P['b54'][1] = lambda t,d: MARK(t, '\xa3' + '13,000,000', accent='bank_building')
+P['b54'][2] = lambda t,d: OBJ(t, 'bank_building', 'BRISTOL?', None, 'c')
+P['b55'][3] = lambda t,d: MARK(t, 'NOT GUILTY.', accent='gavel')
+P['b56'][0] = lambda t,d: V3_TIMELINE(t, '1985 NOT GUILTY', '1986 14 YEARS', 'YEAR LATER')
+P['b57'][1] = lambda t,d: REDO(t, None, [
+    redo_sprite('chips_cone', t + LEAD, STAGE_W * .3, CARD_MID + PAIR_H / 2, PAIR_H),
+    *redo_words('=', t + LEAD + 6, CENTRE, CARD_MID, None, LABEL * 1.4),
+    *redo_words('FISH SUPPER?', t + LEAD + 12, STAGE_W * .72, CARD_MID, None, LABEL * 1.2),
+    *redo_words('11 CHIPS', t + LEAD + 8, STAGE_W * .3, CARD_BOTTOM, None),
+])
+P['b58'][3] = lambda t,d: REDO(t, None, [
+    redo_sprite('fake_bar', t + LEAD, LEFT, CARD_BOTTOM, OBJECT_H),
+    redo_sprite('scrap_lump', t + LEAD + 7, RIGHT, CARD_BOTTOM, OBJECT_H),
+    *redo_words('GOLD PAINT', t + LEAD, LEFT, CARD_TOP, None),
+    *redo_words('TUNGSTEN', t + LEAD + 7, RIGHT, CARD_TOP, None),
+    {'t': 'arrow', 'x1': LEFT, 'x2': LEFT, 'y': CARD_TOP + LABEL, 'at': t + LEAD},
+    {'t': 'arrow', 'x1': RIGHT, 'x2': RIGHT, 'y': CARD_TOP + LABEL, 'at': t + LEAD + 7},
+])
+P['b59'][0] = lambda t,d: OBJ(t, 'fake_bar', 'KNOCK-OFF', None, 'c')
+P['b59'][1] = lambda t,d: REDO(t, None, [
+    redo_sprite('fake_bar', t + LEAD, STAGE_W * .22, CARD_MID + PAIR_H / 2, PAIR_H),
+    *redo_words('+', t + LEAD + 5, STAGE_W * .42, CARD_MID, None, LABEL * 1.3),
+    redo_sprite('fake_bar', t + LEAD + 8, STAGE_W * .58, CARD_MID + PAIR_H / 2, PAIR_H),
+    *redo_words('=', t + LEAD + 12, STAGE_W * .76, CARD_MID, None, LABEL * 1.3),
+    *redo_words('CRIME MARKET', t + LEAD + 15, CENTRE, CARD_BOTTOM, None),
+])
+P['b60'][1] = lambda t,d: OBJ(t, 'furnace', 'FOUND IT', None, 'c')
+P['b61'][0] = lambda t,d: V3_STRIKE(t, 'GUILTY', 'CLEARED', 'gavel')
+P['b61'][1] = lambda t,d: MARK(t, 'GOLDFINGER.', accent='gold_finger')
+P['b62'][0] = lambda t,d: REDO(t, None, [redo_sprite('court_scroll', t + LEAD, CENTRE, OBJECT_BASE, OBJECT_H),
+                                            *redo_words('ON THE RECORD', t + LEAD + 8, CENTRE, OBJECT_LABEL, None)])
+
 # One compact registry keeps PLAN metadata out of individual builders.
 V3_TAGS = {
     ('b2', 1): ('object', 'hook'), ('b2', 2): ('object', 'hook'), ('b3', 2): ('grid', None), ('b3', 3): ('object', None), ('b3', 4): ('slam', None),
@@ -644,6 +705,10 @@ V3_TAGS = {
     ('b9', 1): ('fused', 'inside'), ('b9', 2): ('kit', 'inside'), ('b9', 3): ('chain', 'inside'), ('b9', 4): ('equation', 'inside'), ('b10', 1): ('slam', None), ('b11', 1): ('question', 'code'), ('b12', 1): ('strike', 'code'), ('b12', 2): ('metaphor', 'code'), ('b13', 0): ('thennow', 'code'), ('b13', 1): ('slam', 'code'), ('b13', 2): ('compare', 'code'),
     ('b15', 0): ('kit', None), ('b15', 1): ('metaphor', None), ('b16', 1): ('object', 'gold'), ('b18', 1): ('fused', 'gold'), ('b19', 0): ('hugenum', 'gold'), ('b19', 1): ('object', 'gold'), ('b20', 1): ('kit', 'gold'), ('b20', 2): ('hugenum', 'gold'), ('b20', 3): ('equation', 'gold'), ('b21', 0): ('hugenum', 'gold'), ('b22', 0): ('quote', 'gold'), ('b23', 0): ('object', 'gold'), ('b23', 1): ('equation', 'gold'), ('b23', 2): ('metaphor', 'gold'), ('b24', 1): ('narrator', None), ('b25', 1): ('quote', None), ('b26', 0): ('strike', None), ('b26', 1): ('fused', None),
     ('b27', 1): ('slam', None), ('b29', 0): ('question', 'sell'), ('b29', 1): ('split', 'sell'), ('b30', 0): ('quote', 'sell'), ('b31', 0): ('hugenum', 'sell'), ('b31', 1): ('strike', 'sell'), ('b32', 1): ('chain', 'sell'), ('b32', 2): ('progression', 'sell'), ('b33', 0): ('kit', 'sell'), ('b33', 1): ('linked', 'sell'), ('b34', 0): ('grid', 'chat'), ('b34', 1): ('metaphor', 'chat'), ('b35', 1): ('object', 'shed'), ('b35', 2): ('slam', 'shed'), ('b36', 0): ('object', 'shed'), ('b39', 0): ('hugenum', 'shed'), ('b39', 1): ('equation', 'shed'), ('b39', 2): ('strike', 'shed'), ('b40', 0): ('question', 'inside2'), ('b40', 1): ('kit', 'inside2'), ('b40', 2): ('silhouette', 'inside2'), ('b41', 1): ('proof', 'inside2'), ('b42', 0): ('linked', 'family'), ('b42', 1): ('split', 'family'), ('b42', 2): ('object', 'family'), ('b42', 3): ('proof', 'family'), ('b43', 0): ('strike', 'family'), ('b43', 1): ('strike', 'family'), ('b43', 2): ('metaphor', 'family'), ('b43', 3): ('fused', 'family'), ('b44', 1): ('metaphor', 'confess'), ('b44', 2): ('chain', 'confess'), ('b45', 0): ('quote', 'confess'),
+    ('b48', 0): ('timeline', None), ('b48', 2): ('proof', None), ('b48', 3): ('object', None), ('b49', 0): ('slam', None),
+    ('b51', 0): ('question', 'share'), ('b51', 2): ('strike', 'share'), ('b51', 3): ('thennow', 'share'), ('b52', 0): ('slam', None), ('b52', 2): ('fused', None),
+    ('b53', 0): ('object', None), ('b53', 1): ('metaphor', None), ('b54', 1): ('hugenum', 'bristol'), ('b54', 2): ('object', 'bristol'), ('b55', 0): ('proof', 'bristol'), ('b55', 3): ('slam', None), ('b56', 0): ('timeline', None), ('b57', 1): ('equation', None),
+    ('b58', 0): ('map', 'fake'), ('b58', 2): ('split', 'fake'), ('b58', 3): ('xsection', 'fake'), ('b59', 0): ('object', 'fake'), ('b59', 1): ('equation', 'fake'), ('b60', 1): ('object', None), ('b61', 0): ('strike', 'goldfinger'), ('b61', 1): ('slam', 'goldfinger'), ('b62', 0): ('proof', None),
 }
 for (beat, index), (fmt, thread) in V3_TAGS.items():
     P[beat][index] = tagged(P[beat][index], fmt, thread)
