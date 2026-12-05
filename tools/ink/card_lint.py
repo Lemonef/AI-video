@@ -24,6 +24,7 @@ SPRITE_BOX_W = 900                      # = InkProof.tsx SPRITE_BOX_W, sprite fi
 CLEAR = 0                               # boxes may touch, never overlap
 FONT_FILE = 'C:/Windows/Fonts/Inkfree.ttf'   # face behind 'Ink Free' (words element); = ep02_full_shots FONT_FILE
 BOLD_ALLOWANCE = 1.05                   # = ep02_full_shots BOLD_ALLOWANCE (synthetic bold); change together
+MARKER_FILE = str(pathlib.Path(__file__).resolve().parents[2] / 'engine/shared/fonts/Anton-Regular.ttf')  # words font 'marker'
 TEXT_OK = re.compile(r"^[ -~\xa3]*$")   # printable ASCII plus the pound sign; anything else is an encoding slip
 DARK_TONES = {'slate', 'night', 'plum', 'court'}   # = tokens.ts CARD_TONES dark half; change together
 WHOLE_CARD_DIR = 'ink/cards/'
@@ -43,16 +44,18 @@ FORMATS = {
 _FONTS = {}
 
 
-def text_w(text, size):
+def text_w(text, size, font=None):
+    """Real measured width: Ink Free (synthetic bold) by default, Anton for font 'marker' (no synthetic bold)."""
     from PIL import ImageFont
-    size = round(size)
-    if size not in _FONTS:
-        _FONTS[size] = ImageFont.truetype(FONT_FILE, size)
-    return _FONTS[size].getlength(text.upper()) * BOLD_ALLOWANCE
+    size, marker = round(size), font == 'marker'
+    key = (size, marker)
+    if key not in _FONTS:
+        _FONTS[key] = ImageFont.truetype(MARKER_FILE if marker else FONT_FILE, size)
+    return _FONTS[key].getlength(text.upper()) * (1 if marker else BOLD_ALLOWANCE)
 
 
 def words_box(e):
-    w, h = text_w(e['text'], e['size']), e['size'] * LINE_H
+    w, h = text_w(e['text'], e['size'], e.get('font')), e['size'] * LINE_H
     return (e['x'] - w / 2, e['y'] - h / 2, e['x'] + w / 2, e['y'] + h / 2)
 
 
