@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_ep02_min1_shots as m1  # shared stage tokens and shot DSL
 import ep03_full_shots as e3  # shared ep03 asset root and explain-card tokens
+import card_lint  # shared real-font text measure
 
 ROOT = m1.ROOT
 OUT = ROOT / 'engine/ink/parts/shots_cardtest/test.json'
@@ -47,13 +48,13 @@ def sprite_half_w(src, h):
     return min(m1.SPRITE_BOX_W, h * pw / ph) / 2
 
 
-def huge_size(text):
-    """Font size that makes text fill HUGE_FILL of the safe width (real Ink Free measure is linear in size)."""
-    return LABEL * HUGE_FILL * (STAGE_W - 2 * SAFE) / e3.e2.text_width(text, LABEL)
+def huge_size(text, font=None):
+    """Font size that makes text fill HUGE_FILL of the safe width (real measure of the face used is linear in size)."""
+    return LABEL * HUGE_FILL * (STAGE_W - 2 * SAFE) / card_lint.text_w(text, LABEL, font)
 
 
-def words(text, x, y, size, at=0):
-    return {'t': 'words', 'text': text, 'x': x, 'y': y, 'size': size, 'at': at}
+def words(text, x, y, size, at=0, font=None):
+    return {'t': 'words', 'text': text, 'x': x, 'y': y, 'size': size, 'at': at, **({'font': font} if font else {})}
 
 
 def shot(index, bg, els, cam=None):
@@ -65,13 +66,13 @@ def shot(index, bg, els, cam=None):
 
 
 def build():
-    number_size = huge_size('6:40 AM')
+    number_size = huge_size('6:40 AM', 'marker')
     corner_h = STAGE_H * .13
     subject_h = STAGE_H * .42
     pair_h = STAGE_H * .30
     return [
         shot(0, {'card': True, 'tone': 'cream'}, [
-            words('6:40 AM', CENTRE_X, STAGE_H * .36, number_size, CARD_AT),
+            words('6:40 AM', CENTRE_X, STAGE_H * .36, number_size, CARD_AT, 'marker'),
             sprite(VAN, CENTRE_X, STAGE_H * .80, STAGE_H * .14, CARD_AT),
         ]),
         shot(1, {'card': True}, [
@@ -96,7 +97,7 @@ def build():
              'odd': {'index': GRID_ODD, 'icon': GRID_ODD_ICON}, 'at': CARD_AT, 'step': GRID_STEP_FRAMES},
             words('THOUSANDS', CENTRE_X, TOP_Y, LABEL * 1.6, CARD_AT),
         ]),
-        shot(5, {'plate': BLUESCREEN, 'zoom': [1.0, 1.05]}, []),
+        shot(5, {'plate': BLUESCREEN, 'zoom': [1.0, 1.05], 'clean': True}, []),
         shot(6, {'plate': FAMILY_TREE, 'zoom': [1.0, 1.05]}, []),
     ]
 

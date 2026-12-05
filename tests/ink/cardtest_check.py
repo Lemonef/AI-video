@@ -16,7 +16,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tests/ink'))
-import ep03_full_shots_check as g  # noqa: E402  (reuse words_box / sprite_box / overlap / EDGE, one measure)
+import ep03_full_shots_check as g  # noqa: E402  (reuse sprite_box / overlap / EDGE)
+sys.path.insert(0, str(ROOT / 'tools/ink'))
+import card_lint  # noqa: E402  (font-aware words measure: Ink Free / Anton marker)
 
 OUT = ROOT / 'engine/ink/parts/shots_cardtest/test.json'
 EP03 = ROOT / 'engine/ink/parts/shots_ep03full/full.json'
@@ -46,7 +48,7 @@ def main():
         words = [e for e in s['els'] if e['t'] == 'words']
         sprites = [e for e in s['els'] if e['t'] == 'sprite']
         for e in words:
-            b = g.words_box(e)
+            b = card_lint.words_box(e)
             if b[0] < g.EDGE or b[1] < g.EDGE or b[2] > g.STAGE_W - g.EDGE or b[3] > g.STAGE_H - g.EDGE:
                 errors.append(f'T{k + 1}: "{e["text"]}" leaves the safe area')
             errors += [f'T{k + 1}: "{e["text"]}" runs into {p["src"]}' for p in sprites if g.overlap(b, g.sprite_box(p))]

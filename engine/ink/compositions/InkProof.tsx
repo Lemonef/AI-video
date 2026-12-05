@@ -22,15 +22,18 @@ const useIn = (delay = 0, damping = 14) => {
   return spring({frame: frame - delay, fps, config: {damping}});
 };
 
+// Gap between hand-lettered words, per px of font size; only BETWEEN words (a trailing gap pushed every words
+// element left of its x by half a gap). = tools/ink/card_lint.py WORD_GAP, change together.
+const WORD_GAP = 0.28;
 const Words: React.FC<{text: string; size: number; color?: string; delay?: number; step?: number; fontFamily?: string; fontWeight?: number}> = ({text, size, color = INK, delay = 0, step = 4, fontFamily = FONT, fontWeight = 700}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
     <div style={{fontFamily, fontSize: size, fontWeight, color, textAlign: 'center', lineHeight: 1.12, letterSpacing: 2, textTransform: 'uppercase'}}>
-      {text.split(' ').map((w, i) => {
+      {text.split(' ').map((w, i, all) => {
         const p = spring({frame: frame - delay - i * step, fps, config: {damping: 12}});
         return (
-          <span key={i} style={{display: 'inline-block', marginRight: size * 0.28, opacity: p, transform: `translateY(${(1 - p) * 26}px) rotate(${(1 - p) * -3}deg)`}}>
+          <span key={i} style={{display: 'inline-block', marginRight: i < all.length - 1 ? size * WORD_GAP : 0, opacity: p, transform: `translateY(${(1 - p) * 26}px) rotate(${(1 - p) * -3}deg)`}}>
             {w}
           </span>
         );

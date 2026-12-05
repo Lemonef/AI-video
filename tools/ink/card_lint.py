@@ -25,6 +25,8 @@ SPRITE_BOX_W = 900                      # = InkProof.tsx SPRITE_BOX_W, sprite fi
 CLEAR = 0                               # boxes may touch, never overlap
 FONT_FILE = 'C:/Windows/Fonts/Inkfree.ttf'   # face behind 'Ink Free' (words element); = ep02_full_shots FONT_FILE
 BOLD_ALLOWANCE = 1.05                   # = ep02_full_shots BOLD_ALLOWANCE (synthetic bold); change together
+WORD_GAP = .28                          # = InkProof.tsx WORD_GAP (between words only), change together
+LETTER_SPACING = 2                      # = InkProof.tsx Words letterSpacing px, change together
 MARKER_FILE = str(pathlib.Path(__file__).resolve().parents[2] / 'engine/shared/fonts/Anton-Regular.ttf')  # words font 'marker'
 TEXT_OK = re.compile(r"^[ -~\xa3]*$")   # printable ASCII plus the pound sign; anything else is an encoding slip
 DARK_TONES = {'slate', 'night', 'plum', 'court'}   # = tokens.ts CARD_TONES dark half; change together
@@ -47,13 +49,16 @@ _FONTS = {}
 
 
 def text_w(text, size, font=None):
-    """Real measured width: Ink Free (synthetic bold) by default, Anton for font 'marker' (no synthetic bold)."""
+    """Width exactly as the engine lays words out (InkProof Words): each word measured in its real face (Ink Free with
+    synthetic bold, or Anton for font 'marker'), LETTER_SPACING after every glyph, WORD_GAP * size between words."""
     from PIL import ImageFont
-    size, marker = round(size), font == 'marker'
-    key = (size, marker)
+    rsize, marker = round(size), font == 'marker'
+    key = (rsize, marker)
     if key not in _FONTS:
-        _FONTS[key] = ImageFont.truetype(MARKER_FILE if marker else FONT_FILE, size)
-    return _FONTS[key].getlength(text.upper()) * (1 if marker else BOLD_ALLOWANCE)
+        _FONTS[key] = ImageFont.truetype(MARKER_FILE if marker else FONT_FILE, rsize)
+    words = text.upper().split(' ')
+    glyphs = sum(_FONTS[key].getlength(w) for w in words) * (1 if marker else BOLD_ALLOWANCE)
+    return glyphs + LETTER_SPACING * sum(len(w) for w in words) + WORD_GAP * size * (len(words) - 1)
 
 
 def words_box(e):
