@@ -39,9 +39,7 @@ def main():
     if not bgt or not re.search(r'plate: string;[^}]*clean\?: boolean', bgt.group(0)):
         errors.append('schema plate Background lacks clean?: boolean')
     parts_src = (INK / 'compositions/InkParts.tsx').read_text(encoding='utf-8')
-    if not re.search(r'clean', parts_src) or not re.search(r'clean[^
-]*(Vignette|Dust)|(Vignette|Dust)[^
-]*clean', parts_src):
+    if not re.search(r'clean[^\n]*(Vignette|Dust)|(Vignette|Dust)[^\n]*clean', parts_src):
         errors.append('InkParts does not gate Vignette/Dust on bg.clean')
     if '@remotion/google-fonts' in src:
         errors.append('engine/ink must not load google fonts over the network')
