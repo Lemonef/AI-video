@@ -16,7 +16,8 @@
    lettering (a words element at least WORD_MIN px); words on a DARK tone are paper-coloured; every sticker is used at
    most STICKER_MAX times in the video; the redo cards use at least MIN_TONES tones and cream on at most CREAM_MAX of
    them; no layout signature covers more than SIG_MAX of the redo cards, and two neighbouring shots never share one.
-   8b. on redo cards: words only printable ASCII + '£'; no words box overlaps a sprite box; no two sprites overlap.
+   8b. on redo cards: words only printable ASCII + '£'; no words box (measured with the real font) overlaps a sprite
+   box or leaves the EDGE safe area; no two sprites overlap.
 Run: python -I tests/ink/ep03_full_shots_check.py
 """
 import collections
@@ -62,14 +63,28 @@ SIG_MAX = .2                  # one layout signature on at most a fifth of the r
 THIRD = 3                     # signature grid: stage cut in thirds both ways
 # 8b (smoke render 12-06: "£" came out as Thai mojibake, words ran under stickers, masks ran into the guard):
 TEXT_OK = re.compile(r"^[ -~£]*$")   # printable ASCII plus the pound sign; anything else is an encoding slip
-CHAR_WIDTH = .55              # = tokens.ts CHAR_WIDTH, hand lettering width per px of font size; change together
 LINE_H = 1.2                  # words box height per px of font size (ep02 content_box)
 SPRITE_BOX_W = 900            # = InkProof.tsx SPRITE_BOX_W, sprite fit width cap; change together
 CLEAR = 0                     # boxes may touch, never overlap
+EDGE = STAGE_H * .05          # title-safe margin: 5% of stage height on every side (broadcast title-safe ~5%)
+
+
+FONT_FILE = 'C:/Windows/Fonts/Inkfree.ttf'  # = ep02_full_shots FONT_FILE, the face behind 'Ink Free'; change together
+BOLD_ALLOWANCE = 1.05                      # = ep02_full_shots BOLD_ALLOWANCE (synthetic bold); change together
+_FONTS = {}
+
+
+def text_w(text, size):
+    """Measured width of upper-cased hand lettering (v3 render: the CHAR_WIDTH estimate missed GOLDFINGER by ~20%)."""
+    from PIL import ImageFont
+    size = round(size)
+    if size not in _FONTS:
+        _FONTS[size] = ImageFont.truetype(FONT_FILE, size)
+    return _FONTS[size].getlength(text.upper()) * BOLD_ALLOWANCE
 
 
 def words_box(e):
-    w, h = len(e['text']) * e['size'] * CHAR_WIDTH, e['size'] * LINE_H
+    w, h = text_w(e['text'], e['size']), e['size'] * LINE_H
     return (e['x'] - w / 2, e['y'] - h / 2, e['x'] + w / 2, e['y'] + h / 2)
 
 
@@ -141,8 +156,11 @@ def check_redo(shots, index, errors):
             errors.append(f'{tag}: dark tone needs paper-coloured words')
         errors += [f'{tag}: bad characters in "{e["text"]}"' for e in words if not TEXT_OK.match(e['text'])]
         sb = [(e['src'].split('/')[-1], sprite_box(e)) for e in sprites]
-        errors += [f'{tag}: "{e["text"]}" runs into {n}' for e in words if e['text'].strip() not in '+=~'
-                   for n, b in sb if overlap(words_box(e), b)]
+        # operators too (v3 render: the EQ '+' sat on the six masks)
+        errors += [f'{tag}: "{e["text"]}" runs into {n}' for e in words for n, b in sb if overlap(words_box(e), b)]
+        # v3 render: GOLDFINGER touched the frame edge; every words box keeps EDGE clear of the stage border
+        errors += [f'{tag}: "{e["text"]}" leaves the safe area' for e in words
+                   if (b := words_box(e))[0] < EDGE or b[1] < EDGE or b[2] > STAGE_W - EDGE or b[3] > STAGE_H - EDGE]
         errors += [f'{tag}: {a[0]} runs into {b[0]}' for j, a in enumerate(sb) for b in sb[j + 1:] if overlap(a[1], b[1])]
     if tones and len(tones) < MIN_TONES:
         errors.append(f'redo: only {len(tones)} tones {dict(tones)}, want {MIN_TONES}+')
