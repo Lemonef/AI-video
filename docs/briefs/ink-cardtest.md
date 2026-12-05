@@ -6,7 +6,7 @@ A 7-card TEST composition (no audio) that tries the new explain-card playbook te
 
 # Files
 - `tools/ink/cardtest_shots.py` (new): builds the 7 shots with the ep03 helpers/tokens (import tools/ink/ep03_full_shots.py and make_ep02_min1_shots.py as modules, do not edit them) and writes `engine/ink/parts/shots_cardtest/test.json` (a Part: part 'cardtest', f0 0, f1 = 7 * CARD_FRAMES, shots). CARD_FRAMES = 3 s at 30 fps.
-- `engine/ink/compositions/InkParts.tsx` + `engine/ink/Root.tsx`: register composition `InkCardTest` (1920x1080, 30 fps, duration from the part, no audio), same pattern as InkEp03Full.
+- `engine/ink/compositions/InkParts.tsx` + `engine/ink/Root.tsx`: register composition InkCardTest (1920x1080, 30 fps, duration from the part, no audio), same pattern as InkEp03Full.
 - Nothing else.
 
 # The 7 cards (assets under the ep03 public dir; sizes from STAGE_W/STAGE_H/LABEL, no bare numbers)
