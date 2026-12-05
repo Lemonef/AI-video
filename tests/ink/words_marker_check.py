@@ -26,7 +26,7 @@ def main():
     errors = []
     before = [p.read_bytes() for p in PARTS]
     schema = (INK / 'parts/schema.ts').read_text(encoding='utf-8')
-    m = re.search(r'export type WordsEl = [^;]+;', schema)
+    m = re.search(r'export type WordsEl = .*', schema)
     if not m or not re.search(r"font\?:", m.group(0)) or "'marker'" not in schema:
         errors.append("schema WordsEl lacks font?: 'marker'")
     src = '\n'.join(p.read_text(encoding='utf-8') for p in INK.rglob('*.tsx')) + \
@@ -35,7 +35,7 @@ def main():
         errors.append("no renderer branch: font 'marker' -> Anton")
     if 'Anton-Regular.ttf' not in src:
         errors.append('Anton not loaded from engine/shared/fonts/Anton-Regular.ttf')
-    bgt = re.search(r'export type Background = [^;]+;', schema)
+    bgt = re.search(r'export type Background = .*', schema)
     if not bgt or not re.search(r'plate: string;[^}]*clean\?:', bgt.group(0)):
         errors.append('schema plate Background lacks clean?: boolean')
     parts_src = (INK / 'compositions/InkParts.tsx').read_text(encoding='utf-8')
