@@ -151,11 +151,11 @@ def OBJ(t, sticker, words, tone, v='c'):
     return REDO(t, tone, [redo_sprite(sticker, t + LEAD, CENTRE, OBJECT_BASE, OBJECT_H), *redo_words(words, t + LEAD + 8, CENTRE, OBJECT_LABEL, tone)])
 
 
-def FIG(t, cast, words, tone, sticker=None, side='l'):
+def FIG(t, cast, words, tone, sticker=None, side='l', sticker_y=None):
     cx, tx = (LEFT, RIGHT) if side == 'l' else (RIGHT, LEFT)
     els = [redo_sprite(cast, t + LEAD, cx, CARD_BOTTOM, FIGURE_H, cast=True, flip=side == 'r'), *redo_words(words, t + LEAD + 7, tx, CARD_MID, tone)]
     if sticker:
-        els.append(redo_sprite(sticker, t + LEAD + 14, tx, CARD_TOP + PROP_H, PROP_H))
+        els.append(redo_sprite(sticker, t + LEAD + 14, tx, sticker_y or CARD_TOP + PROP_H, PROP_H))
     return REDO(t, tone, els)
 
 
@@ -172,8 +172,9 @@ def SPLIT(t, left, right, tone, cross=None):
     return REDO(t, tone, els)
 
 
-def EQ(t, items, ops, tone, label=None):
-    xs = [STAGE_W * f for f in ((.2, .5, .8) if len(items) == 3 else (.3, .7))]
+def EQ(t, items, ops, tone, label=None, wide=False):
+    xs = ([LEFT, CENTRE + LABEL * 3, STAGE_W - LABEL * 3] if wide else
+          [STAGE_W * f for f in ((.2, .5, .8) if len(items) == 3 else (.3, .7))])
     els = [redo_sprite(src, t + LEAD + i * 6, x, CARD_MID + PAIR_H / 2, PAIR_H) for i, ((src, _), x) in enumerate(zip(items, xs))]
     for i, op in enumerate(ops):
         x = (xs[i] + xs[i + 1]) / 2
@@ -185,8 +186,8 @@ def EQ(t, items, ops, tone, label=None):
 
 
 def WORD(t, words, corner, tone, sub=None):
-    x, y = (RIGHT, CARD_BOTTOM) if corner else (LEFT, CARD_TOP + OBJECT_H)
-    return REDO(t, tone, [*redo_words(words, t + LEAD, CENTRE, CARD_MID, tone, LABEL * 2), *(redo_words(sub, t + LEAD + 8, CENTRE, CARD_BOTTOM, tone) if sub else []), redo_sprite(corner, t + LEAD + 6, x, y, OBJECT_H)])
+    # Reserve the right third for the corner sticker so it can never cover the lettering.
+    return REDO(t, tone, [*redo_words(words, t + LEAD, LEFT, CARD_MID, tone, LABEL * 2), *(redo_words(sub, t + LEAD + 8, LEFT, CARD_BOTTOM, tone) if sub else []), redo_sprite(corner, t + LEAD + 6, RIGHT, CARD_BOTTOM, OBJECT_H)])
 
 
 def XO(t, sticker, words, tone):
@@ -338,7 +339,7 @@ P = {
 
 
 # Locked explain-card table.  These overrides are intentionally the only P rows changed by this rebuild.
-P['b2'][1] = lambda t,d: EQ(t, [('six_masks','6 ARMED MEN'), ('guard_inside_glance','1 INSIDE MAN'), ('vault_door','1 VAULT')], ['+','->'], 'night')
+P['b2'][1] = lambda t,d: EQ(t, [('six_masks','6 ARMED MEN'), ('guard_inside_glance','1 INSIDE MAN'), ('vault_door','1 VAULT')], ['+','->'], 'night', wide=True)
 P['b9'][2] = lambda t,d: OBJ(t,'key_lanyard','A COPY OF THE KEY','mustard','c')
 P['b9'][3] = lambda t,d: SPLIT(t,('clipboard','THE ROUTINE'),('vault_dial','WHO KNOWS THE CODES'),'sage')
 P['b10'][1] = lambda t,d: FIG(t,'guard_inside_hold_door','CUSTOMER SERVICE','blush','five_stars')
@@ -375,7 +376,7 @@ P['b49'][0] = lambda t,d: FIG(t,'boss_exp_smug','WORST-KEPT SECRET IN DOG HISTOR
 P['b51'][0] = lambda t,d: XO(t,'swag_sack','HIS SHARE: GONE','plum')
 P['b51'][3] = lambda t,d: SPLIT(t,('cast:you_hug_gold','YOU STEAL IT'),('cast:you_exp_shocked','THEY STEAL IT BACK'),'cream')
 P['b53'][0] = lambda t,d: OBJ(t,'gold_walkers','THE GOLD HAS ITS OWN CREW','night','c')
-P['b54'][2] = lambda t,d: OBJ(t,'bank_building','ยฃ13 MILLION. IN BRISTOL.','mint','l')
+P['b54'][2] = lambda t,d: OBJ(t,'bank_building','\xa3' + '13 MILLION. IN BRISTOL.','mint','l')
 P['b55'][3] = lambda t,d: OBJ(t,'gavel','NOT GUILTY OF MURDER','court','t')
 P['b57'][1] = lambda t,d: OBJ(t,'chips_cone','11 CHIPS IS NOT A FISH SUPPER','cream','c')
 P['b59'][0] = lambda t,d: OBJ(t,'fake_bar','A FAKE OF A FAKE','mustard','l')
@@ -383,10 +384,10 @@ P['b59'][1] = lambda t,d: FIG(t,'you_exp_smug','CRIME HAS KNOCK-OFFS','blush', s
 P['b61'][0] = lambda t,d: OBJ(t,'court_scroll','TRIAL: CLEARED','court','c')
 P['b61'][1] = lambda t,d: WORD(t,'GOLDFINGER','gold_finger','night')
 P['b64'][3] = lambda t,d: OBJ(t,'jewellery','BRITISH GOLD, BOUGHT AFTER 1983','plum','t')
-P['b65'][0] = lambda t,d: FIG(t,'you_exp_thinking',"CHECK YOUR RING. I'LL WAIT.",'cream','gold_ring')
+P['b65'][0] = lambda t,d: FIG(t,'you_exp_thinking',"CHECK YOUR RING. I'LL WAIT.",'cream','gold_ring', sticker_y=CARD_MID - LABEL * 2)
 P['b66'][1] = lambda t,d: SPLIT(t,('towers_crane','NEW BUILDINGS?'),('shovel_mound','STILL BURIED?'),'sky')
-P['b67'][1] = lambda t,d: OBJ(t,'reward_poster','ยฃ2,000,000 REWARD','kraft','c')
-P['b67'][3] = lambda t,d: FIG(t,'guard_exp_terrified','PAY BACK: ยฃ26 MILLION','berry')
+P['b67'][1] = lambda t,d: OBJ(t,'reward_poster','\xa3' + '2,000,000 REWARD','kraft','c')
+P['b67'][3] = lambda t,d: FIG(t,'guard_exp_terrified','PAY BACK: ' + '\xa3' + '26 MILLION','berry')
 P['b68'][0] = lambda t,d: OBJ(t,'long_receipt','GOOD LUCK WITH THAT PAYMENT PLAN','cream','t')
 P['b69'][1] = lambda t,d: OBJ(t,'stopwatch','CASE THROWN OUT: 25 SECONDS','mint','t')
 P['b70'][1] = lambda t,d: OBJ(t,'cursed_bar',"THE CURSE OF BRINK'S-MAT",'plum','c')
