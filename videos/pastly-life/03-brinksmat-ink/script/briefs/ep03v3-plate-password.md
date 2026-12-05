@@ -1,0 +1,17 @@
+---json
+{"id": "ep03v3-plate-password", "type": "creative", "risk": "high", "repo": "D:/AI-video", "builders": ["codex"], "gates": ["python -I tools/ink/check_art.py videos/pastly-life/03-brinksmat-ink/assets/ink/art_manifests/ep03v3-plate-password.json"], "protected": ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "package-lock.json", "tsconfig.json", "conftest.py", "**/conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg", "videos/pastly-life/01-eiffel-ink/**", "videos/pastly-life/02-blackbeard-ink/**", "videos/pastly-life/03-brinksmat-ink/assets/ink/art_manifests/**", "videos/pastly-life/03-brinksmat-ink/script/**", "videos/pastly-life/03-brinksmat-ink/final/**", "videos/pastly-life/03-brinksmat-ink/assets/thumbs_art/**"], "context_files": ["videos/pastly-life/03-brinksmat-ink/assets/ink/style_ref/ink_ref_people.jpg", "videos/pastly-life/03-brinksmat-ink/assets/ink/style_ref/ink_ref_fused.jpg", "videos/pastly-life/03-brinksmat-ink/assets/ink/style_ref/ink_ref_object.jpg"], "plan_check": "videos/pastly-life/03-brinksmat-ink/script/briefs/ep03v3-plate-password.plan_check.md"}
+---
+# Goal
+ONE whole-card explain drawing (ep03 shot 40: the crew is stuck on a forgotten password) for ep03 v3, matching the Ink-Explainer reference images' style exactly.
+
+# Files
+Work only inside the repo (D:/AI-video). Create ONLY this file (exact name): videos/pastly-life/03-brinksmat-ink/assets/ink/cards/v3-password.png. Do not edit any other file.
+
+# Steps
+Use your built-in image generation tool at the LARGEST size it can output (16:9, never below 1672x941). Send the PROMPT below VERBATIM. The three context images are STYLE references: copy their stick-figure construction, line weight, flat colouring and empty white space exactly. Generate ONE image, SAVE it as PNG at the exact path, LOOK at it, and redo (up to 3 times) if: any text/letters/numbers appear, the background is not plain flat white (no vignette, no floor), figures are not simple stick figures like the references, there is shading/gloss/3D, or the idea does not read at a glance. The gate only checks size and not-flat; YOU check the look.
+
+PROMPT:
+A single 16:9 explainer card in EXACTLY the style of the reference images: minimal stick figures (big round white head, two dot eyes, simple mouth, single black line body, arms and legs, NO hands detail, NO shading), objects drawn with a few clean black outlines and 1-2 flat muted colours, NO gradients, NO gloss, NO 3D, NO drop shadows. PURE FLAT WHITE background, no ground, no floor line, no vignette, no frame. Lots of empty white space; the drawing sits in the middle and fills about half the card. Absolutely NO text, letters, numbers, logos or signs anywhere. No weapons, no blood. Costume cues only: a GUARD = stick figure with a small navy peaked cap; a ROBBER = stick figure with a black knitted balaclava. The idea: a giant grey padlock with a small yellow sticky note on it (blank, no writing); three small ROBBER stick figures push against it with all their weight; motion lines show it does not move.
+
+# Done when
+The file exists and `python -I tools/ink/check_art.py videos/pastly-life/03-brinksmat-ink/assets/ink/art_manifests/ep03v3-plate-password.json` prints OK. Report what the image shows.
