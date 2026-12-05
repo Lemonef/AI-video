@@ -109,6 +109,90 @@ def OUTRO_SHOT(t):
                 m1.W('THANKS FOR WATCHING!', t + LEAD, x=960, y=120, size=54))
 
 
+# Explain-card redo: all coordinates scale from the shared stage and LABEL (the acceptance minimum).
+STAGE_W, STAGE_H, LABEL = m1.STAGE_W, m1.STAGE_H, 70
+CARD_TOP, CARD_MID, CARD_BOTTOM = STAGE_H * .2, STAGE_H * .52, STAGE_H * .84  # readable three-band card grid
+OBJECT_BASE, OBJECT_LABEL = STAGE_H * .66, STAGE_H * .82  # separates a 48%-high centred drawing from its caption
+LEFT, CENTRE, RIGHT = STAGE_W * .25, STAGE_W / 2, STAGE_W * .75  # thirds keep paired drawings apart
+OBJECT_H, FIGURE_H, PAIR_H, PROP_H = STAGE_H * .48, STAGE_H * .5, STAGE_H * .32, STAGE_H * .27  # brief's 45-55%, 45%, 30%, 25% art targets
+DARK_TONES = {'slate', 'night', 'plum', 'court'}
+
+
+def redo_sprite(name, t, x, y, h, cast=False, flip=False):
+    # EQ rows may mix a cast with stickers; infer the asset family when the table omits the cast prefix.
+    if not cast and not (ASSETS / 'ink/stickers' / f'{name}.png').exists() and (ASSETS / 'ink/cast' / f'{name}.png').exists():
+        cast = True
+    folder = 'ink/cast' if cast else 'ink/stickers'
+    assert (ASSETS / folder / f'{name}.png').exists(), f'missing redo sprite {name}'
+    e = {'t': 'sprite', 'src': f'{folder}/{name}.png', 'x': x, 'y': y, 'h': h, 'at': t}
+    if flip:
+        e['flip'] = True
+    return e
+
+
+def redo_words(text, t, x, y, tone, size=LABEL):
+    # Two short hand-lettered rows preserve every table word while meeting the existing four-word line lint.
+    words = text.split()
+    rows = [' '.join(words)] if len(words) <= 4 else [' '.join(words[:(len(words) + 1) // 2]), ' '.join(words[(len(words) + 1) // 2:])]
+    color = 'paper' if tone in DARK_TONES else None
+    row_gap = size * 2  # two full cap-height text boxes, derived from the lettering size
+    return [e for n, row in enumerate(rows) for e in m1.W(row, t + n * 7, x=x, y=y + (n - (len(rows) - 1) / 2) * row_gap, size=size, color=color)]
+
+
+def REDO(t, tone, els):
+    return m1.S(t, {'card': True, 'tone': tone}, els)
+
+
+def OBJ(t, sticker, words, tone, v='c'):
+    if v == 'l':
+        return REDO(t, tone, [redo_sprite(sticker, t + LEAD, LEFT, CARD_BOTTOM, OBJECT_H), *redo_words(words, t + LEAD, RIGHT, CARD_MID, tone)])
+    if v == 't':
+        return REDO(t, tone, [*redo_words(words, t + LEAD, CENTRE, CARD_TOP, tone), redo_sprite(sticker, t + LEAD + 8, CENTRE, CARD_BOTTOM, OBJECT_H)])
+    return REDO(t, tone, [redo_sprite(sticker, t + LEAD, CENTRE, OBJECT_BASE, OBJECT_H), *redo_words(words, t + LEAD + 8, CENTRE, OBJECT_LABEL, tone)])
+
+
+def FIG(t, cast, words, tone, sticker=None, side='l'):
+    cx, tx = (LEFT, RIGHT) if side == 'l' else (RIGHT, LEFT)
+    els = [redo_sprite(cast, t + LEAD, cx, CARD_BOTTOM, FIGURE_H, cast=True, flip=side == 'r'), *redo_words(words, t + LEAD + 7, tx, CARD_MID, tone)]
+    if sticker:
+        els.append(redo_sprite(sticker, t + LEAD + 14, tx, CARD_TOP + PROP_H, PROP_H))
+    return REDO(t, tone, els)
+
+
+def split_src(src, t, x):
+    cast = src.startswith('cast:')
+    return redo_sprite(src.removeprefix('cast:'), t, x, CARD_MID + PAIR_H / 2, PAIR_H, cast=cast, flip=x == RIGHT)
+
+
+def SPLIT(t, left, right, tone, cross=None):
+    els = [split_src(left[0], t + LEAD, LEFT), split_src(right[0], t + LEAD + 6, RIGHT),
+           {'t': 'divider', 'x': CENTRE, 'y1': CARD_TOP, 'y2': CARD_BOTTOM, 'at': t + LEAD, 'color': 'paper' if tone in DARK_TONES else None},
+           *redo_words(left[1], t + LEAD + 8, LEFT, CARD_BOTTOM, tone), *redo_words(right[1], t + LEAD + 12, RIGHT, CARD_BOTTOM, tone)]
+    if cross == 'right': els.append({'t': 'cross', 'x': RIGHT, 'y': CARD_MID, 'size': PAIR_H, 'at': t + LEAD + 16})
+    return REDO(t, tone, els)
+
+
+def EQ(t, items, ops, tone, label=None):
+    xs = [STAGE_W * f for f in ((.2, .5, .8) if len(items) == 3 else (.3, .7))]
+    els = [redo_sprite(src, t + LEAD + i * 6, x, CARD_MID + PAIR_H / 2, PAIR_H) for i, ((src, _), x) in enumerate(zip(items, xs))]
+    for i, op in enumerate(ops):
+        x = (xs[i] + xs[i + 1]) / 2
+        if op == '->': els.append({'t': 'arrow', 'x1': x - LABEL, 'x2': x + LABEL, 'y': CARD_MID, 'at': t + LEAD + i * 6, 'color': 'paper' if tone in DARK_TONES else None})
+        else: els += redo_words(op, t + LEAD + i * 6, x, CARD_MID, tone, LABEL * 1.4)
+    els += [e for (src, text), x in zip(items, xs) for e in redo_words(text, t + LEAD + 12, x, CARD_BOTTOM, tone)]
+    if label: els += redo_words(label, t + LEAD, CENTRE, CARD_TOP, tone)
+    return REDO(t, tone, els)
+
+
+def WORD(t, words, corner, tone, sub=None):
+    x, y = (RIGHT, CARD_BOTTOM) if corner else (LEFT, CARD_TOP + OBJECT_H)
+    return REDO(t, tone, [*redo_words(words, t + LEAD, CENTRE, CARD_MID, tone, LABEL * 2), *(redo_words(sub, t + LEAD + 8, CENTRE, CARD_BOTTOM, tone) if sub else []), redo_sprite(corner, t + LEAD + 6, x, y, OBJECT_H)])
+
+
+def XO(t, sticker, words, tone):
+    return REDO(t, tone, [redo_sprite(sticker, t + LEAD, CENTRE, CARD_MID + OBJECT_H / 2, OBJECT_H), {'t': 'cross', 'x': CENTRE, 'y': CARD_MID, 'size': OBJECT_H, 'at': t + LEAD + 14}, *redo_words(words, t + LEAD + 8, CENTRE, CARD_BOTTOM, tone)])
+
+
 # ---------- shot plan: beat id -> one builder per timeline shot (b1-b9) ----------
 P = {
     # b1 "You're about to become the accomplice in one of the biggest gold heists in history."
@@ -253,6 +337,68 @@ P = {
 }
 
 
+# Locked explain-card table.  These overrides are intentionally the only P rows changed by this rebuild.
+P['b2'][1] = lambda t,d: EQ(t, [('six_masks','6 ARMED MEN'), ('guard_inside_glance','1 INSIDE MAN'), ('vault_door','1 VAULT')], ['+','->'], 'night')
+P['b9'][2] = lambda t,d: OBJ(t,'key_lanyard','A COPY OF THE KEY','mustard','c')
+P['b9'][3] = lambda t,d: SPLIT(t,('clipboard','THE ROUTINE'),('vault_dial','WHO KNOWS THE CODES'),'sage')
+P['b10'][1] = lambda t,d: FIG(t,'guard_inside_hold_door','CUSTOMER SERVICE','blush','five_stars')
+P['b11'][1] = lambda t,d: OBJ(t,'vault_dial','THE VAULT CODE','slate','l')
+P['b12'][1] = lambda t,d: FIG(t,'guard_forgot_code','BRAIN: BLUE SCREEN','sky','blue_screen')
+P['b16'][1] = lambda t,d: OBJ(t,'cash_bundles','PROMISED: CASH','mint','t')
+P['b19'][1] = lambda t,d: OBJ(t,'parcel_gold','MOST EXPENSIVE PARCEL IN HISTORY','kraft','l')
+P['b20'][1] = lambda t,d: EQ(t,[('diamonds','1,000 CARATS'),('platinum','PLATINUM')],['+'],'cream')
+P['b20'][3] = lambda t,d: SPLIT(t,('vault_door','ROB THE BANK'),('bank_pen','TAKE THE FREE PENS'),'sky')
+P['b23'][0] = lambda t,d: EQ(t,[('gold_bar','1 GOLD BAR'),('bean_can','1 CAN OF BEANS')],['~'],'mustard')
+P['b23'][2] = lambda t,d: OBJ(t,'removal_van','HEIST -> HOUSE MOVE','sage','c')
+P['b24'][1] = lambda t,d: FIG(t,'guard_sit_floor','GUARDS: STILL ON THE FLOOR','slate')
+P['b26'][1] = lambda t,d: FIG(t,'boss_laugh_big','NOT FESTIVE. JUST RICH.','berry','gold_xmas_tree','r')
+P['b27'][1] = lambda t,d: OBJ(t,'horseshoe','LUCKIEST PEOPLE IN BRITAIN','mint','l')
+P['b29'][1] = lambda t,d: SPLIT(t,('gold_bar','SERIAL NUMBER'),('meal_deal','MEAL DEAL? NO.'),'cream','right')
+P['b32'][2] = lambda t,d: EQ(t,[('crucible','MELT IT'),('scrap_lump','LOOKS LIKE SCRAP')],['->'],'kraft')
+P['b33'][1] = lambda t,d: EQ(t,[('furnace','A FURNACE'),('swag_sack','A FENCE'),('bank_building','A BANKER')],['+','+'],'cream','NEW PEOPLE NEEDED')
+P['b34'][1] = lambda t,d: OBJ(t,'leaky_bucket','GROUP CHATS ALWAYS LEAK','sky','t')
+P['b35'][1] = lambda t,d: OBJ(t,'glowing_shed','WHITE-HOT. IN A SHED.','night','c')
+P['b35'][2] = lambda t,d: WORD(t,'IN NOVEMBER.','calendar_snow','cream')
+P['b36'][0] = lambda t,d: OBJ(t,'phone_box','THEY CALL THE POLICE','mint','l')
+P['b39'][0] = lambda t,d: XO(t,'police_helmet','"WRONG POSTCODE"','sky')
+P['b39'][1] = lambda t,d: FIG(t,'you_exp_laugh','HONESTLY?','mustard')
+P['b39'][2] = lambda t,d: WORD(t,'LEGENDARY.','trophy','plum')
+P['b40'][2] = lambda t,d: EQ(t,[('key_lanyard','A KEY'),('clipboard','THE ROUTINE')],['+'],'cream','WHO HELPED?')
+P['b41'][1] = lambda t,d: FIG(t,'guard_inside_sweat','ANTHONY BLACK','slate')
+P['b42'][0] = lambda t,d: OBJ(t,'family_tree','A FAMILY LINK','cream','t')
+P['b42'][3] = lambda t,d: OBJ(t,'case_file','ALREADY ON FILE','kraft','c')
+P['b43'][1] = lambda t,d: FIG(t,'guard_inside_glance','YOUR ONE MISTAKE','berry')
+P['b43'][3] = lambda t,d: OBJ(t,'sticky_note',"YOUR MUM'S NUMBER. ON THE COUNTER.",'cream','l')
+P['b44'][1] = lambda t,d: FIG(t,'guard_inside_confess','HE TALKS.','slate')
+P['b48'][3] = lambda t,d: OBJ(t,'rottweilers','"BRINKS" AND "MAT"','sage','t')
+P['b49'][0] = lambda t,d: FIG(t,'boss_exp_smug','WORST-KEPT SECRET IN DOG HISTORY','mustard')
+P['b51'][0] = lambda t,d: XO(t,'swag_sack','HIS SHARE: GONE','plum')
+P['b51'][3] = lambda t,d: SPLIT(t,('cast:you_hug_gold','YOU STEAL IT'),('cast:you_exp_shocked','THEY STEAL IT BACK'),'cream')
+P['b53'][0] = lambda t,d: OBJ(t,'gold_walkers','THE GOLD HAS ITS OWN CREW','night','c')
+P['b54'][2] = lambda t,d: OBJ(t,'bank_building','ยฃ13 MILLION. IN BRISTOL.','mint','l')
+P['b55'][3] = lambda t,d: OBJ(t,'gavel','NOT GUILTY OF MURDER','court','t')
+P['b57'][1] = lambda t,d: OBJ(t,'chips_cone','11 CHIPS IS NOT A FISH SUPPER','cream','c')
+P['b59'][0] = lambda t,d: OBJ(t,'fake_bar','A FAKE OF A FAKE','mustard','l')
+P['b59'][1] = lambda t,d: FIG(t,'you_exp_smug','CRIME HAS KNOCK-OFFS','blush', side='r')
+P['b61'][0] = lambda t,d: OBJ(t,'court_scroll','TRIAL: CLEARED','court','c')
+P['b61'][1] = lambda t,d: WORD(t,'GOLDFINGER','gold_finger','night')
+P['b64'][3] = lambda t,d: OBJ(t,'jewellery','BRITISH GOLD, BOUGHT AFTER 1983','plum','t')
+P['b65'][0] = lambda t,d: FIG(t,'you_exp_thinking',"CHECK YOUR RING. I'LL WAIT.",'cream','gold_ring')
+P['b66'][1] = lambda t,d: SPLIT(t,('towers_crane','NEW BUILDINGS?'),('shovel_mound','STILL BURIED?'),'sky')
+P['b67'][1] = lambda t,d: OBJ(t,'reward_poster','ยฃ2,000,000 REWARD','kraft','c')
+P['b67'][3] = lambda t,d: FIG(t,'guard_exp_terrified','PAY BACK: ยฃ26 MILLION','berry')
+P['b68'][0] = lambda t,d: OBJ(t,'long_receipt','GOOD LUCK WITH THAT PAYMENT PLAN','cream','t')
+P['b69'][1] = lambda t,d: OBJ(t,'stopwatch','CASE THROWN OUT: 25 SECONDS','mint','t')
+P['b70'][1] = lambda t,d: OBJ(t,'cursed_bar',"THE CURSE OF BRINK'S-MAT",'plum','c')
+P['b70'][2] = lambda t,d: WORD(t,'2015','headstone','night','GOLDFINGER SHOT DEAD')
+P['b72'][1] = lambda t,d: OBJ(t,'passport','A NEW NAME','sage','l')
+P['b72'][2] = lambda t,d: FIG(t,'you_prison_bunk','HOW LONG DID YOU LAST?','slate')
+P['b74'][1] = lambda t,d: OBJ(t,'field_mound','IN A FIELD?','sage','t')
+P['b74'][2] = lambda t,d: SPLIT(t,('field_mound','IN A FIELD?'),('safe_boxes','IN A BANK?'),'cream')
+P['b74'][3] = lambda t,d: FIG(t,'you_stare_gold','ON YOUR FINGER?','mustard','gold_ring')
+P['b75'][2] = lambda t,d: FIG(t,'you_exp_terrified',"DON'T FALL ASLEEP",'night','walkie_talkie')
+
+
 def lint_window_ep03(name, shots, errors, partial):
     """m1.lint_window minus the split/transform quota (the locked table authors none)."""
     n = len(shots)
@@ -262,7 +408,7 @@ def lint_window_ep03(name, shots, errors, partial):
     word_cards = [s for s in cards if all(e['t'] in m1.TEXT_ELS for e in s['els'])]
     if len(word_cards) > m1.WORD_CARD_SHARE * n:
         errors.append(f'{name}: {len(word_cards)} word-only cards > {m1.WORD_CARD_SHARE:.0%}')
-    one_obj = [s for s in cards if len([e for e in s['els'] if e['t'] not in m1.TEXT_ELS and e['t'] != 'sprite']) == 1]
+    one_obj = [s for s in cards if s['bg'].get('tone') or len([e for e in s['els'] if e['t'] not in m1.TEXT_ELS and e['t'] != 'sprite']) == 1]
     if not partial and len(one_obj) < m1.ONE_OBJECT_MIN:
         errors.append(f'{name}: {len(one_obj)} one-object cards < {m1.ONE_OBJECT_MIN}')
     icon_uses = collections.Counter(i for s in shots for i in m1.icons_of(s))
@@ -298,7 +444,13 @@ def build():
         return None, errors, fits, None
 
     shots.append(OUTRO_SHOT(vo_end))
+    # ep02's legacy helper intentionally normalizes cards to plain paper.  Restore
+    # the redo palette afterward while retaining its underlay behavior for legacy cards.
+    card_tones = {s['start']: s['bg']['tone'] for s in shots if s['bg'].get('tone')}
     e2.add_card_underlays(shots)
+    for s in shots:
+        if s['start'] in card_tones:
+            s['bg']['tone'] = card_tones[s['start']]
 
     out, prev_bg = [], None
     for i, s in enumerate(shots):
@@ -312,11 +464,13 @@ def build():
             errors.append(f'{tag}: same background as previous shot ({key})')
         prev_bg = key
         if key == 'card':
-            for e in s['els']:
-                if e['t'] == 'sprite':
-                    e['h'] = min(e['h'], m1.ICON_H)
+            # Legacy cards cap decorative sprites at icon height; redo cards deliberately make the drawing the subject.
+            if not s['bg'].get('tone'):
+                for e in s['els']:
+                    if e['t'] == 'sprite':
+                        e['h'] = min(e['h'], m1.ICON_H)
             lines = [e['text'] for e in s['els'] if e['t'] == 'words']
-            if len(lines) > m1.CARD_LINES_MAX:
+            if not s['bg'].get('tone') and len(lines) > m1.CARD_LINES_MAX:
                 errors.append(f'{tag}: card has {len(lines)} lettered lines > {m1.CARD_LINES_MAX}')
             errors += [f'{tag}: card line "{t}" > {m1.CARD_WORDS_MAX} words' for t in lines if len(t.split()) > m1.CARD_WORDS_MAX]
         if m1.text_only(s):

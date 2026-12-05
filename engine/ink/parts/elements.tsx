@@ -9,9 +9,9 @@ import {GridElement} from './layouts/grid';
 import {Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Sprite, Tower, Words, Underline, useIn, INK, PAPER, ORANGE, RED, GREEN, TEAL, FONT, LINE} from '../compositions/InkProof';
 import {HAND_RADIUS, scribbleEllipse} from './doodle';
-import type {Color, El, SpriteEl, WordsEl, UnderlineEl, StampEl, TowerEl, CrossEl, TicketEl, TagEl, PhotoEl, RedactEl, TickEl, CircleEl, TimelineEl, ChimneyEl, RadioEl, BarsEl, FlowEl, DocEl, TransformEl, GridEl, SlamEl} from './schema';
+import type {Color, El, SpriteEl, WordsEl, UnderlineEl, StampEl, TowerEl, CrossEl, DividerEl, ArrowEl, TicketEl, TagEl, PhotoEl, RedactEl, TickEl, CircleEl, TimelineEl, ChimneyEl, RadioEl, BarsEl, FlowEl, DocEl, TransformEl, GridEl, SlamEl} from './schema';
 const progress = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-const color = (c?: Color) => c ? ({orange: ORANGE, red: RED, green: GREEN, teal: TEAL}[c]) : INK;
+const color = (c?: Color) => c ? ({orange: ORANGE, red: RED, green: GREEN, teal: TEAL, paper: PAPER}[c]) : INK;
 export {color};
 type Props<T> = {el: T; shotF0: number; shotF1: number};
 const delay = (el: {at?: number}, f0: number) => (el.at ?? f0) - f0;
@@ -50,6 +50,9 @@ export const CrossElement: React.FC<Props<CrossEl>> = ({el, shotF0}) => {
   const f = useCurrentFrame() - delay(el, shotF0); const rx = (el.w ?? el.size) / 2; const ry = (el.h ?? el.size) / 2;
   return <g transform={`translate(${el.x} ${el.y})`} stroke={RED} strokeWidth={22} strokeLinecap="round">{[0, 1].map(i => <path key={i} d={i ? `M${rx * OVER} ${-ry * OVER} Q${rx * BOW} ${ry * BOW} ${-rx} ${ry * OVER}` : `M${-rx * OVER} ${-ry} Q${-rx * BOW} ${ry * BOW * -1} ${rx * OVER} ${ry}`} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - progress(f, i * 4, i * 4 + 7)} opacity={f > i * 4 ? 1 : 0}/>)}</g>;
 };
+// Eight-frame marker strokes match the existing hand-drawn cross and flow-arrow entrances.
+export const DividerElement: React.FC<Props<DividerEl>> = ({el, shotF0}) => {const f = useCurrentFrame() - delay(el, shotF0); const p = progress(f, 0, 8); return <line x1={el.x} x2={el.x} y1={el.y1} y2={el.y1 + (el.y2 - el.y1) * p} stroke={color(el.color)} strokeWidth={LINE} strokeLinecap="round" strokeDasharray="18 14" opacity={f >= 0 ? 1 : 0}/>;};
+export const ArrowElement: React.FC<Props<ArrowEl>> = ({el, shotF0}) => {const f = useCurrentFrame() - delay(el, shotF0); const p = progress(f, 0, 8); const x = el.x1 + (el.x2 - el.x1) * p; return <path d={`M${el.x1} ${el.y} L${x} ${el.y} m-22 -18 l22 18 l-22 18`} fill="none" stroke={color(el.color)} strokeWidth={LINE} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} opacity={f >= 0 ? 1 : 0}/>;};
 export const TicketElement: React.FC<Props<TicketEl>> = ({el, shotF0}) => {
   const p = useIn(delay(el, shotF0)); const h = el.w * 0.38; const perf = el.w * 0.26;
   return <g transform={`translate(${el.x} ${el.y}) rotate(-3) scale(${p})`} opacity={p}><rect x={-el.w / 2} y={-h / 2} width={el.w} height={h} rx={18} fill={PAPER} stroke={INK} strokeWidth={LINE}/><line x1={perf} x2={perf} y1={-h / 2} y2={h / 2} stroke={INK} strokeWidth={4} strokeDasharray="12 10"/>{[-1, 1].map(s => <path key={s} d={`M${perf - 16} ${s * h / 2} a16 16 0 0 ${s === -1 ? 0 : 1} 32 0`} fill={PAPER} stroke={INK} strokeWidth={4}/>)}<text x={-el.w * 0.12} y={0} dominantBaseline="middle" textAnchor="middle" fontFamily={FONT} fontSize={el.w * 0.075} fill={INK}>{el.text}</text></g>;
@@ -117,6 +120,8 @@ export const Element: React.FC<Props<El>> = props => {
     case 'stamp': return <StampElement {...common} el={el}/>;
     case 'tower': return <TowerElement {...common} el={el}/>;
     case 'cross': return <CrossElement {...common} el={el}/>;
+    case 'divider': return <DividerElement {...common} el={el}/>;
+    case 'arrow': return <ArrowElement {...common} el={el}/>;
     case 'ticket': return <TicketElement {...common} el={el}/>;
     case 'tag': return <TagElement {...common} el={el}/>;
     case 'photo': return <PhotoElement {...common} el={el}/>;

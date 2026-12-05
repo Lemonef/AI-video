@@ -4,6 +4,7 @@ import {Dust, FONT, INK, LINE, PAPER, RED, Vignette, Watermark, useIn} from './I
 import {BoilDefs, DoodleChip, DoodleMeter, HAND_RADIUS, METER_SHADOW, useBoil} from '../parts/doodle';
 import {meterAt, punchEnvelope} from '../parts/meter.mjs';
 import {Element, SLAM_IN} from '../parts/elements';
+import {CARD_TONES} from '../parts/layouts/tokens';
 import type {Cam, Part, Shot} from '../parts/schema';
 import ep02m1Hybrid from '../parts/shots_ep02min1/hybrid.json';
 import ep02m1Straight from '../parts/shots_ep02min1/straight.json';
@@ -181,7 +182,7 @@ const ShotPlayer: React.FC<{shot: Shot; effects?: boolean}> = ({shot, effects = 
         borderRadius: HAND_RADIUS, boxShadow: `${METER_SHADOW}px ${METER_SHADOW}px 0 ${INK}`,
         border: `${LINE}px solid ${INK}`, transform: `rotate(${SHEET_TILT}deg)`}}/>
       <Elements shot={shot}/>
-    </AbsoluteFill> : <AbsoluteFill style={{background: PAPER}}><Elements shot={shot}/></AbsoluteFill>;
+    </AbsoluteFill> : <AbsoluteFill style={{background: bg.tone ? CARD_TONES[bg.tone] : PAPER}}><Elements shot={shot}/></AbsoluteFill>;
   } else if ('dark' in bg) {
     layer = <AbsoluteFill style={{background: INK}}><Elements shot={shot}/></AbsoluteFill>;
   } else throw new Error(`Unknown background kind: ${Object.keys(bg).join(', ')}`);
