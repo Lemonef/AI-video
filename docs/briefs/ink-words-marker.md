@@ -11,7 +11,7 @@ Big explain-card words (slam words, huge numbers) need a fat marker face like In
 - Nothing else.
 
 # Font source (read only)
-Load load the Anton TTF in engine/shared/fonts (Anton-Regular.ttf) OFFLINE (import the ttf file through the bundler, or a FontFace from its imported url, and delay render until loaded, like the existing ink font if there is one). Never remotion google-fonts inside engine/ink.
+Load the Anton TTF in engine/shared/fonts (Anton-Regular.ttf) OFFLINE (import the ttf file through the bundler, or a FontFace from its imported url, and delay render until loaded, like the existing ink font if there is one). Never remotion google-fonts inside engine/ink.
 
 # Rules
 - Elements without font must render byte-for-byte as before; no episode output changes.
