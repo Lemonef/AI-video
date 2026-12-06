@@ -20,6 +20,8 @@ DEFAULT_CHANNEL_N = 40
 PROBE_PER_QUERY = 25
 CALL_DELAY_SECONDS = 0.4
 MILLION_VIEWS = 1_000_000
+ROW_FIELDS = ("id", "title", "view_count", "duration", "upload_date", "channel", "channel_id",
+              "channel_follower_count", "webpage_url", "normal", "ratio")
 
 
 def run_ytdlp(args: list[str]) -> list[dict[str, Any]]:
@@ -151,7 +153,7 @@ def search(args):
         median = channel_median(long_views)
         if median is not None:
             normals[channel_id] = median
-    rows = add_ratios(kept, normals)
+    rows = [{k: v.get(k) for k in ROW_FIELDS} for v in add_ratios(kept, normals)]   # raw yt-dlp dicts are ~6 MB each
     rows.sort(key=lambda r: (r["ratio"] is None, -(r["ratio"] or 0)))
     out = Path(args.out)
     out.with_suffix(".json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
