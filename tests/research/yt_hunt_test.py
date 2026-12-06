@@ -11,6 +11,7 @@ import pathlib
 import subprocess
 import sys
 import tempfile
+from urllib.parse import unquote_plus
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TOOL = ROOT / 'tools/research/yt_hunt.py'
@@ -100,9 +101,10 @@ def main():
             text = mdf.read_text(encoding='utf-8')
             if text.index('v1') > text.index('v2'):
                 errors.append('markdown not ranked by ratio')
-        if not any('heist' in ' '.join(a) for a in calls) or not any('bank robbery' in ' '.join(a) for a in calls):
+        said = [unquote_plus(' '.join(a)) for a in calls]   # queries may be URL-encoded in a search URL
+        if not any('heist' in x for x in said) or not any('bank robbery' in x for x in said):
             errors.append('each query line must be searched (comments/blank lines skipped)')
-        if any('# comment' in ' '.join(a) for a in calls):
+        if any('# comment' in x for x in said):
             errors.append('comment lines must not be searched')
 
         calls.clear()

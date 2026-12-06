@@ -11,6 +11,7 @@ import time
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote_plus
 
 DEFAULT_MIN_DURATION = 420
 DEFAULT_MAX_DURATION = 1800
@@ -113,9 +114,20 @@ def _call(args):
     return result
 
 
-def _search_args(query, amount):
-    # ytsearchdate asks YouTube search for newest uploads, then yt-dlp limits it.
-    return [f"ytsearchdate{amount}:{query}"]
+# YouTube search "sp" filters (protobuf, checked live 2026-12-06): CAM= = sort by view count (all time);
+# CAMSBAgEEAE / CAMSBAgFEAE = sort by views + videos only + uploaded this month / this year.
+SP_VIEWS_ALL_TIME = "CAM%3D"
+SP_VIEWS_THIS_MONTH = "CAMSBAgEEAE"
+SP_VIEWS_THIS_YEAR = "CAMSBAgFEAE"
+
+
+def _results_url(query, sp):
+    return f"https://www.youtube.com/results?search_query={quote_plus(query)}&sp={sp}"
+
+
+def _search_args(query, amount, sp=SP_VIEWS_THIS_YEAR):
+    # Outliers = the most-viewed RECENT videos (ep03 method), not the newest uploads.
+    return ["--playlist-end", str(amount), _results_url(query, sp)]
 
 
 def _channel_args(channel_id, amount):
@@ -126,9 +138,10 @@ def search(args):
     queries = _queries(args.queries)
     found = {}
     for query in queries:
-        for video in _call(_search_args(query, args.per_query)):
-            if video.get("id"):
-                found[video["id"]] = video
+        for sp in (SP_VIEWS_THIS_MONTH, SP_VIEWS_THIS_YEAR):
+            for video in _call(_search_args(query, args.per_query, sp)):
+                if video.get("id"):
+                    found[video["id"]] = video
     kept = filter_videos(found.values(), args.since, args.until, args.min_views, args.min_dur, args.max_dur)
     normals = {}
     for channel_id in {v.get("channel_id") for v in kept if v.get("channel_id")}:
@@ -150,7 +163,8 @@ def search(args):
 def probe(args):
     lines = ["| Query | Videos 1M+ | Top video |", "| --- | ---: | --- |"]
     for query in _queries(args.queries):
-        videos = _call(_search_args(query, PROBE_PER_QUERY))
+        videos = _call(_search_args(query, PROBE_PER_QUERY, SP_VIEWS_ALL_TIME))
+        videos = [v for v in videos if (v.get("duration") or 0) >= DEFAULT_MIN_DURATION]   # long-form only, like search
         count, top = crowdedness(videos)
         title, views, url = _cell(top.get("title")), _count(top.get("view_count")), top.get("webpage_url") or ""
         lines.append(f"| {_cell(query)} | {count} | {title} ({views}) {url} |")
