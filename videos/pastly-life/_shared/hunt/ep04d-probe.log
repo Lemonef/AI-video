@@ -1,0 +1,3 @@
+yt-dlp: --playlist-end 25 https://www.youtube.com/results?search_query=black+death+1347+what+it+was+like+to+live+through&sp=CAM%3D
+yt-dlp: --playlist-end 25 https://www.youtube.com/results?search_query=what+was+it+like+to+be+a+medieval+knight&sp=CAM%3D
+yt-dlp: --playlist-end 25 https://www.youtube.com/results?search_query=how+long+would+you+survive+in+ancient+rome&sp=CAM%3D
