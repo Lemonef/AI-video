@@ -2,7 +2,7 @@
 
 Channel: Pastly Life (@pastlylife). Zen posts; Claude never posts. Slot: Sun 2026-12-06 22:00 Bangkok.
 
-Video: D:/AI-video/videos/pastly-life/03-brinksmat-ink/final/03-v3.mp4 (10:14, 1080p, rendered 2026-12-06 06:32; 124 explain cards line-first, 24 formats, Ink-flat white cards + 15 whole-card drawings; share copy 03-v3_share540p.mp4). UPLOAD THIS ONE. Fallback: 03-v2.mp4.
+Video: D:/AI-video/videos/pastly-life/03-brinksmat-ink/final/03-v3.mp4 (10:14, 1080p, rendered 2026-12-06 06:32; 124 explain cards line-first, 24 formats, Ink-flat white cards + 15 whole-card drawings; share copy D:/AI-video/videos/pastly-life/03-brinksmat-ink/draft/previews/03-v3_share540p.mp4). UPLOAD THIS ONE (the only cut in final/). Older cuts: draft/versions/.
 Thumb 1 (main, pairs with title 1): D:/AI-video/videos/pastly-life/03-brinksmat-ink/final/thumbT2_10_days.jpg
 Thumb 2 (pairs with title 2): D:/AI-video/videos/pastly-life/03-brinksmat-ink/final/thumbT1_3_tons.jpg
 Thumb 3: D:/AI-video/videos/pastly-life/03-brinksmat-ink/final/thumbT3_1_mistake.jpg
