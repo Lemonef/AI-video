@@ -2,6 +2,12 @@
 
 **Schedule: Sat 2026-12-12 06:00 (Bangkok).** After it goes live: paste the Pinned comment, then ... > Pin.
 
+## Posting time (set the schedule in YouTube Studio in Thai time; US columns = when US viewers see it)
+| Thailand (Bangkok) | US East (New York) | US West (LA) |
+|---|---|---|
+| **Sat 2026-12-12 06:00** | Fri 2026-12-11 18:00 | Fri 2026-12-11 15:00 |
+
+
 Video: D:/AI-video/videos/pastly-life/03-brinksmat-ink/shorts/s03-shed/s03-shed.mp4
 Thumb: D:/AI-video/videos/pastly-life/03-brinksmat-ink/shorts/s03-shed/thumb_s03_shed.jpg
 Related video: "How Long Would You Last in a £26 Million Gold Heist?" (Pastly Life ep03). Playlist: NONE.

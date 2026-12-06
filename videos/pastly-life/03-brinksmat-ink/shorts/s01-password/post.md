@@ -2,6 +2,12 @@
 
 **Schedule: Tue 2026-12-08 06:00 (Bangkok).** After it goes live: paste the Pinned comment, then ... > Pin.
 
+## Posting time (set the schedule in YouTube Studio in Thai time; US columns = when US viewers see it)
+| Thailand (Bangkok) | US East (New York) | US West (LA) |
+|---|---|---|
+| **Tue 2026-12-08 06:00** | Mon 2026-12-07 18:00 | Mon 2026-12-07 15:00 |
+
+
 Video: D:/AI-video/videos/pastly-life/03-brinksmat-ink/shorts/s01-password/s01-password.mp4
 Thumb: D:/AI-video/videos/pastly-life/03-brinksmat-ink/shorts/s01-password/thumb_s01_password.jpg
 Related video: "How Long Would You Last in a £26 Million Gold Heist?" (Pastly Life ep03). Playlist: NONE.

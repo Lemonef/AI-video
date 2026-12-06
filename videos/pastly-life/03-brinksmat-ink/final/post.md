@@ -2,6 +2,12 @@
 
 Channel: Pastly Life (@pastlylife). Zen posts; Claude never posts. Slot: Sun 2026-12-06 22:00 Bangkok.
 
+## Posting time (set the schedule in YouTube Studio in Thai time; US columns = when US viewers see it)
+| Thailand (Bangkok) | US East (New York) | US West (LA) |
+|---|---|---|
+| **Sun 2026-12-06 22:00** | Sun 2026-12-06 10:00 | Sun 2026-12-06 07:00 |
+
+
 Video: D:/AI-video/videos/pastly-life/03-brinksmat-ink/final/03-v3.mp4 (10:14, 1080p, rendered 2026-12-06 06:32; 124 explain cards line-first, 24 formats, Ink-flat white cards + 15 whole-card drawings; share copy D:/AI-video/videos/pastly-life/03-brinksmat-ink/draft/previews/03-v3_share540p.mp4). UPLOAD THIS ONE (the only cut in final/). Older cuts: draft/versions/.
 Thumb 1 (main, pairs with title 1): D:/AI-video/videos/pastly-life/03-brinksmat-ink/final/thumbT2_10_days.jpg
 Thumb 2 (pairs with title 2): D:/AI-video/videos/pastly-life/03-brinksmat-ink/final/thumbT1_3_tons.jpg
