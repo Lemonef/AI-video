@@ -2,13 +2,16 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {fitText} from '@remotion/layout-utils';
 import {FONT, INK, LINE, ORANGE, PAPER} from './InkProof';
-import {EP01_V11B_PARTS, EP02_FULL_PARTS, InkParts, MeterSfx, SlamSfx} from './InkParts';
+import {EP01_V11B_PARTS, EP02_FULL_PARTS, EP03_FULL_PARTS, InkParts, MeterSfx, SlamSfx} from './InkParts';
 import type {Part} from '../parts/schema';
 import data from '../parts/shorts/ep01-s01.json';
 import data2 from '../parts/shorts/ep01-s02.json';
 import ep02s01 from '../parts/shorts/ep02-s01.json';
 import ep02s02 from '../parts/shorts/ep02-s02.json';
 import ep02s03 from '../parts/shorts/ep02-s03.json';
+import ep03s01 from '../parts/shorts/ep03-s01.json';
+import ep03s02 from '../parts/shorts/ep03-s02.json';
+import ep03s03 from '../parts/shorts/ep03-s03.json';
 
 // Canvas mirrors Root; source stage is the episode's native canvas.
 const SHORT_W = 1080, SHORT_H = 1920;
@@ -121,3 +124,9 @@ export const INK_SHORT_EP02_S02_FRAMES = ep02s02.totalFrames;
 export const InkShortEp02S02: React.FC = () => <InkShort data={ep02s02} parts={EP02_FULL_PARTS} effects/>;
 export const INK_SHORT_EP02_S03_FRAMES = ep02s03.totalFrames;
 export const InkShortEp02S03: React.FC = () => <InkShort data={ep02s03} parts={EP02_FULL_PARTS} effects/>;
+export const INK_SHORT_EP03_S01_FRAMES = ep03s01.totalFrames;
+export const InkShortEp03S01: React.FC = () => <InkShort data={ep03s01} parts={EP03_FULL_PARTS} effects/>;
+export const INK_SHORT_EP03_S02_FRAMES = ep03s02.totalFrames;
+export const InkShortEp03S02: React.FC = () => <InkShort data={ep03s02} parts={EP03_FULL_PARTS} effects/>;
+export const INK_SHORT_EP03_S03_FRAMES = ep03s03.totalFrames;
+export const InkShortEp03S03: React.FC = () => <InkShort data={ep03s03} parts={EP03_FULL_PARTS} effects/>;

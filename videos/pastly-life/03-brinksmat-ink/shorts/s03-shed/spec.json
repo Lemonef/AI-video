@@ -1,0 +1,62 @@
+{
+  "_doc": "Short s03 of ep03 (Brink's-Mat). Read by tools/ink/make_short.py -> engine/ink/parts/shorts/ep03-s03.json. Beats = ep03 timeline ids (assets/full/timeline.json).",
+  "id": "ep03-s03",
+  "episode_assets": "videos/pastly-life/03-brinksmat-ink/assets/full",
+  "timeline": "timeline.json",
+  "beats": [
+    "b35",
+    "b36",
+    "b37",
+    "b38",
+    "b39"
+  ],
+  "hook": [
+    {
+      "text": "\u00a326 MILLION"
+    },
+    {
+      "text": "MELTED IN A"
+    },
+    {
+      "text": "GARDEN SHED",
+      "color": "orange"
+    }
+  ],
+  "end_card": {
+    "seconds": 2.5,
+    "lines": [
+      {
+        "text": "SO WHO"
+      },
+      {
+        "text": "TALKED?",
+        "color": "orange"
+      },
+      {
+        "text": "FULL STORY BELOW"
+      }
+    ]
+  },
+  "vo": "full/master.wav",
+  "captions": {
+    "max_words": 3,
+    "hold_gap_frames": 10
+  },
+  "thumb": {
+    "out": "thumb_s03_shed.jpg",
+    "scene": "videos/pastly-life/03-brinksmat-ink/assets/ink/scenes/m5a_shed_neighbours.png",
+    "focus_x": 0.26,
+    "lines": [
+      [
+        "GOLD IN",
+        "white",
+        0.24
+      ],
+      [
+        "A SHED",
+        "yellow",
+        0.42
+      ]
+    ]
+  }
+}

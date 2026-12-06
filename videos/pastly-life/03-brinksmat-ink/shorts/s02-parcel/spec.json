@@ -1,0 +1,63 @@
+{
+  "_doc": "Short s02 of ep03 (Brink's-Mat). Read by tools/ink/make_short.py -> engine/ink/parts/shorts/ep03-s02.json. Beats = ep03 timeline ids (assets/full/timeline.json).",
+  "id": "ep03-s02",
+  "episode_assets": "videos/pastly-life/03-brinksmat-ink/assets/full",
+  "timeline": "timeline.json",
+  "beats": [
+    "b16",
+    "b17",
+    "b18",
+    "b19",
+    "b20",
+    "b21"
+  ],
+  "hook": [
+    {
+      "text": "EXPECTED CASH"
+    },
+    {
+      "text": "GOT"
+    },
+    {
+      "text": "3 TONS OF GOLD",
+      "color": "orange"
+    }
+  ],
+  "end_card": {
+    "seconds": 2.5,
+    "lines": [
+      {
+        "text": "HOW DO YOU"
+      },
+      {
+        "text": "SPEND IT?",
+        "color": "orange"
+      },
+      {
+        "text": "FULL STORY BELOW"
+      }
+    ]
+  },
+  "vo": "full/master.wav",
+  "captions": {
+    "max_words": 3,
+    "hold_gap_frames": 10
+  },
+  "thumb": {
+    "out": "thumb_s02_parcel.jpg",
+    "scene": "videos/pastly-life/03-brinksmat-ink/assets/ink/scenes/m2e_gold_reveal.png",
+    "focus_x": 0.27,
+    "lines": [
+      [
+        "3 TONS",
+        "white",
+        0.24
+      ],
+      [
+        "OF GOLD",
+        "yellow",
+        0.42
+      ]
+    ]
+  }
+}
