@@ -1,0 +1,252 @@
+=== nvidia: z-ai/glm-5.3-flash ===
+The user wants me to act as a YouTube packaging critic for a small history channel doing 2D ink stickman explainers. They want:
+
+1. Rate each of 3 titles 1-10 for CTR from a cold stranger, one-line reason each, plus a sharper rewrite (max ~55 chars, must stay factually true — eruption began early afternoon, deadly surges ~16-18h later early next morning, 4 days of small quakes ignored, pillows tied to heads against falling stones).
+
+2. Rate 3 thumbnail concepts 1-10 (phone-size readability, curiosity, fit with paired title).
+
+3. Pick best title+thumb pair, explain what makes it beat 2.4% CTR. Under 300 words total.
+
+Let me actually think like a packaging critic.
+
+**Title 1: "You Live in Pompeii. The Volcano Wakes Up Tomorrow."**
+- Length: ~50 chars. Good.
+- Strengths: dramatic irony — the viewer knows Pompeii's fate, the "you" doesn't. "Tomorrow" creates a ticking clock. Fits the actual ep premise (day before eruption, hour by hour).
+- Weakness for cold strangers: assumes you know Vesuvius destroyed Pompeii — most do, actually, Pompeii is one of the most famous disasters ever. But "wakes up" is soft; volcanoes waking is a known trope. It's decent but a bit literary. Also "The Volcano Wakes Up Tomorrow" — tomorrow relative to what? It's intriguing but not urgent. Cold CTR maybe 6.
+- Rewrite: needs to keep true — eruption started early afternoon next day. Something like "You Have One Day Left in Pompeii" — but that's similar to title 3. Maybe "Pompeii Dies Tomorrow. You Don't Know Yet." (~42 chars). Or "Tomorrow at 1 PM, Vesuvius Erupts. You're There." Hmm, time isn't precisely known — eruption began early afternoon, roughly 1pm is the traditional estimate (Pliny the Younger's letter, midday/early afternoon). Saying "1 PM" is risky precision. Better: "You Have One Day Left in Pompeii" (33 chars) — clean, true (eruption began next day early afternoon, ~18-20h of life... actually the day before, so roughly 24h minus a bit). Actually "one day left" is fine. But that collides with title 3's "18 hours."
+
+Let me think about the 18 hours claim. The user says eruption began early afternoon, deadly surges hit early next morning, ~16-18h later. So from eruption start to deadly surge is ~16-18 hours. From "the day before" perspective, you'd have ~24+ hours. Title 3 "You Have 18 Hours to Leave Pompeii" — from the day-before framing, 18 hours is roughly right if counting from morning of the day before? Actually if the video is "day before, hour by hour," starting at, say, dawn or morning, 18 hours to the surges is plausible-ish. But the user established "~16-18 h later" as the surge timing after eruption start. From the start of day-before morning (say 6am) to surges next early morning (~6-7am) would be ~24h. Hmm. The user gave title 3 as one of the options, so they seem to think 18 hours is acceptable. I should be careful in my rewrites to stay true. If I rewrite title 3, I could keep the 18-hour framing since the user offered it, or shift it: "18 Hours After Vesuvius Wakes, Pompeii Dies" or something. Actually the safest true framing: the eruption lasts through the night and kills most people in the early morning hours. "You Have 18 Hours" from eruption start is roughly accurate per the user's own note.
+
+Title 3 analysis: "You Have 18 Hours to Leave Pompeii" (~34 chars). Countdown titles are proven. Strong. But "leave" — historically many couldn't/didn't leave; and the video premise is you're a bakery worker going about the day. Still, as a hypothetical "you have X hours" it works. Rate 8. Cold viewers: countdown + Pompeii = clear stakes. One weakness: "18 hours to leave" implies survival is possible if you leave, slightly diluting dread? Actually that's a feature — agency + clock.
+
+Title 2: "How Long Would You Survive in Pompeii?" (~39 chars). This is a quiz-style survival question. Proven format ("How long would you survive X"). But it's generic — this exact phrasing exists in many Pompeii videos. Also "would you survive" implies a choice-based scenario, while the video is a fixed narrative (you're a bakery worker, hour by hour). Slight mismatch. Also less specific tension. Rate 6-7. Rewrite: "Surviving Pompeii Was Almost Impossible" — meh. Or use the pillow detail: "Pompeiians Tied Pillows to Their Heads. Why?" — that's a curiosity-gap from a true, weird detail. ~45 chars: "Romans Tied Pillows to Their Heads in Pompeii. Why?" (52 chars). That's good curiosity. Or keep survival: "You Have 18 Hours in Pompeii. Then the Sky Falls." Hmm.
+
+Actually for title 2's rewrite, maybe: "Your Last 18 Hours in Pompeii, Hour by Hour" (44). Or lean on the ignored quakes: "Pompeii Ignored the Earthquakes. You Would Too." (47) — that's a strong second-person guilt/curiosity hook and true (4 days of small quakes ignored). I like that one.
+
+Title 1 rewrite: keep dramatic irony: "Pompeii Dies Tomorrow. You Don't Know It Yet." (45). True: the day before, nobody knew. Good. Or "You Live in Pompeii. You Have 24 Hours Left." Hmm — 24 hours is roughly true if counting from the same hour of day. Actually eruption began early afternoon; if "you live in Pompeii" is stated during the day before, time remaining to eruption is under 24h but to the deadly surge it's ~30h+. "24 hours left" to eruption is approximately true from midday. Slightly fuzzy. "Pompeii Dies Tomorrow" is cleaner and unambiguous — the eruption did begin the next day (early afternoon). "Dies" is a bit fast since the city died over ~2 days, but colloquially fine.
+
+Alternatively: "Tomorrow, Vesuvius Buries Pompeii. You're There." Let me count: "Tomorrow, Vesuvius Buries Pompeii. You're There." = 48 chars. Good but "You Live in Pompeii" versions are punchier.
+
+Let me finalize:
+1. Score 6. Reason: dramatic irony is nice but "wakes up" is soft and it reads like a poem, not a threat; cold viewers need stakes faster. Rewrite: "Pompeii Dies Tomorrow. You Don't Know Yet." (43 chars) — checks: eruption next day ✓, nobody knew ✓.
+2. Score 6 or 7. Reason: familiar quiz format with clear stakes, but it promises a game, not the gripping hour-by-hour story, and it's the most generic of the three. Rewrite options: "Pompeii Ignored the Quakes for 4 Days. You Did Too." (51) — wait, is "You did too" too accusatory/confusing? "You Would Too" (48 chars). Hmm, or pillow one. Actually the pillow detail is the most clickable weird-true detail. But it fits better as the thumbnail element. For title 2 rewrite, I'll go "Pompeii Ignored 4 Days of Quakes. You Would Too." (48 chars). True: 4 days of small quakes ignored ✓, second person ✓.
+3. Score 8. Reason: hard countdown numbers + famous doom city = instant stakes; only knock: "leave" makes it sound escapable, slightly less doomed than reality (many who fled early did survive actually — those who left early survived; those who stayed died. So "leave" is accurate advice). Actually that's fine and true — leaving early was survivable. So 8 is fair. Rewrite: keep the number, sharpen: "You Have 18 Hours Before Pompeii Kills You" (43) — hmm, is that true? The surge killed people ~16-18h after eruption started. If the countdown starts at eruption... but title framing is "you" during the day before? The video premise: you're a bakery worker the day before. So the countdown from the video's start is more than 18h. But title 3 as written says 18 hours — presumably counting from eruption start? The user themselves provided it and the 16-18h fact together, so they consider it acceptable. I'll keep "18 hours" in rewrites where used and note it maps to eruption-start-to-deadly-surges. Rewrite: "Vesuvius Gave Pompeii 18 Hours. You're Next Door." Hmm. Or "You Have 18 Hours to Escape Pompeii" (35). "Escape" > "leave"? Slightly more visceral. Or "Pompeii Had 18 Hours to Run. Almost None Did." — that's true-ish (most who stayed died; many did try to flee late, died on the beach). Hmm, that's a fact-flavored line. I think for title 3 rewrite: "You Have 18 Hours to Escape Pompeii" (35 chars).
+
+Wait — I should double check "You Have 18 Hours to Leave Pompeii" char count: Y-o-u(3)+space(4)+Have(8)+space(9)+18(11)+space(12)+Hours(17)+space(18)+to(20)+space(21)+Leave(26)+space(27)+Pompeii(34). 34 chars. Fine.
+
+**Thumbnails:**
+
+T1: big scared stickman baker with loaf, sunny street, Vesuvius puffing thin smoke behind, he hasn't looked back. Text: TOMORROW.
+- Critique: "hasn't looked back" is great dramatic irony but on a phone thumbnail, subtle irony is invisible in 0.8 seconds. Scared stickman + loaf + volcano + TOMORROW — readable. But "scared" contradicts "hasn't looked back" — if he hasn't seen it, why scared? Pick one: either oblivious (loaf up, smiling, Vesuvius looming) or scared. Mixed signals weaken it. Thin smoke = low contrast, might read as nothing. "TOMORROW" is weak text without a threat noun — tomorrow what? Score 6.
+- Fix: make him blissfully handing over bread, Vesuvius big on horizon with a faint dark plume, text "TOMORROW: POMPEII DIES" or just "1 DAY LEFT" — actually "1 DAY LEFT" is clearer than TOMORROW. Or text "HE DOESN'T KNOW." Hmm, "HE DOESN'T KNOW" is a proven curiosity phrase. That's nice with the not-looking-back idea. But phone readability: 3 words max, big. "HE DOESN'T KNOW" works.
+
+T2: split street, left sunny market, right black ash sky with glowing cloud; stickman frozen in middle. Text: 18 HOURS + clock icon.
+- Split screens are hard at phone size — two mini-scenes each shrink. The glowing cloud = pyroclastic surge visual, good. Frozen stickman in middle = good "caught between" read. "18 HOURS" + clock = strong, concrete. But splitting halves detail density; at 120px wide it may mush. Still, high contrast (sunny vs black) actually reads well at small size — contrast is the friend. Score 7.5 → call it 7 or 8. I'll say 7: strong concept, but split-screen halves readability; the glow and black sky carry it. Fit with title 3 (18 hours) is perfect — same number, clock matches countdown. Maybe 8 because title-thumb number match is powerful. Hmm. I'll give 8 but note the fix: push the split to 70/30 or keep full black sky with one slice of sun. Actually keep both, rate 8? Let me be a strict critic: split screens at phone size are risky; I'll rate 7.
+
+T3: stickman running with pillow tied to head, stones falling, pine-tree cloud. Text: none or WHY?!
+- The pillow detail is a genuine curiosity hook — weird, true, specific. But does a cold viewer get "pillow tied to head" at a glance? It might read as a hat or a bandage. Weirdness creates curiosity even if unexplained — "why is he wearing a pillow" is a scroll-stopper if legible. Pine-tree cloud = the iconic Vesuvius umbrella pine, instantly recognizable to many, great. Stones falling = pumice rain, readable. "WHY?!" as text is weak/cheap; no text or "A PILLOW?" is better. Score: 7. With title 2 ("How long would you survive") fit is okay — survival energy matches. Score 7.
+
+**Best pair:** Title 3 + T2. Countdown number in both = title-thumbnail echo, strongest instant stakes, famous doom brand (Pompeii), concrete number beats vague dread. What would make it beat 2.4%: 
+- The number match (18 HOURS on thumb + title) creates a closed loop — strangers get stakes without reading.
+- Increase contrast: make the right-side black sky ~60-70% of frame so the glowing surge cloud dominates at 120px; keep one sunlit slice for the before/after story.
+- Put the frozen stickman small at the split line so he's clearly "in the path."
+- Maybe swap "18 HOURS" to include stakes: "18 HRS TO RUN" or keep clock icon. 
+- Title tweak: "escape" vs "leave."
+- Also the episode is "day before, hour by hour" — the 18-hour countdown starts when? Ensure on-video honesty so retention/likes don't tank (CTR gets you the click; broken promise kills it). Note: define the 18h in the video's first 30 seconds ("eruption starts in X hours; the killing heat arrives 18 hours after that") — actually simpler: the video counts down to the surge. Hmm, need to keep under 300 words.
+
+Also note: first 5 seconds of video must pay the thumbnail promise or CTR gains die in AVD — but question is about CTR; brief mention is fine.
+
+Word budget: under 300 words. Let me draft tight.
+
+Draft:
+
+**Titles**
+
+1. **"You Live in Pompeii. The Volcano Wakes Up Tomorrow." — 6/10.** The irony is lovely but it reads like a caption, not a threat; "wakes up" is soft and there's no number or stake.
+Rewrite: **"Pompeii Dies Tomorrow. You Don't Know Yet."** (43)
+
+2. **"How Long Would You Survive in Pompeii?" — 6/10.** Clear stakes, but it's the default Pompeii survival phrasing every competitor uses; promises a quiz, not a story.
+Rewrite: **"Pompeii Ignored 4 Days of Quakes. You Would Too."** (48) — wait, must stay true: small quakes for 4 days were ignored ✓.
+
+Hmm — "You Would Too" is a bold claim but as second-person hook it's fine, not a factual claim. OK.
+
+3. **"You Have 18 Hours to Leave Pompeii." — 8/10.** Famous doom city + hard countdown = instant stakes for a cold viewer; only soft spot is "leave," which sounds easy.
+Rewrite: **"You Have 18 Hours to Escape Pompeii."** (36)
+
+**Thumbnails**
+
+T1 — 6/10. Contradiction kills it: he's "scared" but "hasn't looked back." At 120px, pick one emotion. Thin smoke won't register. TOMORROW alone answers nothing — tomorrow what?
+Fix: blissful baker handing over bread, Vesuvius looming large, text "HE DOESN'T KNOW."
+
+T2 — 7/10. Best concept, riskiest execution: split screens halve your detail budget on phones. Saved by extreme contrast (bright market vs black sky + glow) and the number match with the title. Clock icon + "18 HOURS" = concrete.
+Fix: 70/30 split — black sky and glowing surge own most of the frame; sunlit sliver on the left; stickman tiny at the seam, mid-step.
+
+T3 — 7/10. The pillow is a real curiosity hook — if it reads. At phone size it may look like a hat; "WHY?!" is cheap. Pine-tree cloud is instantly recognizable and your best asset.
+Fix: no text, or "A PILLOW?" in two words; make the pillow huge and obviously knotted.
+
+**Best pair: Title 3 + T2.**
+Number echo closes the loop: a stranger gets "countdown + doomed city" in half a second without reading the title. To beat 2.4%: (a) let the black sky dominate so the thumbnail reads at glance-size; (b) title "escape" over "leave" — same truth, more urgency; (c) honor the countdown in the first 20 seconds of the video (open at hour 0 of the 18) or the CTR gain dies in retention. Bonus hook for the ep: open on the ignored quakes — "Day 4 of earthquakes. Nobody left."
+
+Count words... roughly 290? Let me count carefully later; keep it tight. The user said "Keep it under 300 words" — that applies to the final section ("Finally: pick the best title+thumb pair and say what would make it beat 2.4% CTR") or the whole answer? Ambiguous — "Finally: pick... Keep it under 300 words." Probably the whole response should be near that; safest to keep the whole thing tight, ~280-300 words. My draft is around that. Good.
+
+Let me verify character counts of rewrites:
+- "Pompeii Dies Tomorrow. You Don't Know Yet." : Pompeii(7)+space(8)+Dies(12)+space(13)+Tomorrow.(22)+space(23)+You(26)+space(27)+Don't(32)+space(33)+Know(37)+space(38)+Yet.(42) → 42 chars. ✓ under 55.
+- "Pompeii Ignored 4 Days of Quakes. You Would Too." : Pompeii(7)+1=8 Ignored(15)+1=16 4(17)+1=18 Days(22)+1=23 of(25)+1=26 Quakes.(33)+1=34 You(37)+1=38 Would(43)+1=44 Too.(48)
+
+=== nvidia: minimaxai/minimax-m3.1-flash ===
+We need craft final under 300 words. Need act critic, evaluate title CTR stranger no history interest, sharper rewrites max ~55 chars must stay true historical specifics eruption early afternoon, deadly surges early next morning 16-18h later, small quakes for 4 days ignored, people tied pillows to heads against falling stones. Thumb ratings 1-10 phone readability curiosity fit paired. Pick best title+thumb pair and say what would make beat 2.4% CTR. Need carefully avoid false claims. Need maybe warning titles 1 "volcano wakes tomorrow" and 3 "18 hours to leave" imply warning/knowledge; correct timeline eruption began early afternoon after small quakes 4 days ignored, deadly surges early next morning 16-18h later. "You Have 18 Hours to Leave Pompeii" suggests precise deadline warning inaccurate or implies knowing deadline; rewrite "You Have 18 Hours Before the Ash Hits" likely first deadly surge early next morning 16-18h later. Need be true: "eruption began early afternoon, deadly surges hit early next morning, ~16-18h later." Could title "18 Hours Until Pompeii's Deadly Surge" (39 chars). But this implies awareness of exact time. True in clock length but human wouldn't know precise. Need distinguish factual truth from character foreknowledge. "Your Last Day in Pompeii Starts in Hours" vague? "You Survive Vesuvius's First 18 Hours" perhaps eruption began early afternoon, deadly surges early next morning ~16-18h later. It frames first 18h but miss main hook timing. Better rewrite title 3: "Can You Escape Pompeii Before the Ash?" 42? "Can You Escape Pompeii's Deadly Surge?" 38. That doesn't imply warning but perhaps escape issue; many didn't leave? User asks max ~55 must stay TRUE. Could title rewrite "You Have 18 Hours Before Pompeii's Deadly Surge" 50. This is a premise of countdown video, not necessarily in-world foreknowledge. Can explain clearly rewrite should be packaged as viewer's knowledge not baker receiving warning. It must remain true: "18 hours" eruption began early afternoon, deadly surges early next morning 16-18 h later. But ash falling starts? Pillows tied to heads against falling stones refers pumice fall late afternoon and following day. "before Pompeii's deadly surge" good, does not specify ash. Title 2 sharper rewrite "Would You Survive Pompeii's Deadly Night?" (40). This is compelling and accurate deadly surges early next morning. Title 1 rewrite "Your Last Day in Pompeii Starts Now" (37) or "You Have 18 Hours to Leave Pompeii" sharper? Need rate each.
+
+We must consider title 1 You Live in Pompeii. The Volcano Wakes Up Tomorrow. Two sentences identity stakes + imminent danger; vague volcano wakes but morning eruption visual. Better "Your Last Day in Pompeii Starts Now" gives immediate personal stakes but loses volcano maybe "You Live in Pompeii. Vesuvius Erupts Today." (45) factual eruption began early afternoon; video hour by hour starting prior day "day before" then eruption today (24 hours later). Could be 1 day before yes. "You Live in Pompeii. Vesuvius Erupts Tomorrow." if day before volcano erupts next afternoon, true. Original says wakes tomorrow (not literal precise). Rewrite "You Live in Pompeii. Vesuvius Erupts Today." makes click stronger but changes tomorrow to today ambiguous. We should ensure match day before. User "Episode 4 is about Pompeii: you are a bakery worker the day before Vesuvius erupts, hour by hour." Title "Your Last Day in Pompeii Starts Now" perhaps video starts day before and hours until eruption; "last day" implies death? Not everyone died, so "last day" could overpromise and false all died? "Your Last Day in Pompeii" conveys last day alive for baker but many survived, so misleading if asserts. Better "A Day in Pompeii Before Vesuvius Erupts" factual, but lower CTR no stakes. "You Wake Up. Vesuvius Will Erupt Today." 43 chars. Story day before, so today will erupt afternoon. True; no death certainty. Stronger "You Live in Pompeii. Vesuvius Erupts Today." 46? Count 45. It conveys identity and time pressure. Given day before and eruption early afternoon, "tomorrow" in title 1 maybe eruption relative viewer could misalign; rewrite today acceptable? We can say "You Live in Pompeii. Vesuvius Erupts Today." ~45. Does this count "today" day before? yes. We can note timing baked into video.
+
+Title 2 How Long Would You Survive in Pompeii? good curiosity survival question and "you"; downside indefinite doesn't sell clock or eruption specificity. rewrite "Would You Survive Pompeii's Deadly Morning?" (43) accurate surges hit early next morning; but "morning" may be obscure. "Survive Pompeii's Deadly Night?" curiosity. Could use "Would You Survive Vesuvius's Deadly Surge?" (40). Accurate, strong. Need one sharper rewrite per title max 55. Fine.
+
+Title 3 You Have 18 Hours to Leave Pompeii. precise countdown promise, but character no warning and "leave" may imply easy escape; rewrite "18 Hours Until Pompeii's Deadly Surge" 35 chars. Accurate. Does "18 hours until" equal actual? 16-18 h later: "18 Hours Until Pompeii's Deadly Surge" accurate max upper. We can explicitly note "up to 18 hours; not an in-world warning" in line. Need not extra details but helps critic. We have under 300 words, can be detailed.
+
+Thumb T1 big scared stickman baker with loaf sunny street Vesuvius behind puffing thin smoke hasn't looked back text TOMORROW. Rate maybe 7. Phone readability good face+loaf+volcano, text tomorrow anchors; but smoke too subtle, Vesuvius small generic mountain, TOMORROW maybe viewer doesn't connect volcano. Fit title 1 title says tomorrow so text redundant but creates mystery; overall 7.
+
+T2 split sunny market/black ash sky glowing cloud; stickman frozen middle text 18 HOURS + clock. Rate 8? Split scene concept may become collage but black ash sky readable; clock text might be tiny; title+thumb repeats; contrast visually strong but generic apocalypse and crowds? Need rate 7 maybe 7.5 not integer? User 1-10 can integer. T2 8 perhaps phone readability split readable with high contrast, clock and text good. But visual might suggest half of day already destroyed, while title 3 "You have 18 hours to leave" plus clock; scene split time not before/after obvious; market half irrelevant. T2 7.
+
+T3 running pillow tied head falling stones pine-tree cloud text none or WHY?! Rate 9? Very specific unusual pillow action curiosity high, strong pose readable. Potential confusion why pillow is on head, falling stones not easy phone at small size; pine-tree cloud may not look volcano. No text maybe 8; WHY?! could create curiosity but looks clickbait not match how long would survive question. Rate 8. Need distinguish text option; "WHY?!" good curiosity but unrelated title; no text more elegant. We can mention keep no text. Rating 8 or 9. Good packaging best pair likely title 3 + T3? Title 2+T3 pairing title 2 survival question and T3 action pillow no text best. Need pick strongest title+thumb pair maybe title 2 "How Long Would You Survive in Pompeii?" + T3. It personal stakes, concrete visual, pillow curiosity. Does T3 fit title 2 "How long" timing absent clock; can make strongest rewrite "Would You Survive Pompeii's Deadly Morning?" but time in title T3 no text shows action; asks survival no number. Or title 3+T2: crisp 18 hours deadline, split street clear escape choice, rate 8 but less iconic than pillow. User likely wants us to choose best and recommend beat 2.4. We should be rigorous and choose title 2+T3 maybe winner because human face/action+survival question strongest and historically distinctive pillow detail, but title 2 is weakest title of 3. Title 3 rewrite could be best. Need consider goals of packaging critic, avoid false premise, titles stranger. We can rate title 1 8, title 2 9, title 3 7 because false exact countdown warning and not character foreknowledge; title 2 rewrite "Would You Survive Pompeii's Deadly Morning?" 43. T3 8, T2 7, T1 7. Winner title 2+T3; title 2 intrinsically curiosity gap but title 3 more specific. Then say beat 2.4 requires bold face 3+ words, one focal object, no flat 18 hours? We can say replace "18 HOURS + clock" with "18 HOURS" large; show baker not generic; don't show glowing eruption if early 18h? T2 glowing cloud is nighttime? Irrelevant, but T3 historical pillow hook best. "You Have 18 Hours..." is 7 because exact warning no basis. The winner could be sharpened version of title 3 with T3. User "pick best title+thumb pair" among listed pairs, likely must pick title 2+T3 or title 3+T2. We can choose title 2+T3 and recommend sharpen title 2 to "Would You Survive Pompeii's Deadly Morning?" But if rewrite title2 no specific clock, thumb no text, how beat CTR? Make "18 HOURS" in title/thumbnail? Could maintain original title2 with T3 and say sharpen to "Would You Survive Pompeii's First 18 Hours?" fits timeline and T3 visuals. This is true eruption to deadly surges 16-18 hours. Title original "How Long Would You Survive in Pompeii?" rewrite "Would You Survive Pompeii's First 18 Hours?" 43. This adds concrete urgency and supports pillow action. It avoids fatal certainty. It still has "first 18" possible false precision? factual interval approx, title 18 works. With paired T3, fit good action survival first 18 hours includes falling stones (pumice). Pillows protect heads from falling stones. We can say title 2 9/10, rewrite "Would You Survive Pompeii's First 18 Hours?" which is 43. Title 3 rewrite "18 Hours Until Pompeii's Deadly Surge" same concept but clearer than question. Rates title3 8 maybe.
+
+We need perhaps note "eruption began early afternoon, deadly surges hit early next morning, ~16-18 h later; small quakes for 4 days were ignored; people tied pillows to their heads against falling stones." Need not include all, but title evaluation should integrate timeline: title1 tomorrow matches early afternoon but "wakes up" undersells; title2 broad no time specificity; title3 "18 hours to leave" overpromises deadline and an escape possibility, suggests 18h before ash maybe eruption itself; title3 rewrite correct. Pillows protect heads from falling stones (pumice) not ash. We should avoid "glowing cloud" being volcanic surge as actual? Thumbnail concept can depict. Need accuracy in suggestions: ash vs pumice? If winner T3 no need fix stones. Could say "label stones as pumice if script shows falling stones" no. The visual pillow tied head might require viewer knowledge; that's curiosity plus contextual line first sentence or tiny caption "Pillow on your head = ..."? Don't overexplain.
+
+Need keep final under 300 words. We should target ~240-280 words. Format title ratings list one line why + rewrite. Thumb list. Winner and improvement. We can include concise truth note one line "Timing: ...". Need ensure max ~55 characters rewrites. Count:
+
+1 "You Live in Pompeii. Vesuvius Erupts Today." Count:
+You3 space1=4 Live4=8 space=9 in2=11 space=12 Pompeii7=19 .1=20 space=21 Vesuvius8=29 space=30 Erupts6=36 space=37 Today5=42 . =43. 43 chars. Good. But title 1 "tomorrow" compared to "today" potential rewrite alignment. Why rewrite uses today, day before eruption; accurate. Need maybe "You Live in Pompeii. Vesuvius Erupts Tomorrow." 45 and stronger than original "wakes" but they said day before; tomorrow is correct as video day. Original already says tomorrow; rewrite "erupts tomorrow" more clear and stronger. But if thumbnail T1 says TOMORROW duplicate; not issue. We want sharper rewrite "Your Baker's Last Shift in Pompeii" no false? Last shift implies death false. "You Live in Pompeii. Vesuvius Erupts Today." is stronger urgency if video starts before. Could label "Today" matching story day. Fine.
+
+2 "Would You Survive Pompeii's First 18 Hours?" count 42? Would5 sp6 You3=9 sp10 Survive7=17 sp18 Pompeii's9=27 sp28 First5=33 sp34 18=36 sp37 Hours5=42 ?43. Under 55. True based approx. 18 could be rounded; fine.
+
+3 "18 Hours Until Pompeii's Deadly Surge" count 35. Good.
+
+Would title 1 rewrite "You Live in Pompeii. Vesuvius Erupts Today." more immediately dangerous than "tomorrow." Alternative "You Live in Pompeii. Vesuvius Erupts Tomorrow." 46, factual, but title 1 already tomorrow. We can note same day framing not necessary. I'd choose "You Live in Pompeii. Vesuvius Erupts Today." with day before context = today. Might be viewed false timing if day before late? Eruption afternoon tomorrow relative day before, yes today is video's day (before eruption) so "today" correct. No problem.
+
+Need decide rates title 1 8 title 2 9 title 3 7 or 8. Strong title 2 curiosity direct self stakes, no history needed; 9. Title 1 8 two sentence strong but passive "wakes up" "tomorrow" softens danger and conflicts precise hour by hour? It does set stakes. Title 3 7 specific but looks like false official warning and implies deadline to leave. Good. T1 7, T2 7, T3 9 maybe 8. If T3 9 winner title 2+T3 natural. We should not automatically rate thumb because unique. T3 running stickman with pillow = clear mobile silhouette + object, falling stones may blend, volcano silhouette weak. Rate 8 (great but clutter falling stones, pillow tiny). T2 7 split-panel could read as two places rather than before/after, text small and "18 HOURS + clock" redundant. T1 7 sunny cheerful face scared+volcano, TOMORROW easy but smoke looks weak, no visual eruption stakes. We could give T1 6 because background smoke too subtle at phone size; sun smile contrast and tiny volcano not clear. Rating user expects. Best T3 8 vs T2 7, title 2 9. Good.
+
+Winner title 2+T3. "Would You Survive Pompeii's First 18 Hours?" matches pillow headstones and clock. Need say what makes beat 2.4% CTR: identifiable baker (white hat/apron, loaf), enlarge head/pillow/one falling stone, bold "18 HOURS" maybe if no text original T3 optional WHY?!. If adding 18 HOURS T3 matches sharpened title, phone readability; no competing WHY. "Make the title's '18 HOURS' the only large text (one line/2 lines), drop WHY?! and clock; bold 18 vs HOURS. Show baker's face + pillow silhouette; reduce background detail; ash/pumice and volcano recognizable. 3-second test, several stranger choices, A/B. Don't promise exit advice. Accurate description critical "The eruption began early afternoon; lethal surges arrived early next morning, 16–18 hours later; earlier tremors over four days went largely unheeded." Could use truth note before title list "Clock anchor: early-afternoon eruption → deadly early-morning surges ~16–18 hours later. So '18 hours' is a countdown for the viewer, not a warning the baker receives." This addresses title3 truth, prevents in-world foreknowledge. Needs maybe 32 words. We have ~270. Could add "Pillows were for falling stones, not generic ash" if suggestions. It might add factual specificity.
+
+We should ensure "must stay TRUE" refers rewrites maybe title 2 "First 18 Hours" true interval; title 1 today accurate; title 3 Deadly Surge. Need possibly user expects title 3 rewrite "You Have 18 Hours Before Vesuvius Erupts" but wrong because eruption early afternoon now, 18h later morning. Our rewrite correct. Title 2 "Would You Survive Pompeii's Deadly Morning?" same. Our title 2 first 18 hours implies guaranteed death after? Survive first 18hours is objective and allows not. Great.
+
+Need be careful "deadly surges" hit early next morning ~16-18h later; if eruption begins early afternoon ~1pm then 16-18 h later =5-7am next morning, good. Title "18 Hours Until Pompeii's Deadly Surge" accurate. Pillows against falling stones after eruption not necessarily before first 18 hours? yes pumice falls soon. T3 pine-tree cloud scientifically umbrella pine cloud but visible? generic. Good.
+
+Maybe "How Long Would You Survive in Pompeii?" with T3 no text visually "Why?!" ties to pillow. The title is broad not explicit 18 hours. Rewrite adds 18. Good.
+
+Need make final under 300 words count approximate:
+Opening title "Title CTR ratings" 3. Truth anchor 34. Title 1 33. title 2 34. title 3 35. Thumbs heading + entries 80. Winner 75. Total 250. Good.
+
+We can final:
+**Titles (stranger CTR)**
+1. **8/10 —** ... **Rewrite:** ...
+One line why each with rewrite maybe line per item, user says say why one line and give rewrite. We can keep each item 2 sentences one paragraph each. Explain title 3 "looks like an issued evacuation deadline" and "overstates escape certainty." Avoid claim impossible to know exact interval prior; from perspective audience can know retrospective. Clarify not in-world warning. If title starts "You Have 18 Hours..." suggests premise viewer informed; doesn't necessarily say baker warned. But okay flag "implies advance warning". Rewrites must not rely on warning; title 3 "18 Hours Until..." viewer's clock. We should not overcriticize title 3 for promise exact 18h if 16-18h; approx okay. Title 3 maybe 8 instead of 7 because specific countdown strong. 7 for premise false. Need accurate ratings not absolute.
+
+Thumbnail T1 paired title 1 text TOMORROW redundant but title1 says tomorrow; mismatch "TOMORROW" with volcano behind won't
+
+=== omniroute: auto/best-coding (free pool) ===
+[routed to: gemini-3-flash-preview]
+### Title Ratings
+1. **6/10** – Atmospheric but lacks the "life-or-death" urgency needed to stop a scroll.
+   * *Rewrite:* **You Live in Pompeii. Vesuvius Blows in 18 Hours.**
+2. **8/10** – High stakes and gamifies the history; challenges the viewer’s ego.
+   * *Rewrite:* **Could You Survive the Day Pompeii Actually Ended?**
+3. **7/10** – Strong deadline, but "to Leave" feels like an optional choice rather than a tragedy.
+   * *Rewrite:* **The Last 18 Hours of Pompeii: Your Final Day.**
+
+### Thumbnail Ratings
+**T1: 5/10.** Too much background detail; "Tomorrow" is a weak hook for a disaster video.
+**T2: 7/10.** Great visual contrast and readability, though split-screens are getting crowded on homepages.
+**T3: 9/10.** The "Pillow on head" is the ultimate curiosity gap—it looks ridiculous but is historically true. It forces a click to find out why.
+
+---
+
+### The Winning Pair: T3 + Title 2 (Sharpened)
+**Title:** Could You Survive the Day Pompeii Actually Ended?
+**Thumbnail:** Stickman running with a pillow tied to his head, stones falling. Text: **WHY?!**
+
+**Why this beats 2.4% CTR:**
+The previous 2.4% likely suffered from being "educational" rather than "visceral." To win, you must move from *explaining* history to *simulating* it. 
+
+The **Pillow (T3)** is your secret weapon. For a stranger, a stickman with a pillow on his head is a "Pattern Interrupt." It’s weird, funny, and urgent. They will click just to answer the question: *"Why is he wearing a pillow?"* 
+
+Paired with the **Survival Title**, you've created a high-stakes challenge. By casting the viewer as the baker, you aren't just telling them about Vesuvius; you’re testing their survival instincts. This moves the video from "History Class" to "Survival Game," which is the engine behind 30M+ view channels.
+
+=== groq: qwen/qwen3.8-27b ===
+Here is the packaging audit for your Pompeii episode.
+
+**Title Ratings**
+
+1.  **You Live in Pompeii. The Volcano Wakes Up Tomorrow.**
+    *   **Rating:** 6/10. "Wakes up" is passive; "Tomorrow" feels vague and low-stakes, like a pending weather alert rather than imminent death.
+    *   **Sharper Rewrite:** `You Are in Pompeii. Do Not Sleep Tonight.` (38 chars)
+
+2.  **How long would you survive in Pompeii?**
+    *   **Rating:** 5/10. A generic "would you" question invites rational debate rather than emotional click-through; it feels like a quiz, not a survival story.
+    *   **Sharper Rewrite:** `Pompeii: The 4 Days No One Heeded.` (34 chars)
+
+3.  **You Have 18 Hours to Leave Pompeii.**
+    *   **Rating:** 9/10. Concreteness creates tension; the specific number "18" implies a countdown and immediate stakes, forcing the viewer to ask how long they could last.
+    *   **Sharper Rewrite:** `18 Hours to Die: Pompeii` (25 chars)
+
+**Thumbnail Ratings**
+
+*   **T1 (Pairs Title 1): 5/10.** It reads as calm. "Sunny street" contradicts the danger; the stickman not looking back is confusing rather than intriguing. On a phone, the text "TOMORROW" is weak.
+*   **T2 (Pairs Title 3): 9/10.** High contrast (sun vs. ash) pops instantly. The split screen visually explains the "18 hours" narrative arc—the shift from peace to hell. The clock icon reinforces the title’s hook.
+*   **T3 (Pairs Title 2): 7/10.** The pillow detail is unique and intriguing (curiosity gap), but "running" is cliché. Without text, the "Why" is hard to parse on a small screen; it looks like chaos, not a specific puzzle.
+
+**Best Pair & Strategy**
+
+**Winner:** Title 3 (`You Have 18 Hours to Leave Pompeii.`) + Thumbnail T2 (Split Street/Clock).
+
+**Why it beats 2.4% CTR:**
+Your previous CTR suggests your packaging lacked *immediate, high-stakes specificity*. Competitors like "A Day in Pompeii" rely on grandeur; you must rely on *urgency*.
+
+1.  **Concrete Stakes:** "18 Hours" is a game mechanic. It tells the stranger this isn't a documentary; it’s a survival challenge. It promises a narrative arc (The Countdown) rather than just history.
+2.  **Visual Contrast:** T2’s split-screen allows a quick scan: "Oh, life is normal... then it’s ash." This visual metaphor instantly communicates the episode’s core twist (the deceptive quiet before the storm) without needing history knowledge.
+3.  **The Pillow Detail (Bonus):** If you can fit the pillow into T2’s left side (the sunny side), show the stickman tying it on while smiling. This adds the "weird true fact" layer that makes the thumbnail memorable.
+
+**Action Item:** Ensure the clock icon in T2 is large and legible. The red of the alert/clock should match the text color in the title to create a cohesive "danger" package. The 18-hour limit is your hook; sell the *race*, not the *ruin*.
+
+=== openrouter: nemotron-3-super-120b:free ===
+**Titles**
+1. **5/10** – “Tomorrow” lacks urgency; sounds like a slice-of-life vlog, not a disaster hook.
+   *Rewrite: **You Have Until Noon Tomorrow to Escape Pompeii** (52c)*
+2. **7/10** – Gamifies survival, promises a personal answer; “How long” triggers estimation instinct.
+   *Rewrite: **Could You Survive 18 Hours in Pompeii?** (43c)*
+3. **8/10** – Specific deadline creates instant stakes; “Leave” implies agency the viewer wants to test.
+   *Rewrite: **18 Hours: Escape Pompeii Before the Surge Hits** (47c)*
+
+**Thumbnails**
+**T1 (Title 1): 4/10** – “TOMORROW” text is passive; sunny street + thin smoke reads “normal day,” not “impending doom.” No visual countdown.
+**T2 (Title 3): 8/10** – Split screen instantly communicates the timeline shift; clock icon reinforces the 18-hour hook at thumbnail size. High contrast (sunny vs. black/glow) pops on phone.
+**T3 (Title 2): 6/10** – Pillow-on-head is a brilliant, specific historical hook (curiosity), but “WHY?!” text is generic clutter; running pose gets lost in falling stones at small size.
+
+**Winner: Title 3 Rewrite + Thumbnail T2**
+**“18 Hours: Escape Pompeii Before the Surge Hits” + Split sunny/ash street with clock.**
+
+**To beat 2.4% CTR:** The current 2.4% implies packaging didn’t promise a *visceral, personal stakes* story. This pair wins by selling the **specific, beat-the-clock challenge** (“18 Hours,” “Escape,” “Surge”) rather than the setting. **T2’s split visual proves the transformation** the title promises. To seal the click: add a tiny, red “YOU” arrow on the stickman in the sunny half—making the avatar explicit—and ensure the “18 HOURS” clock is legible at 90px wide. The hook isn’t Pompeii; it’s *your* 18-hour timer starting now.
+
+=== gemini: gemini-2.5-flash ===
+**Title 1: 7/10** – Strong personal stakes, but "tomorrow" lacks immediate urgency. *Rewrite:* **You’re Working in Pompeii. Vesuvius Blows Tomorrow.** (49 chars)
+
+**Title 2: 5/10** – Gamification feels cliché and disconnected from the narrative hook. *Rewrite:* **Can You Survive Pompeii’s 18-Hour Death?** (39 chars)
+
+**Title 3: 8/10** – The countdown format creates instant, undeniable dread. *Rewrite:* **You Have 18 Hours Until Pompeii Explodes.** (42 chars)
+
+***
+
+**Thumbnail 1 (Pairs T1): 6/10** – Puffing smoke is too subtle for a cold viewer scrolling fast.
+**Thumbnail 2 (Pairs T3): 8/10** – The split-screen duality creates high visual contrast.
+**Thumbnail 3 (Pairs T2): 7/10** – The pillow detail is historically brilliant and weird, but needs more pop.
+
+***
+
+**Best Pair:** Title 3 ("You Have 18 Hours to Leave Pompeii") + Thumbnail 2.
+
+**How to crush 2.4% CTR:** 
+Keep Thumbnail 2's split-screen concept, but make it punchy for tiny mobile screens: strip out the clock icon and put huge, high-contrast yellow text reading **18 HOURS LEFT** directly over the ash side. On the sunny side, show the stickman holding his bakery loaf, utterly oblivious. That visceral contrast between a normal Tuesday and impending doom will shatter a 2.4% baseline.
+
+=== mistral: mistral-medium-latest ===
+[error: HTTP Error 429: Too Many Requests]
+
+=== cohere: command-r-plus ===
+[error: The read operation timed out]
+
