@@ -5,7 +5,7 @@
 A kept topic-hunt tool for Pastly Life episodes. Each episode starts with a hunt for recent long-form YouTube outliers (a video far above its channel's normal views) and a crowdedness probe (how many 1M+ videos a story already has). The ep02/ep03 hunts ran on throwaway scripts that are lost; this tool keeps the method.
 
 # Files
-- `tools/research/yt_hunt.py` (new, stdlib only + yt-dlp called as `python -m yt_dlp` through subprocess; the yt-dlp .exe is blocked by Windows Application Control).
+- `tools/research/yt_hunt.py` (new, stdlib only + yt-dlp called as python -m yt_dlp through subprocess; the yt-dlp .exe is blocked by Windows Application Control).
 - `tools/research/README.md` (new): one example command per subcommand and what each output column means.
 - Nothing else.
 
