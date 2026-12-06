@@ -1,0 +1,7 @@
+# ep04 crowdedness probe: candidate stories (from the ep03 hunt + fresh ideas). One per line.
+baker street robbery 1971
+fortaleza bank robbery
+antwerp diamond heist
+hatton garden heist
+great train robbery 1963
+isabella stewart gardner heist
