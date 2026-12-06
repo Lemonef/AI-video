@@ -21,3 +21,12 @@ Pairs: title 1 + thumb T1, title 2 + T3, title 3 + T2.
 - 1: the day before, hour by hour, then the eruption.
 - 2: the answer ("you'd last about ... if you stayed; the ones who left early lived").
 - 3: the clock from the first blast to the surges.
+
+# v2 (12-07, after multi_ai critique `v1-check.txt`: glm, minimax, gemini-3-flash, qwen, nemotron, gemini-2.5; mistral/cohere errored)
+Scores: title 3 "18 Hours" 7-9 (4/6 best pair with T2); title 2 5-8; title 1 5-7 ("wakes up" soft). T2 split 7-9; T3 pillow 6-9 (top curiosity, must read as a pillow); T1 4-6 (scared + "hasn't looked back" contradict; TOMORROW weak).
+| Pair | Title | Thumb | Text (PIL) |
+|---|---|---|---|
+| 1 (main) | You Have 18 Hours to Escape Pompeii | T2: 30/70 split, ash side dominates, rolling cloud, you frozen at the seam | 18 HOURS |
+| 2 | Pompeii Dies Tomorrow. You Don't Know Yet. | T1: happy baker holding out bread, BIG Vesuvius with thin smoke | 1 DAY LEFT |
+| 3 | Could You Survive the Day Pompeii Ended? | T3: running with a big pillow tied on the head, pumice falling, pine-tree cloud | A PILLOW? |
+Truth check: eruption early afternoon -> surges early next morning ~16-18 h (facts T4-T8); "escape" true: many left during the pumice hours (myths list). Script must define the 18 h in the first 30 s.
