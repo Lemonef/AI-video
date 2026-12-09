@@ -64,7 +64,7 @@ def stack(img, rows, x0, col_w, share, y0=PAD):
         y = words(img, parts, x0, col_w, share, y0=y, size=size) + PAD // 3
 
 
-LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_', 'v14_', 'v15_')                     # versions still in front of Zen; older jpgs get dropped
+LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_', 'v14_', 'v15_', 'v16_')                     # versions still in front of Zen; older jpgs get dropped
 
 
 def art(name, ver='v5'):
@@ -170,9 +170,47 @@ def thumb_v14(ver='v14'):
     return save(img, f'{ver}_T1_pompeii_buried')
 
 
+# v16 split geometry, as fractions of W/H. The AFTER art (v14) slides right by SHIFT so the BEFORE panel gets room;
+# The new divider must sit RIGHT of v14's own old divider (0.50W top -> 0.00W bottom, +SHIFT) so no old BEFORE scenery
+# leaks in, and LEFT of the buried baker (cap ~0.44W at 0.3H, left hand ~0.28W at 0.75H, both +SHIFT).
+SHIFT = 0.12                # AFTER art offset; crops 0.12W of its right edge (columns + sky only)
+DIV_TOP, DIV_BOT = 0.64, 0.22
+DIV_W = PAD // 2            # white divider stroke, same family as the v10-v15 art's divider
+
+
+def thumb_v16():
+    """Before/after split composited in code: v16 BEFORE panel left, v14 AFTER art (shifted) right."""
+    before, after = art('L', 'v16'), art('T1', 'v14')
+    img = before.copy()
+    img.paste(after, (int(W * SHIFT), 0))
+    mask = Image.new('L', (W, H), 0)
+    poly = [(0, 0), (int(W * DIV_TOP), 0), (int(W * DIV_BOT), H), (0, H)]
+    ImageDraw.Draw(mask).polygon(poly, fill=255)
+    img.paste(before, (0, 0), mask)
+    d = ImageDraw.Draw(img)
+    d.line([poly[1], poly[2]], fill=BLACK, width=DIV_W + 8)
+    d.line([poly[1], poly[2]], fill=WHITE, width=DIV_W)
+    arrow(d)
+    words(img, [('POMPEII', WHITE)], PAD, int(W * 0.38), share=0.13)
+    words(img, [('BURIED', RED)], int(W * 0.56), int(W * 0.44) - PAD, share=0.17)
+    return save(img, 'v16_T1_pompeii_buried')
+
+
+ARROW = dict(x0=0.40, x1=0.565, y=0.355, shaft=0.10, head=0.24)   # fractions of W/H; head covers v14's arrow stub at ~0.51W
+
+
+def arrow(d):
+    """Straight red arrow BEFORE -> AFTER across the divider, black outline like the words."""
+    x0, x1, y = W * ARROW['x0'], W * ARROW['x1'], H * ARROW['y']
+    s, h = H * ARROW['shaft'] / 2, H * ARROW['head'] / 2
+    neck = x1 - h * 1.1
+    pts = [(x0, y - s), (neck, y - s), (neck, y - h), (x1, y), (neck, y + h), (neck, y + s), (x0, y + s)]
+    d.polygon(pts, fill=RED, outline=BLACK, width=PAD // 4)
+
+
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2'), thumb_v14(), thumb_v14('v15')]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2'), thumb_v14(), thumb_v14('v15'), thumb_v16()]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
