@@ -61,3 +61,10 @@ Plain question a curious person would ask, and the event named in plain words (v
 | B pillow close-up, rock incoming | PILLOW? | Could a Pillow Save You From a Volcano? | text = title squeezed |
 | C grin + bread, volcano over shoulder | JUST SMOKE? | Why Didn't People in Pompeii Run From the Volcano? | text = the wrong belief |
 Alt title from the Serious History "Your Life as ___" form (4.2M): "Your Last Day as a Baker in Pompeii" (pairs with A; the picture carries the volcano, title fails the plain-word stranger test on its own -> alt only).
+
+# v10 set (12-09, Zen on v9: "need the word Pompeii")
+| Thumb | Text | Title |
+|---|---|---|
+| v10 uneven split | POMPEII / +18 HOURS | What Was It Like When the Volcano Buried Pompeii? |
+| v7 grin + volcano | JUST SMOKE? | Why Didn't People in Pompeii Run From the Volcano? |
+| v7 pillow | A PILLOW? | Could a Pillow Save You From Pompeii's Volcano? (was "...From a Volcano?": no Pompeii) |
