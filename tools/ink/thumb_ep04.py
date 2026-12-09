@@ -48,8 +48,11 @@ def words(img, parts, x0, col_w, share, y0=PAD):
         x += d.textlength(text + ' ', font=f)
 
 
-def art(name):
-    return ImageOps.fit(Image.open(ART / f'v5_{name}_art.png').convert('RGB'), (W, H), Image.LANCZOS)
+LIVE = ('v5_', 'v6_')                       # versions still in front of Zen; older jpgs get dropped
+
+
+def art(name, ver='v5'):
+    return ImageOps.fit(Image.open(ART / f'{ver}_{name}_art.png').convert('RGB'), (W, H), Image.LANCZOS)
 
 
 def save(img, name):
@@ -76,9 +79,16 @@ def thumb_t3():
     return save(img, 'v5_T3_why_stay')
 
 
+def thumb_v6():
+    """v6: Zen's 'not too bad' v3 split (baker -> ash cast) redrawn channel-clean."""
+    img = art('T1', 'v6')                   # top band = sky on both halves
+    words(img, [('18', YELLOW), ('HOURS LATER', WHITE)], PAD, W - 2 * PAD, share=0.22)
+    return save(img, 'v6_T1_18_hours_later')
+
+
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
-        if not p.name.startswith('v5_'):
+        if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3()]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6()]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
