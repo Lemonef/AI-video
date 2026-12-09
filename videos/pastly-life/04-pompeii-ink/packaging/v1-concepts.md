@@ -40,3 +40,11 @@ Title research (yt-dlp, 8 queries; full rule in D:/second-brain/research/channel
 | 2 | You Live in Pompeii. The Mountain Just Exploded. | T2: pillow on head, nervous grin, rock bigger than your head incoming, locals fleeing with pillows/pots | WILL THIS WORK? |
 | 3 | Your Last Day in Pompeii Started Completely Normal | T3: split, you wave off a fleeing neighbour -> ash cast in the same shrug | WHY STAY? |
 Truth check: most of the town DID leave during the pumice hours (myths list); the script answers set 1 with why the rest stayed (thought it would pass, roofs felt safer, waited for the ash to stop). Pillows: Pliny saw them at Stabiae, same eruption (facts T11) - say "people around the bay". Volcanic lightning: Pliny's letters.
+
+# v6 titles (12-09, Zen: "humanize your title first" + "what if ppl don't know it blown up by volcano")
+Plain question a curious person would ask, and the event named in plain words (volcano), not only "Pompeii".
+| Set | Title | Thumb text |
+|---|---|---|
+| 1 (main) | Why Didn't People in Pompeii Run From the Volcano? | JUST SMOKE? |
+| 2 | What If You Lived in Pompeii When the Volcano Blew? | WILL THIS WORK? |
+| 3 | What Was It Like When the Volcano Buried Pompeii? | WHY STAY? / 18 HOURS LATER (v6) |
