@@ -1,6 +1,12 @@
-"""ep04 (Pompeii) thumbnails v4: GPT-drawn Ink-calm art (pipeline briefs ep04-thumb-v4-*) + PIL text only.
+"""ep04 (Pompeii) thumbnails v5: GPT-drawn art (pipeline briefs ep04-thumb-v5-*) + PIL text only.
 
-v3 rejected by Zen 2026-12-09 ("look very ai and loud"): true stickman head, plain sky, upright channel font.
+v5 (Zen 2026-12-09 on v4 "too plain, doesn't tell the story, make them question"): clean stickman lines kept, eruption +
+fleeing locals + exaggerated acting in frame, text = a question. Titles: 04-pompeii-ink/packaging/v1-concepts.md v5.
+T1 'JUST SMOKE?' (main, "Why Didn't Pompeii Just Leave?"): selling bread while Vesuvius explodes behind.
+T2 'WILL THIS WORK?' ("You Live in Pompeii. The Mountain Just Exploded."): pillow helmet, big rock incoming.
+T3 'WHY STAY?' ("Your Last Day in Pompeii Started Completely Normal"): shrug -> ash cast split.
+
+History: v4 (calm, plain) and v3 rejected by Zen 2026-12-09 ("look very ai and loud"): true stickman head, plain sky, upright channel font.
 
 v2 rejected by Zen 2026-12-08 ("bad and ai slop"); rules: D:/second-brain/research/channels/2026-12-08-thumbnail-study-2.md
 (idea-led, hand-drawn rendering, text = punchline/question in a condensed comic font).
@@ -43,7 +49,7 @@ def words(img, parts, x0, col_w, share, y0=PAD):
 
 
 def art(name):
-    return ImageOps.fit(Image.open(ART / f'v4_{name}_art.png').convert('RGB'), (W, H), Image.LANCZOS)
+    return ImageOps.fit(Image.open(ART / f'v5_{name}_art.png').convert('RGB'), (W, H), Image.LANCZOS)
 
 
 def save(img, name):
@@ -53,26 +59,26 @@ def save(img, name):
 
 
 def thumb_t1():
-    img = art('T1')                         # top band = sky on both halves
-    words(img, [('18', YELLOW), ('HOURS LATER', WHITE)], PAD, W - 2 * PAD, share=0.25)
-    return save(img, 'v4_T1_18_hours_later')
+    img = art('T1')                         # top-left calmer sky (brief keeps it free)
+    words(img, [('JUST', WHITE), ('SMOKE?', YELLOW)], PAD, int(W * 0.55), share=0.25)
+    return save(img, 'v5_T1_just_smoke')
 
 
 def thumb_t2():
-    img = art('T2')                         # top-left sky beside the eruption column
-    words(img, [('JUST', WHITE), ('SMOKE?', YELLOW)], PAD, int(W * 0.6), share=0.28)
-    return save(img, 'v4_T2_just_smoke')
+    img = art('T2')                         # top-left grey sky, rock sits top-centre
+    words(img, [('WILL THIS', WHITE), ('WORK?', YELLOW)], PAD, int(W * 0.55), share=0.22)
+    return save(img, 'v5_T2_will_this_work')
 
 
 def thumb_t3():
-    img = art('T3')                         # top-left ash sky, rock sits top-centre
-    words(img, [("I'M", WHITE), ('SAFE', YELLOW)], PAD, int(W * 0.42), share=0.3)
-    return save(img, 'v4_T3_im_safe')
+    img = art('T3')                         # top band = sky on both halves of the split
+    words(img, [('WHY', WHITE), ('STAY?', YELLOW)], PAD, int(W * 0.6), share=0.25)
+    return save(img, 'v5_T3_why_stay')
 
 
 if __name__ == '__main__':
-    for p in OUT.glob('*.jpg'):             # drop rejected v2/v3 outputs from the thumbs folder
-        if not p.name.startswith('v4_'):
+    for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
+        if not p.name.startswith('v5_'):
             p.unlink()
     thumbs = [thumb_t1(), thumb_t2(), thumb_t3()]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])

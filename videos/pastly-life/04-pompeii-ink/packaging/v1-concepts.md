@@ -30,3 +30,13 @@ Scores: title 3 "18 Hours" 7-9 (4/6 best pair with T2); title 2 5-8; title 1 5-7
 | 2 | Pompeii Dies Tomorrow. You Don't Know Yet. | T1: happy baker holding out bread, BIG Vesuvius with thin smoke | 1 DAY LEFT |
 | 3 | Could You Survive the Day Pompeii Ended? | T3: running with a big pillow tied on the head, pumice falling, pine-tree cloud | A PILLOW? |
 Truth check: eruption early afternoon -> surges early next morning ~16-18 h (facts T4-T8); "escape" true: many left during the pumice hours (myths list). Script must define the 18 h in the first 30 s.
+
+# v5 (12-09, after Zen on v4: more exaggerated, thumb must raise a question, show the story; research titles more)
+Title research (yt-dlp, 8 queries; full rule in D:/second-brain/research/channels/2026-12-08-thumbnail-study-2.md v5 section): "Could You Survive Pompeii?" / "18 hours" is saturated by tiny channels (38-4K views) -> dropped. Winners ask a question or put you in the day (TED-Ed "Run, sail, or hide?" 3M, "A Day in Pompeii" 33M, "Pompeii: The Last Morning" 649K).
+
+| Set | Title | Thumb | Text |
+|---|---|---|---|
+| 1 (main) | Why Didn't Pompeii Just Leave? | T1: you grin and sell bread while Vesuvius explodes and locals flee behind you | JUST SMOKE? |
+| 2 | You Live in Pompeii. The Mountain Just Exploded. | T2: pillow on head, nervous grin, rock bigger than your head incoming, locals fleeing with pillows/pots | WILL THIS WORK? |
+| 3 | Your Last Day in Pompeii Started Completely Normal | T3: split, you wave off a fleeing neighbour -> ash cast in the same shrug | WHY STAY? |
+Truth check: most of the town DID leave during the pumice hours (myths list); the script answers set 1 with why the rest stayed (thought it would pass, roofs felt safer, waited for the ash to stop). Pillows: Pliny saw them at Stabiae, same eruption (facts T11) - say "people around the bay". Volcanic lightning: Pliny's letters.
