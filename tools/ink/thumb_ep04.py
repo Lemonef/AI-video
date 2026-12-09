@@ -64,7 +64,7 @@ def stack(img, rows, x0, col_w, share, y0=PAD):
         y = words(img, parts, x0, col_w, share, y0=y, size=size) + PAD // 3
 
 
-LIVE = ('v5_', 'v6_', 'v7_')                     # versions still in front of Zen; older jpgs get dropped
+LIVE = ('v5_', 'v6_', 'v7_', 'v8_')                     # versions still in front of Zen; older jpgs get dropped
 
 
 def art(name, ver='v5'):
@@ -121,9 +121,18 @@ def thumb_v7_t3():
     return save(img, 'v7_T3_bread_volcano')
 
 
+def thumb_v8():
+    """v8 crazy-contrast split (Zen 12-09 Roblox refs): a label on each side, normal value -> dramatic value."""
+    img = art('T1', 'v8')
+    half = W // 2 - 2 * PAD                 # each label fits inside its own half
+    words(img, [('NOON', WHITE)], PAD, half - PAD, share=0.16)   # eruption ~1 pm, surges ~7 am: noon + 18 h (facts T4-T8)
+    words(img, [('+18 HOURS', YELLOW)], W // 2 + 2 * PAD, half - PAD, share=0.16)
+    return save(img, 'v8_T1_crazy_split')
+
+
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3()]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8()]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
