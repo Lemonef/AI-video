@@ -64,7 +64,7 @@ def stack(img, rows, x0, col_w, share, y0=PAD):
         y = words(img, parts, x0, col_w, share, y0=y, size=size) + PAD // 3
 
 
-LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_', 'v14_', 'v15_', 'v15b_', 'v16_')                     # versions still in front of Zen; older jpgs get dropped
+LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_', 'v14_', 'v15_', 'v15b_', 'v15c_', 'v16_')                     # versions still in front of Zen; older jpgs get dropped
 
 
 def art(name, ver='v5'):
@@ -225,9 +225,44 @@ def thumb_v15b():
     return save(img, 'v15b_T1_pompeii_buried')
 
 
+# v15c: v15 kept, ONLY the BEFORE triangle refilled with the v16 BEFORE art (Zen 12-09: "right up means the before thingy").
+# v15's divider (measured on the art): (0.49W, 0) -> (0, 0.96H); the mask stops just inside it so the white line stays.
+V15_DIV = (0.49, 0.96)
+BEFORE_SCALE = 0.63         # v16 head is 0.335W at scale 1; 0.21W fits inside the triangle at the chosen centre
+BEFORE_HEAD = (0.227, 0.574)    # v16 head centre, fractions of the v16 art
+BEFORE_AT = (0.11, 0.45)        # where that head centre lands in the thumb
+BEFORE_KEEP = 0.405             # fraction of the v16 art width kept (head + cap; stops before the thumb and clouds)
+
+
+def before_panel():
+    """The v16 BEFORE art scaled into a full W x H layer: sky colour above, the bottom row (shirt + apron) stretched below,
+    so the torso just keeps going down past the art's bottom edge."""
+    src = art('L', 'v16')
+    sw, sh = int(W * BEFORE_SCALE), int(H * BEFORE_SCALE)
+    small = src.resize((sw, sh), Image.LANCZOS)
+    ox = int(W * BEFORE_AT[0] - sw * BEFORE_HEAD[0])
+    oy = int(H * BEFORE_AT[1] - sh * BEFORE_HEAD[1])
+    layer = Image.new('RGB', (W, H), small.getpixel((sw // 2, 2)))        # sky colour
+    keep = int(sw * BEFORE_KEEP)            # only the baker; the clouds right of him leak past the divider otherwise
+    layer.paste(small.crop((0, 0, keep, sh)), (ox, oy))
+    row = small.crop((0, sh - 1, keep, sh)).resize((keep, max(1, H - (oy + sh))))
+    layer.paste(row, (ox, oy + sh))
+    return layer
+
+
+def thumb_v15c():
+    img = art('T1', 'v15')
+    mask = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(mask).polygon([(0, 0), (int(W * V15_DIV[0]), 0), (0, int(H * V15_DIV[1]))], fill=255)
+    img.paste(before_panel(), (0, 0), mask)
+    words(img, [('POMPEII', WHITE)], PAD, int(W * 0.36), share=0.13)
+    words(img, [('BURIED', RED)], int(W * 0.55), int(W * 0.45) - PAD, share=0.15)
+    return save(img, 'v15c_T1_pompeii_buried')
+
+
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2'), thumb_v14(), thumb_v14('v15'), thumb_v16(), thumb_v15b()]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2'), thumb_v14(), thumb_v14('v15'), thumb_v16(), thumb_v15b(), thumb_v15c()]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
