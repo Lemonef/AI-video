@@ -64,7 +64,7 @@ def stack(img, rows, x0, col_w, share, y0=PAD):
         y = words(img, parts, x0, col_w, share, y0=y, size=size) + PAD // 3
 
 
-LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_')                     # versions still in front of Zen; older jpgs get dropped
+LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_')                     # versions still in front of Zen; older jpgs get dropped
 
 
 def art(name, ver='v5'):
@@ -151,9 +151,17 @@ def thumb_v10(right='BURIED'):
     return save(img, f'v10_T1_pompeii_{right.lower()}')
 
 
+def thumb_v12(n='T1'):
+    """Face-off: volcano erupts left, calm Pompeii baker right. Question sits on the dark slope, bottom-left."""
+    img = art(n, 'v12')
+    share = 0.2
+    words(img, [('JUST', WHITE), ('SMOKE?', YELLOW)], PAD, int(W * 0.55), share, y0=H - PAD - int(H * share))
+    return save(img, f'v12_{n}_just_smoke')
+
+
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE')]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1')]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
