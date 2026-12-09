@@ -64,7 +64,7 @@ def stack(img, rows, x0, col_w, share, y0=PAD):
         y = words(img, parts, x0, col_w, share, y0=y, size=size) + PAD // 3
 
 
-LIVE = ('v5_', 'v6_', 'v7_', 'v8_')                     # versions still in front of Zen; older jpgs get dropped
+LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_')                     # versions still in front of Zen; older jpgs get dropped
 
 
 def art(name, ver='v5'):
@@ -130,9 +130,18 @@ def thumb_v8():
     return save(img, 'v8_T1_crazy_split')
 
 
+def thumb_v9():
+    """v9 uneven split (Zen 12-09: worse side ~2/3, exaggerated); small label on the calm strip, big one on the disaster side."""
+    img = art('T1', 'v9')
+    split = int(W * 0.34)                   # diagonal divider sits ~38% top / ~30% bottom of the width (brief)
+    words(img, [('NOON', WHITE)], PAD, split - 2 * PAD, share=0.12)
+    words(img, [('+18 HOURS', YELLOW)], split + 3 * PAD, W - split - 4 * PAD, share=0.17)
+    return save(img, 'v9_T1_uneven_split')
+
+
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8()]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9()]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
