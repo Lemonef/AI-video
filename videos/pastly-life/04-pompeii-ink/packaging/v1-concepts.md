@@ -53,3 +53,11 @@ Plain question a curious person would ask, and the event named in plain words (v
 - "Why Didn't People in Pompeii Just Leave?" = best, human 7-9/10, no AI tells.
 - "Actually" flagged by 3/4 as an AI crutch ("What would you actually do", "What was X actually like") -> already removed in the volcano titles.
 - Kept idea: "Could a Pillow Save You in Pompeii?" for the pillow thumb. Rejected: "Why did 1,000 people refuse to leave" (number unverified; ~1,150 bodies includes those who tried to flee).
+
+# v7 pairs (12-09, after study 3 thumbs + its separate title pass: D:/second-brain/research/channels/2026-12-09-thumbnail-study-3.md)
+| Thumb (v7) | Text | Title | Pair type |
+|---|---|---|---|
+| A half-face (baker / ash cast) | 18 HOURS LATER | What Was It Like When the Volcano Buried Pompeii? | text = new fact (time) |
+| B pillow close-up, rock incoming | PILLOW? | Could a Pillow Save You From a Volcano? | text = title squeezed |
+| C grin + bread, volcano over shoulder | JUST SMOKE? | Why Didn't People in Pompeii Run From the Volcano? | text = the wrong belief |
+Alt title from the Serious History "Your Life as ___" form (4.2M): "Your Last Day as a Baker in Pompeii" (pairs with A; the picture carries the volcano, title fails the plain-word stranger test on its own -> alt only).
