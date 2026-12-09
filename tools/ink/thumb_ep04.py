@@ -64,7 +64,7 @@ def stack(img, rows, x0, col_w, share, y0=PAD):
         y = words(img, parts, x0, col_w, share, y0=y, size=size) + PAD // 3
 
 
-LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_', 'v14_', 'v15_', 'v16_')                     # versions still in front of Zen; older jpgs get dropped
+LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_', 'v14_', 'v15_', 'v15b_', 'v16_')                     # versions still in front of Zen; older jpgs get dropped
 
 
 def art(name, ver='v5'):
@@ -208,9 +208,26 @@ def arrow(d):
     d.polygon(pts, fill=RED, outline=BLACK, width=PAD // 4)
 
 
+TOP_SHADE = 0.6             # v15b: max darkening behind BURIED, so lightning stops cutting the letters
+
+
+def thumb_v15b():
+    """v15 kept as-is (Zen 12-09: 'almost good, just change a bit in right top, why you move the line'): only the top-right
+    changes. BURIED slightly smaller, sitting in the corner clear of the cap, on a soft dark fade."""
+    img = art('T1', 'v15')
+    shade = Image.new('L', (W, H), 0)
+    band = int(H * 0.24)
+    for y in range(band):                   # fade from TOP_SHADE at the top edge to 0 at the band bottom
+        ImageDraw.Draw(shade).line([(int(W * 0.5), y), (W, y)], fill=int(255 * TOP_SHADE * (1 - y / band)))
+    img.paste(Image.new('RGB', (W, H), BLACK), (0, 0), shade)
+    words(img, [('POMPEII', WHITE)], PAD, int(W * 0.36), share=0.13)
+    words(img, [('BURIED', RED)], int(W * 0.55), int(W * 0.45) - PAD, share=0.15)
+    return save(img, 'v15b_T1_pompeii_buried')
+
+
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2'), thumb_v14(), thumb_v14('v15'), thumb_v16()]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2'), thumb_v14(), thumb_v14('v15'), thumb_v16(), thumb_v15b()]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
