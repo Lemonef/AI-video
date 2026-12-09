@@ -228,10 +228,10 @@ def thumb_v15b():
 # v15c: v15 kept, ONLY the BEFORE triangle refilled with the v16 BEFORE art (Zen 12-09: "right up means the before thingy").
 # v15's divider (measured on the art): (0.49W, 0) -> (0, 0.96H); the mask stops just inside it so the white line stays.
 V15_DIV = (0.49, 0.96)
-BEFORE_SCALE = 0.40         # v16 head is 0.335W at scale 1; 0.21W fits inside the triangle at the chosen centre
+BEFORE_SCALE = 0.52         # v16 head is 0.335W at scale 1; 0.21W fits inside the triangle at the chosen centre
 BEFORE_HEAD = (0.227, 0.574)    # v16 head centre, fractions of the v16 art
-BEFORE_AT = (0.11, 0.46)        # where that head centre lands in the thumb
-BEFORE_KEEP = 0.52              # fraction of the v16 art width kept (head + cap; stops before the thumb and clouds)
+BEFORE_AT = (0.12, 0.5)         # where that head centre lands in the thumb
+BEFORE_KEEP = 0.405             # fraction of the v16 art width kept (head + cap; stops before the thumb and clouds)
 
 
 def before_panel():
