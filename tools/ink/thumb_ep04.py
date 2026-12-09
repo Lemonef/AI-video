@@ -64,7 +64,7 @@ def stack(img, rows, x0, col_w, share, y0=PAD):
         y = words(img, parts, x0, col_w, share, y0=y, size=size) + PAD // 3
 
 
-LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_', 'v13_', 'v14_')                     # versions still in front of Zen; older jpgs get dropped
+LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_', 'v14_', 'v15_')                     # versions still in front of Zen; older jpgs get dropped
 
 
 def art(name, ver='v5'):
@@ -162,17 +162,17 @@ def thumb_v12(n='T1', ver='v12'):
     return save(img, f'{ver}_{n}_just_smoke')
 
 
-def thumb_v14():
+def thumb_v14(ver='v14'):
     """v10 split redrawn with the true stickman (Zen 12-09); the big cap reaches 0.21H, so BURIED sits above it at the top."""
-    img = art('T1', 'v14')
+    img = art('T1', ver)
     words(img, [('POMPEII', WHITE)], PAD, int(W * 0.36), share=0.13)
     words(img, [('BURIED', RED)], int(W * 0.52), int(W * 0.48) - PAD, share=0.17)
-    return save(img, 'v14_T1_pompeii_buried')
+    return save(img, f'{ver}_T1_pompeii_buried')
 
 
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2'), thumb_v14(), thumb_v12('T1', 'v13')]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2'), thumb_v14(), thumb_v14('v15')]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
