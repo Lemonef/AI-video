@@ -64,7 +64,7 @@ def stack(img, rows, x0, col_w, share, y0=PAD):
         y = words(img, parts, x0, col_w, share, y0=y, size=size) + PAD // 3
 
 
-LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_', 'v14_', 'v15_', 'v15b_', 'v15c_', 'v16_')                     # versions still in front of Zen; older jpgs get dropped
+LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_', 'v12_', 'v14_', 'v15_', 'v15b_', 'v15c_', 'v16_', 'v17_')                     # versions still in front of Zen; older jpgs get dropped
 
 
 def art(name, ver='v5'):
@@ -260,9 +260,21 @@ def thumb_v15c():
     return save(img, 'v15c_T1_pompeii_buried')
 
 
+def thumb_v17():
+    """v15 kept; BEFORE triangle = v17 art drawn for exactly that triangle (Zen 12-09: 'left is too zoomed in').
+    No scaling: v17's diagonal was drawn on v15's line, so the same V15_DIV mask lifts it straight in."""
+    img = art('T1', 'v15')
+    mask = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(mask).polygon([(0, 0), (int(W * V15_DIV[0]), 0), (0, int(H * V15_DIV[1]))], fill=255)
+    img.paste(art('L', 'v17'), (0, 0), mask)
+    words(img, [('POMPEII', WHITE)], PAD, int(W * 0.36), share=0.13)
+    words(img, [('BURIED', RED)], int(W * 0.55), int(W * 0.45) - PAD, share=0.15)
+    return save(img, 'v17_T1_pompeii_buried')
+
+
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2'), thumb_v14(), thumb_v14('v15'), thumb_v16(), thumb_v15b(), thumb_v15c()]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2'), thumb_v14(), thumb_v14('v15'), thumb_v16(), thumb_v15b(), thumb_v15c(), thumb_v17()]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
