@@ -48,3 +48,8 @@ Plain question a curious person would ask, and the event named in plain words (v
 | 1 (main) | Why Didn't People in Pompeii Run From the Volcano? | JUST SMOKE? |
 | 2 | What If You Lived in Pompeii When the Volcano Blew? | WILL THIS WORK? |
 | 3 | What Was It Like When the Volcano Buried Pompeii? | WHY STAY? / 18 HOURS LATER (v6) |
+
+## Title check 12-09 (multi_ai --skip-codex: minimax, gemini-2.5-flash, qwen3.8, nemotron; glm timed out)
+- "Why Didn't People in Pompeii Just Leave?" = best, human 7-9/10, no AI tells.
+- "Actually" flagged by 3/4 as an AI crutch ("What would you actually do", "What was X actually like") -> already removed in the volcano titles.
+- Kept idea: "Could a Pillow Save You in Pompeii?" for the pillow thumb. Rejected: "Why did 1,000 people refuse to leave" (number unverified; ~1,150 bodies includes those who tried to flee).
