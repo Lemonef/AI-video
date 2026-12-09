@@ -155,7 +155,10 @@ def thumb_v12(n='T1'):
     """Face-off: volcano erupts left, calm Pompeii baker right. Question sits on the dark slope, bottom-left."""
     img = art(n, 'v12')
     share = 0.2
-    words(img, [('JUST', WHITE), ('SMOKE?', YELLOW)], PAD, int(W * 0.55), share, y0=H - PAD - int(H * share))
+    if n == 'T2':                           # T2 face fills the left; the empty sky is top-right
+        words(img, [('JUST', WHITE), ('SMOKE?', YELLOW)], int(W * 0.5), int(W * 0.5) - PAD, share)
+    else:                                   # T1 cloud fills the top; the dark slope is bottom-left
+        words(img, [('JUST', WHITE), ('SMOKE?', YELLOW)], PAD, int(W * 0.55), share, y0=H - PAD - int(H * share))
     return save(img, f'v12_{n}_just_smoke')
 
 
@@ -163,5 +166,5 @@ if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1')]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE'), thumb_v12('T1'), thumb_v12('T2')]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
