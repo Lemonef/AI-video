@@ -64,7 +64,7 @@ def stack(img, rows, x0, col_w, share, y0=PAD):
         y = words(img, parts, x0, col_w, share, y0=y, size=size) + PAD // 3
 
 
-LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_')                     # versions still in front of Zen; older jpgs get dropped
+LIVE = ('v5_', 'v6_', 'v7_', 'v8_', 'v9_', 'v10_')                     # versions still in front of Zen; older jpgs get dropped
 
 
 def art(name, ver='v5'):
@@ -139,9 +139,21 @@ def thumb_v9():
     return save(img, 'v9_T1_uneven_split')
 
 
+RED = (235, 40, 40)                         # disaster-side label colour (Roblox refs: red on dark)
+
+
+def thumb_v10(right='BURIED'):
+    """v10 POMPEII split (Zen 12-09: needs 'Pompeii', NOON/+18 HOURS not it). Divider runs ~50% top -> ~0% bottom-left,
+    so the left label sits in the top-left sky and the big word on the dark top-middle."""
+    img = art('T1', 'v10')
+    words(img, [('POMPEII', WHITE)], PAD, int(W * 0.36), share=0.13)
+    words(img, [(right, RED)], int(W * 0.5), int(W * 0.5) - 2 * PAD, share=0.22, y0=int(H * 0.2))
+    return save(img, f'v10_T1_pompeii_{right.lower()}')
+
+
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9()]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3(), thumb_v8(), thumb_v9(), thumb_v10('BURIED'), thumb_v10('GONE')]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
