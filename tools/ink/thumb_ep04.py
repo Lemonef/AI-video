@@ -38,17 +38,33 @@ def fit(d, text, max_w, max_h):
     raise ValueError(text)
 
 
-def words(img, parts, x0, col_w, share, y0=PAD):
-    """One line of coloured words; parts = [(text, colour), ...]. Box = col_w wide, share*H tall, top-left at (x0, y0)."""
+def words(img, parts, x0, col_w, share, y0=PAD, size=None):
+    """One line of coloured words; parts = [(text, colour), ...]. Box = col_w wide, share*H tall, top-left at (x0, y0).
+    size forces one font size (stack() uses it so every row matches)."""
     d = ImageDraw.Draw(img)
-    f, (l, t, r, b) = fit(d, ' '.join(p for p, _ in parts), col_w, int(H * share))
+    text = ' '.join(p for p, _ in parts)
+    if size:
+        f = ImageFont.truetype(FONT, size)
+        l, t, r, b = d.textbbox((0, 0), text, font=f, stroke_width=size // STROKE)
+    else:
+        f, (l, t, r, b) = fit(d, text, col_w, int(H * share))
     x, y = x0 - l, y0 - t
     for text, colour in parts:
         d.text((x, y), text, font=f, fill=colour, stroke_width=f.size // STROKE, stroke_fill=BLACK)
         x += d.textlength(text + ' ', font=f)
+    return y0 + (b - t)                     # bottom edge, so callers can stack lines
 
 
-LIVE = ('v5_', 'v6_')                       # versions still in front of Zen; older jpgs get dropped
+def stack(img, rows, x0, col_w, share, y0=PAD):
+    """Several lines in one column, ONE font size (the largest that fits every row in its equal slice of share*H)."""
+    d = ImageDraw.Draw(img)
+    size = min(fit(d, ' '.join(p for p, _ in parts), col_w, int(H * share / len(rows)))[0].size for parts in rows)
+    y = y0
+    for parts in rows:
+        y = words(img, parts, x0, col_w, share, y0=y, size=size) + PAD // 3
+
+
+LIVE = ('v5_', 'v6_', 'v7_')                     # versions still in front of Zen; older jpgs get dropped
 
 
 def art(name, ver='v5'):
@@ -86,9 +102,28 @@ def thumb_v6():
     return save(img, 'v6_T1_18_hours_later')
 
 
+def thumb_v7_t1():
+    """v7 half-face (study 3: tight crop); left 38% kept plain for a stacked column."""
+    img = art('T1', 'v7')
+    stack(img, [[('18', YELLOW)], [('HOURS', WHITE)], [('LATER', WHITE)]], PAD, int(W * 0.36), share=0.8)
+    return save(img, 'v7_T1_half_face')
+
+
+def thumb_v7_t2():
+    img = art('T2', 'v7')                   # right 35% plain
+    stack(img, [[('A', WHITE)], [('PILLOW?', YELLOW)]], int(W * 0.57), int(W * 0.43) - PAD, share=0.6, y0=int(H * 0.2))
+    return save(img, 'v7_T2_pillow')
+
+
+def thumb_v7_t3():
+    img = art('T3', 'v7')                   # top-left plain sky
+    words(img, [('JUST', WHITE), ('SMOKE?', YELLOW)], PAD, int(W * 0.58), share=0.26)
+    return save(img, 'v7_T3_bread_volcano')
+
+
 if __name__ == '__main__':
     for p in OUT.glob('*.jpg'):             # drop rejected older versions from the thumbs folder
         if not p.name.startswith(LIVE):
             p.unlink()
-    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6()]
+    thumbs = [thumb_t1(), thumb_t2(), thumb_t3(), thumb_v6(), thumb_v7_t1(), thumb_v7_t2(), thumb_v7_t3()]
     print('ok', [p.name for p in sorted(OUT.glob('*.jpg'))])
