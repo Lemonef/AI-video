@@ -29,7 +29,7 @@ T4, T8 (~18 h from the column to the surge; the surge killed those still in town
 
 ## 2 · 0:25-1:20 · Rewind: the day before (thread planted)
 > Rewind one day. Pompeii, 79 AD. Probably autumn, by the way, not the August date in your school book. That one's most likely a copying mistake.
-> Today you'll find out two things. Why so many people in this town don't run. And why, by tomorrow, grown adults down the coast are tying pillows to their heads.
+> Today you'll find out two things. Why so many people in Pompeii don't run. And why, by tomorrow, grown adults down the coast are tying pillows to their heads.
 > It's before sunrise. You're already at work. Two donkeys walk in circles turning the millstones, grinding flour, all day, every day.
 > [ASIDE] Their whole job is walking in a circle. Honestly? Same as my morning commute.
 > The floor shivers under your feet. Just a little. The cups on the shelf rattle.
@@ -41,7 +41,7 @@ T3/V7 (hedged), V2, T2 (wording "for days before", not "4 days")
 
 ## 3 · 1:20-2:20 · Your town (guess game)
 > Quick guess. Pompeii has fresh running water, fountains on the street corners, at least four public baths, and dozens of little counters selling hot food to people walking by. So which one is it: a big city or a small town?
-> Time's up. Your town has somewhere between eleven and twenty thousand people. Small. But it's got more street food than my entire neighbourhood.
+> Time's up. Pompeii has somewhere between eleven and twenty thousand people. Small. But it's got more street food than my entire neighbourhood.
 > [ASIDE] Roman fast food. No drive-through. But honestly, close.
 > And the laundry place down the road washes togas in water, soda... and urine. They leave jars outside the door so people walking by can, you know. Donate.
 > [YOU THINK] Do not drink from the jar by the laundry. Do not drink from the jar by the laundry.
@@ -106,7 +106,7 @@ T6 (tiles "past a hundred degrees" = inside the 120-140 °C range), T11, T10, my
 > Of the roughly eleven hundred and fifty people found in Pompeii, about four in ten died in this part. Indoors. Under the falling stone.
 > [ASIDE] Staying inside during a storm is usually great advice. Usually.
 > [YOU THINK] Okay. If the roof holds till morning, we walk out at sunrise. Easy.
-> If you're still in town by now, you've got a few hours left. And you don't know it.
+> If you're still in Pompeii by now, you've got a few hours left. And you don't know it.
 
 Picture: YOU and two coworkers inside the bakery, lamp lit; grey stones at the window; pile height bar next to a door icon, "2.8 m"; roof beam cracking sound + dust; count card "1,150 found" -> 38% block lights up "INDOORS". Counter "REASONS: 1 2 3", reason 3 stamped "TRAP".
 T7, C2 (38% / 62%), myths list (deaths came in phases)
