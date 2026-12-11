@@ -35,6 +35,11 @@ BASE = ("A single 16:9 story scene in EXACTLY the style of the style reference i
 BASE_EMPTY = BASE.split(" Costume cues:")[0] + (" An EMPTY place: NO people, NO stick figures, NO faces, NO silhouettes "
                                                "anywhere in the image. The scene: {scene}")
 
+# Story time: s17 drew a smoking volcano in the doorway before anyone knows. Scenes before the eruption get this line.
+BEFORE = {'s13-bakery-dark', 's17-cups-shelf', 's18-cups-tip', 's21-street-work', 's33-jar-stare', 's51-door-shrug', 's60-pulling-loaves'}
+BEFORE_NOTE = (" STORY TIME: a normal day BEFORE the eruption. If the mountain is visible it is a calm green hill with NO smoke, "
+               "NO ash, NO falling stones; clear pale sky.")
+
 # key: (shot + VO, scene, needs baker sheet)
 SCENES = {
  's03-door-eruption': ("shot 3: the mountain is exploding, the road out is wide open, and you stay",
@@ -122,7 +127,7 @@ Use your built-in image generation tool at the LARGEST size it can output (16:9,
 Send the PROMPT below VERBATIM. Generate ONE image, SAVE it as PNG at the exact path, LOOK at it, and redo (up to 3 times) if: any text/letters/numbers appear, figures are not simple stick figures like the references, the baker does not match the sheet, there is shading/gloss/3D/texture, wrong number of people, or the scene does not read at a glance. The gate only checks size and not-flat; YOU check the look.
 
 PROMPT:
-{(BASE_EMPTY if 'No people' in scene else BASE).format(scene=scene)}
+{(BASE_EMPTY if 'No people' in scene else BASE).format(scene=scene)}{BEFORE_NOTE if key in BEFORE else ''}
 
 # Done when
 The file exists and `python -I tools/ink/check_art.py {manifest}` prints OK. Report what the image shows.
