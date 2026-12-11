@@ -17,18 +17,18 @@ BASE = ("A single 16:9 explainer card in EXACTLY the style of the reference imag
         "drop shadows. PURE FLAT WHITE background, no ground, no floor line, no vignette, no frame. Lots of empty white "
         "space; the drawing sits in the middle and fills about half the card. Absolutely NO text, letters, numbers, "
         "logos or signs anywhere. No weapons, no blood, no dead bodies. Costume cues only: an ancient ROMAN = stick figure in a simple "
-        "knee-length off-white tunic with a thin belt; a MONK = stick figure in a plain brown robe. The idea: {idea}")
+        "knee-length off-white tunic with a thin belt. Only the people named in the idea appear. The idea: {idea}")
 
 PLATES = {
  'copy-mistake': ("ep04 shot 9: the August date is most likely a copying mistake",
-   "a MONK stick figure at a slanted wooden desk copying an open scroll onto a new page with a quill; the quill has "
+   "a medieval MONK stick figure (plain brown hooded robe) at a slanted wooden desk copying an open scroll onto a new page with a quill; the quill has "
    "slipped and left one big black ink blot on the new page; a small surprised face."),
  'donkey-mill': ("ep04 shot 15: their whole job is walking in a circle",
    "a grey donkey harnessed to a tall hourglass-shaped stone millstone, walking around it; a dotted circle path drawn "
    "on the white around the mill shows the endless loop; small dust puffs at the hooves."),
  'laundry-jars': ("ep04 shot 31: jars outside the laundry door so passers-by can donate",
-   "a simple stone doorway with three big clay amphora jars standing outside it; a ROMAN stick figure walking past "
-   "stops and looks at the jars with a hesitant face, one sweat drop."),
+   "a simple stone doorway with an EMPTY dark opening (nobody inside) and three big clay amphora jars standing outside "
+   "it; one ROMAN stick figure walking past stops and looks at the jars with a hesitant face, one sweat drop."),
  'vineyard-hill': ("ep04 shot 42: to you, the mountain is just a green hill covered in vineyards",
    "a big gentle green cone-shaped hill striped with neat rows of grape vines; a tiny ROMAN farmer stick figure with a "
    "basket of purple grapes at its foot; a small happy sun."),
