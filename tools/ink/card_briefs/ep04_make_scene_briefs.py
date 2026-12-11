@@ -30,6 +30,11 @@ BASE = ("A single 16:9 story scene in EXACTLY the style of the style reference i
         "brown sandals); any other ROMAN = stick figure in a plain knee-length off-white or muted-colour tunic with a thin "
         "belt. Only the people named in the scene appear. The scene: {scene}")
 
+# Empty-place scenes: the costume cue above made the image model add the baker anyway (s103 run 1, Codex refused
+# twice), so these get a base with no people cues at all.
+BASE_EMPTY = BASE.split(" Costume cues:")[0] + (" An EMPTY place: NO people, NO stick figures, NO faces, NO silhouettes "
+                                               "anywhere in the image. The scene: {scene}")
+
 # key: (shot + VO, scene, needs baker sheet)
 SCENES = {
  's03-door-eruption': ("shot 3: the mountain is exploding, the road out is wide open, and you stay",
@@ -117,7 +122,7 @@ Use your built-in image generation tool at the LARGEST size it can output (16:9,
 Send the PROMPT below VERBATIM. Generate ONE image, SAVE it as PNG at the exact path, LOOK at it, and redo (up to 3 times) if: any text/letters/numbers appear, figures are not simple stick figures like the references, the baker does not match the sheet, there is shading/gloss/3D/texture, wrong number of people, or the scene does not read at a glance. The gate only checks size and not-flat; YOU check the look.
 
 PROMPT:
-{BASE.format(scene=scene)}
+{(BASE_EMPTY if 'No people' in scene else BASE).format(scene=scene)}
 
 # Done when
 The file exists and `python -I tools/ink/check_art.py {manifest}` prints OK. Report what the image shows.
