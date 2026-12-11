@@ -53,34 +53,38 @@ b48 He reaches the beach at Stabiae. He never leaves it. And no, probably not po
 b49 And you? You make the choice that sounds smartest. Reason number three: stay indoors until it stops.
 b50 It doesn't stop.
 b51 The stones turn grey and keep falling. For about eighteen hours. Outside, the pile reaches almost three metres. Taller than your front door.
-b52 Your door is now a window. And your window is now a wall.
-b53 Then you hear the roof.
-b54 That creak is fine. That creak is totally fine.
-b55 All that rock is heavy. Roofs give way. Then an earthquake shakes more walls down.
-b56 Of the roughly eleven hundred and fifty people found in Pompeii, about four in ten died in this part. Indoors. Under the falling stone.
-b57 Staying inside during a storm is usually great advice. Usually.
-b58 Okay. If the roof holds till morning, we walk out at sunrise. Easy.
-b59 If you're still in Pompeii by now, you've got a few hours left. And you don't know it.
-b60 Early the next morning, the ground trembles again.
-b61 Same little shiver as yesterday at the oven. You barely notice.
-b62 But this time it isn't the earth.
-b63 A cloud.
-b64 Hot gas. And ash.
-b65 Rolling down the mountain. Faster than anyone can run.
-b66 Hot enough to kill in moments.
-b67 And then. Silence.
-b68 Six in ten of the dead in Pompeii were caught by these clouds. Some were still indoors. Some were finally running.
-b69 So close. That's the part that gets me. Sunrise was the plan.
+b52 Picture a basketball hoop. The stone outside is almost that high.
+b53 Your door is now a window. And your window is now a wall.
+b54 Then you hear the roof.
+b55 That creak is fine. That creak is totally fine.
+b56 All that rock is heavy. Roofs give way. Then an earthquake shakes more walls down.
+b57 Of the roughly eleven hundred and fifty people found in Pompeii, about four in ten died in this part. Indoors. Under the falling stone.
+b58 Staying inside during a storm is usually great advice. Usually.
+b59 Okay. If the roof holds till morning, we walk out at sunrise. Easy.
+b60 If you're still in Pompeii by now, you've got a few hours left. And you don't know it.
+b61 Early the next morning, the ground trembles again.
+b62 Same little shiver as yesterday at the oven. You barely notice.
+b63 But this time it isn't the earth.
+b64 A cloud.
+b65 Hot gas. And ash.
+b66 Rolling down the mountain. Faster than anyone can run.
+b67 Hot enough to kill in moments.
+b68 And then. Silence.
+b69 Six in ten of the dead in Pompeii were caught by these clouds. Some were still indoors. Some were finally running.
+b70 Look at the room you're in right now. Now imagine the air in it turning hot enough to kill. All at once.
+b71 So close. That's the part that gets me. Sunrise was the plan.
+b72 And when people finally dig Pompeii up, what they find isn't what you've been told.
 ## ACT 5
-b70 For centuries, Pompeii stays buried, and people forget exactly where it was. Under the ash, the bodies left hollow spaces. Much later, an archaeologist called Fiorelli pours plaster into those holes. Out come the shapes of people.
-b71 You've probably heard these were people frozen mid-action. Or lovers hugging. Mostly no. The poses come from the heat.
-b72 Even the famous pair called the "Two Maidens"? DNA says they probably weren't two women at all.
-b73 Oh, and some people did come back. To dig. One wall still has a note scratched into it after the eruption: "house dug". Somebody's been here.
-b74 So. Why didn't people in Pompeii run?
-b75 A lot of them did. Only about eleven hundred and fifty bodies have been found so far, in a town of maybe eleven to twenty thousand. Not everyone who died has been found. But that gap is a lot of people who got out.
-b76 The ones who stayed weren't stupid. To most of them, that green hill wasn't a volcano. It was a farm. The ground always shook. And hiding indoors until the stones stopped sounded like the smart move. Until it was the one move that didn't work.
-b77 Back at your bakery, the oven is still there. One account says the archaeologists found eighty-one loaves still inside.
-b78 You bake bread for a living. That morning, you just didn't get to take it out.
-b79 And honestly? I'm not sure I'd have done any better.
-b80 So be honest. Black sky by afternoon, stones on the roof. Do you grab a pillow and walk? Or do you wait it out? Tell me in the comments.
+b73 For centuries, Pompeii stays buried, and people forget exactly where it was. Under the ash, the bodies left hollow spaces. Much later, an archaeologist called Fiorelli pours plaster into those holes. Out come the shapes of people.
+b74 You've probably heard these were people frozen mid-action. Or lovers hugging. Mostly no. The poses come from the heat.
+b75 Even the famous pair called the "Two Maidens"? DNA says they probably weren't two women at all.
+b76 Oh, and some people did come back. To dig. One wall still has a note scratched into it after the eruption: "house dug". Somebody's been here.
+b77 So. Why didn't people in Pompeii run?
+b78 A lot of them did. Only about eleven hundred and fifty bodies have been found so far, in a town of maybe eleven to twenty thousand. Not everyone who died has been found. But that gap is a lot of people who got out.
+b79 The ones who stayed weren't stupid. To most of them, that green hill wasn't a volcano. It was a farm. The ground always shook. And hiding indoors until the stones stopped sounded like the smart move. Until it was the one move that didn't work.
+b80 Back at your bakery, the oven is still there. One account says the archaeologists found eighty-one loaves still inside.
+b81 You bake bread for a living. That morning, you just didn't get to take it out.
+b82 And honestly? I'm not sure I'd have done any better.
+b83 And that mountain? Still there. Still active. Today, hundreds of thousands of people live in its danger zone.
+b84 So be honest. Black sky by afternoon, stones on the roof. Do you grab a pillow and walk? Or do you wait it out? Tell me in the comments.
 ## ACT 6

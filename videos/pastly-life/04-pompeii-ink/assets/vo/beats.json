@@ -63,7 +63,7 @@
    "id": "b9",
    "shots": 2,
    "text": "Their whole job is walking in a circle. Honestly? Same as my morning commute.",
-   "tag": "ASIDE",
+   "tag": "INTERRUPT",
    "section": 2
   },
   {
@@ -105,7 +105,7 @@
    "id": "b15",
    "shots": 1,
    "text": "Roman fast food. No drive-through. But honestly, close.",
-   "tag": "ASIDE",
+   "tag": "INTERRUPT",
    "section": 3
   },
   {
@@ -140,7 +140,7 @@
    "id": "b20",
    "shots": 1,
    "text": "Two thousand years later, still the most relatable sentence in Latin.",
-   "tag": "ASIDE",
+   "tag": "INTERRUPT",
    "section": 3
   },
   {
@@ -161,7 +161,7 @@
    "id": "b23",
    "shots": 3,
    "text": "Imagine living next to a mountain your whole life and one day it turns out it's a bomb. That's not a plot twist. That's a lawsuit.",
-   "tag": "ASIDE",
+   "tag": "INTERRUPT",
    "section": 4
   },
   {
@@ -189,7 +189,7 @@
    "id": "b27",
    "shots": 2,
    "text": "Be fair. If your phone buzzed with an earthquake alert every single week, you'd stop reading them too. Don't lie.",
-   "tag": "ASIDE",
+   "tag": "INTERRUPT",
    "section": 4
   },
   {
@@ -238,7 +238,7 @@
    "id": "b34",
    "shots": 1,
    "text": "Wrong thought. Very wrong thought.",
-   "tag": "ASIDE",
+   "tag": "INTERRUPT",
    "section": 5
   },
   {
@@ -273,7 +273,7 @@
    "id": "b39",
    "shots": 2,
    "text": "This is the exact moment in every disaster movie where the audience screams at the screen. And you're thinking about bread.",
-   "tag": "ASIDE",
+   "tag": "INTERRUPT",
    "section": 5
   },
   {
@@ -322,7 +322,7 @@
    "id": "b46",
    "shots": 1,
    "text": "It sounds ridiculous. It's genius. A pillow is a helmet you already own.",
-   "tag": "ASIDE",
+   "tag": "INTERRUPT",
    "section": 6
   },
   {
@@ -363,201 +363,229 @@
   {
    "id": "b52",
    "shots": 1,
-   "text": "Your door is now a window. And your window is now a wall.",
-   "tag": null,
+   "text": "Picture a basketball hoop. The stone outside is almost that high.",
+   "tag": "INTERRUPT",
    "section": 7
   },
   {
    "id": "b53",
    "shots": 1,
-   "text": "Then you hear the roof.",
+   "text": "Your door is now a window. And your window is now a wall.",
    "tag": null,
    "section": 7
   },
   {
    "id": "b54",
    "shots": 1,
+   "text": "Then you hear the roof.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b55",
+   "shots": 1,
    "text": "That creak is fine. That creak is totally fine.",
    "tag": "YOU THINK",
    "section": 7
   },
   {
-   "id": "b55",
+   "id": "b56",
    "shots": 2,
    "text": "All that rock is heavy. Roofs give way. Then an earthquake shakes more walls down.",
    "tag": null,
    "section": 7
   },
   {
-   "id": "b56",
+   "id": "b57",
    "shots": 3,
    "text": "Of the roughly eleven hundred and fifty people found in Pompeii, about four in ten died in this part. Indoors. Under the falling stone.",
    "tag": null,
    "section": 7
   },
   {
-   "id": "b57",
+   "id": "b58",
    "shots": 1,
    "text": "Staying inside during a storm is usually great advice. Usually.",
-   "tag": "ASIDE",
+   "tag": "INTERRUPT",
    "section": 7
   },
   {
-   "id": "b58",
+   "id": "b59",
    "shots": 1,
    "text": "Okay. If the roof holds till morning, we walk out at sunrise. Easy.",
    "tag": "YOU THINK",
    "section": 7
   },
   {
-   "id": "b59",
+   "id": "b60",
    "shots": 2,
    "text": "If you're still in Pompeii by now, you've got a few hours left. And you don't know it.",
    "tag": null,
    "section": 7
   },
   {
-   "id": "b60",
+   "id": "b61",
    "shots": 1,
    "text": "Early the next morning, the ground trembles again.",
    "tag": null,
    "section": 8
   },
   {
-   "id": "b61",
+   "id": "b62",
    "shots": 1,
    "text": "Same little shiver as yesterday at the oven. You barely notice.",
    "tag": null,
    "section": 8
   },
   {
-   "id": "b62",
+   "id": "b63",
    "shots": 1,
    "text": "But this time it isn't the earth.",
    "tag": null,
    "section": 8
   },
   {
-   "id": "b63",
+   "id": "b64",
    "shots": 1,
    "text": "A cloud.",
    "tag": null,
    "section": 8
   },
   {
-   "id": "b64",
+   "id": "b65",
    "shots": 1,
    "text": "Hot gas. And ash.",
    "tag": null,
    "section": 8
   },
   {
-   "id": "b65",
+   "id": "b66",
    "shots": 1,
    "text": "Rolling down the mountain. Faster than anyone can run.",
    "tag": null,
    "section": 8
   },
   {
-   "id": "b66",
+   "id": "b67",
    "shots": 1,
    "text": "Hot enough to kill in moments.",
    "tag": null,
    "section": 8
   },
   {
-   "id": "b67",
+   "id": "b68",
    "shots": 1,
    "text": "And then. Silence.",
    "tag": null,
    "section": 8
   },
   {
-   "id": "b68",
+   "id": "b69",
    "shots": 2,
    "text": "Six in ten of the dead in Pompeii were caught by these clouds. Some were still indoors. Some were finally running.",
    "tag": null,
    "section": 8
   },
   {
-   "id": "b69",
+   "id": "b70",
+   "shots": 2,
+   "text": "Look at the room you're in right now. Now imagine the air in it turning hot enough to kill. All at once.",
+   "tag": "INTERRUPT",
+   "section": 8
+  },
+  {
+   "id": "b71",
    "shots": 1,
    "text": "So close. That's the part that gets me. Sunrise was the plan.",
    "tag": null,
    "section": 8
   },
   {
-   "id": "b70",
+   "id": "b72",
+   "shots": 2,
+   "text": "And when people finally dig Pompeii up, what they find isn't what you've been told.",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b73",
    "shots": 4,
    "text": "For centuries, Pompeii stays buried, and people forget exactly where it was. Under the ash, the bodies left hollow spaces. Much later, an archaeologist called Fiorelli pours plaster into those holes. Out come the shapes of people.",
    "tag": null,
    "section": 9
   },
   {
-   "id": "b71",
+   "id": "b74",
    "shots": 2,
    "text": "You've probably heard these were people frozen mid-action. Or lovers hugging. Mostly no. The poses come from the heat.",
    "tag": null,
    "section": 9
   },
   {
-   "id": "b72",
+   "id": "b75",
    "shots": 2,
    "text": "Even the famous pair called the \"Two Maidens\"? DNA says they probably weren't two women at all.",
    "tag": null,
    "section": 9
   },
   {
-   "id": "b73",
+   "id": "b76",
    "shots": 3,
    "text": "Oh, and some people did come back. To dig. One wall still has a note scratched into it after the eruption: \"house dug\". Somebody's been here.",
    "tag": null,
    "section": 9
   },
   {
-   "id": "b74",
+   "id": "b77",
    "shots": 1,
    "text": "So. Why didn't people in Pompeii run?",
    "tag": null,
    "section": 10
   },
   {
-   "id": "b75",
+   "id": "b78",
    "shots": 4,
    "text": "A lot of them did. Only about eleven hundred and fifty bodies have been found so far, in a town of maybe eleven to twenty thousand. Not everyone who died has been found. But that gap is a lot of people who got out.",
    "tag": null,
    "section": 10
   },
   {
-   "id": "b76",
+   "id": "b79",
    "shots": 4,
    "text": "The ones who stayed weren't stupid. To most of them, that green hill wasn't a volcano. It was a farm. The ground always shook. And hiding indoors until the stones stopped sounded like the smart move. Until it was the one move that didn't work.",
    "tag": null,
    "section": 10
   },
   {
-   "id": "b77",
+   "id": "b80",
    "shots": 2,
    "text": "Back at your bakery, the oven is still there. One account says the archaeologists found eighty-one loaves still inside.",
    "tag": null,
    "section": 10
   },
   {
-   "id": "b78",
+   "id": "b81",
    "shots": 2,
    "text": "You bake bread for a living. That morning, you just didn't get to take it out.",
    "tag": null,
    "section": 10
   },
   {
-   "id": "b79",
+   "id": "b82",
    "shots": 1,
    "text": "And honestly? I'm not sure I'd have done any better.",
    "tag": null,
    "section": 10
   },
   {
-   "id": "b80",
+   "id": "b83",
+   "shots": 2,
+   "text": "And that mountain? Still there. Still active. Today, hundreds of thousands of people live in its danger zone.",
+   "tag": "INTERRUPT",
+   "section": 10
+  },
+  {
+   "id": "b84",
    "shots": 3,
    "text": "So be honest. Black sky by afternoon, stones on the roof. Do you grab a pillow and walk? Or do you wait it out? Tell me in the comments.",
    "tag": null,
