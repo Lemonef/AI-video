@@ -2,7 +2,7 @@
 
 One beat per spoken '> ' line, ids b1..bN in script order. Acts = pairs of script sections, so the
 Gemini free tier (10 TTS requests/day/model) covers the episode in one day with spares.
-Editor tags ([ASIDE], [YOU THINK]) are stripped from the spoken text; the beat keeps them as 'tag' so the
+Editor tags ([INTERRUPT], [YOU THINK]) are stripped from the spoken text; the beat keeps them as 'tag' so the
 shot builder can freeze-frame / sticker the asides.
 
 Usage: python -I make_vo_inputs.py
@@ -18,7 +18,7 @@ OUT = EP / 'assets/vo'
 SECTIONS_PER_ACT = 2
 WORDS_PER_SHOT = 9          # ~3.9 s at 140 wpm: ep02 cut pace (a cut every ~3-4 s)
 MAX_SHOTS = 4
-TAG_RE = re.compile(r'^\[(ASIDE|YOU THINK)\]\s*')
+TAG_RE = re.compile(r'^\[(INTERRUPT|YOU THINK)\]\s*')
 
 
 def main():

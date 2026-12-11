@@ -3,8 +3,8 @@
 Status: DRAFT v4 (2026-12-12) Zen: no jokes once deaths start, serious asides there (basketball hoop, your room, Vesuvius today) + open-loop line into beat 9; v3 (2026-12-12) hook redone after Zen "bad hook bro"; v2 (2026-12-11), free cross-check folded (ep04-script-check.txt: glm-5.3-flash, minimax-m3.1-flash, qwen3.8, nemotron-3-super, gemini-2.5-flash). First script written under the TRIAL rules (everyday-script.md moves 11-15, rules 1/2/7 TRIAL wording). Not recorded yet.
 Facts: `D:/second-brain/research/channels/2026-12-07-ep04-pompeii-facts.md`. T/C/V numbers point to its rows. Only OK rows stated flat; DISPUTED rows hedged.
 Packaging (Zen 12-11): title 1 above; thumbnail v17 POMPEII->BURIED, A/B test v12 JUST SMOKE? + v7 A PILLOW? after upload (Test & compare).
-Voice: second person, present tense. YOU are a worker in a Pompeii bakery (role, Zen gate 1 12-07; matches the baker on the thumbnail). NARRATOR talks to you like a friend over your shoulder. [ASIDE] = fourth wall (freeze / zoom / sticker). [YOU THINK] = your inner voice. Never invented lines for real people; real quotes only: Pliny the Younger on the tremors (T2), Pliny the Elder "Fortune favours the brave" (T10), the wall graffito (V3), "house dug" (C12).
-Length: 1,441 spoken words = ~10 min at ~2.4 words/s. 11 asides, "you/your" 3.8 per 100 words (target >= 3).
+Voice: second person, present tense. YOU are a worker in a Pompeii bakery (role, Zen gate 1 12-07; matches the baker on the thumbnail). NARRATOR talks to you like a friend over your shoulder. [INTERRUPT] = fourth wall (freeze / zoom / sticker). [YOU THINK] = your inner voice. Never invented lines for real people; real quotes only: Pliny the Younger on the tremors (T2), Pliny the Elder "Fortune favours the brave" (T10), the wall graffito (V3), "house dug" (C12).
+Length: 1,441 spoken words = ~10 min at ~2.4 words/s. 11 interrupts, "you/your" 3.8 per 100 words (target >= 3).
 
 **Title promise:** why didn't they run? Answer (paid in beat 10): many did (body count vs population, hedged); the ones who stayed had three good-sounding reasons, and the third one (stay indoors till the stones stop) was the trap.
 **Loop ledger (rule 3 / move 14: every re-hook pays or points at one of these):**
@@ -31,7 +31,7 @@ T4, T8 (~18 h from the column to the surge; the surge killed those still in town
 > Rewind one day. Pompeii, 79 AD. Probably autumn, by the way, not the August date in your school book. That one's most likely a copying mistake.
 > Today you'll find out two things. Why so many people in Pompeii don't run. And why, by tomorrow, grown adults down the coast are tying pillows to their heads.
 > It's before sunrise. You're already at work. Two donkeys walk in circles turning the millstones, grinding flour, all day, every day.
-> [ASIDE] Their whole job is walking in a circle. Honestly? Same as my morning commute.
+> [INTERRUPT] Their whole job is walking in a circle. Honestly? Same as my morning commute.
 > The floor shivers under your feet. Just a little. The cups on the shelf rattle.
 > [YOU THINK] Again? That's the third time this week.
 > Nobody looks up. Nobody stops kneading. Because here, the ground shakes so often that nobody bothers.
@@ -42,12 +42,12 @@ T3/V7 (hedged), V2, T2 (wording "for days before", not "4 days")
 ## 3 · 1:20-2:20 · Your town (guess game)
 > Quick guess. Pompeii has fresh running water, fountains on the street corners, at least four public baths, and dozens of little counters selling hot food to people walking by. So which one is it: a big city or a small town?
 > Time's up. Pompeii has somewhere between eleven and twenty thousand people. Small. But it's got more street food than my entire neighbourhood.
-> [ASIDE] Roman fast food. No drive-through. But honestly, close.
+> [INTERRUPT] Roman fast food. No drive-through. But honestly, close.
 > And the laundry place down the road washes togas in water, soda... and urine. They leave jars outside the door so people walking by can, you know. Donate.
 > [YOU THINK] Do not drink from the jar by the laundry. Do not drink from the jar by the laundry.
 > Oh, and dinner tonight comes with garum. A sauce made of fermented fish guts. Everybody loves it.
 > And the walls? Covered in graffiti. One of them literally says: "O wall, I wonder you haven't collapsed under so much boring graffiti."
-> [ASIDE] Two thousand years later, still the most relatable sentence in Latin.
+> [INTERRUPT] Two thousand years later, still the most relatable sentence in Latin.
 
 Picture: guess card "BIG CITY or SMALL TOWN?" with a timer; then answer card "11,000-20,000 (estimates)"; fountain + bath + street counter icons count up; laundry with jars, a stickman hesitating at a jar; garum jar with stink lines. 
 C5, C6, V10 ("dozens"), C1 (hedged range), C7/V9, C8, V3 (graffiti card moved here from beat 9, cross-check: beat 9 too long after the climax)
@@ -55,11 +55,11 @@ C5, C6, V10 ("dozens"), C1 (hedged range), C7/V9, C8, V3 (graffiti card moved he
 ## 4 · 2:20-3:30 · Reason one and two (L1 part-paid; dry-fact beat, move 13)
 > Now the big question. Why would anyone stay? Reason number one: you have no idea that hill is dangerous.
 > To you, that mountain is a green hill covered in vineyards. Latin doesn't even seem to have a proper word for "volcano". Nobody alive has ever seen this one erupt.
-> [ASIDE] Imagine living next to a mountain your whole life and one day it turns out it's a bomb. That's not a plot twist. That's a lawsuit.
+> [INTERRUPT] Imagine living next to a mountain your whole life and one day it turns out it's a bomb. That's not a plot twist. That's a lawsuit.
 > Reason number two: the shaking is normal. Seventeen years ago a huge earthquake wrecked this town. Some buildings still haven't been fixed. Since then, little tremors come and go.
 > And you don't have to take my word for it. A seventeen-year-old called Pliny was staying about thirty kilometres away, across the bay. Later he wrote that the tremors over those days were "not particularly alarming, because they are frequent in Campania."
 > So you shrug. Same as everyone.
-> [ASIDE] Be fair. If your phone buzzed with an earthquake alert every single week, you'd stop reading them too. Don't lie.
+> [INTERRUPT] Be fair. If your phone buzzed with an earthquake alert every single week, you'd stop reading them too. Don't lie.
 > Two reasons down. But reason number three? That's the one that gets people killed. Hold on to it.
 
 Picture: green mountain with vineyards and a smiling sun; card "LATIN: VOLCANO = ?" (hedge line small: "as far as we know"); split card "62 AD: BIG QUAKE / 79 AD: still not fixed" with scaffolding; Pliny stickman writing on a scroll, quote card in his words. Counter "REASONS: 1 2 _".
@@ -71,12 +71,12 @@ V4 (hedged), T1, T2 (real quote), T5 (Pliny age/place)
 > You run outside. Everyone's outside. Above the mountain, a column of ash and stone is shooting up. Up to thirty-three kilometres high. That's nearly four Everests, stacked.
 > Across the bay, young Pliny sees it too. He says it looks like a pine tree: a tall trunk, then spreading out at the top.
 > [YOU THINK] Huh. Pretty.
-> [ASIDE] Wrong thought. Very wrong thought.
+> [INTERRUPT] Wrong thought. Very wrong thought.
 > Scientists estimate this eruption released about a hundred thousand times the energy of the Hiroshima and Nagasaki bombs combined.
 > And it's still just getting started. Because the cloud is drifting this way.
 > Some of your neighbours don't wait for a second opinion. They grab the kids, a bag of coins, a cooking pot, and they go. Right now. Smart.
 > [YOU THINK] The oven's still full, though. Can't waste a whole batch.
-> [ASIDE] This is the exact moment in every disaster movie where the audience screams at the screen. And you're thinking about bread.
+> [INTERRUPT] This is the exact moment in every disaster movie where the audience screams at the screen. And you're thinking about bread.
 
 Picture: oven, loaves; white flash + screen shake on "cracking"; street of stickmen looking up; column grows on a height bar with 4 stacked Everest icons; Pliny's "pine tree" side by side with the real column shape; number card "x100,000" next to two tiny bomb icons.
 T4, T5, T9 ("scientists estimate")
@@ -88,7 +88,7 @@ T4, T5, T9 ("scientists estimate")
 > Here's the thing nobody can tell you yet: this is your last good chance to leave.
 > And many people do leave. Walking out through the stones, holding cloths over their mouths, carrying whatever fits in their arms.
 > And down the coast, in a town called Stabiae, they tie pillows to their heads and walk out under the falling stones.
-> [ASIDE] It sounds ridiculous. It's genius. A pillow is a helmet you already own.
+> [INTERRUPT] It sounds ridiculous. It's genius. A pillow is a helmet you already own.
 > Meanwhile, Pliny's uncle, Pliny the Elder, is an admiral. Everyone else is running away from the mountain. He sails toward it, to rescue a friend. His words: "Fortune favours the brave."
 > He reaches the beach at Stabiae. He never leaves it. And no, probably not poison gas. Most likely his heart or his breathing gave out. His friends survived.
 
@@ -99,13 +99,13 @@ T6 (tiles "past a hundred degrees" = inside the 120-140 °C range), T11, T10, my
 > And you? You make the choice that sounds smartest. Reason number three: stay indoors until it stops.
 > It doesn't stop.
 > The stones turn grey and keep falling. For about eighteen hours. Outside, the pile reaches almost three metres. Taller than your front door.
-> [ASIDE] Picture a basketball hoop. The stone outside is almost that high.
+> [INTERRUPT] Picture a basketball hoop. The stone outside is almost that high.
 > Your door is now a window. And your window is now a wall.
 > Then you hear the roof.
 > [YOU THINK] That creak is fine. That creak is totally fine.
 > All that rock is heavy. Roofs give way. Then an earthquake shakes more walls down.
 > Of the roughly eleven hundred and fifty people found in Pompeii, about four in ten died in this part. Indoors. Under the falling stone.
-> [ASIDE] Staying inside during a storm is usually great advice. Usually.
+> [INTERRUPT] Staying inside during a storm is usually great advice. Usually.
 > [YOU THINK] Okay. If the roof holds till morning, we walk out at sunrise. Easy.
 > If you're still in Pompeii by now, you've got a few hours left. And you don't know it.
 
@@ -122,7 +122,7 @@ T7, C2 (38% / 62%), myths list (deaths came in phases)
 > Hot enough to kill in moments.
 > And then. Silence.
 > Six in ten of the dead in Pompeii were caught by these clouds. Some were still indoors. Some were finally running.
-> [ASIDE] Look at the room you're in right now. Now imagine the air in it turning hot enough to kill. All at once.
+> [INTERRUPT] Look at the room you're in right now. Now imagine the air in it turning hot enough to kill. All at once.
 > So close. That's the part that gets me. Sunrise was the plan.
 > And when people finally dig Pompeii up, what they find isn't what you've been told.
 
@@ -145,7 +145,7 @@ C3, myths list (poses; DNA on the "Two Maidens", hedged "probably"), C12
 > Back at your bakery, the oven is still there. One account says the archaeologists found eighty-one loaves still inside.
 > You bake bread for a living. That morning, you just didn't get to take it out.
 > And honestly? I'm not sure I'd have done any better.
-> [ASIDE] And that mountain? Still there. Still active. Today, hundreds of thousands of people live in its danger zone.
+> [INTERRUPT] And that mountain? Still there. Still active. Today, hundreds of thousands of people live in its danger zone.
 > So be honest. Black sky by afternoon, stones on the roof. Do you grab a pillow and walk? Or do you wait it out? Tell me in the comments.
 
 Picture: answer card "MANY RAN" vs "1,150 found"; the 3 reasons stacked, #3 stamped "TRAP"; the oven today (museum light), carbonised loaves card "81 (one account)"; callback: the same oven shot as 0:00, flour, then fade to the ruin with the mountain behind. End card: "PILLOW or STAY?" two buttons.
