@@ -1,0 +1,282 @@
+=== nvidia: z-ai/glm-5.3-flash ===
+Let me work through this carefully.
+
+Task A: Fact check spoken lines (lines starting with ">"). Compare against FACTS TABLE. Quote false/overstated/unsupported lines, say why, give safer wording. Ignore jokes/asides clearly comedy.
+
+Let me go beat by beat.
+
+Beat 1:
+- "> You bake bread for a living. Tomorrow, the mountain behind your bakery is going to bury your whole town." — Timeline: eruption started early afternoon "tomorrow"? Beat 2 rewinds one day; eruption is next day early afternoon. "Tomorrow" is fine dramatically. Bury town — eventual burial true.
+- "> And you'll get about eighteen hours of warning." — T7 grey pumice ~18h; T4 eruption began early afternoon; T8 surges early next morning. Facts note says "~18 h from the column to the surge". OK.
+- "> Black sky at lunchtime. Stones on your roof all night. The road out of town, open the entire time." — "Black sky at lunchtime": eruption began early afternoon, Pliny described darkness later; the day darkened— Pliny the Younger describes darkness "greater than any ordinary night" at Misenum, hours after. At Pompeii, ash fall darkened sky in afternoon. "Lunchtime" is roughly the start (early afternoon). Hmm, early afternoon vs lunchtime — slight stretch but acceptable? The column rose early afternoon; darkness would come soon after with heavy ash fall. Pliny describes the darkness arriving later in the day at Misenum (evening/night?). At Pompeii, pumice fall began within minutes. "Black sky at lunchtime" is dramatized but arguably fine. Actually the claim "The road out of town, open the entire time" — supported by "many escaped" myths list. OK-ish. I'd let this pass as drama, maybe flag "Black sky at lunchtime" as slight overstatement (darkness deepened over hours; first hours weren't pitch black). Safer: "Before the sun goes down, the sky goes black." Could flag. Let me consider word budget.
+
+- "> Here's the part nobody tells you. A lot of them did. Probably most." — C2: ~1,150 found out of 11,000-20,000 → 62-94% escaped → "probably most" supported. OK.
+
+Beat 2:
+- "> Pompeii, 79 AD. Probably autumn, by the way, not the August date in your school book. That one's most likely a copying mistake." — T3/V7 DISPUTED, hedged with "probably". The script notes say hedged correctly. "Most likely a copying mistake" — T3 says the old date comes from a 1508 printed copy; "copying mistake" is a reasonable gloss and hedged ("most likely"). OK.
+- "> Today you'll find out two things..." fine.
+- "> Two donkeys walk in circles turning the millstones... all day, every day." — V2 OK (donkeys/mules). "Two donkeys" is scene-setting, fine.
+- "> [YOU THINK] Again? That's the third time this week." — T2 says small earthquakes for days before; "third time this week" is invented specificity but it's inner voice/comedy-ish; plausible under "frequent". Borderline; it's a scene device, and T2 says people ignored them because frequent. I'd let it pass (not a spoken fact claim; it's [YOU THINK]). Could mention as minor.
+- "> Because here, the ground shakes all the time." — Slight overstatement? T2: small earthquakes for days before; T1: big quake 62 AD, tremors since. "All the time" is hyperbole but within "frequent in Campania" (Pliny quote says tremors frequent). I'd pass.
+
+Beat 3:
+- "> Pompeii has fresh running water, fountains on the street corners, at least four public baths, and dozens of little counters selling hot food..." — C5, C6, V10 OK. Good.
+- "> Your town has somewhere between eleven and twenty thousand people." — C1 DISPUTED, hedged range. OK.
+- "> But it's got more street food than my entire neighbourhood." — joke aside, pass.
+- Laundry: "> washes togas in water, soda... and urine" — C7 OK.
+- "> Oh, and dinner tonight comes with garum. A sauce made of fermented fish guts. Everybody loves it." — C8 OK. "Everybody loves it" is a joke-ish exaggeration; pass.
+
+Beat 4:
+- "> Reason number one: you don't know it's a volcano." — Supported by V4 hedged. But the line is flat, not hedged. V4 is DISPUTED (3 TRUE/2 DISPUTED/1 FALSE; Strabo noted burnt rocks, suggesting some awareness of volcanic nature; also "volcano" word — Latin "vulcanus" god of fire; there was no word for the geological phenomenon). The script's own dispute list says V4 hedged. The spoken line "> Latin doesn't even seem to have a proper word for 'volcano'." — includes "doesn't even seem to" which is a hedge ("seem to"). That matches the hedged status ("as far as we know" is on the picture card). The line "> Reason number one: you don't know it's a volcano." — "you don't know" is flat but arguably defensible as framing. Also "> Nobody alive has ever seen this one erupt." — Vesuvius hadn't erupted in living memory (last known eruption centuries before; no recorded historical eruption). The facts table doesn't have a row for this. It's generally accepted (no eruption in recorded history up to 79). Hmm, the facts table doesn't include it — "not supported by the FACTS TABLE below" is a criterion. The instruction: "not supported by the FACTS TABLE below". So claims lacking table support could be flagged. But "Nobody alive has ever seen this one erupt" is historically safe (Vesuvius was dormant; no eruption in living memory). The table is silent. Given the trial rules, maybe flag as "add hedge: 'no one alive had seen it erupt' is fine per sources but not in table — add 'as far as we know'". Hmm, word budget is tight (max 300 words total for both jobs). I need to prioritize.
+
+- "> To you, that mountain is a green hill covered in vineyards." — V4 hedged; matches.
+- "> Reason number two: the shaking is normal. Seventeen years ago a huge earthquake wrecked this town. Some buildings still haven't been fixed." — T1 OK (62 AD; 79-62 = 17 years). Good.
+- Pliny quote: "> A seventeen-year-old called Pliny was staying about thirty kilometres away, across the bay. Later he wrote that the tremors over those days were 'not particularly alarming, because they are frequent in Campania.'" — T5 says 17 at Misenum 29 km. T2 quote matches. OK. Quote accuracy: Pliny's actual words (Radice translation): "not particularly alarming as they are frequent in Campania". Fine.
+- "> [ASIDE] ... Don't lie." — aside, pass.
+
+Beat 5:
+- "> Up to thirty-three kilometres high. That's nearly four Everests, stacked." — T4 OK. Everest 8.85 km; 33/8.85 = 3.7 ≈ nearly four. OK.
+- "> Across the bay, young Pliny sees it too. He says it looks like a pine tree" — T5 OK. "He says" vs "he wrote" — minor.
+- "> Scientists estimate this eruption released about a hundred thousand times the energy of the Hiroshima and Nagasaki bombs combined." — T9 OK with "scientists estimate". Good.
+- "> And it's still just getting started. Because the cloud is drifting this way." — Pliny's uncle sails toward it; wind blew the cloud southeast toward Pompeii. Supported generally. OK.
+- "> Some of your neighbours... they go. Right now. Smart." — supported by myths list (many escaped). OK.
+- [YOU THINK] oven full — scene, fine.
+
+Beat 6:
+- "> Pumice. Little stones full of holes, light as popcorn, raining down for hours." — T6 OK.
+- "> Light. But hot. Roof tiles under it heat up past a hundred degrees." — T6: 120-140 °C → "past a hundred degrees" OK.
+- "> One stone, no problem. Thousands of them landing on your roof every minute, for hours?" — fine.
+- "> Here's the thing nobody can tell you yet: this is your last good chance to leave." — T6 "last chance to escape". OK.
+- "> And people do leave. Probably thousands of them..." — inference from C2 numbers; "probably" hedge. OK.
+- "> So what do people do further away? Down the coast, in a town called Stabiae, they tie pillows to their heads and walk out under the falling stones." — T11 OK. Stabiae direction from Pompeii: south along the bay — "down the coast" fine.
+- "> Meanwhile, Pliny's uncle, Pliny the Elder, is an admiral. Everyone else is running away from the mountain. He sails toward it, to rescue a friend. His words: 'Fortune favours the brave.'" — T10 OK. Note: he was fleet commander at Misenum; "admiral" fine.
+- "> He reaches the beach at Stabiae. He never leaves it. And no, probably not poison gas. Most likely his heart or his breathing gave out. His friends survived." — T10 + myths list. OK. Hedged.
+
+Beat 7:
+- "> The stones turn grey and keep falling. For about eighteen hours." — T7 grey pumice ~18h. OK.
+- "> Outside, the pile reaches almost three metres. Taller than your front door." — T7: 2.8 m towards Pompeii. OK.
+- "> Then an earthquake shakes more walls down." — T7 OK.
+- "> Of the roughly eleven hundred and fifty people found in Pompeii, about four in ten died right here, in this part. Indoors." — C2: 38% pumice fall inside buildings. "About four in ten" = 38%? 38% rounds to 4 in 10? 38% is closer to 4 in 10 (40%) than 3 in 10. Saying "about four in ten" for 38% is acceptable ("about"). Also "in this part. Indoors." — 38% died inside buildings during pumice fall. The script says "died right here, in this part. Indoors." Fine.
+- "> If you're still in town by now, you've got a few hours left. And you don't know it." — T8: surges early second morning. OK.
+
+Beat 8:
+- "> Hot enough to kill in moments." — V8 CHANGE: "hot enough to kill in moments" — matches the safe wording exactly. Good.
+- "> Faster than anyone can run." — pyroclastic surges faster than anyone can run — true, and table supports ("fast clouds"). OK.
+- "> Six in ten of the dead in Pompeii were caught by these clouds. Some were still indoors. Some were finally running." — C2: 62% in surges. OK. "Some were finally running" — supported by "deaths came in phases" and the general account; fine.
+
+Beat 9:
+- "> people forget exactly where it was" — fine.
+- "> the bodies left hollow spaces. Much later, an archaeologist called Fiorelli pours plaster into those holes." — C3 OK. Fiorelli 1863 — "much later" fine.
+- "> You've probably heard these were people frozen mid-action. Or lovers hugging. Mostly no. The poses come from the heat." — myths list OK.
+- "> And a DNA test in 2024 showed one famous pair, the 'Two Maidens', were two men who weren't even related." — myths list: "2024 DNA showed the 'Two Maidens' were two unrelated males." OK. Actually the real study: 2016-2017? The "Two Maidens" DNA study was published 2017 (Nature? Scientific Reports 2017) showing both male. Hmm — the script says 2024. The facts table's myths list says "2024 DNA showed the 'Two Maidens' were two unrelated males." Since the table says 2024, the script matches the table. My job is to check against the table, not external knowledge. The table says 2024. So per instructions, it's supported. OK.
+- "> One wall still has a note scratched into it after the eruption: 'house dug'." — C12 OK.
+- "> 'O wall, I wonder you haven't collapsed under so much boring graffiti.'" — V3 OK (6 TRUE).
+
+Beat 10:
+- "> Only about eleven hundred and fifty bodies have been found, in a town of maybe eleven to twenty thousand." — C2, C1 hedged. OK.
+- "> One account says the archaeologists found eighty-one loaves still inside." — V1 DISPUTED: "one account says 81" — script uses "One account says". Matches the required hedge. OK.
+- "> Nobody had told them that green hill was a volcano." — consistent with V4 hedged? This is flat. "Nobody had told them" — Strabo had written (in the Augustan era) that Vesuvius was volcanic; educated Romans might know. V4 DISPUTED. The line "> Reason number one: you don't know it's a volcano." and "> Nobody had told them that green hill was a volcano." are the strongest candidates for flagging as overstated vs V4's disputed status. Also "> Latin doesn't even seem to have a proper word for 'volcano'" is hedged, fine.
+
+So the top fact-check flags:
+
+1. "> Reason number one: you don't know it's a volcano." (+ Beat 10 "> Nobody had told them that green hill was a volcano.") — V4 is DISPUTED (Strabo noted burnt rocks; some Romans may have known Vesuvius was volcanic). Safer: "You have no reason to think that green hill is dangerous" / "Most people had no word for it and no reason to fear it — to them it was a green mountain with vineyards (as far as we know)."
+
+2. "> Black sky at lunchtime." — eruption began early afternoon; darkness built over hours (Pliny: darkness like night came later). Overstated timing. Safer: "By mid-afternoon, the sky goes black" or "Before sunset, black sky." Actually is it worth a flag? T4: "Eruption began early afternoon" — lunchtime ≈ midday vs early afternoon. The darkness at Misenum came much later (evening). At Pompeii, pumice fall began within ~minutes to an hour. Sky darkening: Pliny the Younger describes the day darkening by the time of the cloud spreading — "the day turned to night" happened later. I think flagging "Black sky at lunchtime" is legit as overstated. But word budget... The instruction says list any spoken line that is false/overstated/unsupported. I should list the main ones. With 300 words total for A+B, I can afford maybe 3-4 flags with concise wording.
+
+3. "> That one's most likely a copying mistake." — T3: the August date derives from a 1508 printed copy; "most likely a copying mistake" is hedged and roughly matches ("probably a copying mistake" per V7's suggested wording). The script says "most likely a copying mistake" — the suggested safer wording is "probably a copying mistake". Close enough; pass.
+
+4. "> Nobody alive has ever seen this one erupt." — not in facts table; but historically fine (no eruption in living memory). The table doesn't have a row. Given "not supported by the FACTS TABLE," strictly this claim isn't in the table. But it's widely accepted. Hmm. I could mention it as a minor: add "as far as we know" hedge or check it's in the table. Actually wait — is it true? Vesuvius's last eruption before 79 AD — the volcano had erupted prehistorically; there's no historical record of eruption before 79. So "nobody alive has ever seen this one erupt" is true (as far as we know). I'd leave it, maybe as a minor note. Given budget, I'll skip or fold into flag 1.
+
+5. "> The road out of town, open the entire time." — Overstated? "Open the entire time" — during pumice fall, roads were passable (people escaped); after surge arrival, no. "The entire time" = the 18 hours of warning? Roads open during pumice fall — yes, that's the escape window. But at the very start there was also... hmm. Also some roads blocked by debris later. The claim functions as: warning time existed and escape was possible throughout — supported by "many escaped during the pumice hours" and T6 "last chance to escape" implies first chance before. I'd pass. Maybe nuance: roads stayed open through the pumice fall — that's the claim in the hook as setup. Pass.
+
+6. Beat 8: "> But this time it isn't the earth. A cloud." — the surge was triggered by column collapse; there were also earthquakes at dawn. The line is dramatization: ground trembles, "this time it isn't the earth" — actually T7 says an earthquake knocked buildings down during the night; T8 says early second morning surges. The tremor-then-cloud framing: Pliny describes strong quakes at dawn then the sea sucked back and cloud. So the tremble-then-cloud sequence is Pliny-consistent. Pass.
+
+7. Beat 5 "> There's a sound like the sky cracking in half." — dramatization of the bang; Pliny mentions a loud crack/explosion sound heard. Fine.
+
+8. Beat 2: "> It's before sunrise. You're already at work." — fine, bakeries worked pre-dawn.
+
+9. Beat 7: "> Roofs give way." — T7 OK. "> And you don't know it" fine.
+
+10. Beat 6 "> Pliny's uncle, Pliny the Elder, is an admiral." — he was praefectus classis (fleet commander) at Misenum; "admiral" is standard shorthand. Pass.
+
+11. Beat 9 "> people forget exactly where it was" — fine.
+
+12. Beat 10 "> Only about eleven hundred and fifty bodies have been found" — C2: ~1,044 casts + ~100 more bones ≈ 1,150 "to 2003". OK. Could add "so far" but fine.
+
+13. Beat 3 "> at least four public baths" — C6 OK. "> dozens of little counters" — V10 OK.
+
+
+
+=== nvidia: minimaxai/minimax-m3.1-flash ===
+The user wants two jobs: A fact check, list any spoken line (starting with ">") that is false, overstated, or not supported by FACTS TABLE. Quote line, say why, give safer wording. Ignore jokes/asides clearly comedy. B retention: 3 weakest spots, beat number + why + concrete fix. Check stakes in first 15 s, promise by 0:25, no backstory before 0:45, loop paid every 60-90 s, ending pays title.
+
+Max 300 words total, terse, numbered. Need to be careful about word count.
+
+Let me fact-check line by line.
+
+Beat 1:
+- "You bake bread for a living. Tomorrow, the mountain behind your bakery is going to bury your whole town." — Supported broadly? The eruption buried Pompeii; "behind your bakery" is scene-setting. Fine-ish. Not in table but obvious.
+- "And you'll get about eighteen hours of warning." — Hmm. T7 says grey pumice fell for ~18 h. The "eighteen hours" here used as warning time. The hook claims 18 hours of warning from column to surge — that's roughly the interval between eruption start (early afternoon) and surge next morning, ~18 hours. The script's own note says "T4, T6, T7, T8 (~18 h from the column to the surge)". The facts table doesn't explicitly say 18 hours from column to surge, but T7 says grey pumice ~18 h and T8 says early on second morning surges hit. Reasonable inference: ~18-20 hours. Slightly overstated as "warning"? It's an inference but reasonably supported. Also it says "Black sky at lunchtime" - supported by eruption early afternoon; but "black sky" at lunchtime might be overstated; the column and ash cloud, yes. Also "Stones on your roof all night" supported (grey pumice ~18h, pile 2.8m). "The road out of town, open the entire time" — supported by T6 (last chance to escape) and people left.
+
+But note: "you'll get about eighteen hours of warning" — for a worker in Pompeii, the pumice fall began in early afternoon; the surge hit early next morning; that's about 18 hours. Fine. But maybe the script's use of "warning" is fine.
+
+Actually the title promise: "why didn't they run" — answered. Fine.
+
+Beat 2:
+- "Probably autumn, by the way, not the August date in your school book. That one's most likely a copying mistake." — Supported T3/V7 as DISPUTED hedged script wording allowed. OK.
+- "Today you'll find out two things..." fine.
+- "It's before sunrise. You're already at work. Two donkeys walk in circles turning the millstones, grinding flour, all day, every day." — V2: millstones turned by donkeys/mules OK. "all day, every day" fine.
+- "The floor shivers under your feet. Just a little. The cups on the shelf rattle." — T2 supports.
+- "Nobody looks up. Nobody stops kneading. Because here, the ground shakes all the time." — Overstated: "all the time" and "nobody looks up" absolute; T2 says people ignored them, small earthquakes for days before; T1 big quake 62 AD. "the ground shakes all the time" is overstated — it shook frequently, not all the time. Safer: "Here, tremors come and go often enough to ignore." That's a candidate.
+
+Beat 3:
+- "Pompeii has fresh running water, fountains on the street corners, at least four public baths, and dozens of little counters selling hot food" — C5, C6, V10 OK.
+- "Your town has somewhere between eleven and twenty thousand people." — C1 DISPUTED hedged: "about 11,000-20,000" — okay.
+- "the laundry place down the road washes togas in water, soda... and urine. They leave jars outside the door so people walking by can, you know. Donate." — C7 OK. "togas" not in table but clothes; fine.
+- "dinner tonight comes with garum. A sauce made of fermented fish guts. Everybody loves it." — "Everybody loves it" is overstated/joke-ish. The instructions say ignore jokes/asides that are clearly comedy. "Everybody loves it" is an aside/joke line, arguably comedic. Probably skip, or maybe include? It's a comedic aside. I'd skip per instructions. Hmm, but it's a spoken line with a false universal. It's clearly comedy-ish ("Everybody loves it" is sarcastic). I'll skip to save words.
+
+Beat 4:
+- "you don't know it's a volcano. To you, that mountain is a green hill covered in vineyards. Latin doesn't even seem to have a proper word for 'volcano'." — V4 DISPUTED with hedged script wording: "Latin had no word for volcano; to most people it was a green mountain covered in vineyards" (3 TRUE / 2 DISPUTED / 1 FALSE). The script hedges with "doesn't even seem to have a proper word" — okay-ish, but "To you, that mountain is a green hill covered in vineyards" asserts as fact; V4 allows "to most people it was a green mountain covered in vineyards" with "as far as we know" hedge shown in picture card. The line lacks hedge in speech but picture card says "as far as we know". Marginal. Also "Nobody alive has ever seen this one erupt" — supported (no recorded eruption before 79; Vesuvius was thought dormant). Not explicitly in table, but V4 mentions burnt-looking rocks. Hmm — "Nobody alive has ever seen this one erupt" is generally accepted; the table says "no prior eruption known". Might be fine.
+
+- "Latin doesn't even seem to have a proper word for 'volcano'." — script hedge. OK.
+
+- "Reason number two: the shaking is normal. Seventeen years ago a huge earthquake wrecked this town. Some buildings still haven't been fixed. Since then, little tremors come and go." — T1 OK, T2 OK.
+
+- "A seventeen-year-old called Pliny was staying about thirty kilometres away, across the bay." — T5: Pliny the Younger 17, at Misenum, 29 km away. "thirty kilometres" is rounding up 29 → acceptable. "across the bay" — Misenum is across the Bay of Naples from Pompeii, yes. Fine. Could note 29 km precisely but rounding is okay.
+
+- Quote: "not particularly alarming, because they are frequent in Campania." OK real quote per T2.
+
+Beat 5:
+- "It's early afternoon. You're pulling loaves out of the oven." — T4 early afternoon; but loaves in oven is V1 disputed (specific 81 loaves). Baking in morning/early afternoon plausible; pulling loaves out — the oven still contained 81 loaves per one account. It's a scene, fine.
+- "There's a sound like the sky cracking in half." — Did people hear a loud bang? Eruption began with eruption column; Pliny mentions the cloud. Not in table; sound is plausible but not supported. Hmm, the table doesn't mention the sound. This might be an unsupported detail. Is it "false, overstated, or not supported"? Strictly, "a sound like the sky cracking in half" is a dramatization. It's arguably a minor artistic license. Hmm. Could flag lightly, but better to focus on stronger flags. Actually the instruction is to list any line false/overstated/unsupported. A sound description is dramatization; I'd probably not flag since the column shooting up is well attested (Pliny heard it?). Pliny the Younger describes the cloud; he was at Misenum. Many reconstructions mention loud explosions. I might flag it as minor unsupported, but limited words. Let me prioritize bigger items.
+
+- "Up to thirty-three kilometres high. That's nearly four Everests, stacked." — T4: up to ~33 km. Everest ~8.8 km; 33/8.8 = 3.75, "nearly four Everests" OK. Fine.
+
+- "He says it looks like a pine tree: a tall trunk, then spreading out at the top." — T5 OK.
+
+- "Scientists estimate this eruption released about a hundred thousand times the energy of the Hiroshima and Nagasaki bombs combined." — T9 OK with cite.
+
+- "Some of your neighbours don't wait for a second opinion. They grab the kids, a bag of coins, a cooking pot, and they go." — Not supported by table specifics (coins, pot). Commonly reported that fleeing Pompeiians carried valuables, but not in table. Borderline. Could flag as unsupported detail, but it's scene-setting. Hmm.
+
+- "The oven's still full, though. Can't waste a whole batch." — inner voice joke; skip.
+
+Beat 6:
+- "First comes the white stuff. Pumice. Little stones full of holes, light as popcorn, raining down for hours." OK T6.
+- "Light. But hot. Roof tiles under it heat up past a hundred degrees." — T6: 120-140 °C. "past a hundred degrees" is true (supported, hedged down). Fine.
+- "this is your last good chance to leave." — T6: last chance to escape. OK.
+- "And people do leave. Probably thousands of them, walking out through the stones, holding cloths over their mouths, carrying whatever fits in their arms." — "Probably thousands" — is this supported? T6 says this was last chance to escape; myths list says many escaped during pumice hours. Number "thousands" is not in table. Hmm, "probably thousands" — population 11,000-20,000, so many thousands plausible but not stated. Borderline; also the title promise says "probably most" ran, which is also not directly supported by the table! That's important: the script claims "A lot of them did. Probably most." The facts table doesn't support "most" escaped. Actually C2: ~1,150 bodies found; population ~11,000-20,000; if most died, then more bodies... but body count is not death count. The fact "probably most ran" is an inference not supported. The script's title promise says "many did, probably most". This is a claim worth flagging as overstated/unsupported. Safer wording: "A lot of people did leave — the table doesn't tell us how many." Actually in the answer beat: "A lot of them did. Only about eleven hundred and fifty bodies have been found, in a town of maybe eleven to twenty thousand." That inference conflates body counts with survivors. This is a good fact-check flag: body count ≠ survivors; number who escaped unknown.
+
+- "So what do people do further away? Down the coast, in a town called Stabiae, they tie pillows to their heads and walk out under the falling stones." — T11 OK. Note: Stabiae was not necessarily "further away" — it's about 10 km from Pompeii; it's on the coast, toward the volcano relative to Pompeii? Actually Stabiae is southeast of Pompeii, closer to Vesuvius than Pompeii (~10 km vs ~9-10 km?). Vesuvius to Pompeii ~10 km; Stabiae ~10 km as well. Pillows at Stabiae — Pliny the Younger's letter describes people at Stabiae escaping with pillows on heads. "further away" from Pompeii? Stabiae is on the other side of the Sarno river. Hmm, "further away" might be inaccurate — Stabiae is about 10 km from Vesuvius, Pompeii ~9-10 km. So "further away" is questionable. Minor. Could flag: "Down the coast, in Stabiae" safer without "further away". Might include briefly.
+
+- "Pliny's uncle, Pliny the Elder, is an admiral." — He was a naval fleet commander (admiral-ish). OK.
+- "He sails toward it, to rescue a friend. His words: 'Fortune favours the brave.'" — T10 OK.
+- "He reaches the beach at Stabiae. He never leaves it. And no, probably not poison gas. Most likely his heart or his breathing gave out. His friends survived." — myths list OK.
+
+Beat 7:
+- "The stones turn grey and keep falling. For about eighteen hours. Outside, the pile reaches almost three metres." — T7: grey pumice for ~18h; 2.8 m pile. "almost three metres" OK (2.8).
+- "Taller than your front door." — plausible (2.8m door?) typical Roman door ~2m. Fine, dramatization.
+- "Then you hear the roof." "Roofs give way. Then an earthquake shakes more walls down." — T7 OK.
+- "Of the roughly eleven hundred and fifty people found in Pompeii, about four in ten died right here, in this part. Indoors. Waiting for it to stop." — C2: 38% died in pumice fall inside buildings. OK. But note ~1,150 is total including bones of ~100; fine.
+- "If you're still in town by now, you've got a few hours left. And you don't know it." — dramatization; the interval from night to dawn ~ fine.
+
+Beat 8:
+- "Early the next morning, the ground trembles again." — T8: surges early second morning. The tremor connection is script's narrative device (thread); it's plausible? T7 says an earthquake knocked buildings down (before). At dawn a tremor — not in table, but T7 mentions earthquake. It's a dramatized thread, arguably okay as a callback. Hmm. Might be flagged as unsupported, but it's the "thread". I'd not flag.
+- "But this time it isn't the earth. A cloud. Hot gas. And ash. Rolling down the mountain. Faster than anyone can run. Hot enough to kill in moments." — T8/V8 OK (hedged, no number).
+- "Six in ten of the dead in Pompeii were caught by these clouds. Some were still indoors. Some were finally running." — C2: 62% in surges. OK.
+
+Beat 9:
+- "For centuries, Pompeii stays buried, and people forget exactly where it was." — Not in facts table. Generally true (rediscovery 1748). Unsupported but likely fine. Could flag lightly? "people forget exactly where it was" — roughly accurate.
+- "Out come the shapes of people." C3 OK.
+- "You've probably heard these were people frozen mid-action. Or lovers hugging. Mostly no. The poses come from the heat." — Myths OK.
+- "A DNA test in 2024 showed one famous pair, the 'Two Maidens', were two men who weren't even related." — Myths list OK.
+- "Oh, and some people did come back. To dig. One wall still has a note scratched into it after the eruption: 'house dug'." — C12 OK. But "some people did come back. To dig." — C12: robbers dug back in after the eruption. The graffito "house dug" suggests someone returned to dig out a house. "One wall still has a note scratched into it after the eruption" — hmm, "still has" — the graffito was scratched by the returning person after the eruption, and the wall still exists. OK.
+- Graffiti quote V3 OK.
+
+Beat 10:
+- "A lot of them did. Only about eleven hundred and fifty bodies have been found, in a town of maybe eleven to twenty thousand." — inference issue: found bodies vs deaths vs escapees. Flag.
+- "One account says the archaeologists found eighty-one loaves still inside." — V1 disputed hedged. OK.
+- "That morning, you just didn't get to take it out." fine.
+
+Also beat 1: "Tomorrow, the mountain behind your bakery is going to bury your whole town." — "bury your whole town" — Pompeii buried under ash/pumice; OK.
+
+Also beat 5 "Everyone's outside." — supported loosely? Everyone's outside when column appeared? Not supported. Eh.
+
+Also "Be fair. If your phone buzzed with an earthquake alert every single week..." joke aside — skip.
+
+Now also check "and whether you would have" — fine.
+
+Potential flags list:
+1. Beat 1: "And you'll get about eighteen hours of warning." — Should it be flagged? The 18 hours is grey pumice duration; from the column to surge roughly ~18 hours, so it's fine. But "warning" implies they knew danger; script's script-note supports. Not flag. Hmm, but strictly the table doesn't state 18 hours from column to surge; T4 early afternoon, T8 early next morning — that's ~18 hours. Derived. OK, not flag.
+
+2. Beat 2: "Nobody looks up. Nobody stops kneading. Because here, the ground shakes all the time." — overstated absolutes ("all the time"). Flag with safer wording.
+
+3. Beat 3: "Everybody loves it." — comedy aside, skip per instruction.
+
+4. Beat 6: "And people do leave. Probably thousands of them..." — "probably thousands" unsupported number. Flag safer: "Many did leave, through the stones, carrying what they could."
+
+5. Beat 6: "So what do people do further away? Down the coast, in a town called Stabiae..." — "further away" not supported; Stabiae ~10 km from Vesuvius. Flag: drop "further away". Maybe include if word budget allows. It's a minor but legitimate "not supported" claim.
+
+6. Beat 7: "Of the roughly eleven hundred and fifty people found in Pompeii, about four in ten died right here, in this part. Indoors. Waiting for it to stop." — The table: 38% died in pumice fall inside buildings. The line "Waiting for it to stop" adds motive not established (causality). Marginal. Also "~1,150 people found" = body casts + bones; okay. Maybe flag "Waiting for it to stop" as unsupported motive? That's a stretch. Maybe skip.
+
+7. Beat 10: "A lot of them did. Only about eleven hundred and fifty bodies have been found, in a town of maybe eleven to twenty thousand." + beat 1 "A lot of them did. Probably most." — The claim "probably most" ran is not supported; body counts don't establish escape numbers. Flag both lines with safer wording: "Thousands escaped; we don't know exactly how many." Hmm, "thousands" also unsupported. Safer: "Many people did leave — the exact number is unknown."
+
+Also the title promise line "By the end, you'll know why the rest stayed" implies the rest = those who stayed/died. Fine-ish.
+
+8. Beat 9: "For centuries, Pompeii stays buried, and people forget exactly where it was." — unsupported by table but generally true. Probably skip.
+
+9. Beat 5: "You're pulling loaves out of the oven" + V1 dispute — okay.
+
+10. Beat 5: "Some of your neighbours ... grab the kids, a bag of coins
+
+=== omniroute: auto/best-coding (free pool) ===
+[routed to: nvidia/llama-3.1-nemotron-safety-guard-8b-v3]
+{"User Safety": "safe", "Response Safety": "safe"}
+
+=== groq: qwen/qwen3.8-27b ===
+### A) FACT CHECK
+No factual errors found. The script rigorously adheres to the facts table, correctly hedging DISPUTED items (autumn date, population range, 81 loaves, “Latin word for volcano”) and avoiding unsubstantiated specifics (exact surge temperature, precise food counter count). Supporting details (62 AD quake, Pliny quotes, 38%/62% death split, Fiorelli casts, 2024 DNA results) align perfectly with OK rows.
+
+### B) RETENTION
+1.  **Beat 3 (1:20) – Detail Density**:
+    *   **Why**: The guess game stalls momentum with laundry/garum specifics, delaying the return to the core premise.
+    *   **Fix**: Cut the garum and laundry lines. End the beat immediately after the "11k–20k" reveal to accelerate back to the "volcano" mystery.
+
+2.  **Beat 4 (3:30) – Passive Pacing**:
+    *   **Why**: The transition to "Reason One" feels static after the high-energy eruption hook in Beat 5; the "Laundry" aside lacks stakes.
+    *   **Fix**: Aggressively escalate the "Normalcy Bias." Instead of just "shrugging," show a specific, ignored danger (e.g., a cup shattering) to heighten the irony of “not knowing.”
+
+3.  **Beat 9 (9:00) – Myth-Bust Drag**:
+    *   **Why**: The "Two Maidens" and "House Dug" trivia, while true, breaks the emotional climax of the surge death in Beat 8.
+    *   **Fix**: Move the "FROZEN MID-ACTION" myth-bust to Beat 1 or 2 as a hook. Keep Beat 9 brief: focus only on the "silent street" to reinforce the helplessness before the final callback.
+
+=== openrouter: nemotron-3-super-120b:free ===
+**A) FACT CHECK**  
+1. Beat 1: “> And you’ll get about eighteen hours of warning.” — Overstated. They had ~18 h of eruption *before* lethal surges, but no actionable warning (they didn’t know it was a volcano). Safer: “The eruption gives you about eighteen hours before the end.”  
+2. Beat 4: “> Latin doesn’t even seem to have a proper word for ‘volcano’.” — Disputed (V4: 3T/2D/1F; Strabo noted Vesuvius’s burnt rocks). Hedge explicitly: “Some say Latin had no word for ‘volcano’; to you it’s just a green mountain.”  
+3. Beat 6: “> Probably thousands of them, walking out through the stones” — Speculative; no direct count supports “thousands.” Safer: “Many leave. Thousands, maybe.”  
+
+**B) RETENTION**  
+1. Beat 2 (0:25–1:20): 55 s of low-stakes bakery routine before guess game. Viewer asks “where’s the volcano?” Fix: Cut donkey aside; voice L2 (“pillows”) at 0:30; start guess game by 1:00.  
+2. Beat 4 (2:20–3:30): 70 s dry-fact lecture (reasons 1+2). No visual peak. Fix: Intercut “you” inner conflict (oven vs. door); add micro-cliffhanger: “But reason three… that’s the one that kills you.”  
+3. Beat 9 (9:00–10:00): Post-climax archaeology trivia (DNA, graffiti) after core answer paid. Fix: Fold DNA/graffiti into beat 10 callback; trim beat 9 to ≤30 s or cut.
+
+=== gemini: gemini-2.5-flash ===
+1. **FACT CHECK**
+   - Line: `> Roof tiles under it heat up past a hundred degrees.` (Beat 6)
+     - Reason: T6 states roof tiles heated to 120-140 °C. Saying "past a hundred degrees" is technically true for 120-140, but misleadingly low (100 °C is boiling water; 140 °C is baking temp). 
+     - Safer wording: `Roof tiles heat up past two hundred degrees Fahrenheit.` (or keep C/F specific: `over 120 degrees Celsius`).
+   - Line: `> Of the roughly eleven hundred and fifty people found in Pompeii, about four in ten died right here, in this part. Indoors.` (Beat 7)
+     - Reason: C2 states 38% died *in the pumice fall inside buildings* (not the entire death toll). The script slightly blurs "pumice fall indoors" with "all indoor deaths".
+     - Safer wording: `Of the roughly eleven hundred and fifty victims found, about four in ten died right here, trapped indoors by the falling stone.`
+
+2. **RETENTION**
+   - **Beat 4 (2:20):** Weakness: L1 part-paid (Reasons 1 and 2) comes right after the 0:25 hook promise, risking a dry-fact drag (Move 13). Fix: Add a mid-beat interactive prompt on screen ("Would you have run? Drop a vote"), cutting the exposition into punchier 30-second bites.
+   - **Beat 5 (3:30):** Weakness: The "100,000x Hiroshima" stat is a huge claim without an immediate human-scale payoff. Fix: Anchor the bomb stat instantly to the stickman visual—show the stickman's bakery blowing away in the blast comparison before moving to neighbor evacuations.
+   - **Beat 7 (6:30):** Weakness: The 18-hour pumice wait lacks a driving micro-stakes loop. Fix: Add a ticking 3-meter height meter on screen ("Pumice pile: 1m... 2m... 2.8m") matching the door-becoming-a-window line to visually race the viewer against the ceiling collapse.
+
+=== mistral: mistral-medium-latest ===
+[error: HTTP Error 429: Too Many Requests]
+
+=== cohere: command-r-plus ===
+[error: The read operation timed out]
+
