@@ -1,6 +1,6 @@
 # Ep04 script: Why Didn't People in Pompeii Run From the Volcano?
 
-Status: DRAFT v2 (2026-12-11), free cross-check folded (ep04-script-check.txt: glm-5.3-flash, minimax-m3.1-flash, qwen3.8, nemotron-3-super, gemini-2.5-flash). First script written under the TRIAL rules (everyday-script.md moves 11-15, rules 1/2/7 TRIAL wording). Not recorded yet.
+Status: DRAFT v3 (2026-12-12) hook redone after Zen "bad hook bro"; v2 (2026-12-11), free cross-check folded (ep04-script-check.txt: glm-5.3-flash, minimax-m3.1-flash, qwen3.8, nemotron-3-super, gemini-2.5-flash). First script written under the TRIAL rules (everyday-script.md moves 11-15, rules 1/2/7 TRIAL wording). Not recorded yet.
 Facts: `D:/second-brain/research/channels/2026-12-07-ep04-pompeii-facts.md`. T/C/V numbers point to its rows. Only OK rows stated flat; DISPUTED rows hedged.
 Packaging (Zen 12-11): title 1 above; thumbnail v17 POMPEII->BURIED, A/B test v12 JUST SMOKE? + v7 A PILLOW? after upload (Test & compare).
 Voice: second person, present tense. YOU are a worker in a Pompeii bakery (role, Zen gate 1 12-07; matches the baker on the thumbnail). NARRATOR talks to you like a friend over your shoulder. [ASIDE] = fourth wall (freeze / zoom / sticker). [YOU THINK] = your inner voice. Never invented lines for real people; real quotes only: Pliny the Younger on the tremors (T2), Pliny the Elder "Fortune favours the brave" (T10), the wall graffito (V3), "house dug" (C12).
@@ -17,15 +17,15 @@ Length: 1,441 spoken words = ~10 min at ~2.4 words/s. 11 asides, "you/your" 3.8 
 
 ---
 
-## 1 · 0:00-0:25 · Hook + intensifier + promise (L1 opens)
-> You bake bread for a living. Tomorrow, the mountain behind your bakery is going to bury your whole town.
-> And you'll get about eighteen hours to get out.
-> Black sky by afternoon. Stones on your roof all night. The road out of town, open the entire time.
-> So why didn't people in Pompeii just run?
-> Here's the part nobody tells you. A lot of them did. By the end, you'll know why the rest stayed. And whether you would have.
+## 1 · 0:00-0:20 · Hook: clock + death in line 1 (L1 opens)
+> In eighteen hours, everyone still in Pompeii will be dead.
+> And you're still in Pompeii.
+> The mountain is exploding. The road out is wide open. And you stay.
+> Not because you're stupid. Because of three reasons that sound smart. The third one is a trap.
+> By the end, you'll know which one would have caught you.
 
-Picture (ep02 v3 hook style): YOU at the oven, flour on your face, smiling; the green mountain in the window behind you. Hard cut: sky goes black, white words slam in ("18 HOURS" in red, a clock card ticking down). Stones bouncing off a roof. Open road with a red arrow "EXIT". Freeze on "A lot of them did." -> sticker "PLOT TWIST".
-T4, T6, T7, T8 (~18 h from the column to the surge), myths list ("many escaped")
+Picture (ep02 v3 hook style): black screen + heartbeat; "18 HOURS" slams in red, clock starts ticking down; hard cut: YOU at the oven, flour on your face, the mountain exploding in the window behind you; red arrow "EXIT" on an open road; YOU turn back to the dough; counter card "REASONS: 1 2 3", #3 flashes red "TRAP".
+T4, T8 (~18 h from the column to the surge; the surge killed those still in town), C2. Hook v3 = Zen 12-12 ("kinda like that but ... everyone in Pompeii will be dead?") + "still" so it stays true.
 
 ## 2 · 0:25-1:20 · Rewind: the day before (thread planted)
 > Rewind one day. Pompeii, 79 AD. Probably autumn, by the way, not the August date in your school book. That one's most likely a copying mistake.
@@ -152,8 +152,8 @@ C2, C1 (hedged), V1 (hedged), callback to 0:00 (rule 10)
 ## Rule check (everyday-script.md; TRIAL rules marked)
 | Rule | Where |
 |---|---|
-| 1 (TRIAL) you + present tense moment 0:00-0:12, intensifier 0:12-0:20, no backstory before 0:45 | beat 1; "18 hours" clock + black sky/stones by ~0:15; rewind at 0:25 stays in-scene (bakery), backstory (62 AD quake) waits until ~2:30 |
-| 2 (TRIAL) promise by 0:25 | "A lot of them did. By the end, you'll know why the rest stayed." ~0:20-0:25 |
+| 1 (TRIAL, fixed 12-12) line 1 = death + clock; intensifier by 0:20; no backstory before 0:45 | beat 1 "In eighteen hours, everyone still in Pompeii will be dead. And you're still in Pompeii."; rewind at 0:25 stays in-scene (bakery), backstory (62 AD quake) waits until ~2:30 |
+| 2 (TRIAL, fixed 12-12) promise by 0:25, raising tension | "three reasons that sound smart. The third one is a trap. By the end, you'll know which one would have caught you." ~0:15-0:20; "many ran" held back to beat 5 ("your neighbours don't wait") and beat 10 |
 | 3 mystery question + 2 loops by 0:50 | L1 at 0:18, L2 (pillows) ~0:40 in beat 2 |
 | 4 guess game minute 1-2 | beat 3 big city or small town |
 | 5 clock spine | day before -> early afternoon -> afternoon pumice -> night -> dawn |
