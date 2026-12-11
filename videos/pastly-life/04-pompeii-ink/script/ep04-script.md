@@ -1,6 +1,6 @@
 # Ep04 script: Why Didn't People in Pompeii Run From the Volcano?
 
-Status: DRAFT v3 (2026-12-12) hook redone after Zen "bad hook bro"; v2 (2026-12-11), free cross-check folded (ep04-script-check.txt: glm-5.3-flash, minimax-m3.1-flash, qwen3.8, nemotron-3-super, gemini-2.5-flash). First script written under the TRIAL rules (everyday-script.md moves 11-15, rules 1/2/7 TRIAL wording). Not recorded yet.
+Status: DRAFT v4 (2026-12-12) Zen: no jokes once deaths start, serious asides there (basketball hoop, your room, Vesuvius today) + open-loop line into beat 9; v3 (2026-12-12) hook redone after Zen "bad hook bro"; v2 (2026-12-11), free cross-check folded (ep04-script-check.txt: glm-5.3-flash, minimax-m3.1-flash, qwen3.8, nemotron-3-super, gemini-2.5-flash). First script written under the TRIAL rules (everyday-script.md moves 11-15, rules 1/2/7 TRIAL wording). Not recorded yet.
 Facts: `D:/second-brain/research/channels/2026-12-07-ep04-pompeii-facts.md`. T/C/V numbers point to its rows. Only OK rows stated flat; DISPUTED rows hedged.
 Packaging (Zen 12-11): title 1 above; thumbnail v17 POMPEII->BURIED, A/B test v12 JUST SMOKE? + v7 A PILLOW? after upload (Test & compare).
 Voice: second person, present tense. YOU are a worker in a Pompeii bakery (role, Zen gate 1 12-07; matches the baker on the thumbnail). NARRATOR talks to you like a friend over your shoulder. [ASIDE] = fourth wall (freeze / zoom / sticker). [YOU THINK] = your inner voice. Never invented lines for real people; real quotes only: Pliny the Younger on the tremors (T2), Pliny the Elder "Fortune favours the brave" (T10), the wall graffito (V3), "house dug" (C12).
@@ -99,6 +99,7 @@ T6 (tiles "past a hundred degrees" = inside the 120-140 °C range), T11, T10, my
 > And you? You make the choice that sounds smartest. Reason number three: stay indoors until it stops.
 > It doesn't stop.
 > The stones turn grey and keep falling. For about eighteen hours. Outside, the pile reaches almost three metres. Taller than your front door.
+> [ASIDE] Picture a basketball hoop. The stone outside is almost that high.
 > Your door is now a window. And your window is now a wall.
 > Then you hear the roof.
 > [YOU THINK] That creak is fine. That creak is totally fine.
@@ -121,7 +122,9 @@ T7, C2 (38% / 62%), myths list (deaths came in phases)
 > Hot enough to kill in moments.
 > And then. Silence.
 > Six in ten of the dead in Pompeii were caught by these clouds. Some were still indoors. Some were finally running.
+> [ASIDE] Look at the room you're in right now. Now imagine the air in it turning hot enough to kill. All at once.
 > So close. That's the part that gets me. Sunrise was the plan.
+> And when people finally dig Pompeii up, what they find isn't what you've been told.
 
 Picture (one cut per line, one big caption word per line): the wall crack from beat 2 widening (callback); cups rattling (callback); black-and-orange cloud on the mountain; cloud over rooftops; red flash; white screen; empty street, ash falling slowly, no sound. Card "62%".
 T8 (V8 wording, no °C number), C2
@@ -142,6 +145,7 @@ C3, myths list (poses; DNA on the "Two Maidens", hedged "probably"), C12
 > Back at your bakery, the oven is still there. One account says the archaeologists found eighty-one loaves still inside.
 > You bake bread for a living. That morning, you just didn't get to take it out.
 > And honestly? I'm not sure I'd have done any better.
+> [ASIDE] And that mountain? Still there. Still active. Today, hundreds of thousands of people live in its danger zone.
 > So be honest. Black sky by afternoon, stones on the roof. Do you grab a pillow and walk? Or do you wait it out? Tell me in the comments.
 
 Picture: answer card "MANY RAN" vs "1,150 found"; the 3 reasons stacked, #3 stamped "TRAP"; the oven today (museum light), carbonised loaves card "81 (one account)"; callback: the same oven shot as 0:00, flour, then fade to the ruin with the mountain behind. End card: "PILLOW or STAY?" two buttons.
