@@ -1,0 +1,289 @@
+=== nvidia: z-ai/glm-5.3-flash ===
+The task: review an explain-card plan for a 10-min YouTube history explainer about Pompeii, drawn in flat 'Ink' doodle style. Find the 8 weakest cards (wrong technique for the line, confusing idea, repetitive, would not read in 2s) and give a better card for each in one line. Also flag factual risks. Be concise, numbered, cite shot numbers.
+
+Let me think about the playbook implied: cards explain each VO line with a drawing + 0-3 words; technique matches what the line DOES; variety; running threads; no jokes on death beats.
+
+So I need to go through the card table and find weak cards. Let me analyze systematically.
+
+Key criteria:
+1. Wrong technique for the line (e.g., line does X but card shows Y)
+2. Confusing idea (viewer can't parse in 2s)
+3. Repetitive (same card idea as another shot)
+4. Would not read in 2s (too complex, too many elements)
+
+Also factual risks.
+
+Let me scan the table:
+
+Shot 1: hugenum "18 HOURS" red-maroon, tiny hourglass; night tone. Fine. But wait — the line says "in eighteen hours, everyone still in Pompeii will be dead". Hmm, "18 HOURS" MARK — fine.
+
+Shot 2: narrator points at viewer, "YOU." Fine.
+
+Shot 4: strike "STUPID?" struck. Fine.
+
+Shot 5: kit 3 slots with bear-trap sticker + red circle on slot 3. The line: "three reasons that sound smart, the third is a trap". Card shows slots 1-3 with trap on 3. But wait — that spoils the "trap" reveal? Actually the line itself says the third is a trap, so it's fine. But later shot 59 "reason three gets people killed" — slot 3 zoomed red circle. And 101, 152-153. Hmm, actually shot 5 revealing "trap" at slot 3 is consistent with the VO line. OK.
+
+Shot 6: question "WHICH ONE?" + corner icons bear_trap + you_stick. Fine.
+
+Shot 7: hugenum "79 AD" with rewind arrow. Hmm — "79 AD" as a hugenum? It's a date, not a number. Minor. The technique list: hugenum for big numbers. A date card with rewind arrow is fine as a marker. Could argue "MARK '79 AD'" is fine.
+
+Shot 8: strike same "79 AD" card + "AUGUST" struck, "AUTUMN?" added. Fine, callback. But the actual scholarship: the date is traditionally 24 August 79; some evidence (charcoal inscription found 2018) suggests October. "Autumn?" is fine as a question. Factual risk: the charcoal inscription suggests mid-October, not just "autumn" generically — but the card says "AUTUMN?" which is a hedged question, fine. Actually the VO line says "most likely a copying mistake" — the theory that the August date comes from a transcription error (e.g., "November" mis-copied, or the manuscript's "IX Kal. Nov." vs "IX Kal. Sept."). That's a real hypothesis (the nine days before the Kalends of November vs September). OK.
+
+Shot 9: metaphor PLATE copy-mistake: monk copying a scroll, quill slips. Hmm — "monk" in 79 AD? The copying mistake would be by a later medieval scribe transcribing Pliny's letters, so a monk is arguably accurate for the transcription tradition. But visually, a monk might confuse viewers into thinking the mistake happened in antiquity. Also is "metaphor" the right technique? It's literally what happened — a scribe mis-copying. That's more like a depiction than a metaphor. Minor. Could flag as technique: it's actually the literal event; metaphor mislabels but who cares. Hmm, but the gate cares about technique matching. Let me note as possible weak card: monk image may confuse timeline; better: "same line, two hands: 'SEPT' → 'NOV' smudge". Actually keep it simpler.
+
+Shot 10-12: kit loops. Slot 2: stick figure with pillow tied on head, ink "?" — wait, shot 12 VO: "grown adults tying pillows to their heads". Hmm, but this is in the intro "two things" — why so many people don't run... wait actually the line says people DID weird things. The card "pillow tied on head" at shot 12 spoils shot 92's pillow-walkers plate? It's a running thread (pillows recur at 92-93, 161-163), fine. But technique: shot 12 is a "question" fmt? The line "grown adults tying pillows to their heads" — that's an image, not a question. Card shows the image + "?". Eh, the "?" conveys absurdity. Fine-ish.
+
+Shot 15: metaphor PLATE donkey-mill. The line: "their whole job is walking in a circle" — wait, the donkey's job. Actually the VO is about the baker? "their whole job is walking in a circle" — the donkey walking in circles. Plate shows donkey walking circle around millstone with dotted path. Fine. But "metaphor" vs literal? It's literal. Eh.
+
+Shot 16: thennow split donkey circle | commuter circling roundabout, "SAME." Good.
+
+Shot 19: hugenum "3RD" + "THIS WEEK", rattling cup. Fine.
+
+Shot 20: grid of 9 kneading bakers, none looking up, ticks. Line: "nobody looks up". Grid of 9 similar figures — reads fast? Ticks? Why ticks? Ticks usually mean correct/checklist. Confusing: ticks imply "OK" which is the point (they think it's fine). Eh, could be confusing. Possible weak card. Better: one baker kneading, everyone else's heads down, one pair of eyes up at the sky? Hmm, the line is "nobody looks up" — a grid where none look up is literal. The ticks are the confusing bit. Maybe replace with "9 heads, all down" no ticks.
+
+Shot 22: kit row fountain · bath · tap · food counter with ink labels — wait, "ink labels" — the plan says cards have 0-3 words; labels like "FOUNTAIN" etc. would be 4 words. Also "no text" on plates; stickers + ink words fine. But the line lists 4 things; card lists 4 icons with labels. 2s read? Probably OK but 4 labels is texty. Also the line: "running water, fountains, baths, hot food counters" — running water vs fountains redundant. Eh.
+
+Shot 24: question same kit dimmed, "BIG CITY?" left "SMALL TOWN?" right. Line: "so which one is it". OK.
+
+Shot 25: split dashed split big city | small town with "?" on the line, timer sticker top right. Line: "big city or small town". Why timer sticker? The VO at 24-26 is a guess-quiz; timer implies time pressure — there's no time limit mentioned. Timer sticker is confusing/unmotivated. Possible weak card. Actually the "guess" thread: the narrator asks the viewer to guess; a timer could be part of the quiz mechanic... but no VO says "you have 3 seconds". I'd flag the timer as unexplained. Hmm, maybe it's to signal "quick, guess!" Eh. Weak-ish.
+
+Shot 26: hugenum "11,000-20,000" + "(estimates)", small town tick. Wait — "small town tick"? 11-20k is... the line: "between eleven and twenty thousand people". The card ticks "small town"? Actually for a quiz "big city or small town", 11-20k people in 79 AD would be a sizable town, not a big city. The tick on "small town" resolves the quiz. OK fine. But the card crams: number + estimates + tick. 2s read? Borderline. Eh.
+
+Shot 27: compare bar POMPEII vs MY STREET food counters. Fine. But "more street food than my neighbourhood" — bar compare of "number of food counters"? Fine.
+
+Shot 28: strike Roman at counter, drive-through sign red-X'd, "CLOSE." Hmm — strike technique should strike a wrong idea. The VO: "Roman fast food, no drive-through". Card: Roman at counter + drive-through X'd + "CLOSE." — "CLOSE." meaning "close enough"? Two ideas (fast food analogy + no drive-through). Slightly busy but OK. Actually wait: is the drive-through X needed? The VO says "no drive-through" so showing a crossed drive-through matches. Fine.
+
+Shot 30: equation toga + water + soda + jar "?" = CLEAN; "URINE." pops. Line: "washes togas in water, soda... and urine". Equation: toga + water + soda + jar? = CLEAN. The "?" on the jar then "URINE." pop. OK. Fine.
+
+Shot 31: metaphor PLATE laundry-jars: door with jars, passer-by hesitating. Line: "jars outside the door, donate". "Donate" — passer-by donating (peeing into the jar?). Showing a stick figure hesitating outside a door with jars — will viewers get that he's supposed to pee in the jar? Without text, this might be confusing! The plate can't show the action explicitly (flat doodle style, stick figures...). Actually could show the figure... there's a comedic/awkward element. Hmm. The plan says plates have no text; the card relies on the VO to carry meaning. VO says "jars outside the door, donate" — hmm "donate" is a euphemism; viewer with the VO will get it. Actually this is a well-known bit; fine. But "metaphor"? It's literal depiction. Eh.
+
+Shot 32: strike same jars plate, red X over a cup next to jar, "NO." Line: "do not drink from the jar". Fine. But "same jars plate" — reusing the plate immediately (shot 31 → 32) with a modification; that's a callback, fine.
+
+Shot 34: equation fish + salt + sun (+ time) = jar "GARUM"; sage tone. Fine.
+
+Shot 35: slam "EVERYBODY." + tiny thumbs-up. Fine. Hmm — slam with thumbs-up; but "everybody loves it" — is a thumbs-up the right accent? Fine.
+
+Shot 36: object wall with scribbles, magnifier. Fine.
+
+Shot 38: quote ink quote on same wall, red circle around "BORING". The actual graffito: "Ad miror, o paries..." — "I wonder, O wall, that you have not collapsed under the weight of so much tedious scribbling." The card quotes ""O wall... so much boring graffiti"" — it's a paraphrase in quotes. Factual risk: presenting a loose paraphrase as a direct quote. But the VO says "graffiti literally says" (shot 37 photo), then shot 38 card gives a paraphrase in quotes. Risky: the "literal" claim + paraphrase. Flag as factual risk: mark it as paraphrase or use closer wording ("I'm amazed, O wall, you haven't collapsed under all this scribbling"). Good catch.
+
+Shot 39: slam "RELATABLE." on wall card. Fine.
+
+Shot 40: kit 3-slot row back, slot 1 glows. Fine.
+
+Shot 41: question green hill with smiley sun, "DANGER?" tiny. Line: "no idea that hill is dangerous". Smiley sun + tiny DANGER? conveys innocence. OK. But wait — Vesuvius green with vineyards at 42; green hill at 41 fine.
+
+Shot 42: metaphor PLATE vineyard-hill. Line: "green hill covered in vineyards". Literal depiction labeled metaphor. Eh.
+
+Shot 43: equation "LATIN:" + mountain + "=" + big "?"; subline "as far as we know". Line: "Latin doesn't seem to have a word for volcano". Hmm — factual risk! Latin did have words: the Romans knew "Vulcanus" (god) and there is the term... Actually the claim "no Latin word for volcano" is a popular claim: Latin lacked a specific word for "volcano" as a mountain that erupts; they used "mons" or referred to Vulcan's forge. But wait — is it true? Pliny the Elder called it... They had "vulcanus" for fire conflagrations. The scholarly claim: there was no Latin word for "volcano" (the word comes much later, from Italian volcano/Vulcan). It's a commonly stated fact — Latin had no word for volcano; Greeks had "ηφαίστειον"? Actually Greek had references to Hephaestus' island. Hmm. The claim is defensible with the hedge "as far as we know". The card includes the hedge. OK.
+
+Shot 44: timeline last eruption far left circled "??", today 79 right, "NOBODY ALIVE". Line: "nobody alive has seen this one erupt". Factual: Vesuvius' last known eruption before 79 was in 217 BC? (recorded). The "circled ??" is honest. Fine. But 2s read: timeline with circled ?? + gap label. OK.
+
+Shot 45-46: fused bomb. Hill with fuse, then lit. Fine. "fused" technique = combined card? The plan's "fused" is presumably a fusion of prior card + new element. Fine.
+
+Shot 47: strike "PLOT TWIST" struck, "LAWSUIT." Line: "not a plot twist, a lawsuit". Wait — why lawsuit? The VO presumably means Vesuvius' eruption wasn't a story twist but... hmm, "a lawsuit"? Let me think: this is a history explainer; the joke might be "if a volcano did this today you'd sue". Actually I recall in these explainer styles, "not a plot twist, a lawsuit" = in a movie it'd be a plot twist; in real life you'd want to sue someone. The card strikes "PLOT TWIST" and marks "LAWSUIT." Fine, matches.
+
+Shot 48: kit slot 2 fills: shaking-cup icon. Line: "reason number two: the shaking is normal". Fine.
+
+Shot 49: thennow split 62 AD cracked house | 79 AD same house still cracked, scaffold. Line: "seventeen years ago a huge earthquake". Fine.
+
+Shot 50: graph hand drawing wobble line timeline 62→79, small spikes. Line: "still haven't been fixed; tremors come and go". A "graph" of tremor frequency — "hand drawing a wobble line" might be busy but OK. Hmm — is a wobble line along a timeline the right data? "tremors come and go" = wobble. Fine.
+
+Shot 52: map bay Misenum pin, Pompeii pin, dotted "30 KM". Line: "Pliny, seventeen, thirty kilometres across the bay". Fine. Factual: Misenum to Pompeii across the Bay of Naples ~ 30 km — roughly right (Bay of Naples width ~30 km). OK.
+
+Shot 54: proof letter scroll "NOT ALARMING" quote excerpt. Line: ""not particularly alarming... frequent in Campania"". Pliny the Younger, Epistles 6.16? Actually the quote "non alarum..." hmm. Pliny the Younger's letter describing his mother warning him: "my mother hurried... he [uncle]..." The specific line: In Ep. 6.20, Pliny the Younger writes that the tremors were "not especially alarming because they are frequent in Campania". Yes, that's a real quote (translation). Fine. "proof" technique = documentary evidence. Fine.
+
+Shot 56: meter phone with alert counter climbing 1,2,3..52. Line: "phone buzzed with an earthquake alert every week". 52/year. Meter technique with counter climbing — a "meter" showing a counter? Eh, a phone with a badge counter is fine. 2s read fine. But hmm — the anachronism "phone alert" is the narrator's analogy (the VO explicitly makes the modern analogy). Fine.
+
+Shot 57: slam "DON'T LIE." small phone face-down. Fine, funny beat but this is before the dark stretch (shot 57 is fine; dark stretch is 100-131). OK.
+
+Shot 58: kit 3-slot row: 1 and 2 ticked green, slot 3 trap. Fine.
+
+Shot 59: slam slot 3 zoomed red circle "#3" night tone. Fine.
+
+Shot 62: metaphor PLATE sky-crack. Line: "sound like the sky cracking in half". Fine.
+
+Shot 64: object mountain with tall column, arrow up. Fine.
+
+Shot 65: compare column next to 4 stacked Everest triangles, "33 KM". Line: "thirty-three km, nearly four Everests". Everest 8.8 km ×4 = 35.3 km; "nearly four Everests" for 33 km — hmm, 33/8.849 = 3.73. "Nearly four" OK. Factual risk: eruption column height estimates 32-33 km (some say 33 km). Fine. 4 stacked triangles with a column: 2s read? The card: column + 4 Everests + "33 KM" — OK.
+
+Shot 67: split pine tree | eruption column "SAME SHAPE". Pliny described it as like an umbrella pine ("pinus... in morem umbrellae"? Actually "immani pinorum" — like a Mediterranean pine). Good.
+
+Shot 68: xsection labelled column: "TRUNK" lower arrow, "SPREAD" top arrow. Line: "tall trunk, spreading at the top". Hmm — this immediately follows 67 (same thread column), labels fine. But "xsection" for a column shape? Eh. Fine.
+
+Shot 69: question tiny you_stick admiring "PRETTY?" Line: "huh. pretty." Fine.
+
+Shot 70: strike "PRETTY" struck, "WRONG." Fine.
+
+Shot 71: hugenum "100,000x" + subline "scientists estimate". Line: "a hundred thousand times the energy". Factual risk: comparing eruption energy to Hiroshima+Nagasaki: VEI 6 eruption ~ 10^15 T? Let's check: common comparison: Vesuvius 79 AD released ~100,000 times the thermal energy of Hiroshima. Yes, that's a widely cited comparison (≈ 10^5 Hiroshima bombs). "Hiroshima and Nagasaki combined" = 2 bombs; ×100,000. Fine.
+
+Shot 72: compare tiny 2 bomb icons vs huge mountain
+
+=== nvidia: minimaxai/minimax-m3.1-flash ===
+We need produce answer reviewing explain-card plan for 10-min YouTube history explainer Pompeii, flat Ink doodle style. Need find 8 weakest cards (wrong technique for line, confusing idea, repetitive, would not read in 2 s) and give better card for each in one line. Also flag any factual risk. Be concise, numbered, cite shot numbers.
+
+We need inspect plan carefully. Need identify 8 weakest. Need evaluate against criteria: technique matches what line does, variety, running threads, no jokes on death beats; 2s readability; factual accuracy risks. Need likely need reference files? We don't have actual file access tools in this environment (no tools listed). We need rely on provided plan and perhaps knowledge. Need cite shot numbers. Need produce exactly 8 numbered replacements one line each, concise, plus factual risk flags. Need understand shot numbering per beat order (84 beats, 163 shots; shot n = n-th shot slot in beat order). We have VO approx. We need choose weakest.
+
+Let's analyze each card and identify issues.
+
+Card table 132 cards. Weak candidates:
+
+- Shot 20: VO "nobody looks up", fmt grid. Card: grid of 9 kneading stick bakers, none looking up, ticks. Technique grid: 9 figures doesn't read "nobody looks up" in 2s; "ticks" suggests checked? Confusing: grid of 9 identical bakers with nobody looking up may read as "9 bakers" not lack of awareness. Better: close-up row of bakers with eyes down / heads lowered, one raised sky symbol ignored? Maybe "one head-turning baker ignored by everyone"? Need 0-3 words. Card one line: "ROW OF BAKERS, ALL EYES DOWN; BIG ERUPTION ARROW OVERLOOKED." Drawing + 0-3 words. Could propose better card in one line (draw + words). Need be concise.
+
+- Shot 22: kit: running water, fountains, baths, hot food counters. Card kit row of fountain·bathtub·tap·food counter labels. The line is an enumeration of amenities; kit fine. But tap plus running water duplicates fountain maybe repetitive, and 4 labels won't read in 2 s. Could instead be "SHOP" shelf? Hmm.
+
+- Shot 26: "between eleven and twenty thousand people", hugenum MARK 11,000-20,000 + ink "(estimates)", small town tick. Fine, but factual risk: modern estimates of Pompeii population vary widely (about 11,000-20,000; some estimates 20,000-30,000?). Also uses comma vs range fine.
+
+- Shot 27: "more street food than my neighbourhood", compare, bar POMPEII tall vs MY STREET short. Fine conceptually but comedic personal comparison? Not death beat. Bar comparison hard to read with subjective "more". Could be a count of thermopolia vs neighbourhood food stalls? Hmm.
+
+- Shot 30: VO "washes togas in water, soda... and urine", equation card: toga + water + soda + jar "?" = CLEAN; ink "URINE." pops on jar. Four items plus result = 5 elements, too much for 2s; also line structure is list, not equation. Better kit row with 3 jars or 3-item sequence? Technique should match what line does: enumeration = kit. Better: "KIT: 3 JARS — WATER · SODA · URINE?" over a toga. 0-3 words. Also factual risk: historical evidence for urine as cleaning agent is mostly Pliny the Younger's letter about fullers using urine; Pompeii fullonica involved alkaline lye from urine (human and animal) possibly. Also "soda" = natron. Could flag accuracy: urine claim should be sourced to Pliny and fullers; not necessarily everyone. But risk low-moderate.
+
+- Shot 31: "jars outside the door, donate", metaphor, PLATE laundry-jars: street door with big jars outside, stick passer-by hesitating. "donate" means leave jars for collection as payment? Public urinals placed in Pompeii. Card shows passer-by hesitating, not donation; confusing. Better: door with jars labelled "URINE" and coin on a step? "URINE JAR → PAY" or person dropping coin into jar with door labelled LATRINE. Actually "donate" means people would leave their urine in public jars, which were collected by fullers. Better card: street-corner jar, citizen stepping behind a screen, then arrow to fullonica. But one card + 0-3 words: "JAR BY DOOR → FULLONICA" maybe. That clarifies flow.
+
+- Shot 34: "garum, fermented fish guts", equation: fish + salt + sun (+ time) = jar "GARUM"; tone sage. The card's "(+ time)" plus 4 items + result may be busy but acceptable. Tone sage: plan says white default; sage not listed in tones? Palette says tone white default; night/slate/plum only grim beats; kraft on bread/oven; about 1 card in 4 at most. Sage appears here—tone inconsistency not in allowed palette. Also factual risk: garum was made from fish and salt fermented in the sun, so OK. Note card might be too wordy with "GARUM" only word. Could mention.
+
+- Shot 35: "everybody loves it", slam: MARK "EVERYBODY." + thumbs-up. Then shot 39 "most relatable sentence in Latin", slam: MARK "RELATABLE." on wall card. Back-to-back-ish with shot 38 quote, shot 39 slam. Repetition of MARK slam and on screen text that is assertion without evidence; "everybody loves it" — is it factual? Garum was popular and widely used, but "everybody" hyperbole. Factual risk: "everyone loved garum" not supportable; present as "widely used/popular." Could flag. Weak card: shot 39's "RELATABLE." adds nothing; better card technique: it is a punchline but card should be a wall with a single legible Latin phrase + English translation? Wait shot 38 is a photo of real graffiti "O wall... so much boring graffiti" (CIL IV 1904?). Actually CIL IV 1904 is a famous graffito: "Admiror, paries, te non cecidisse ruinis, qui totus legeres et te teneres, ...?" Hmm. Let's recall. Pompeian graffiti includes "O wall, I wonder why you haven't fallen in ruins, since you hold up so many idle writers"? Latin: "Admiror, paries, te non cecidisse ruinis, qui totus legeres et te teneres, Balbine, ...?" There is "O wall, I wonder if you have been ruined..." Actually the famous one is by "Scribonius" or "CIL IV 1904"? Let me think: "O wall, I am surprised that you have not fallen in ruins, since you support so many idle writers" — that's CIL IV 1904? Shot 37 claims real wall graffiti close-up (CIL IV 1904 wall). Shot 38 VO: '"O wall... so much boring graffiti"'. CIL IV 1904 Latin: "Admiror, paries, te non cecidisse ruinis / qui totus legeres et te teneres, Balbine..." Hmm no, I think that's the one attributed to "CIL IV 1904" = "Miror te paries..." Let me look up in memory: The often-quoted Pompeii graffito is "Admiror, paries, te non cecidisse ruinis qui totus legeres et te teneres, Balbine, ...?" Not sure. Another famous: "CIL IV 1904: 'Admiror te paries ...' 'I wonder, wall, that you haven't fallen in ruins, since you support all these idle writers'." Yes, that's probably it. So shot 38 quote translation is fine-ish; "so much boring graffiti" is loose but recognizable. Shot 39 "most relatable sentence in Latin" — but the line itself may be wrong: the graffito is Latin but "most relatable sentence in Latin" is a claim of judgement. Fine, but card adds nothing.
+
+- Shot 43: "Latin doesn't seem to have a word for volcano", equation "LATIN:" + mountain + "=" + big "?"; small subline "as far as we know". Equation format for absence is weak, and subline too small to read. Better: "LATIN WORD?" with empty speech bubble/question mark over mountain, maybe "NO WORD?" But factual risk: Did Latin lack a word for volcano? "Vesuvius" is Latin; words like "ignis", "flamma", "eruptio" exist. Historical Roman knowledge of volcanoes existed (Pliny the Elder described Vesuvius erupting in 79). The claim that "Latin doesn't seem to have a word for volcano" is a shakily framed point—Romans certainly had words for volcanic fire, and Pliny knew Vesuvius was volcanic. Modern historians debate whether Romans knew it was volcanic. Risk: high-ish; flag. Better card: "NO 'VOLCANO' WORD?" maybe with strikethrough "VOLCANO" and hill, to be careful.
+
+- Shot 44: "nobody alive has seen this one erupt", timeline with last eruption far left circled "??" and today 79 AD right, gap "NOBODY ALIVE". This timeline likely suggests prior eruption occurred "far left" known date, but question mark contradicts. Actually the last known eruption before 79 AD was ~217 BC? Or maybe not documented. If timeline shows far-left circled "??" with "NOBODY ALIVE" across gap, that implies there was an eruption far left. Confusing idea + possible factual risk: Vesuvius was not known to have erupted in historic memory before AD 79 (though a very ancient eruption ~190,000? no). There's the Samnite eruption ~800 BC? Actually archaeological evidence of pre-Roman eruptions (e.g., Avellino eruption ~1995 BC; the "Sammnite" eruption c. 800 BC?). Some records mention an eruption in 217 BC? No, that's the Campanian eruption? Let's be careful: Vesuvius's eruptive history includes prehistoric Avellino (c. 1995 BC), then no known historic eruption until AD 79. Some argue the "Okmok eruption"? No. So shot 44 card with "last eruption far left (circled '??')" is confusing: better to show a long blank timeline labelled "NO RECORDED ERUPTION" ending at 79 AD. Also the line "nobody alive has seen this one erupt" — as of the story's present? It's set at 79 AD. Fine.
+
+- Shot 45: "living next to a mountain your whole life", fused, hill with fuse sticking out of top, house next to it. That's a visual pun but the fuse is a spoiler: the next line says "it turns out it's a bomb." Two cards (45-46) same fuse, then 47 reveal; the fuse on 45 spoils the punch. Also "fused" technique in line with bomb metaphor. Weak card: shot 45 uses the bomb metaphor before the line; better to show a calm hill and house with "NORMAL?" or "NOBODY SUSPICIOUS" but no fuse. Actually shot 45 "living next to a mountain your whole life" should be thennow or narrative? Better: "LIFETIME" with house + hill; no fuse. Could cite shot 45 as weak because it reveals the joke early.
+
+- Shot 46: "it turns out it's a bomb", fused: same fuse lit, "BOMB." Fine but maybe bomb metaphor is arguably wrong: A volcano isn't a "bomb"; the danger is pyroclastic density currents etc. But the technique matches the line ("it turns out it's a bomb"). Weakness: could use "bomb" but not literal. Might be one of weakest? Possibly because the line is a reveal; the card gives it away on shot 45. Better to keep one card. Choose 45 as weak.
+
+- Shot 47: "not a plot twist, a lawsuit", strike: ink "PLOT TWIST" struck, MARK "LAWSUIT." But there's no lawsuit here! The lawsuit claim presumably refers to disputes over whether Vesuvius was a volcano (scholarly/legal dispute?). The card's MARK "LAWSUIT." implies a literal court case with no visual support — confusing and likely factually wrong. Factual risk: Romans had no concept of volcano; modern legal lawsuit? Hmm, the script line "not a plot twist, a lawsuit" maybe means "it turns out it's not a plot twist [in a movie], it's a lawsuit [a legal proceeding]"? Hmm what lawsuit? Maybe the idea: People in Pompeii died due to a "lawsuit" — like "legal action" against Vesuvius? Possibly the script means "not a plot twist, a natural disaster"? Hmm. Actually maybe the phrase is "it's not a plot twist, it's a lawsuit" meaning Vesuvius is "on trial"? Unclear. As a card, MARK "LAWSUIT." has no supporting image — confusing and unverifiable. Better card: "LAWSUIT?" with two gavel vs volcano? Hmm, better to depict a courtroom / gavel pointed at the mountain? That would still confuse. Alternatively replace with strike of "PLOT TWIST" and a mountain icon with "NOT A MOVIE" (3 words) — but it changes meaning. The task: give a better card for each; we can propose: "Gavel striking the volcano: 'NOT FICTION'." That keeps the intended idea (it's real, not a story) without claiming a specific lawsuit. Also flag factual risk: no known lawsuit in AD 79 Pompeii; if "lawsuit" means modern legal claim, needs sourcing; otherwise misleading. Good candidate for weakest.
+
+- Shot 49: "seventeen years ago a huge earthquake", thennow, split 62 AD cracked house | 79 AD same house still cracked, scaffold. Fine. Factual risk: AD 62 earthquake is well attested (Pliny, Tacitus); "seventeen years ago" from 79 = 62. Good.
+
+- Shot 50: "still haven't been fixed; tremors come and go", graph: hand drawing wobble line along timeline 62→79, small spikes. Fine but graph suggests quantified data; maybe okay. Repetition with shot 19 rattling cup? Fine.
+
+- Shot 52: "Pliny, seventeen, thirty kilometres across the bay", map with Misenum pin (Pliny stick), Pompeii pin, dotted line "30 KM". This is a compound of facts; card only shows distance and pins; "seventeen" (Pliny was 17? or 17 years old?) is not represented. Pliny the Younger was born in 61 or 62 AD, so about 17-18 at the eruption in August 79. That's the "seventeen" likely. Card misses his age. Could be one weakness: line does two things (age + location/distance) but the card only shows map. Better: map plus "PLINY, 17" at Misenum and "30 KM" — too much text? Could work with tiny "17". Hmm.
+
+- Shot 54: "not particularly alarming... frequent in Campania", proof: drawn letter scroll, ink "PLINY" name + quote excerpt "NOT ALARMING". Fine. Factual risk: the quote comes from Pliny the Younger's letter to Tacitus (6.20): "the buildings throughout Campania ... were in a shocking state" and "the area had been affected by earthquakes for a long time" — but "not particularly alarming" might be a paraphrase of Pliny's letter? Actually the letter says "There had been no unusual tremors for some days" ... Hmm. Pliny the Younger letter 6.20: "For some days there had been no tremors... the eruption began." He said tremors were not particularly dangerous? Also Pliny the Elder in Natural History described Campanian earthquakes as frequent. Risk: need to verify exact wording; if card labels it a Pliny quote excerpt, should be exact. Flag moderate: "NOT ALARMING" should be marked paraphrase unless quoting exactly. Also the letter is by Pliny the Younger, while shot 94 is Pliny the Elder. Ambiguity — card says just "PLINY," which could confuse with Elder later. Better to specify "PLINY THE YOUNGER" in proof card. This is a good weakness: shot 54's "PLINY" + shot 94's "PLINY THE ELDER" could confuse. But need exactly 8 weakest.
+
+- Shot 55: "so you shrug", narrator: narrator stickman shrug, ink "SAME AS EVERYONE". Weak: ink words "SAME AS EVERYONE" (3 words) don't match "so you shrug"; redundant; plus shot 51 narrator shrug scene repeats. Better: stickman shrug, no words or "EH." Actually the technique narrator matches; but the text is confusing. Could be one of 8: replace with "SHRUG" only (1 word) with drawn shrug. Hmm.
+
+- Shot 56: "phone buzzed with an earthquake alert every week", meter: phone with alert counter climbing 1,2,3..52. Factually wrong: modern phone earthquake alerts did not exist in AD 79; this is clearly a modern comparison, but presented as if in the story? Shot 55 "so you shrug" then "phone buzzed with an earthquake alert every week" — this is narrator bridging to modern-day (the video's narrator telling you how you/the viewer would feel?). Wait shot 2 "and you're still in Pompeii" — the viewer is placed in Pompeii as baker. Then shot 56 says "phone buzzed with an earthquake alert every week" — anachronism! In 79 AD there were no phones/alerts. Unless the narration is the present-day YouTuber speaking about his own modern experience ("so you shrug" then describes the viewer today?). The card shows a modern phone, which might read as the YouTuber. The line itself is ambiguous. But the biggest factual risk: earthquake early-warning system smartphone alerts only became operational in 2024 (West Coast, US), not 79 AD; if the card is in the 79 AD scene, that's anachronistic. The card should be clearly modern/present-day: label "TODAY" / phone with WEEKLY ALERT. And also note the counter climbing to 52 is meaningless (52 weeks = a year) and won't read in 2s. Better card: "TODAY" phone with repeating bell + "WEEKLY" (2 words) or a modern phone in split with "79 AD | TODAY" to disambiguate. This is a strong candidate: confusing idea + anachronism risk. Flag.
+
+- Shot 57: "you'd stop reading them, don't lie", slam: MARK "DON'T LIE." + phone face-down. Fine.
+
+-
+
+=== omniroute: auto/best-coding (free pool) ===
+[routed to: gemini-2.5-flash]
+### Factual Risk Flag
+* **Shots 71–72 ("100,000 times the energy / Hiroshima and Nagasaki combined")**: Conflates explosive/thermal yields. Vesuvius's thermal energy is roughly 100,000 times *one* Hiroshima bomb, but pairing it with "Hiroshima and Nagasaki combined" creates a mathematical mismatch (~36 kt combined vs. ~1.5 Mt for Vesuvius). Clarify the scale to avoid misleading comparisons.
+
+---
+
+### The 8 Weakest Cards & Replacements
+
+1. **Shot 30** (Too complex equation for 2s): 
+   * *Better:* MARK "URINE & SODA" with a tiny toga icon next to it.
+2. **Shot 50** (Dynamic hand-drawn graph line is unreadable quickly): 
+   * *Better:* MARK "17 YEARS" with a flat line punctuated by 3 small jagged tremor spikes.
+3. **Shot 56** (Climbing counter 1–52 on a phone is invisible in 2s): 
+   * *Better:* MARK "52 ALERTS" with a single vibrating phone icon and red notification dot.
+4. **Shot 68** (Multi-label cross-section with text arrows is too dense): 
+   * *Better:* MARK "PINE TREE SHAPE" with a minimalist triangle-topped tree icon.
+5. **Shot 79** (Split screen repeats the exact concept of the preceding cinema-scream plate): 
+   * *Better:* MARK "BREAD" with a single stickman staring blankly at a loaf of bread.
+6. **Shot 99** (Cluttered linked icons, dotted lines, and text nodes): 
+   * *Better:* MARK "SUFFOCATION" with a small lungs icon crossed out in red.
+7. **Shot 107** (Three-panel comic strip with text labels is impossible to parse in 2s): 
+   * *Better:* MARK "WALL" with a door icon half-submerged under a jagged stone pile.
+8. **Shot 113** (Grid of 10 tiny figures with 4 darkened under a roof is visually muddy): 
+   * *Better:* MARK "40%" with a tiny house icon over 4 grouped stick figures.
+
+=== groq: qwen/qwen3.8-27b ===
+Here are the 8 weakest cards in the plan, with replacements and a factual flag.
+
+1.  **Shot 29** (Card table says `30`? No, shot 29 is a photo per table, but **Shot 30** is the card).
+    *   *Issue:* The VO says "washes togas in water, soda... and urine." The card `toga + water + soda + jar "?" = CLEAN` implies soda is a cleaning agent for togas, which is factually incorrect (soda was for teeth/cleaning, urine for laundry). It’s a confusing "equation."
+    *   *Better Card:* **Shot 30** | `stack` | **URINE** | Three icons stacked: `Toga`, `Bucket (Urine icon)`, `Sparkle`. Label: **"URINE LAUNDRY."** (Cleaner visual link than a chemical equation).
+
+2.  **Shot 43**
+    *   *Issue:* "Latin doesn't seem to have a word for volcano." The card `ink "LATIN:" + mountain icon + "=" + big "?"` is visually vague and reads as "Latin = Mountain?" rather than "No Word."
+    *   *Better Card:* **Shot 43** | `strike` | **NO WORD** | Large ink word `"VULCANUS?"` struck through, replaced by `"MONS VESUVIUS"` (post-event name) or just `"???"` with a red circle. **Ref:** Technically *Vulcanus* was the god, not the mountain name until later. Use `"NO NAME?"` struck, `"JUST A HILL"` below.
+
+3.  **Shot 52**
+    *   *Issue:* "Pliny, seventeen, thirty kilometres across the bay." The card `bay map: Misenum pin (Pliny stick), Pompeii pin, dotted line ink "30 KM"` is static and doesn't convey the *distance across water* well in 2s.
+    *   *Better Card:* **Shot 52** | `measure` | **30 KM** | Two islands side-by-side (Misenum | Pompeii) with a ruler tape stretching between them, labeled **"30 KM ACROSS."**
+
+4.  **Shot 65**
+    *   *Issue:* "thirty-three km, nearly four Everests." The card `column next to 4 stacked Everest triangles` is visually cluttered and "Everest" may not be an immediately recognized scale reference for all viewers without context.
+    *   *Better Card:* **Shot 65** | `compare` | **4 EVERESTS** | One tall column icon next to a stack of **4** small mountain peaks (labeled `1 Everest`), ink **"4x TOWER."** (Simpler mental model: "It’s 4 mountains high").
+
+5.  **Shot 81**
+    *   *Issue:* "light as popcorn, raining for hours." The card `pumice vs popcorn on a seesaw` is a weak visual metaphor; pumice doesn't look like popcorn, and a seesaw implies balance, not equivalence.
+    *   *Better Card:* **Shot 81** | `overlay` | **LIGHT** | A pumice stone icon **floating** next to a popcorn kernel icon, both with `up-arrows` indicating low density. Ink: **"FLOATS."** (Pumice actually floats; this is a stronger, more distinct visual fact).
+
+6.  **Shot 106**
+    *   *Issue:* "picture a basketball hoop... taller than your front door." The card `same bar + hoop icon "3.05 M", pile line almost reaches it` is redundant with Shot 105 and hard to read in 2s.
+    *   *Better Card:* **Shot 106** | `scale` | **HIGHER** | A standard `Door` icon next to a `Basketball Hoop` pole, with the ash pile line **intersecting** the hoop’s crossbar. Ink: **"OVER 3M."** (Clear spatial relationship, no numbers needed if the hoop is recognizable).
+
+7.  **Shot 131**
+    *   *Issue:* "so close. sunrise was the plan." The card `night -> sunrise timeline, red circle on just-before-sunrise` is a generic timeline, not a specific emotional beat of *near-miss*.
+    *   *Better Card:* **Shot 131** | `silhouette` | **ALMOST** | A stick figure on a roof, looking at a single streak of light (sunrise) on the horizon, while a heavy ash cloud looms behind them. Ink: **"NEARLY."**
+
+8.  **Shot 150**
+    *   *Issue:* "the ones who stayed weren't stupid." The card `ink "STUPID" struck (callback to shot 4)` is a repetition of the exact same technique from Shot 4, violating the "variety" rule and feeling lazy.
+    *   *Better Card:* **Shot 150** | `negate` | **NOT STUPID** | A `Brain` icon with a green `Check`mark, or a `Confused Face` icon with a red `X`. Ink: **"RATIONAL?"** (Different visual anchor than the word strike).
+
+### Factual Risk Flag
+*   **Shot 30:** The VO implies soda (`soda`) is used with urine for laundry. Urine (ammonia) was for wool/laundry. Soda (sodium carbonate) was used for teeth and spot-cleaning, not bulk laundry with urine. **Fix:** Clarify in VO or card that they are separate cleaning routes (Urine for wool, Soda for spot/teeth) to avoid implying a "soda-urine mix for towels."
+*   **Shot 141:** "DNA says probably not two women." Recent studies (2022/2023) on the "Two Lovers" (or whatever iteration they are referring to, likely the *Fugitive* casts) actually suggest they *were* female or distinct individuals, but calling them "Two Maidens" is an outdated/cynical label often rejected by modern archaeology which emphasizes the chaos over romantic tropes. **Fix:** Verify if the specific cast pair in question has definitive DNA. If not, use "LIKELY NOT ROMANCE" rather than definitively negating gender/identity without a specific cast citation in the card.
+
+=== openrouter: nemotron-3-super-120b:free ===
+1. **Shot 8** — Reuses shot-7’s “79 AD” hugenum card with only a tiny struck “AUGUST” + “AUTUMN?” added; the dominant “79 AD” drowns the correction. 2 s is not enough to spot the delta.  
+   **Better:** PLATE calendar-page: “AUGUST 24” crossed out in red, “OCT/NOV?” hand-written beside it.
+
+2. **Shot 10** — “two things” → kit with two *empty* slots “1”“2”. Zero information; the next two beats fill them, but this card reads as blank.  
+   **Better:** Kit pre-filled: slot 1 running stick + red X “WHY STAY”, slot 2 stick + pillow “PILLOWS?”.
+
+3. **Shot 24** — “so which one is it” → dimmed 4-item kit (fountain, bath, tap, counter) with “BIG CITY?”/“SMALL TOWN?” labels pasted on sides. Kit format ≠ binary choice; visual clutter.  
+   **Better:** Split dashed: BIG CITY skyline | SMALL TOWN 4 houses, “?” on the divider.
+
+4. **Shot 30** — “toga + water + soda + jar ? = CLEAN; URINE pops” — four-input equation is dense; the “?”→“URINE” swap is clever but hard to parse in 2 s.  
+   **Better:** Split: left three clean icons (water, soda, toga) | right jar “?” → “URINE” stamp.
+
+5. **Shot 43** — “Latin… no word for volcano” → equation “LATIN: + mountain = ?”. Equation metaphor implies math, not lexicon; subline “as far as we know” is microscopic.  
+   **Better:** Object: Latin dictionary page open at “VOLCANUS” with “— no entry —” in red.
+
+6. **Shot 56** — “phone buzzed… every week” → meter “alert counter climbing 1,2,3..52”. Meter = gauge, not counter; 52 abstract dots don’t read as “weekly for a year”.  
+   **Better:** Grid 52 tiny phone icons in a year calendar, one red per week; or 52 red dots on a loop.
+
+7. **Shot 87** — “nothing anyone can tell you yet” → question “NOBODY KNOWS…” + clock icon. Text-only + vague clock; no visual of *who* doesn’t know.  
+   **Better:** Split: official shrugging | you_stick with “?” thought-bubble, clock ticking behind.
+
+8. **Shot 133** — “what they find isn’t what you’ve been told” → question “WHAT YOU’VE BEEN TOLD?” + book/shovel icons. Generic; doesn’t hint at the specific myth (frozen lovers, mid-action poses).  
+   **Better:** Split: dramatic movie pose (lovers embracing) | real contorted cast, “MYTH vs HEAT”.
+
+---
+
+**Factual risks**  
+- **Shot 8**: “AUTUMN?” presented as likely; scholarly consensus leans Oct/Nov but not settled.  
+- **Shots 71–72**: “100,000× Hiroshima” and “Hiroshima + Nagasaki combined” cite *thermal energy* only, not total yield; misleading without “thermal” qualifier.  
+- **Shots 112, 147**: “1,150 found” = plaster-cast bodies recovered to date, not total death toll; card says “FOUND” but viewers may read as “total dead”.  
+- **Shot 139**: “poses come from the heat” — pugilistic pose is heat-induced, but some body attitudes are from falling debris/suffocation; “the poses” over-generalises.  
+- **Shot 155**: “81 loaves” from one bakery (Modestus), one ancient account; “one account” subline mitigates.
+
+=== gemini: gemini-2.5-flash ===
+Here are the 8 weakest cards flagged
+
+=== mistral: mistral-medium-latest ===
+[error: HTTP Error 429: Too Many Requests]
+
+=== cohere: command-r-plus ===
+1. Shot 4: "Not because you're stupid" - Instead of striking through "STUPID?", consider a thought bubble with a question mark above the narrator stickman. This conveys the idea of questioning the viewer's intelligence without the need for a strike-through.
+2. Shot 12: "Grown adults tying pillows to their heads" - Rather than a stick figure with a pillow tied on their head, show a group of people with pillows tied to their heads, emphasising the absurdity of the situation.
+3. Shot 15: "Their whole job is walking in a circle" - Depict a group of donkeys walking in a circle, with one donkey breaking free and running away, to illustrate the monotony and desire to escape.
+4. Shot 28: "Roman fast food, no drive-through" - Show a Roman soldier trying to drive a chariot through a modern drive-through, with a red X over the scene, to highlight the incompatibility.
+5. Shot 43: "Latin doesn't seem to have a word for volcano" - Instead of an equation, draw a Roman scholar scratching their head next to a volcano, conveying the lack of a word for it.
+6. Shot 50: "Still haven't been fixed; tremors come and go" - Replace the hand-drawn wobble line with a shaking stick figure, emphasising the ongoing tremors.
+7. Shot 68: "Tall trunk, spreading at the top" - Use a simple diagram of a volcano with labels for "trunk" and "spread" to clarify the structure.
+8. Shot 79: "And you're thinking about bread" - Show a thought bubble with a loaf of bread above the narrator stickman, indicating their preoccupation with baking.
+
+Factual risk: Shot 34 - The process of making garum may be more complex than just fish + salt + sun, and the timeline might be longer. Consider adding a subline for clarity: "fermented for months."
+

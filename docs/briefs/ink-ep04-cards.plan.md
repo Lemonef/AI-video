@@ -15,7 +15,7 @@ Dark stretch (shots 100-131): no jokes; interrupts there are serious comparisons
 | 5 | three reasons that sound smart, the third is a trap | kit | reasons | 3 slots in a row labelled ink "1" "2" "3", slot 3 has a tiny bear-trap sticker + red circle |
 | 6 | you'll know which one would have caught you | question | | ink "WHICH ONE?" small, corner icons: bear_trap + you_stick |
 | 7 | rewind one day, Pompeii, 79 AD | hugenum | date | MARK "79 AD", tiny rewind-arrow icon |
-| 8 | not the August date in your school book | strike | date | same "79 AD" card + ink "AUGUST" struck in red, ink "AUTUMN?" added |
+| 8 | not the August date in your school book | strike | date | ink "AUGUST" big, struck in red; ink "AUTUMN?" beside it; tiny "79 AD" in the top corner (crit 12-12: the delta must dominate) |
 | 9 | most likely a copying mistake | metaphor | date | PLATE copy-mistake: monk stick figure copying a scroll, quill slips, one word smudged |
 | 10 | two things | kit | loops | 2 empty slots ink "1" "2" |
 | 11 | why so many people don't run | question | loops | slot 1 fills: running stick figure with red X, ink "WHY STAY?" |
@@ -30,7 +30,7 @@ Dark stretch (shots 100-131): no jokes; interrupts there are serious comparisons
 | 26 | between eleven and twenty thousand people | hugenum | guess | MARK "11,000-20,000" + ink "(estimates)", small town tick |
 | 27 | more street food than my neighbourhood | compare | food | bar compare: POMPEII food counters tall bar vs MY STREET short bar |
 | 28 | Roman fast food, no drive-through | strike | food | stick Roman at a counter, drive-through sign red-X'd, ink "CLOSE." |
-| 30 | washes togas in water, soda... and urine | equation | laundry | toga + water + soda + jar "?" = CLEAN; ink "URINE." pops on the jar |
+| 30 | washes togas in water, soda... and urine | kit | laundry | kit row: water drop · soda box · jar "?"; ink "URINE." stamps on the jar (crit: 5-element equation too dense) |
 | 31 | jars outside the door, donate | metaphor | laundry | PLATE laundry-jars: street door with big jars outside, stick passer-by hesitating |
 | 32 | do not drink from the jar | strike | laundry | same jars plate, red X over a cup next to the jar, ink "NO." |
 | 34 | garum, fermented fish guts | equation | | fish + salt + sun (+ time) = jar "GARUM"; tone sage |
@@ -41,18 +41,18 @@ Dark stretch (shots 100-131): no jokes; interrupts there are serious comparisons
 | 40 | why would anyone stay? reason number one | kit | reasons | 3-slot row back, slot 1 glows, ink "1" |
 | 41 | no idea that hill is dangerous | question | hill | green hill with smiley sun, ink "DANGER?" tiny |
 | 42 | green hill covered in vineyards | metaphor | hill | PLATE vineyard-hill: green cone hill striped with vine rows, farmer stick figure |
-| 43 | Latin doesn't seem to have a word for volcano | equation | hill | ink "LATIN:" + mountain icon + "=" + big "?" ; small subline "as far as we know" |
+| 43 | Latin doesn't seem to have a word for volcano | question | hill | Roman stick figure points at the mountain, empty speech bubble, ink "VOLCANO?"; small subline "as far as we know" (crit: equation read as maths) |
 | 44 | nobody alive has seen this one erupt | timeline | hill | timeline: last eruption far left (circled "??"), today 79 AD right, gap labelled "NOBODY ALIVE" |
 | 45 | living next to a mountain your whole life | fused | bomb | hill with a fuse sticking out of the top, house next to it |
 | 46 | it turns out it's a bomb | fused | bomb | same, fuse lit, ink "BOMB." |
 | 47 | not a plot twist, a lawsuit | strike | bomb | ink "PLOT TWIST" struck, MARK "LAWSUIT." |
 | 48 | reason number two: the shaking is normal | kit | reasons | 3-slot row, slot 2 fills: shaking-cup icon, ink "2" |
 | 49 | seventeen years ago a huge earthquake | thennow | quake62 | split 62 AD cracked house \| 79 AD same house still cracked, scaffold |
-| 50 | still haven't been fixed; tremors come and go | graph | quake62 | hand drawing a wobble line along a timeline 62 -> 79, small spikes |
+| 50 | still haven't been fixed; tremors come and go | graph | quake62 | flat line 62 -> 79 with 3 small spikes drawn by a hand, ink "17 YEARS" (crit: keep it to 3 spikes) |
 | 52 | Pliny, seventeen, thirty kilometres across the bay | map | bay | bay map: Misenum pin (Pliny stick), Pompeii pin, dotted line ink "30 KM" |
 | 54 | "not particularly alarming... frequent in Campania" | proof | bay | drawn letter scroll, ink "PLINY" name + quote excerpt "NOT ALARMING" |
 | 55 | so you shrug | narrator | | narrator stickman shrug, ink "SAME AS EVERYONE" |
-| 56 | phone buzzed with an earthquake alert every week | meter | alerts | phone with alert counter climbing 1,2,3..52 |
+| 56 | phone buzzed with an earthquake alert every week | hugenum | alerts | MARK "52" + ink "ALERTS A YEAR", one vibrating phone icon (crit: a counter animation does not read in 2 s) |
 | 57 | you'd stop reading them, don't lie | slam | alerts | MARK "DON'T LIE." small phone face-down |
 | 58 | two reasons down | kit | reasons | 3-slot row: 1 and 2 ticked green, slot 3 trap |
 | 59 | reason three gets people killed | slam | reasons | slot 3 zoomed, red circle, MARK "#3" tone night, paper words |
@@ -88,7 +88,7 @@ Dark stretch (shots 100-131): no jokes; interrupts there are serious comparisons
 | 96 | "fortune favours the brave" | quote | elder | ink quote under the ship, red underline |
 | 97 | he reaches the beach, never leaves it | metaphor | elder | PLATE empty-beach: Stabiae beach, ash sky, one small empty boat, no body; tone slate, paper words |
 | 98 | probably not poison gas | strike | elder | ink "POISON GAS?" struck through |
-| 99 | heart or breathing gave out, friends survived | linked | elder | heart icon + lungs icon linked by dotted line to ink "MOST LIKELY", small "FRIENDS OK" tick |
+| 99 | heart or breathing gave out, friends survived | linked | elder | heart icon + lungs icon joined by a dotted line, ink "MOST LIKELY" (crit: cut clutter) |
 | 100 | you make the choice that sounds smartest | narrator | | narrator stickman, ink "THE SMART CHOICE?" |
 | 101 | reason number three: stay indoors | kit | reasons | 3-slot row, slot 3 fills: house + door closed, trap ring around it |
 | 102 | it doesn't stop | slam | | MARK "IT DOESN'T STOP." tone night, paper words |
@@ -177,6 +177,9 @@ Dark stretch (shots 100-131): no jokes; interrupts there are serious comparisons
 | 156 | you bake bread for a living | scene | callback: same oven shot as shot 13, flour, then fade |
 | 157 | you just didn't get to take it out | photo | carbonised Pompeii loaf (Naples museum), museum light |
 | 162 | do you grab a pillow and walk? | scene | YOU at the door with a pillow, looking out |
+
+## Free-model critique folded 12-12
+`ink-ep04-cards.check.txt` (glm, minimax, gemini via omniroute, qwen, nemotron): 6 cards simplified (8, 30, 43, 50, 56, 99). Rejected: energy "mismatch" (fact T9 = Wikipedia lead wording, hedged), "soda not used in laundry" (fact C7 OK), shot 150 strike repeat (deliberate callback to shot 4).
 
 ## Mix check (by hand, 2026-12-12)
 Cards: 132 of 163 (81%; ep03 v3 was 70%: card-heavy, revisit at minute-1 review). Script-checked 12-12: 25 formats, top slam 13 (10%), hugenum/strike/kit/question 10 each (8%) -> all under 15%; no same-fmt neighbours outside a thread; no duplicate shots. Threads: reasons, clock, date, loops, donkey, guess, food, laundry, wall, hill, bomb, quake62, bay, alerts, column, energy, leave, movie, pumice, popcorn, lastchance, pillows, elder, pile, roof, dead, quakes, surge, room, dig, casts, myths, maidens, robbers, answer, bread, today, final.
