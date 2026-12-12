@@ -1,5 +1,7 @@
 # ep04 Pompeii explain-card plan (line first)
 
+> Superseded 2026-12-12 by `ink-ep04-shots.plan.md` (real voice timing, photos placed). Kept for the card ideas.
+
 Source of VO per shot: `videos/pastly-life/04-pompeii-ink/assets/vo/beats.json` (script v4, 84 beats, 163 shots; shot n = n-th shot slot in beat order, words split evenly per beat). Playbook: second-brain skills/pastly-explainer/reference/explain-cards.md (picker 1-7). Planned 2026-12-12 (away run, Claude), before VO timing; shot numbers re-check after the re-record if make_vo_inputs shot counts change.
 `MARK` = Anton marker words, `ink` = Ink Free words, `PLATE <key>` = whole-card Ink-flat Codex drawing, file `assets/ink/cards/ep04-<key>.png`, pure white, stick-figure people, no text. Sticker names = new sticker sheet ep04 (list at the end) unless marked (ep03) = reuse from 03-brinksmat-ink/assets/ink/stickers.
 Tone: white default; `night`/`slate`/`plum` only on the grim beats (with paper words); `kraft` on bread/oven; about 1 card in 4 at most.

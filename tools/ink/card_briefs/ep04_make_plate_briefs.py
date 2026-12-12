@@ -44,6 +44,11 @@ PLATES = {
  'empty-beach': ("ep04 shot 97: Pliny the Elder reaches the beach at Stabiae and never leaves it (grim, no body)",
    "an empty beach line with calm water; one small empty wooden Roman rowing boat pulled up on the sand; the sky above "
    "is a flat dark grey band of ash; no people at all. Quiet and sad, not scary."),
+ 'beach-sheet': ("ep04 shot 97 redo: Pliny the Elder reaches the beach at Stabiae and never leaves it (grim, no body)",
+    "seen low over the sand, very large in the front and cut off by the left edge: a plain white sheet spread on the sand "
+    "with a dent where someone was lying, two small clay cups beside it, one tipped over with a little water running out; "
+    "far away on the right a small empty Roman ship waits at the water line; a flat dark grey band of ash fills the top; "
+    "no people at all. Quiet and sad, not scary."),
  'storm-window': ("ep04 shot 115: staying inside during a storm is usually great advice",
    "a small cosy Roman house with one window glowing with warm lamp light; slanted grey lines falling outside like "
    "heavy rain or stones; calm, slightly uneasy mood."),

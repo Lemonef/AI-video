@@ -1,7 +1,8 @@
 """ep04 (Pompeii) explain-card stickers: sheet -> {sticker name: what to draw}, in cell order.
 
 One source for both the drawing briefs (ep04_make_sticker_briefs.py) and the cutter (tools/ink/cut_ep04.py).
-From docs/briefs/ink-ep04-cards.plan.md "Stickers"; timer/clock reuse the ep03 stopwatch."""
+s1-s4: docs/briefs/ink-ep04-cards.plan.md "Stickers". s5-s6: the "new" rows of docs/briefs/ink-ep04-shots.plan.md
+(tools/ink/ep04_shot_plan.py). Reused from ep03: stopwatch, gavel."""
 SHEETS = {
  's1': {'hourglass': "a wooden hourglass with sand running through it",
         'bear_trap': "a steel bear trap standing open with big teeth",
@@ -35,20 +36,20 @@ SHEETS = {
         'thermometer': "a glass thermometer with the red liquid almost at the very top (no scale numbers)",
         'kettle': "a metal kettle with steam blowing from its spout",
         'roof_tile': "one curved terracotta roof tile with wavy heat lines above it"},
- 's5': {'ship': "an ancient Roman rowing warship with one square sail and a row of oars",
-        'scroll': "an open papyrus scroll with wiggly lines instead of writing",
-        'heart': "a simple red anatomical-looking heart",
-        'lungs': "a pair of simple pink lungs",
-        'house_closed': "a small Roman house with a red tiled roof, its door and shutters closed",
-        'door': "a tall plain wooden front door in a stone frame",
+ 's5': {'ship': "an ancient Roman rowing warship with one square sail and a row of oars, seen from the side",
+        'small_boat': "a tiny wooden fishing boat with a patched sail, seen from the side",
         'basketball_hoop': "a basketball hoop with net and backboard on a tall pole",
-        'gas': "a swirling orange-grey puff of hot gas"},
- 's6': {'ash': "a heap of dark grey ash with a few flakes floating above it",
-        'shovel': "a digging shovel stuck upright in grey ash",
-        'plaster_bucket': "a wooden bucket pouring thick white liquid plaster",
-        'dna': "a blue and red DNA double helix",
-        'silhouette_pair': "two plain solid black human silhouettes sitting side by side, calm, no details",
         'pillow': "a fat white pillow with a rope tied around it",
-        'button': "one big round red push button on a grey base",
-        'cracked_house': "a small Roman house with a big crack down its wall and wooden scaffolding on one side"},
+        'dna': "a blue and red DNA double helix standing upright",
+        'plaster_bucket': "a wooden bucket tipped over, pouring thick white liquid plaster",
+        'shovel': "a digging shovel with a wooden handle, blade pointing down",
+        'scroll': "an open papyrus scroll, completely blank"},
+ 's6': {'chariot': "a small Roman two-wheeled chariot with one bored horse, no driver, seen from the side",
+        'menu_sign': "a modern drive-through menu board on a pole, its panels completely blank",
+        'oil_lamp': "a small clay Roman oil lamp with one calm flame",
+        'calendar': "a tear-off wall calendar, its page completely blank, with two orange autumn leaves falling beside it",
+        'sofa': "a modern comfy living-room sofa seen from the front",
+        'floor_lamp': "a modern floor lamp with a round shade, switched on",
+        'cracked_house': "a small Roman house with a big crack down its wall and wooden scaffolding on one side",
+        'stone_step': "a wide low stone doorstep with two steps, seen from the front"},
 }

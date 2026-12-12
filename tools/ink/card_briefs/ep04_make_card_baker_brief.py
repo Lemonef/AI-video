@@ -40,6 +40,14 @@ SHEETS = {  # key -> (file, number of figures, style reference, what to draw)
         + 'Left: standing in side view facing right, one arm stretched out in front holding ONE small light grey stone full of little holes on the end of the arm, head bent to look at the stone, curious little smile. '
         'Middle: the stone burns: leaning back, the stone has just left the hand and hangs in the air with three short red heat lines above it, the end of that arm is red, eyes wide, mouth open in pain. '
         'Right: standing under a flat wooden tray held over the head with both arms, looking up at it, worried, the tray is empty.'),
+    'ep04-card-people-b': ('card_people_b', 8, f'{EP}/assets/ink/sheets/card_baker_a.png',
+        'One 16:9 picture with exactly 8 separate stick figures, 2 rows of 4, every figure large (about 40% of the picture height), wide empty white space between them, nothing overlapping. '
+        + LOOK + 'Same head size and same line weight in all 8. THE BAKER in drawings 1 to 5 is the baker of the first reference image: small soft off-white baker cap, plain knee-length off-white tunic, flat brown apron. ' + END
+        + 'The 8 drawings, left to right, top row first: (1) the baker holding a modern smartphone in one hand and staring at it, bored; (2) the baker adoring something up in the sky, both arms folded together at the chest, happy smile; '
+        '(3) the baker sitting down facing the viewer, knees bent, arms on the knees, no chair drawn; (4) the baker holding one round loaf of bread in both arms, dreamy smile; (5) the baker walking to the right, calm, side view; '
+        '(6) a person of TODAY sitting down facing the viewer, knees bent, arms on the knees, no chair drawn, plain grey hoodie, short dark hair, no cap; '
+        '(7) a Roman man in a plain olive green tunic, short dark hair, pointing to the right with one arm, mouth open, trying to find a word; '
+        '(8) a Roman man in a plain dull red tunic, short dark hair, side view facing left, holding a bowl out in front with both arms, happy. Do not write the numbers.'),
 }
 
 
