@@ -14,7 +14,8 @@ REPO = Path('D:/AI-video')
 EP = 'videos/pastly-life/04-pompeii-ink'
 EP3 = 'videos/pastly-life/03-brinksmat-ink/assets/ink/scenes'
 BAKER = f'{EP}/assets/ink/sheets/master_baker.png'
-STYLE = [f'{EP3}/m2e_gold_reveal.png', f'{EP3}/m4a_merry_xmas.png']
+# s03 attempt 2 = closest to ep03 (clean fills, black limbs); attempts without it drifted into stipple and hatching.
+STYLE = [f'{EP}/assets/ink/scenes_v2/s03-door-eruption.png', f'{EP3}/m2e_gold_reveal.png']
 PROTECTED = ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "package-lock.json", "tsconfig.json",
              "conftest.py", "**/conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg",
              "videos/pastly-life/01-eiffel-ink/**", "videos/pastly-life/02-blackbeard-ink/**", "videos/pastly-life/03-brinksmat-ink/**",
@@ -22,7 +23,7 @@ PROTECTED = ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "pa
              f"{EP}/assets/ink/scenes/**", f"{EP}/script/**", f"{EP}/final/**", f"{EP}/assets/thumbs_art/**"]
 
 LOOK = ("Hand-inked storybook illustration, thick charcoal outlines, soft cel shading with a clear light side and shadow side on "
-        "every figure, wall and object, muted desaturated vintage palette, clean crisp ink lines, no grain. The set FILLS THE "
+        "every figure, wall and object, muted desaturated vintage palette, clean crisp ink lines, smooth flat colour fills with ONE simple shadow shape each: no stipple, no hatching, no scratchy texture, no grain. The set FILLS THE "
         "WHOLE FRAME edge to edge: real walls, floor, ceiling or sky, never a blank or white background. Three depth layers: a "
         "darker FOREGROUND object cut off by the frame edge, the action in the MIDDLE, a detailed BACKGROUND. Every figure and "
         "object casts a soft contact shadow. Small lived-in props everywhere, each readable. Place: Pompeii, Roman town, 79 AD. "
@@ -52,6 +53,8 @@ SCENES = {
 }
 
 for key, (vo, scene) in SCENES.items():
+    if sys.argv[1:] and key not in sys.argv[1:]:
+        continue
     jid = f'ep04-scene2-{key}'
     out = f'{EP}/assets/ink/scenes_v2/{key}.png'
     manifest = f'{EP}/assets/ink/art_manifests/{jid}.json'
@@ -61,7 +64,7 @@ for key, (vo, scene) in SCENES.items():
              "gates": [f"python -I tools/ink/check_art.py {manifest}"], "protected": PROTECTED,
              "context_files": [BAKER] + STYLE, "plan_check": f"{EP}/script/briefs/{plan.name}"}
     body = f"""# Goal
-ONE story scene for ep04 (Pompeii), VO: "{vo}". It must look like the next episode of the SAME show as the two ep03 scenes: same ink, shading, depth and richness.
+ONE story scene for ep04 (Pompeii), VO: "{vo}". It must look like the next episode of the SAME show as the two STYLE MATCH scenes: same ink, shading, depth and richness.
 
 # Files
 - NEW `{out}`
@@ -70,7 +73,8 @@ ONE story scene for ep04 (Pompeii), VO: "{vo}". It must look like the next episo
 Use your built-in image generation tool, 16:9, never below 1672x941. Pass these images to it:
 - CHARACTER IDENTITY: {BAKER}
 - STYLE MATCH (copy line weight, shading, grading, depth, amount of set detail; NOT the people, place or objects): {STYLE[0]} and {STYLE[1]}
-Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the two STYLE MATCH images and LOOK. Redo (up to 3 times) if it is flatter, paler, emptier or less shaded than they are, if any background is blank, if a figure has no shadow, if the baker does not match the sheet, if the figure count is wrong, or if any text appears.
+The diff may hold ONLY the scene PNG: never save comparison sheets or scratch files in the repo.
+Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the two STYLE MATCH images and LOOK. Redo (up to 3 times) if it is flatter, paler, emptier or less shaded than they are, if any background is blank, if a figure has no shadow, if walls or stone look scratchy or stippled, if the baker does not match the sheet (arms and legs must be BLACK), if the figure count is wrong, or if any text appears.
 
 PROMPT:
 {LOOK}
