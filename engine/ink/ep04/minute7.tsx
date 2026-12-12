@@ -2,7 +2,6 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, staticFile, useCurrentFrame} from 'remotion';
 import {At, Draw, Hand, INK, Marker, Pic, pop, ramp, shake, soft, Svg, t} from '../compositions/BuildCardProof';
-import {Mass} from '../compositions/ExplainCardProof';
 import {Card, Person, Scene, since, Tag} from './kit';
 import {BOATHOUSE_CARDS, BOATHOUSE_HITS} from './boathouse';
 import {Lamp, LAMP, lampX, OUT} from './minute6';
@@ -43,6 +42,17 @@ const B64: React.FC<P> = () => {
 
 // b65-b67, one picture: "Hot gas. And ash. / Rolling down the mountain. Faster than anyone can run. / Hot enough to kill in moments."
 const PUFFS: [number, number, number][] = [[0, -60, 150], [-90, 90, 170], [-170, -190, 190], [-230, 30, 200], [-340, -330, 220], [-400, -110, 230], [-420, 130, 210], [-560, -460, 240], [-600, -240, 250], [-640, 10, 240]];
+// the body behind the front: scattered puffs of different sizes, long enough that its back end never enters the picture
+const rnd = (n: number) => { const v = Math.sin(n * 91.7 + 13.1) * 43758.5; return v - Math.floor(v); };
+const BODY: [number, number, number][] = Array.from({length: 125}, (_, i): [number, number, number] => [-430 - 27 * i + 150 * (rnd(i) - 0.5), -130 + 1330 * ((i * 0.382 + 0.3 * rnd(i + 200)) % 1), 130 + 150 * rnd(i + 400)]).sort((a, b) => rnd(a[0]) - rnd(b[0]));
+/** Billows: one ink outline around everything, then puff over puff, flat, with one dark shadow edge like the smoke in the drawn scenes. */
+const Billow: React.FC<{puffs: [number, number, number][]}> = ({puffs}) => (
+  <g>
+    {puffs.map(([x, y, q], i) => <circle key={`o${i}`} cx={x} cy={y} r={q + 9} fill={INK}/>)}
+    <rect x={Math.min(...puffs.map((c) => c[0]))} y={-100} width={Math.max(...puffs.map((c) => c[0])) - Math.min(...puffs.map((c) => c[0])) - 620} height={1300} fill="#332e36"/>
+    {puffs.map(([x, y, q], i) => <g key={i}><circle cx={x} cy={y} r={q} fill="#332e36"/><circle cx={x - q * 0.09} cy={y - q * 0.12} r={q * 0.86} fill={['#57515f', '#4f4957', '#5f5867'][i % 3]}/></g>)}
+  </g>
+);
 const ROAD = 860;
 const B65: React.FC<P> = () => {
   const f = useCurrentFrame(), faster = since('b65', 'b66', 1.3), can = since('b65', 'b66', 2.5), hot = since('b65', 'b67', 0);
@@ -59,7 +69,7 @@ const B65: React.FC<P> = () => {
       <Svg><path d={`M-40 ${ROAD} H1960`} stroke={BONE} strokeWidth={9}/></Svg>
       {f < can + 14 && <Person n="you_run" x={runner} foot={ROAD + 4 - Math.abs(Math.sin(f / 2)) * 16} h={360}/>}
       <Svg>
-        <Mass line={9} base="#3f3a42" light="#57515b" puffs={[...PUFFS.map(([dx, dy, r], i) => ({x: front + dx, y: 560 + dy + 14 * Math.sin(f / 4 + i), r, id: i})), ...Array.from({length: 24}, (_, i) => ({x: front - 560 - Math.floor(i / 4) * 290, y: -60 + (i % 4) * 330, r: 270 + 12 * Math.sin(f / 5 + i), id: 20 + i}))]}/>
+<Billow puffs={[...BODY.map(([dx, y, q], i): [number, number, number] => [front + dx + 10 * Math.sin(f / 6 + i), y + 12 * Math.cos(f / 5 + i * 2), q]), ...PUFFS.map(([dx, dy, q], i): [number, number, number] => [front + dx, 560 + dy + 14 * Math.sin(f / 4 + i), q])]}/>
       </Svg>
       {dark > 0 && <AbsoluteFill style={{background: NIGHT, opacity: 0.8 * dark}}/>}
       {heat > 0 && <AbsoluteFill style={{background: `radial-gradient(ellipse 75% 70% at 50% 60%, rgba(255,110,40,${heat}), rgba(255,110,40,0) 100%)`}}/>}
