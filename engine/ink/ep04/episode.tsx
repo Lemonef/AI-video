@@ -23,6 +23,7 @@ export type Part = {cards: CardRow[]; hits: Hit[]};
 export const EP04_PARTS: Part[] = [MINUTE1, MINUTE2, MINUTE3, MINUTE4, MINUTE5, MINUTE6, MINUTE7, MINUTE8];
 const BEATS = Object.keys(voice) as Beat[];
 const SFX_TAIL = 45;
+const HIT_LEVEL = 0.65; // all hits together, so they stay under the voice
 
 const span = (part: number | null) => {
   const parts = part === null ? EP04_PARTS : [EP04_PARTS[part]];
@@ -37,7 +38,7 @@ export const Ep04: React.FC<CardProps & {part: number | null}> = ({look, part}) 
     <AbsoluteFill style={{background: '#fff'}}>
       {cards.map(([b, C, end, under = 0]) => <Sequence key={b} from={beatAt(b) - zero} durationInFrames={beatAt(end) - beatAt(b) + under}><C look={look}/></Sequence>)}
       {BEATS.slice(BEATS.indexOf(from), BEATS.indexOf(to)).map((b) => <Sequence key={b} from={beatAt(b) - zero}><Audio src={staticFile(`vo/${b}.wav`)}/></Sequence>)}
-      {hits.flatMap(([b, n, v, ...secs]) => secs.map((s) => <Sequence key={`${b}-${n}-${s}`} from={beatAt(b) - zero + t(s)} durationInFrames={SFX_TAIL}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v}/></Sequence>))}
+      {hits.flatMap(([b, n, v, ...secs]) => secs.map((s) => <Sequence key={`${b}-${n}-${s}`} from={beatAt(b) - zero + t(s)} durationInFrames={SFX_TAIL}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v * HIT_LEVEL}/></Sequence>))}
     </AbsoluteFill>
   );
 };
