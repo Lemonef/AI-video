@@ -62,6 +62,8 @@ EMPTY_CUE = "An EMPTY place: NO people, NO faces, NO silhouettes anywhere. "
 BAKERY = ("The room is the SAME bakery as the bakery reference image: purple-grey cracked plaster with a dull red lower band, dark ceiling "
           "beams, domed brick oven, loaf shelves, terracotta jars. ")
 BEFORE = ("STORY TIME: a normal day BEFORE the eruption. The mountain, if seen, is a calm green hill: NO smoke, NO ash, NO falling stones. ")
+STONES = ("The fallen stones are SMALL light grey pumice pebbles, egg size at most, hundreds of them lying like deep gravel; NEVER boulders or "
+          "rocks, and never smooth white snow. ")
 SHELF = ("one thick wooden plank shelf on two wooden brackets, on the cracked purple-grey plaster bakery wall, holding exactly four plain "
          "terracotta cups without handles")
 AVOID = ("AVOID: a big clay jar or amphora in a bottom corner (the style images have one; do NOT copy it, use only the named FOREGROUND object), flat clipart look, blank or pale empty background, floating objects, missing shadows, orange glow over everything, strong saturated colours, busy rough textures, crowded clutter, "
@@ -127,9 +129,9 @@ SCENES = {
    "smiles, the father looks back over the shoulder. SET: their open house door, a spilled stool, scattered clothes, shutters, stepping "
    "stones, a dark ash cloud rolling over the rooftops. FOREGROUND: a dark fountain edge cut off by the bottom left corner."),
  's89-road-stones': ("many people do leave, walking out through the stones",
-   "LIGHT: almost dark in the afternoon, thick grey air, one small oil lantern carried in the line gives the only warm light. CAMERA: high, from a "
-   "hill beside the road. ACTION: a long thin line of about 12 tiny ROMANS walking away along the road into the distance, hunched, bundles "
-   "on their backs; small pale stones falling everywhere and bouncing. SET: a paved Roman road out of the town gate, pale stones already "
+   STONES + "LIGHT: almost dark in the afternoon, thick grey air, one small oil lantern carried in the line gives the only warm light. CAMERA: high, from a "
+   "hill beside the road, looking AWAY from the volcano towards low open hills and the sea: the mountain is behind the camera and is NOT in the picture. ACTION: a long thin line of about 12 tiny ROMANS walking away along the road into the distance, hunched, bundles "
+   "on their backs; small pale stones falling everywhere and bouncing. SET: the town gate and walls small at the near left, a paved Roman road leading away from them, small pebbles already "
    "ankle deep, roadside stone tombs, cypress trees bent under ash, an abandoned cart. FOREGROUND: a dark stone milestone without any "
    "writing cut off by the bottom left edge."),
  's103-window-stones': ("the stones turn grey and keep falling",
@@ -142,7 +144,7 @@ SCENES = {
  's108-beam-look': ('then you hear the roof',
    'LIGHT: dark violet-grey room, one oil lamp on the table is the only warm light. CAMERA: close, slightly below the face. ACTION: exactly 1 figure, YOU, head tilted up, eyes rolled up to the ceiling, worried eyebrows, small tight open mouth, one gloved hand raised near the chest, a little dust landing on the cap. Above, one huge old ceiling beam sags in the middle and a thin stream of dust falls from it. SET: oven gone dark with a few embers, loaf shelves, grey stones spilled in through the window, jars, a hanging basket tilted to one side. FOREGROUND: a flour sack cut off by the bottom left edge.'),
  's109-beam-crack': ('that creak is fine, that creak is totally fine',
-   'LIGHT: weak warm lamp light from below left, cool violet-grey dark above. CAMERA: looking up at an angle along the ceiling into the depth of the room. ACTION: one huge old ceiling beam bends down in the middle with ONE long jagged black crack, a few splinters, dust and three small grey stones falling. SET: the other beams in a row behind it, roof boards, a tilted hanging basket, the top of the domed oven and loaf shelves below. FOREGROUND: the dark end of another beam cut off by the top right corner.'),
+   'STORY TIME: deep in the disaster, not a normal day: the oven is DEAD and black inside with no fire and no bread in it, and the window is blocked to the top by small grey stones so NO sky is visible. LIGHT: ONE oil lamp on the floor out of frame gives weak warm light from below left, cool violet-grey dark above. CAMERA: looking up at an angle along the ceiling into the depth of the room. ACTION: one huge old ceiling beam bends down in the middle with ONE long jagged black crack, a few splinters, dust and three small grey stones falling. SET: the other beams in a row behind it, roof boards, a tilted hanging basket, the top of the dark dead oven and half-empty dusty loaf shelves below. FOREGROUND: the dark end of another beam cut off by the top right corner.'),
  's116-lamp-sit': ("if the roof holds till morning, we walk out at sunrise",
    "LIGHT: night, ONE small oil lamp on the floor is the only light, warm on the faces, big shadows on the wall behind. CAMERA: low, "
    "over the shoulder of the nearest person. ACTION: exactly 3 figures sitting on the floor around the lamp: the nearest ROMAN seen from behind, YOU facing us holding both hands to the lamp, "
@@ -150,10 +152,10 @@ SCENES = {
    "on everything, a jug and a torn loaf beside the lamp, a wooden prop holding up the beam. FOREGROUND: a dark flour sack cut off by the "
    "bottom right edge."),
  's118-night-heap': ("you've got a few hours left, and you don't know it",
-   "LIGHT: black-blue night, dim red glow far off behind the ash cloud, ONE tiny warm window light. CAMERA: wide and high over the "
-   "street, the town looks small and buried. ACTION: the bakery half buried: grey stones heaped up to the top of its door and the "
+   STONES + "LIGHT: black-blue night, dim red glow far off behind the ash cloud, ONE tiny warm window light. CAMERA: wide and high over the "
+   "street, the town looks small and buried. ACTION: the bakery half buried: a deep slope of these pebbles heaped up to the top of its door and the "
    "window ledges, roof tiles sagging under stones, the one lit window just above the heap; stones still falling. SET: the whole street "
-   "filled with grey stones, other roofs broken in, the top of a buried cart and an awning pole sticking out, the dark mountain behind. "
+   "filled knee to door deep with the same pebbles, other roofs broken in, the top of a buried cart and an awning pole sticking out, the dark mountain behind. "
    "FOREGROUND: a dark broken roof edge with tiles cut off by the bottom left corner."),
  's119-dawn-cups': ('early the next morning, the ground trembles again',
    'LIGHT: weak cold grey dawn from a window half blocked by grey stones, no oven glow at all. CAMERA: eye level, along the wall at an angle, the SAME shelf and angle as in a calm morning scene. ACTION: a wooden wall shelf with exactly four plain terracotta cups without handles under a thin layer of grey ash dust, one cup lying on its side, the others rattling, short black shake lines beside them. SET: behind it the cold bakery room fully drawn: dead domed oven, loaf shelf, work table, all grey with dust, small heaps of grey stones on the floor. FOREGROUND: the dark corner of the work table with a tipped-over cup, cut off by the bottom right corner.'),

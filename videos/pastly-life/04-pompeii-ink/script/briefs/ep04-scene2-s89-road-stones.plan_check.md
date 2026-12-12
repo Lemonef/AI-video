@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s89-road-stones
-brief-sha256: 984bbaff9f857a3d761843afde81fa94b5df61c930def61024bd948c862ff1c4
+brief-sha256: a0692e2d8fd8bd25a15b04ec10f717e03f6582d1a3c623c13931641465136ea4
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 
