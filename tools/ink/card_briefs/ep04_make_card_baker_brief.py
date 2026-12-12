@@ -2,9 +2,12 @@
 cut from master_baker.png look degraded, the monk on ep04-copy-mistake.png is the good stickman).
 8 big poses per sheet, never 40+: a crowded sheet gives ~200 px figures that go soft on a 1080p card.
 Story scenes keep master_baker.png. Run: python tools/ink/card_briefs/ep04_make_card_baker_brief.py"""
-import hashlib
 import json
 import pathlib
+import sys
+
+sys.path.insert(0, 'D:/second-brain')
+from tools.pipeline.brief import plan_check_hash  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 EP = 'videos/pastly-life/04-pompeii-ink'
@@ -55,7 +58,7 @@ The file exists and `python -I tools/ink/check_art.py {MANIFEST}` prints OK. Rep
 def main():
     (ROOT / MANIFEST).write_text(json.dumps({'kind': 'plates', 'files': [OUT]}), encoding='utf-8')
     (ROOT / BRIEF).write_text(TEXT, encoding='utf-8', newline='\n')
-    digest = hashlib.sha256((ROOT / BRIEF).read_bytes()).hexdigest()
+    digest = plan_check_hash(ROOT / BRIEF)
     (ROOT / META['plan_check']).write_text(f'# Plan check: {JID}\nbrief-sha256: {digest}\n\nZen 2026-12-12: card stickman must look like the monk card, not the mascot sheet. 8 big poses, no text.\n\nVERDICT: PASS\n', encoding='utf-8', newline='\n')
     print(BRIEF)
 
