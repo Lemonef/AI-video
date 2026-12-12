@@ -20,3 +20,4 @@
 - ash-wind-1.mp3: "Strong Wind Sound Scape" by rentless, cc0, https://freesound.org/people/rentless/sounds/567887
 - dough-1.mp3: "KitchenAid Mixer 2." by Tom_Kaszuba, cc0, https://freesound.org/people/Tom_Kaszuba/sounds/658329
 - sea-waves-1.mp3: "Waves" by amccoy711, cc0, https://freesound.org/people/amccoy711/sounds/388408
+- sea-waves-0.mp3: "Calm Ocean Breeze Simulation" by ALLANZ10D, cc0, https://freesound.org/people/ALLANZ10D/sounds/235428
