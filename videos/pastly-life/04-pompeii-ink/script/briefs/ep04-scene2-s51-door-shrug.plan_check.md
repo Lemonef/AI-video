@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s51-door-shrug
-brief-sha256: 9f4f2c42cf5774bc44d2cd37884e556b71e58eca1429eeef12f517129dbef15c
+brief-sha256: b63dea0daa6e5e805f656d3ebe48941aea8cc15cec2ee76b2dc0d55759f10a7f
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

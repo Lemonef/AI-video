@@ -29,7 +29,10 @@ LOOK = ("Hand-inked storybook illustration, thick charcoal outlines, soft cel sh
         "every figure, wall and object, muted desaturated vintage palette, clean crisp ink lines, smooth flat colour fills with ONE simple shadow shape each: no stipple, no hatching, no scratchy texture, no grain. The set FILLS THE "
         "WHOLE FRAME edge to edge: real walls, floor, ceiling or sky, never a blank or white background. Three depth layers: a "
         "darker FOREGROUND object cut off by the frame edge, the action in the MIDDLE, a detailed BACKGROUND. Every figure and "
-        "object casts a soft contact shadow. Small lived-in props everywhere, each readable. Place: Pompeii, Roman town, 79 AD. COMPOSITION: a WIDE shot of one connected place that opens up behind the action. The main figure stands in the middle distance, about half the frame height, with open floor and air on every side, never pressed against the frame edge. The figure is BUSY with something or looks at the thing that matters, never posing for the viewer. Walls run away into the depth; no big flat front-on wall in the middle. ")
+        "object casts a soft contact shadow. Small lived-in props everywhere, each readable. Place: Pompeii, Roman town, 79 AD. COMPOSITION: a WIDE shot of one connected place that opens up behind the action. The main figure stands in the middle distance, about half the frame height, with open floor and air on every side, never pressed against the frame edge. The figure is BUSY with something or looks at the thing that matters, never posing for the viewer. Walls run away into the depth; no big flat front-on wall in the middle. "
+        "BODY: every figure reads at a glance from its outline alone: both arms and both legs separate and visible, weight on flat feet, "
+        "body leaning or turning with the action, face matching the moment. NO folded arms, NO crossed legs, NO hands on hips, NO stock "
+        "smile at the camera. ")
 BAKER_CUE = ("YOU (the baker) = copy the character sheet exactly: big round white head, puffy white cap, off-white tunic, brown belt, "
         "brown apron, thin solid BLACK arms and BLACK legs, white gloves, brown sandals. ")
 ROMAN_CUE = ("ROMANS = same drawing style as the baker: big round white head, two black dot eyes, simple mouth, thin solid BLACK arms "
@@ -206,7 +209,7 @@ ONE story scene for ep04 (Pompeii), VO: "{vo}". It must look like the next episo
 Use your built-in image generation tool, 16:9, never below 1672x941. Pass these images to it:
 {identity}- STYLE MATCH (copy line weight, shading, grading, depth, amount of set detail; NOT {place}): {STYLE[0]} and {STYLE[1]}
 {layout}The diff may hold ONLY the scene PNG: never save comparison sheets or scratch files in the repo.
-Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the two STYLE MATCH images and LOOK. Redo (up to 3 times) if it is more orange or rougher than they are, if it is flatter, paler or emptier than they are, if the main figure is taller than 60% of the frame, squeezed against an edge or posing at the viewer, if any background is blank, if a figure has no shadow, if walls or stone look scratchy or stippled, if the baker does not match the sheet (arms and legs must be BLACK), if the figure count is wrong, or if any text appears.
+Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the two STYLE MATCH images and LOOK. Redo (up to 3 times) if it is more orange or rougher than they are, if it is flatter, paler or emptier than they are, if the main figure is taller than 60% of the frame, squeezed against an edge or posing at the viewer, if arms or legs are tangled, crossed or look broken, if the face does not fit the moment, if any background is blank, if a figure has no shadow, if walls or stone look scratchy or stippled, if the baker does not match the sheet (arms and legs must be BLACK), if the figure count is wrong, or if any text appears.
 
 PROMPT:
 {LOOK}{cues}
