@@ -27,7 +27,7 @@ LOOK = ("Hand-inked storybook illustration, thick charcoal outlines, soft cel sh
         "darker FOREGROUND object cut off by the frame edge, the action in the MIDDLE, a detailed BACKGROUND. Every figure and "
         "object casts a soft contact shadow. Small lived-in props everywhere, each readable. Place: Pompeii, Roman town, 79 AD. "
         "YOU (the baker) = copy the character sheet exactly: big round white head, puffy white cap, off-white tunic, brown belt, "
-        "brown apron, white gloves, brown sandals. Wide 16:9.")
+        "brown apron, thin solid BLACK arms and BLACK legs, white gloves, brown sandals. Wide 16:9.")
 AVOID = ("AVOID: flat clipart look, blank or pale empty background, floating objects, missing shadows, everything evenly lit, "
          "bright cheerful colours, photoreal, 3D render, glossy shine, bloom, text, letters, numbers, gore.")
 
