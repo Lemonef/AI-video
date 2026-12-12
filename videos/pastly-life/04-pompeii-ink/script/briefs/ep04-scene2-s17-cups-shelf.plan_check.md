@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s17-cups-shelf
-brief-sha256: 1c69e55d2c3cfc583224eaf18bbead894992e26cfa3190debda51893b457246f
+brief-sha256: cb7576495c811bc2446bce5df4d761f4282737dbdde9bca61714a36a70f0e533
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

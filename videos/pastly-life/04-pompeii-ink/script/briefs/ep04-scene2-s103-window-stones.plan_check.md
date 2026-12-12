@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s103-window-stones
-brief-sha256: 499f90b32a8da6cf943bfdbcc1b7e16d60afc7e778fc6bbe01d65dd08dab22ef
+brief-sha256: 1a2035bf7f4291b106e5bdb46cd19d3bcc73ff9ec95749c76cb4d89321dbda9d
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

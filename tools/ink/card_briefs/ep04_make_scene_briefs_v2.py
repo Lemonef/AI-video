@@ -26,10 +26,10 @@ PROTECTED = ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "pa
              f"{EP}/assets/ink/scenes/**", f"{EP}/script/**", f"{EP}/final/**", f"{EP}/assets/thumbs_art/**"]
 
 LOOK = ("Hand-inked storybook illustration, thick charcoal outlines, soft cel shading with a clear light side and shadow side on "
-        "every figure, wall and object, muted desaturated vintage palette, clean crisp ink lines, smooth flat colour fills with ONE simple shadow shape each: no stipple, no hatching, no scratchy texture, no grain. CALM colour: one quiet overall tone for the whole picture (dusk violet-grey, cool slate or soft stone), warm orange ONLY in the small area right around a flame, never spread over walls, street or jars. Clean surfaces: at most two or three thin cracks in the whole picture, no peeling plaster, no patchy walls, quiet paving. One clear focus, then calm space around it. The set FILLS THE "
+        "every figure, wall and object, muted desaturated vintage palette, clean crisp ink lines, smooth flat colour fills with ONE simple shadow shape each: no stipple, no hatching, no scratchy texture, no grain. The set FILLS THE "
         "WHOLE FRAME edge to edge: real walls, floor, ceiling or sky, never a blank or white background. Three depth layers: a "
         "darker FOREGROUND object cut off by the frame edge, the action in the MIDDLE, a detailed BACKGROUND. Every figure and "
-        "object casts a soft contact shadow. A few lived-in props, each cleanly drawn and readable. Place: Pompeii, Roman town, 79 AD. ")
+        "object casts a soft contact shadow. Small lived-in props everywhere, each readable. Place: Pompeii, Roman town, 79 AD. COMPOSITION: a WIDE shot of one connected place that opens up behind the action. The main figure stands in the middle distance, about half the frame height, with open floor and air on every side, never pressed against the frame edge. The figure is BUSY with something or looks at the thing that matters, never posing for the viewer. Walls run away into the depth; no big flat front-on wall in the middle. ")
 BAKER_CUE = ("YOU (the baker) = copy the character sheet exactly: big round white head, puffy white cap, off-white tunic, brown belt, "
         "brown apron, thin solid BLACK arms and BLACK legs, white gloves, brown sandals. ")
 ROMAN_CUE = ("ROMANS = same drawing style as the baker: big round white head, two black dot eyes, simple mouth, thin solid BLACK arms "
@@ -46,16 +46,22 @@ AVOID = ("AVOID: flat clipart look, blank or pale empty background, floating obj
 
 SCENES = {
  's03-door-eruption': ("the mountain is exploding, the road out is wide open, and you stay",
-   "LIGHT: the sky is dark slate grey and brown with ash, the whole town in gloomy shade; the only warm light is the bakery oven "
-   "behind YOU and a dull red-orange glow at the crater. CAMERA: low eye level from the street, the bakery doorway close on the left, "
-   "the paved street running away to the right. ACTION: exactly 1 figure, YOU, big (half the frame height), leaning in the "
-   "doorway with arms folded and a calm small smile, looking at the viewer, while behind the town Mount Vesuvius explodes: an "
-   "enormous dark ash column with heavy shaded billows, with one small dull red glow at the crater, fills the sky and spreads over the "
-   "whole top of the frame, rocks flying; the slope is plain dark, NO lava streams. The oven glow stays inside the "
-   "doorway; street, walls and sky are cool slate and violet-grey. "
-   "SET: smooth plaster walls with dull red lower band, clay roof tiles, wooden shutters, "
-   "one dropped basket, an abandoned handcart, two jars by the door, loaves on a shelf inside. FOREGROUND: "
-   "a big clay amphora cut off by the bottom right edge."),
+   "LIGHT: dim violet-grey ash daylight over everything, one small warm glow from the oven inside the shop, a small dull red glow at the crater. "
+   "CAMERA: wide, eye level, from the bakery's open front terrace looking out over the town. ACTION: exactly 1 figure, YOU, left of the middle, "
+   "seen from the side and slightly behind, holding a wooden tray of fresh round loaves, head turned up to the mountain, standing still. On the "
+   "right the mountain is BIG, a third of the frame wide, with an enormous dark ash column that spreads flat over the town, rocks flying, "
+   "slope plain dark, NO lava streams. A wide empty paved road leads from the terrace down to the open town gate and out into the hills. SET: "
+   "on the left the bakery front runs away into the depth: awning, stone counter with loaves, glimpse of the domed oven; low terrace wall with "
+   "potted laurel, jars, a basket, flour sacks; below, tiled roofs, columns, an abandoned handcart on the road. FOREGROUND: a dark beam and "
+   "hanging olive branch cut off by the top left edge, a jar cut off by the bottom left corner."),
+ 's03b-inside-out': ("the mountain is exploding, the road out is wide open, and you stay",
+   "LIGHT: dark warm room, oven and one oil lamp on the left, dim violet-grey ash daylight coming in from outside. CAMERA: wide, eye level, from "
+   "the back of the bakery looking out through its wide open front. ACTION: exactly 1 figure, YOU, in the middle left at the heavy wooden work "
+   "table, hands still in the dough, head turned to look out over the shoulder, worried eyebrows, small open mouth. Outside the wide opening, "
+   "big in the right half of the picture: the empty paved road running to the open town gate, tiled roofs, and above them the exploding "
+   "mountain with an enormous dark ash column, small dull red glow at the crater, rocks flying, NO lava streams. SET: domed brick oven, loaf "
+   "shelves, ceiling beams with hanging baskets, flour sacks, jars, a wooden peel, flour on the stone floor. FOREGROUND: a big clay jar cut "
+   "off by the bottom right edge."),
  's13-bakery-dark': ("before sunrise, at work, donkeys, millstones",
    "LIGHT: deep night before dawn, dark blue-brown room; one small clay oil lamp on the table and the dull orange mouth of the "
    "oven light the near sides of things, the corners fall into shadow. CAMERA: eye level, three-quarter view into a deep room. "
@@ -167,8 +173,9 @@ WHO = {'s18-cups-tip': 'E', 's21-street-work': 'R', 's63-street-lookup': 'BR', '
        's119-dawn-cups': 'E'}   # default 'B' = baker only
 IS_BEFORE = {'s13-bakery-dark', 's17-cups-shelf', 's18-cups-tip', 's21-street-work', 's33-jar-stare', 's51-door-shrug', 's60-pulling-loaves'}
 # Redraws that keep an existing composition: the old PNG goes in as LAYOUT only.
-LAYOUT = {'s03-door-eruption': S03}
-IN_BAKERY = {'s17-cups-shelf', 's18-cups-tip', 's60-pulling-loaves', 's103-window-stones', 's108-beam-look', 's109-beam-crack',
+# s03: the old layout went through 5 colour fixes and Zen still said "middle look bad" (12-12 14:0x), so it is dropped.
+LAYOUT = {}
+IN_BAKERY = {'s03b-inside-out', 's17-cups-shelf', 's18-cups-tip', 's60-pulling-loaves', 's103-window-stones', 's108-beam-look', 's109-beam-crack',
              's116-lamp-sit', 's119-dawn-cups'}
 
 for key, (vo, scene) in SCENES.items():
@@ -199,7 +206,7 @@ ONE story scene for ep04 (Pompeii), VO: "{vo}". It must look like the next episo
 Use your built-in image generation tool, 16:9, never below 1672x941. Pass these images to it:
 {identity}- STYLE MATCH (copy line weight, shading, grading, depth, amount of set detail; NOT {place}): {STYLE[0]} and {STYLE[1]}
 {layout}The diff may hold ONLY the scene PNG: never save comparison sheets or scratch files in the repo.
-Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the two STYLE MATCH images and LOOK. Redo (up to 3 times) if it is more orange, more saturated, rougher or busier than they are, if it is paler or emptier than they are, if any background is blank, if a figure has no shadow, if walls or stone look scratchy or stippled, if the baker does not match the sheet (arms and legs must be BLACK), if the figure count is wrong, or if any text appears.
+Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the two STYLE MATCH images and LOOK. Redo (up to 3 times) if it is more orange or rougher than they are, if it is flatter, paler or emptier than they are, if the main figure is taller than 60% of the frame, squeezed against an edge or posing at the viewer, if any background is blank, if a figure has no shadow, if walls or stone look scratchy or stippled, if the baker does not match the sheet (arms and legs must be BLACK), if the figure count is wrong, or if any text appears.
 
 PROMPT:
 {LOOK}{cues}
