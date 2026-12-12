@@ -43,8 +43,10 @@ BEFORE_NOTE = (" STORY TIME: a normal day BEFORE the eruption. If the mountain i
 # key: (shot + VO, scene, needs baker sheet)
 SCENES = {
  's03-door-eruption': ("shot 3: the mountain is exploding, the road out is wide open, and you stay",
-   "YOU standing in a bakery doorway on the left, arms folded, calm face; far in the background a small cone mountain "
-   "with a tall grey column of smoke rising from it; an empty road leads away to the right toward the edge of the frame.", True),
+   "YOU standing in a bakery doorway on the left, arms folded, calm face; behind the town a big cone mountain is "
+   "EXPLODING: a gigantic dark grey eruption column as wide as the mountain top shoots straight up and spreads across the "
+   "whole top of the frame like a huge umbrella, red-orange glow at the crater, rocks flying out; it dwarfs the town. An "
+   "empty road leads away to the right, wide open.", True),
  's13-bakery-dark': ("shot 13 (and callback shot 156): before sunrise, at work, donkeys, millstones",
    "inside a dim bakery before dawn: YOU kneading a lump of dough at a wooden table, one small clay oil lamp with a tiny "
    "flame on the table; behind, two grey donkeys walking around two tall hourglass-shaped stone millstones; a domed "
