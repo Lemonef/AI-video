@@ -1,0 +1,37 @@
+"""Everything the ep04 engine code reads, from one place. Run after any voice or art change:
+  engine/ink/ep04/voice.json   beat -> start + length in seconds (real wav lengths + the script gap)
+  .build/ep04/public/          slim public dir: ink art, vo, sfx
+Run: python tools/ink/ep04_build.py"""
+import json
+import shutil
+import wave
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+EP = ROOT / 'videos/pastly-life/04-pompeii-ink/assets'
+PUBLIC = ROOT / '.build/ep04/public'
+SFX = ROOT / '.build/buildcard/public/sfx'
+CODE = ROOT / 'engine/ink/ep04'
+
+
+def main():
+    spec = json.loads((EP / 'vo/beats.json').read_text(encoding='utf8'))
+    voice, now = {}, 0.0
+    for beat in spec['beats']:
+        with wave.open(str(EP / f"vo/{beat['id']}.wav")) as w:
+            sec = w.getnframes() / w.getframerate()
+        voice[beat['id']] = {'start': round(now, 3), 'sec': round(sec, 3)}
+        now += sec + spec['gapSeconds']
+    CODE.mkdir(exist_ok=True)
+    (CODE / 'voice.json').write_text(json.dumps(voice, indent=1) + '\n', encoding='utf8', newline='\n')
+    for name in ('scenes_v2', 'photos', 'cards', 'stickers', 'cast_card'):
+        shutil.copytree(EP / 'ink' / name, PUBLIC / 'ink' / name, dirs_exist_ok=True)
+    (PUBLIC / 'vo').mkdir(parents=True, exist_ok=True)
+    for beat in voice:
+        shutil.copy2(EP / f'vo/{beat}.wav', PUBLIC / 'vo')
+    shutil.copytree(SFX, PUBLIC / 'sfx', dirs_exist_ok=True)
+    print(len(voice), 'beats,', round(now, 1), 's')
+
+
+if __name__ == '__main__':
+    main()
