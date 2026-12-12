@@ -4,6 +4,7 @@ import {AbsoluteFill, Easing, Img, staticFile, useCurrentFrame} from 'remotion';
 import {At, Draw, Hand, INK, Marker, Pic, pop, ramp, shake, soft, Svg, t} from '../compositions/BuildCardProof';
 import {Mass} from '../compositions/ExplainCardProof';
 import {Card, Person, Scene, since, Tag} from './kit';
+import {BOATHOUSE_CARDS, BOATHOUSE_HITS} from './boathouse';
 import {Lamp, LAMP, lampX, OUT} from './minute6';
 import type {CardProps as P, CardRow, Hit, Part} from './episode';
 
@@ -18,10 +19,10 @@ const B59: React.FC<P> = () => {
 
 // b60: "If you're still in Pompeii by now, you've got a few hours left. / And you don't know it."
 const B60: React.FC<P> = () => {
-  const f = useCurrentFrame(), few = t(1.9);
+  const f = useCurrentFrame(), few = t(2.5);
   return (
     <AbsoluteFill>
-      <Scene n="s118-night-heap" f={f} keys={[[0, 0.62, 0.4, 1.3], [t(3.2), 0.5, 0.5, 1.04], [t(5.2), 0.42, 0.52, 1.25]]}/>
+      <Scene n="s118-night-heap" f={f} keys={[[0, 0.62, 0.4, 1.3], [t(3.6), 0.5, 0.5, 1.04], [t(5.9), 0.42, 0.52, 1.25]]}/>
       {f >= few && <At x={1240} y={170} o={ramp(f, few, few + 10)}><Marker size={150} color="#fff" line={22}>A FEW HOURS LEFT</Marker></At>}
     </AbsoluteFill>
   );
@@ -132,9 +133,10 @@ const B71: React.FC<P> = () => {
 };
 
 const cards: CardRow[] = [
-  ['b59', B59, 'b60'], ['b60', B60, 'b61'], ['b61', B61, 'b64'], ['b64', B64, 'b65'], ['b65', B65, 'b68'], ['b68', B68, 'b69'], ['b69', B69, 'b70'], ['b70', B70, 'b71'], ['b71', B71, 'b72'],
+  ['b59', B59, 'b60'], ['b60', B60, 'b60a'], ...BOATHOUSE_CARDS, ['b61', B61, 'b64'], ['b64', B64, 'b65'], ['b65', B65, 'b68'], ['b68', B68, 'b69'], ['b69', B69, 'b70'], ['b70', B70, 'b71'], ['b71', B71, 'b72'],
 ];
 const hits: Hit[] = [
+  ...BOATHOUSE_HITS,
   ['b61', 'tick', 0.35, 1.85, 2.05, 2.25, 2.45], ['b62', 'tick', 0.25, 0.6, 0.85, 1.1], ['b66', 'whoosh', 0.45, 1.5],
 ];
 export const MINUTE7: Part = {cards, hits};

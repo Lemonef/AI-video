@@ -25,3 +25,4 @@ _Picked 2026-12-12 from Wikimedia Commons (free licences only); 1920 px versions
 - b19_real_graffiti.jpg (beat b19): "Pompeii graffiti 2.jpg" by Wknight94, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Pompeii_graffiti_2.jpg
 - b47_pliny_elder.jpg (beat b47): "Caius Plinius Secundus. Stipple engraving by F. W. Bollinger Wellcome V0004719 (cropped).jpg" by unknown, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Caius_Plinius_Secundus._Stipple_engraving_by_F._W._Bollinger_Wellcome_V0004719_(cropped).jpg
 - b66_real_hot_cloud.jpg (beat b66): "Pyroclastic flows at Mayon Volcano-2010-20-08.jpg" by C.G. Newhall; modified by Probaway (talk), Public domain, https://commons.wikimedia.org/wiki/File:Pyroclastic_flows_at_Mayon_Volcano-2010-20-08.jpg
+- b60c_boat_houses.jpg (beat b60c): "First views of Herculaneum (7254042950).jpg" by Dave & Margie Hill / Kleerup, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:First_views_of_Herculaneum_(7254042950).jpg

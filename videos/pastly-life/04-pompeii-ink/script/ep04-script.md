@@ -108,6 +108,13 @@ T6 (tiles "past a hundred degrees" = inside the 120-140 °C range), T11, T10, my
 > [INTERRUPT] Staying inside during a storm is usually great advice. Usually.
 > [YOU THINK] Okay. If the roof holds till morning, we walk out at sunrise. Easy.
 > If you're still in Pompeii by now, you've got a few hours left. And you don't know it.
+> Around one in the morning, further up the coast, another town is already out of time.
+> Herculaneum. Smaller than yours. And most people there have already left.
+> But around three hundred are still down at the beach, squeezed into the boat houses. Probably waiting for a boat to get them out.
+> No rescue gets there in time. By sunrise, they're all dead.
+> You have no way of knowing any of this. You're in the dark, in your bakery, listening to the roof. Still waiting for sunrise.
+
+_Added 2026-12-13 (beats b60a-b60e, C15): one late story to pass 10 minutes, Zen: not in the first 3 minutes where people leave. These ids were inserted by hand: do not re-run make_vo_inputs.py, it would renumber every later beat._
 
 Picture: YOU and two coworkers inside the bakery, lamp lit; grey stones at the window; pile height bar next to a door icon, "2.8 m"; roof beam cracking sound + dust; count card "1,150 found" -> 38% block lights up "INDOORS". Counter "REASONS: 1 2 3", reason 3 stamped "TRAP".
 T7, C2 (38% / 62%), myths list (deaths came in phases)
