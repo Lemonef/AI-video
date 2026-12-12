@@ -168,7 +168,7 @@ const B25: React.FC<P> = ({look}) => {
     );
   }
   return (
-    <Card look={look} colour="#a8b79a">
+    <Card look={look} colour="#a8b79a" keep>
       <At x={960} y={540} s={0.9 + 0.1 * pop(f, letter)} sx={ramp(f, letter, letter + 9, 0.2, 1.22)}><Pic n="scroll" h={1080}/></At>
       {f >= tremors && <At x={960} y={300} s={pop(f, tremors)}><Hand size={84}>the tremors were</Hand></At>}
       {f >= not && <At x={960} y={445} s={pop(f, not)}><Hand size={122}>not particularly</Hand></At>}
