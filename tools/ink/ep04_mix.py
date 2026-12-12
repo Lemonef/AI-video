@@ -26,7 +26,7 @@ MUSIC = [
     ("susp-strings.mp3", "b31", ("b49", 6.6), 0, 1.5, 1.2, 2),
     ("dark1.mp3", "b51", ("b63", 3.4), 0, 2, 3, 2),
     ("cine-h.mp3", "b69", ("b71", 5.2), 0, 3, 2, 0),
-    ("hope.mp3", "b72", ("end", 0), 0, 1.5, 1.5, 1),
+    ("hope.mp3", "b72", ("fin", 0), 0, 1.5, 4, 1),
 ]
 # file, first beat + offset, (last beat, seconds), fade in, fade out, loudness (LUFS)
 AMBIENCE = [

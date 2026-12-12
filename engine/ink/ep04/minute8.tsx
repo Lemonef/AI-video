@@ -345,8 +345,25 @@ const B84: React.FC<P> = ({look}) => {
   );
 };
 
+// End screen (rule: skills/pastly-explainer quality-checklist): dim plate after the last word, the CENTRE stays empty for one big YouTube Video element. The sun that never came up in b71 comes up here.
+const Outro: React.FC<P> = () => {
+  const f = useCurrentFrame(), up = ramp(f, 0, t(7), 0, 1, Easing.out(Easing.quad));
+  return (
+    <AbsoluteFill style={{background: '#2a2238', overflow: 'hidden'}}>
+      <AbsoluteFill style={{background: 'linear-gradient(#2f2f4f 0%, #6b4f66 45%, #c77f5c 74%, #e0a468 82%)'}}/>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 55% at 88% 72%, rgba(255,205,130,${0.35 + 0.45 * up}), rgba(255,205,130,0) 100%)`}}/>
+      <AbsoluteFill style={{background: '#000', opacity: 0.38}}/>
+      <Svg>
+        <circle cx={1690} cy={850 - 150 * up} r={96} fill="#e9bd78"/>
+        <path d="M-40 850 C200 836 320 780 470 720 L520 676 L600 676 L650 718 C800 786 960 838 1960 818 V1120 H-40 Z" fill="#1d1826" stroke={INK} strokeWidth={9}/>
+      </Svg>
+      <At x={960} y={985} o={ramp(f, 8, 22)}><Marker size={92} color="#fff" line={16}>THANKS FOR WATCHING!</Marker></At>
+    </AbsoluteFill>
+  );
+};
+
 const cards: CardRow[] = [
-  ['b72', B72, 'b73'], ['b73', B73, 'b74'], ['b74', B74, 'b75'], ['b75', B75, 'b76'], ['b76', B76, 'b77'], ['b77', B77, 'b78'], ['b78', B78, 'b79'], ['b79', B79, 'b80'], ['b80', B80, 'b81'], ['b81', B81, 'b82'], ['b82', B82, 'b83'], ['b83', B83, 'b84'], ['b84', B84, 'end'],
+  ['b72', B72, 'b73'], ['b73', B73, 'b74'], ['b74', B74, 'b75'], ['b75', B75, 'b76'], ['b76', B76, 'b77'], ['b77', B77, 'b78'], ['b78', B78, 'b79'], ['b79', B79, 'b80'], ['b80', B80, 'b81'], ['b81', B81, 'b82'], ['b82', B82, 'b83'], ['b83', B83, 'b84'], ['b84', B84, 'end'], ['end', Outro, 'fin'],
 ];
 const hits: Hit[] = [
   ['b72', 'swish', 0.35, 1.3, 1.83, 2.37], ['b73', 'tick', 0.25, 0.8, 1.6, 2.4, 3.2], ['b73', 'whoosh', 0.3, 3.6], ['b73', 'swish', 0.3, 9.45], ['b73', 'whoosh', 0.3, 12.1],
