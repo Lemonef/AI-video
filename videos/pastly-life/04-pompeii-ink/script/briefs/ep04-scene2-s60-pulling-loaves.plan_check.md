@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s60-pulling-loaves
-brief-sha256: c36514c312ef31f1467ab482911d6c9e44c1313d914f789aabd7fb1368437d50
+brief-sha256: 574c429ee5424951004ac288c7f01bcb7c96a21438ff3b26118566f0c23a9d5a
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

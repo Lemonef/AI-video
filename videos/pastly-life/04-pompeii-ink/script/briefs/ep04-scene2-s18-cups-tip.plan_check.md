@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s18-cups-tip
-brief-sha256: 2e3cd1fc2103a3b17505344230122579354f52ac156d7855d0b0e2fa46afaf3d
+brief-sha256: a14c1d23dae417eb0afe31325818b0d8037dc768b2795121a076340fa62f9419
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

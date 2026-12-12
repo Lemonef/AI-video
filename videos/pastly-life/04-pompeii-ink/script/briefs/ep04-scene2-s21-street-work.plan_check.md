@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s21-street-work
-brief-sha256: 04bac6bb0df59d3c5553372900e7fff420ee52030aaad2f6d7e65dd22d8dead3
+brief-sha256: 0fc6958904b7460af6c1b19b435725920f9370854a22ea1f80bf6733867e3f17
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

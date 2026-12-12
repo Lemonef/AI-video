@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s162-pillow-door
-brief-sha256: 75a3d5bdc21718b9777cd4275a56c547a7eb42aaa7347e56fcf49067e6d9aca2
+brief-sha256: e2e3fa5b191594cf4afe46682efcbfdd2b29cc3b5751c3aca15ddf07882cc1ec
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

@@ -14,10 +14,11 @@ REPO = Path('D:/AI-video')
 EP = 'videos/pastly-life/04-pompeii-ink'
 EP3 = 'videos/pastly-life/03-brinksmat-ink/assets/ink/scenes'
 BAKER = f'{EP}/assets/ink/sheets/master_baker.png'
-# ONE style image: the bakery. Zen 12-12 13:50: bakery "is good", door scene = "quality drop" (flat plain fills, light does not touch
-# the walls or jars), so s03 is never a style image; it is only the LAYOUT source for its own redraw.
+# Style images = ONLY scenes Zen named good (12-12 13:58: bakery + Pliny "ok, the rest bad"). Both were drawn with the calm wording below.
+# The "LIGHT IS THE STAR" + surface-detail wording (13:50-13:58) gave 2x bright orange and the roughest surfaces: rejected, do not bring back.
 S03, S13 = f'{EP}/assets/ink/scenes_v2/s03-door-eruption.png', f'{EP}/assets/ink/scenes_v2/s13-bakery-dark.png'
-STYLE = [S13]
+S66 = f'{EP}/assets/ink/scenes_v2/s66-pliny-shore.png'
+STYLE = [S13, S66]
 PROTECTED = ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "package-lock.json", "tsconfig.json",
              "conftest.py", "**/conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg",
              "videos/pastly-life/01-eiffel-ink/**", "videos/pastly-life/02-blackbeard-ink/**", "videos/pastly-life/03-brinksmat-ink/**",
@@ -25,10 +26,10 @@ PROTECTED = ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "pa
              f"{EP}/assets/ink/scenes/**", f"{EP}/script/**", f"{EP}/final/**", f"{EP}/assets/thumbs_art/**"]
 
 LOOK = ("Hand-inked storybook illustration, thick charcoal outlines, soft cel shading with a clear light side and shadow side on "
-        "every figure, wall and object, muted desaturated vintage palette, clean crisp ink lines, smooth clean colour areas: no stipple, no hatching, no scratchy texture, no grain. LIGHT IS THE STAR: the light source visibly TOUCHES things: a warm or cool lit edge wraps around every head, hat, jar and beam on the side facing the light, a soft shaded side away from it, pools of light on floor and walls, corners sinking into shadow. Surfaces look like their material: wood planks with a few grain lines, worn stone edges, woven baskets, plaster with tone changes; NO large plain wall or street area in one even colour. The set FILLS THE "
+        "every figure, wall and object, muted desaturated vintage palette, clean crisp ink lines, smooth flat colour fills with ONE simple shadow shape each: no stipple, no hatching, no scratchy texture, no grain. CALM colour: one quiet overall tone for the whole picture (dusk violet-grey, cool slate or soft stone), warm orange ONLY in the small area right around a flame, never spread over walls, street or jars. Clean surfaces: at most two or three thin cracks in the whole picture, no peeling plaster, no patchy walls, quiet paving. One clear focus, then calm space around it. The set FILLS THE "
         "WHOLE FRAME edge to edge: real walls, floor, ceiling or sky, never a blank or white background. Three depth layers: a "
         "darker FOREGROUND object cut off by the frame edge, the action in the MIDDLE, a detailed BACKGROUND. Every figure and "
-        "object casts a soft contact shadow. Small lived-in props everywhere, each readable. Place: Pompeii, Roman town, 79 AD. ")
+        "object casts a soft contact shadow. A few lived-in props, each cleanly drawn and readable. Place: Pompeii, Roman town, 79 AD. ")
 BAKER_CUE = ("YOU (the baker) = copy the character sheet exactly: big round white head, puffy white cap, off-white tunic, brown belt, "
         "brown apron, thin solid BLACK arms and BLACK legs, white gloves, brown sandals. ")
 ROMAN_CUE = ("ROMANS = same drawing style as the baker: big round white head, two black dot eyes, simple mouth, thin solid BLACK arms "
@@ -40,7 +41,7 @@ BAKERY = ("The room is the SAME bakery as the bakery reference image: purple-gre
 BEFORE = ("STORY TIME: a normal day BEFORE the eruption. The mountain, if seen, is a calm green hill: NO smoke, NO ash, NO falling stones. ")
 SHELF = ("one thick wooden plank shelf on two wooden brackets, on the cracked purple-grey plaster bakery wall, holding exactly four plain "
          "terracotta cups without handles")
-AVOID = ("AVOID: flat clipart look, blank or pale empty background, floating objects, missing shadows, everything evenly lit, big areas of one plain colour, light that does not touch the walls, "
+AVOID = ("AVOID: flat clipart look, blank or pale empty background, floating objects, missing shadows, orange glow over everything, strong saturated colours, busy rough textures, crowded clutter, "
          "bright cheerful colours, lava rivers, tomatoes, glass windows, photoreal, 3D render, glossy shine, bloom, text, letters, numbers, gore.")
 
 SCENES = {
@@ -49,11 +50,11 @@ SCENES = {
    "behind YOU and a dull red-orange glow at the crater. CAMERA: low eye level from the street, the bakery doorway close on the left, "
    "the paved street running away to the right. ACTION: exactly 1 figure, YOU, big (half the frame height), leaning in the "
    "doorway with arms folded and a calm small smile, looking at the viewer, while behind the town Mount Vesuvius explodes: an "
-   "enormous dark ash column with heavy shaded billows, lit dull orange from below near the crater, fills the sky and spreads over the "
-   "whole top of the frame, rocks flying; the slope is plain dark, NO lava streams. The oven light spills out of the doorway over YOU, the "
-   "door stones, the jars and a warm pool on the paving; the far street sinks into cold ash gloom. "
-   "SET: worn plaster walls with dull red lower band and cracks, clay roof tiles, wooden shutters, shop awning, stepping stones, "
-   "cart ruts, dropped basket and spilled fruit, an abandoned handcart, jars by the door, loaves on a shelf inside. FOREGROUND: "
+   "enormous dark ash column with heavy shaded billows, with one small dull red glow at the crater, fills the sky and spreads over the "
+   "whole top of the frame, rocks flying; the slope is plain dark, NO lava streams. The oven glow stays inside the "
+   "doorway; street, walls and sky are cool slate and violet-grey. "
+   "SET: smooth plaster walls with dull red lower band, clay roof tiles, wooden shutters, "
+   "one dropped basket, an abandoned handcart, two jars by the door, loaves on a shelf inside. FOREGROUND: "
    "a big clay amphora cut off by the bottom right edge."),
  's13-bakery-dark': ("before sunrise, at work, donkeys, millstones",
    "LIGHT: deep night before dawn, dark blue-brown room; one small clay oil lamp on the table and the dull orange mouth of the "
@@ -179,9 +180,9 @@ for key, (vo, scene) in SCENES.items():
     cues = ((BAKER_CUE if 'B' in who else '') + (ROMAN_CUE if 'R' in who else '') + (EMPTY_CUE if 'E' in who else '')
             + (BAKERY if key in IN_BAKERY else '') + (BEFORE if key in IS_BEFORE else '') + 'Wide 16:9.')
     identity = f'- CHARACTER IDENTITY: {BAKER}\n' if 'B' in who else ''
-    layout = (f'- LAYOUT (keep this camera, pose and placing of things, but REDRAW it from zero with the light and richness of the '
-              f'STYLE MATCH image; this one is too flat): {LAYOUT[key]}\n' if key in LAYOUT else '')
-    place = 'the people, pose or camera' + (', but DO keep the same bakery room as that image' if key in IN_BAKERY else ' or place')
+    layout = (f'- LAYOUT (keep this camera, pose and placing of things, but REDRAW it from zero in the calm colours and clean surfaces of '
+              f'the STYLE MATCH images; this one is too orange and too rough): {LAYOUT[key]}\n' if key in LAYOUT else '')
+    place = 'the people, pose or camera' + (', but DO keep the same bakery room as the first image' if key in IN_BAKERY else ' or place')
     manifest = f'{EP}/assets/ink/art_manifests/{jid}.json'
     brief = REPO / EP / 'script/briefs' / f'{jid}.md'
     plan = brief.with_suffix('.plan_check.md')
@@ -189,16 +190,16 @@ for key, (vo, scene) in SCENES.items():
              "gates": [f"python -I tools/ink/check_art.py {manifest}"], "protected": PROTECTED,
              "context_files": ([BAKER] if 'B' in who else []) + STYLE + ([LAYOUT[key]] if key in LAYOUT else []), "plan_check": f"{EP}/script/briefs/{plan.name}"}
     body = f"""# Goal
-ONE story scene for ep04 (Pompeii), VO: "{vo}". It must look like the next episode of the SAME show as the STYLE MATCH scene: same ink, shading, depth and richness.
+ONE story scene for ep04 (Pompeii), VO: "{vo}". It must look like the next episode of the SAME show as the two STYLE MATCH scenes: same ink, shading, depth and richness.
 
 # Files
 - {'MODIFY' if key in LAYOUT else 'NEW'} `{out}`
 
 # Steps
 Use your built-in image generation tool, 16:9, never below 1672x941. Pass these images to it:
-{identity}- STYLE MATCH (copy line weight, shading, grading, depth, amount of set detail; NOT {place}): {STYLE[0]}
+{identity}- STYLE MATCH (copy line weight, shading, grading, depth, amount of set detail; NOT {place}): {STYLE[0]} and {STYLE[1]}
 {layout}The diff may hold ONLY the scene PNG: never save comparison sheets or scratch files in the repo.
-Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the STYLE MATCH image and LOOK at both. Redo (up to 3 times) if it is flatter, paler, emptier or less shaded than that image, if a wall, jar or street is one plain colour, if the light does not visibly touch the things near it, if any background is blank, if a figure has no shadow, if walls or stone look scratchy or stippled, if the baker does not match the sheet (arms and legs must be BLACK), if the figure count is wrong, or if any text appears.
+Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the two STYLE MATCH images and LOOK. Redo (up to 3 times) if it is more orange, more saturated, rougher or busier than they are, if it is paler or emptier than they are, if any background is blank, if a figure has no shadow, if walls or stone look scratchy or stippled, if the baker does not match the sheet (arms and legs must be BLACK), if the figure count is wrong, or if any text appears.
 
 PROMPT:
 {LOOK}{cues}
@@ -206,7 +207,7 @@ PROMPT:
 {AVOID}
 
 # Done when
-The file exists and `python -I tools/ink/check_art.py {manifest}` prints OK. Report how it compares with the style image.
+The file exists and `python -I tools/ink/check_art.py {manifest}` prints OK. Report how it compares with the two style images.
 """
     brief.write_text('---json\n' + json.dumps(front) + '\n---\n' + body, encoding='utf-8', newline='\n')
     (REPO / manifest).write_text(json.dumps({"kind": "plates", "files": [out]}) + '\n', encoding='utf-8')

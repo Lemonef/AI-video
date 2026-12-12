@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s33-jar-stare
-brief-sha256: f6504098561979f057f2a694be77898b772a6e097af988188a4901a9fa06b93a
+brief-sha256: 3e5eb05b4808e87a41e4f32152d494b0a3ca6265995c0188a5c3d47f67764ce5
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 
