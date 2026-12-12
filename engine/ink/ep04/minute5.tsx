@@ -25,7 +25,7 @@ const B43: React.FC<P> = ({look}) => {
   const flicker = f >= leave ? 0 : f > chance && hash(Math.floor(f / 2)) < 0.15 + 0.5 * ramp(f, chance, leave, 0, 1, Easing.linear) ? 0 : 1;
   const shut = ramp(f, leave, leave + 4, 0.14, 1, Easing.in(Easing.quad)), L = EXIT.x - EXIT.w / 2;
   return (
-    <Card look={look} colour="#f6cf5a">
+    <Card look={look} colour="#f6cf5a" keep>
       <AbsoluteFill style={{transformOrigin: '62% 60%', transform: `${shake(f, leave + 4, 12)} scale(${ramp(f, 0, leave, 1, 1.1, Easing.linear)})`}}>
         <Ground y={EXIT.foot}/>
         <Svg>
@@ -104,8 +104,8 @@ const B46: React.FC<P> = ({look}) => {
   const spin = f * 0.5, on = f >= genius;
   const rays = Array.from({length: 16}, (_, i) => { const a = (i * 22.5 * Math.PI) / 180, b = ((i * 22.5 + 11) * Math.PI) / 180; return `M960 560 L${960 + 1500 * Math.cos(a)} ${560 + 1500 * Math.sin(a)} L${960 + 1500 * Math.cos(b)} ${560 + 1500 * Math.sin(b)} Z`; }).join(' ');
   return (
-    <Card look={look} colour="#f2a9b8">
-      {on && <Svg><g transform={`rotate(${spin} 960 560)`}><path d={rays} fill={coloured(look) ? '#f8cbd4' : '#f3efe6'}/></g></Svg>}
+    <Card look={look} colour="#f2a9b8" keep>
+      {on && <Svg><g transform={`rotate(${spin} 960 560)`}><path d={rays} fill={coloured(look, true) ? '#f8cbd4' : '#f3efe6'}/></g></Svg>}
       <At x={960} y={590} s={(on ? 1 : 0.8) * (f < genius ? pop(f, 0) : 1 + 0.18 * Math.exp(-(f - genius) / 5))} r={Math.sin(f / 10) * 6}><Pic n="pillow" h={560}/></At>
       {f >= t(0.6) && !on && <At x={960} y={170} s={pop(f, t(0.6))} r={-2}><Hand size={130}>ridiculous?</Hand></At>}
       {on && <At x={960} y={170} s={slam(f, genius)} r={-3}><Marker size={240} color="#ffd84d" line={28}>GENIUS.</Marker></At>}
@@ -161,7 +161,7 @@ const B48: React.FC<P> = ({look}) => {
   const f = useCurrentFrame(), never = t(1.4), gas = t(3.5), not = t(4.1), heart = t(5.2), breath = t(5.9), friends = t(7.08);
   const z = ramp(f, 0, never + 30, 1.12, 1, Easing.inOut(Easing.quad));
   return (
-    <Card look={look} colour="#c3c5c8">
+    <Card look={look} colour="#c3c5c8" keep>
       <AbsoluteFill style={{transformOrigin: '50% 80%', transform: `scale(${z})`}}>
         <Svg><path d="M-140 560 H2060 V720 H-140 Z" fill="#8fb4c4" stroke={INK} strokeWidth={8}/><path d="M-40 660 C400 640 900 672 1960 640 V1120 H-40 Z" fill="#ead9ae"/><path d="M-40 660 C400 640 900 672 1960 640" fill="none" stroke={INK} strokeWidth={8}/></Svg>
         <Img src={staticFile('ink/cards/ep04-beach-cut.png')} style={{position: 'absolute', width: 1920, height: 1080}}/>

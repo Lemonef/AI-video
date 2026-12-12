@@ -80,7 +80,7 @@ const B53: React.FC<P> = ({look}) => {
   );
   const label = (x: number, y: number, was: string, now: string, at: number) => f < at ? <At x={x} y={y}><Marker size={130} color="#fff" line={20}>{was}</Marker></At> : <At x={x} y={y} s={pop(f, at)}><Marker size={150} color="#ffd84d" line={22}>{now}</Marker></At>;
   return (
-    <Card look={look} colour="#d9c2b0">
+    <Card look={look} colour="#d9c2b0" keep>
       <Svg>{hole('door', door, fillDoor)}{hole('win', win, fillWindow)}<path d="M-40 950 H1960" stroke={INK} strokeWidth={9}/></Svg>
       <Person n="you_behind" x={960} foot={1010} h={600}/>
       {label(500, 180, 'DOOR', 'WINDOW', window)}
@@ -172,7 +172,7 @@ const B57: React.FC<P> = () => {
 const B58: React.FC<P> = ({look}) => {
   const f = useCurrentFrame(), great = t(2.2), again = t(3.6), stone = ramp(f, again, again + 10);
   return (
-    <Card look={look} colour="#9db6cc">
+    <Card look={look} colour="#9db6cc" keep>
       <Svg>
         {Array.from({length: 70}, (_, i) => {
           const k = f / (10 + hash(i) * 5) + hash(i + 9), turn = Math.floor(k), x = hash(i * 5 + turn) * 2200 - 60, y = -60 + (k - turn) * 1160;

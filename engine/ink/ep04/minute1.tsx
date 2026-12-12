@@ -231,7 +231,7 @@ const B9: React.FC<P> = ({look}) => {
   const turn = (f - same) * 0.055;
   const cars = [{a: turn + 0.9, c: '#e0653f', me: true}, {a: turn + 2.9, c: '#5f8fa3'}, {a: turn + 4.9, c: '#e0a52e'}].sort((p, q) => Math.sin(p.a) - Math.sin(q.a));
   return (
-    <Card look={look} colour="#f6c667">
+    <Card look={look} colour="#f6c667" keep>
       <Svg>
         <ellipse cx={CX} cy={CY} rx={RX + 150} ry={RY + 88} fill="#8b878a" stroke={INK} strokeWidth={10}/>
         <ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="#fff" strokeWidth={9} strokeDasharray="46 34"/>

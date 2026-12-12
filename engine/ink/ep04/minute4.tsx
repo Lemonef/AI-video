@@ -51,7 +51,7 @@ const B33: React.FC<P> = ({look}) => {
   const f = useCurrentFrame(), pretty = t(0.86);
   if (f < pretty) return <RealColumn f={f + since('b32', 'b33', 0) - REAL}/>;
   return (
-    <Card look={look} colour="#f3b6c4">
+    <Card look={look} colour="#f3b6c4" keep>
       <Svg><path d={`M-20 ${FLOOR} H1940`} stroke={INK} strokeWidth={9}/></Svg>
       <Person n="you_adore" x={430} foot={FLOOR + 5} h={760} s={pop(f, pretty - 4)}/>
       <Svg>{HEARTS.map(([x, y, s, r], i) => <Heart key={x} x={x} y={y + Math.sin(f / 8 + i * 2) * 14} s={s * pop(f, pretty + 3 + i * 2)} r={r} c="#e2506a"/>)}</Svg>
@@ -64,7 +64,7 @@ const B33: React.FC<P> = ({look}) => {
 const B34: React.FC<P> = ({look}) => {
   const f = useCurrentFrame(), very = t(0.76), wrong = t(1.28);
   return (
-    <Card look={look} colour="#d9503f">
+    <Card look={look} colour="#d9503f" keep>
       <AbsoluteFill style={{transform: `${shake(f, 5, 12)} ${shake(f, wrong + 5, 20)}`}}>
         <Svg><path d={`M-40 ${FLOOR} H1960`} stroke={INK} strokeWidth={9}/></Svg>
         <Person n="you_flinch" x={430} foot={FLOOR + 5} h={760}/>
@@ -72,9 +72,9 @@ const B34: React.FC<P> = ({look}) => {
           const land = 6 + i, rest = FLOOR - 62 * s;
           return <Heart key={x} x={x} y={ramp(f, i, land + 6, y, rest, Easing.in(Easing.quad))} s={s} r={ramp(f, i, land + 6, r, r * 5 + (i % 2 ? 60 : -50))} c="#8d7f80" broken={f >= land + 6}/>;
         })}</Svg>
-        {f < wrong && <At x={1240} y={420} s={slam(f, 0)} r={-4}><Marker size={330} color={coloured(look) ? '#fff' : RED} line={30}>WRONG</Marker></At>}
+        {f < wrong && <At x={1240} y={420} s={slam(f, 0)} r={-4}><Marker size={330} color={coloured(look, true) ? '#fff' : RED} line={30}>WRONG</Marker></At>}
         {f >= very && <At x={1180} y={f < wrong ? 170 : 190} s={slam(f, very)} r={-4}><Marker size={190} color="#ffd84d" line={24}>VERY</Marker></At>}
-        {f >= wrong && <At x={1260} y={520} s={slam(f, wrong)} r={-4}><Marker size={410} color={coloured(look) ? '#fff' : RED} line={36}>WRONG</Marker></At>}
+        {f >= wrong && <At x={1260} y={520} s={slam(f, wrong)} r={-4}><Marker size={410} color={coloured(look, true) ? '#fff' : RED} line={36}>WRONG</Marker></At>}
       </AbsoluteFill>
     </Card>
   );
@@ -158,7 +158,7 @@ const B39: React.FC<P> = ({look}) => {
   const back = ramp(f, audience, audience + 12, 0, 1, inOut), again = ramp(f, you + 3, you + 20, 0, 1, inOut);
   const zoom = ramp(f, 0, audience, 1.6, 1.92, Easing.linear) - 0.72 * back + 0.72 * again, cy = 373 + 252 * back - 252 * again;
   return (
-    <Card look={look} colour="#7a6796">
+    <Card look={look} colour="#7a6796" keep>
       <AbsoluteFill style={{transform: [0, 10, 20, 30].map((d) => shake(f, scream + d, 13, 11)).join(' ')}}>
         <div style={{position: 'absolute', width: 1920, height: 1080, transformOrigin: '0 0', transform: `translate(${960 - 961 * zoom}px, ${540 - cy * zoom}px) scale(${zoom})`}}>
           <Img src={staticFile('ink/cards/ep04-cinema-cut.png')} style={{position: 'absolute', width: 1920, height: 1080}}/>
@@ -180,7 +180,7 @@ const B39: React.FC<P> = ({look}) => {
 // b40 + b41: the real stones, then the hot stone card (built and shown to Zen as its own sample).
 const B40: React.FC<P> = ({look}) => {
   const f = useCurrentFrame(), card = t(2.3), name = t(1.6);
-  if (f >= card) return <HotStoneProof white={!coloured(look)}/>;
+  if (f >= card) return <HotStoneProof white={!coloured(look, true)}/>;
   return (
     <AbsoluteFill style={{background: '#e9e9ec', overflow: 'hidden'}}>
       <Img src={staticFile('ink/photos/b40_pumice.jpg')} style={{position: 'absolute', width: 1920, top: ramp(f, 0, card, -120, -260, Easing.linear), transform: `scale(${ramp(f, 0, card, 1.02, 1.1, Easing.linear)})`}}/>

@@ -160,7 +160,7 @@ const B76: React.FC<P> = ({look}) => {
     );
   }
   return (
-    <AbsoluteFill style={{background: coloured(look) ? '#c9825a' : '#f4ede2', overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: coloured(look, true) ? '#c9825a' : '#f4ede2', overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: `scale(${ramp(f, wall, t(10.6), 1, 1.1, linear)})`}}>
         <Svg>
           <rect x={-60} y={800} width={2040} height={400} fill="#8a3d2c" stroke={INK} strokeWidth={9}/>
@@ -234,7 +234,7 @@ const B79: React.FC<P> = ({look}) => {
   const z = interpolate(f, [hill - 4, hill + 12], [1, 1.5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: inOut}), dark = ramp(f, until, work, 0, 0.75);
   const word = (x: number, y: number, w: string, from: number, to: number, c: string, size = 130) => f >= from && f < to && <At x={x} y={y} s={slam(f, from)} r={-4}><Marker size={size} color={c} line={20}>{w}</Marker></At>;
   return (
-    <Card look={look} colour="#f3e2b8">
+    <Card look={look} colour="#f3e2b8" keep>
       <AbsoluteFill style={{transform: `${shake(f, shook + 4, 8, 30)} ${shake(f, work, 14)}`}}>
         <div style={{position: 'absolute', width: 1920, height: 1080, transformOrigin: '0 0', transform: `translate(${960 - cx * z}px, ${540 - (540 + 120 * (z - 1)) * z}px) scale(${z})`}}>
           {FloorLine}
@@ -264,7 +264,7 @@ const B80: React.FC<P> = ({look}) => {
   );
   const at = (i: number) => account + 4 + (i / 81) * (number + 12 - account - 4), n = Array.from({length: 81}, (_, i) => i).filter((i) => f >= at(i) + 5).length;
   return (
-    <Card look={look} colour="#c98a5a">
+    <Card look={look} colour="#c98a5a" keep>
       {Array.from({length: 81}, (_, i) => f >= at(i) && <At key={i} x={940 + (i % SIDE) * GAP} y={ramp(f, at(i), at(i) + 6, -80, 108 + (SIDE - 1 - Math.floor(i / SIDE)) * GAP, Easing.in(Easing.quad))} r={(hash(i) - 0.5) * 24}><Pic n="loaf" h={96}/></At>)}
       <At x={430} y={430} s={f >= number ? slam(f, number, 1.3) : 1} r={-4}><Marker size={460} color="#ffd84d" line={36}>{n}</Marker></At>
       <At x={430} y={720} r={-4}><Marker size={170} color="#fff" line={24}>LOAVES</Marker></At>
@@ -331,7 +331,7 @@ const B84: React.FC<P> = ({look}) => {
   if (f < grab) return <Scene n="s162-pillow-door" f={f} keys={[[0, 0.3, 0.45, 1.5], [sky - 6, 0.32, 0.45, 1.42], [sky + 10, 0.7, 0.25, 1.7], [roof - 4, 0.7, 0.27, 1.75], [roof + 12, 0.5, 0.5, 1.04], [grab, 0.5, 0.5, 1.0]]}/>;
   const typed = 'walk or wait?'.slice(0, Math.floor(ramp(f, tell + 8, tell + 34, 0, 13, linear)));
   const half = (left: boolean, at: number, word_at: number, colour: string, word: string, kids: React.ReactNode) => (
-    <div style={{position: 'absolute', left: left ? 0 : 960, top: 0, width: 960, height: 1080, overflow: 'hidden', background: coloured(look) ? colour : '#fff', transform: `translateX(${(1 - soft(f, at)) * (left ? -960 : 960)}px)`}}>
+    <div style={{position: 'absolute', left: left ? 0 : 960, top: 0, width: 960, height: 1080, overflow: 'hidden', background: coloured(look, true) ? colour : '#fff', transform: `translateX(${(1 - soft(f, at)) * (left ? -960 : 960)}px)`}}>
       {kids}<At x={480} y={150} s={pop(f, word_at)} r={left ? -3 : 3}><Marker size={220} color={left ? '#8fd06a' : '#ffd84d'} line={28}>{word}</Marker></At>
     </div>
   );

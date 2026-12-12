@@ -117,7 +117,7 @@ const B18: React.FC<P> = ({look}) => {
   const kick = [salt + 13, fish + 13, fish + 20, fish + 27].reduce((v, at) => v + (f < at ? 0 : Math.exp(-(f - at) / 4) * 0.07), 0);
   const smell = ramp(f, ferment, ferment + 10);
   return (
-    <Card look={look} colour="#c7d08b" keep>
+    <Card look={look} colour="#c7d08b">
       <Svg>
         <path d="M-20 900 H1940 V1100 H-20 Z" fill="#b98550" stroke={INK} strokeWidth={10}/>
         {smell > 0 && [-150, 0, 150].map((dx, i) => <path key={dx} d={`M${JAR.x + dx} 380 q${36 * Math.sin(f / 7 + i)} -60 0 -120 q${-36 * Math.sin(f / 7 + i)} -60 0 -120`} fill="none" stroke="#6c8a2e" strokeWidth={17} strokeLinecap="round" opacity={smell * (f < love ? 1 : 0.5)}/>)}

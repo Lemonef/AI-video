@@ -11,8 +11,8 @@ export const beatAt = (b: Beat) => t(voice[b].start);
 /** Frame, counted from the start of beat `from`, where second `sec` of beat `b` is heard. */
 export const since = (from: Beat, b: Beat, sec: number) => t(voice[b].start + sec) - beatAt(from);
 
-/** The whole video ships in both 'white' (all white) and 'colour' (a colour on every card) (Zen 2026-12-12: "Just do both lol").
- *  'mix' = white main, `keep` cards stay coloured; no longer rendered. */
+/** 'mix' is the ep04 release look (Zen 2026-12-13: all white = "too white", all colour = "spammed on every cards", "meet in the middle").
+ *  White is normal; `keep` = this card gets its colour because it is a big moment, heat or mood, or a real place. 'white' and 'colour' still render the two extremes. */
 export type Look = 'mix' | 'white' | 'colour';
 export const coloured = (look: Look, keep?: boolean) => look === 'colour' || (look === 'mix' && !!keep);
 export const Card: React.FC<{look: Look; colour: string; keep?: boolean; children: React.ReactNode}> = ({look, colour, keep, children}) => (

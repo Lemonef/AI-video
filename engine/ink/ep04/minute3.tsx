@@ -27,7 +27,7 @@ const B21: React.FC<P> = ({look}) => {
     </Card>
   );
   if (f >= hill) return (
-    <Card look={look} colour="#bfe0ea">
+    <Card look={look} colour="#bfe0ea" keep>
       <At x={1180} y={590} s={0.55 + 0.45 * pop(f, hill)}><Pic n="green_hill" h={880}/></At>
       <Person n="you_adore" x={330} foot={1040} h={700} s={pop(f, hill + 2)}/>
       {f >= danger && <At x={1180} y={215} s={pop(f, danger) * (1 + 0.06 * Math.sin(f / 2.5))} r={-4}><Marker size={300} color={RED} line={26}>!</Marker></At>}
@@ -89,7 +89,7 @@ const B23: React.FC<P> = ({look}) => {
   );
   const day = (f - life) / 13, lit = f >= turns;
   return (
-    <Card look={look} colour={lit ? '#f08a4b' : '#bfe0ea'}>
+    <Card look={look} colour={lit ? '#f08a4b' : '#bfe0ea'} keep={lit}>
       <AbsoluteFill style={{transform: shake(f, bomb, 18)}}>
         {!lit && f >= life && <At x={960 - 1000 * Math.cos((day % 1) * Math.PI)} y={760 - 620 * Math.sin((day % 1) * Math.PI)}><Pic n="sun" h={190}/></At>}
         <Ground y={985}/>
