@@ -9,7 +9,7 @@ ONE story scene for ep04 (Pompeii), VO: "that creak is fine, that creak is total
 
 # Steps
 Use your built-in image generation tool, 16:9, never below 1672x941. Pass these images to it:
-- STYLE MATCH (copy line weight, shading, grading, depth, amount of set detail; NOT the people, pose or camera, but DO keep the same bakery room as the first image): videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s13-bakery-dark.png and videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s66-pliny-shore.png
+- STYLE MATCH (copy line weight, shading, grading, amount of set detail; NOT the camera distance or figure size, NOT the people, pose or camera, but DO keep the same bakery room as the first image): videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s13-bakery-dark.png and videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s66-pliny-shore.png
 The diff may hold ONLY the scene PNG: never save comparison sheets or scratch files in the repo.
 Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the two STYLE MATCH images and LOOK. Redo (up to 3 times) if it is more orange or rougher than they are, if it is flatter, paler or emptier than they are, if the main figure is taller than 60% of the frame, squeezed against an edge or posing at the viewer, if arms or legs are tangled, crossed or look broken, if the face does not fit the moment, if any background is blank, if a figure has no shadow, if walls or stone look scratchy or stippled, if the baker does not match the sheet (arms and legs must be BLACK), if the figure count is wrong, or if any text appears.
 

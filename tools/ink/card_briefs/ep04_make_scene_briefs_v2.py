@@ -134,8 +134,9 @@ SCENES = {
    "writing cut off by the bottom left edge."),
  's103-window-stones': ("the stones turn grey and keep falling",
    "LIGHT: dark room, one small oil lamp on the window ledge, dead grey light outside. CAMERA: from inside the bakery, straight at a "
-   "square window opening without glass. ACTION: grey stones are piled up outside to the middle of the opening and spill over the ledge "
-   "onto the floor; more grey stones fall outside like heavy rain. SET: open wooden shutters, cracked plaster, a loaf and a bowl on the "
+   "square window opening without glass. ACTION: a deep drift of hundreds of SMALL light grey stones, pebble to egg size, every single stone much smaller "
+   "than the loaf, like a gravel heap and never boulders, is piled up outside to the middle of the opening and spills over the ledge "
+   "onto the floor; more of the same small stones fall outside like heavy rain. SET: open wooden shutters, cracked plaster, a loaf and a bowl on the "
    "ledge half covered by stones, a garlic string. FOREGROUND: the dark edge of the work table with a cold lump of dough, cut off by the "
    "bottom edge."),
  's108-beam-look': ('then you hear the roof',

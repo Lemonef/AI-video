@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s109-beam-crack
-brief-sha256: e45acdc63679bd714124d8993fcee9fc65d7d0591947706909bf72ffa455464f
+brief-sha256: 75cd79b0b612c4304858444ad30874136775d120813d9689276dbbd088abc009
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

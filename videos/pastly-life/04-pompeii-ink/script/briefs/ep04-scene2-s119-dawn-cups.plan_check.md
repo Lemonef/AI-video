@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s119-dawn-cups
-brief-sha256: 6851b7345f265091aff9cfe314207c89db07bb935053441c02e8539c2745c4be
+brief-sha256: fbb9c4725ee538b02864c7f064d9d775f69c31fbef2b960efc517e7616cf9ec6
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 
