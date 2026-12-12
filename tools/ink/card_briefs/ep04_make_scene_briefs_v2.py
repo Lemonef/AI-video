@@ -40,7 +40,8 @@ BAKER_CUE = ("YOU (the baker) = copy the character sheet exactly: big round whit
         "brown apron, thin solid BLACK arms and BLACK legs, white gloves, brown sandals. ")
 ROMAN_CUE = ("ROMANS = same drawing style as the baker: big round white head, two black dot eyes, simple mouth, thin solid BLACK arms "
              "and BLACK legs, plain knee-length tunic in a muted colour (cream, olive, dull red, slate blue) with a thin belt, brown "
-             "sandals, hair or headscarf different on each; NO baker cap, NO apron. ")
+             "sandals, hair or headscarf different on each; NO baker cap, NO apron. Check EVERY Roman, also the small far ones: arms and legs are solid BLACK lines from sleeve to glove and from tunic to sandal, "
+             "never white or skin coloured; hands are the same white gloves as the baker. ")
 EMPTY_CUE = "An EMPTY place: NO people, NO faces, NO silhouettes anywhere. "
 BAKERY = ("The room is the SAME bakery as the bakery reference image: purple-grey cracked plaster with a dull red lower band, dark ceiling "
           "beams, domed brick oven, loaf shelves, terracotta jars. ")
