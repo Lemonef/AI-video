@@ -6,16 +6,16 @@ import {At, Draw, Hand, INK, Marker, Pic, pop, ramp, shake, soft, Svg, t} from '
 
 const RED = '#c8372d', STONE = '#d9d5ca', HOLE = '#8d877b';
 const W = 1920, H = 1080, GROUND = 965;
-const B41 = t(6.68) + 3;                          // b41 starts after b40 + a short breath
+const B41 = t(6.68 + 0.3);                        // b41 starts after b40 + the episode's 0.3 s gap (voice.json)
 export const HOT_STONE_PROOF_FRAMES = B41 + t(8.1) + 12;
 const h = (sec: number) => B41 + t(sec);          // a b41 word time on the card clock
 
 const hash = (n: number) => { const s = Math.sin(n * 127.1 + 3.7) * 43758.5; return s - Math.floor(s); };
 
 // ---------- stones ----------
-const Pebble: React.FC<{x: number; y: number; r: number; turn?: number}> = ({x, y, r, turn = 0}) => (
+export const Pebble: React.FC<{x: number; y: number; r: number; turn?: number; stone?: string}> = ({x, y, r, turn = 0, stone = STONE}) => (
   <g transform={`translate(${x} ${y}) rotate(${turn})`}>
-    <ellipse rx={r} ry={r * 0.74} fill={STONE} stroke={INK} strokeWidth={Math.max(4, r * 0.16)}/>
+    <ellipse rx={r} ry={r * 0.74} fill={stone} stroke={INK} strokeWidth={Math.max(4, r * 0.16)}/>
     <circle cx={-r * 0.35} cy={-r * 0.1} r={r * 0.12} fill={HOLE}/><circle cx={r * 0.2} cy={-r * 0.3} r={r * 0.1} fill={HOLE}/><circle cx={r * 0.3} cy={r * 0.25} r={r * 0.13} fill={HOLE}/>
   </g>
 );
@@ -28,14 +28,15 @@ const Rain: React.FC<{f: number; density: number}> = ({f, density}) => (
   })}</g>
 );
 const ROW = 33, COL = 50;
+export const PILE_GROUND = GROUND;
 /** Heap of stones whose top edge climbs; every stone stays where it fell. */
-const Pile: React.FC<{height: number}> = ({height}) => height <= 2 ? null : (
+export const Pile: React.FC<{height: number; stone?: string}> = ({height, stone}) => height <= 2 ? null : (
   <g>{Array.from({length: Math.ceil((height + 60 + H - GROUND) / ROW)}, (_, up) => {
     const row = Math.ceil((height + 60 + H - GROUND) / ROW) - 1 - up;   // top rows first, so lower stones overlap them
     return Array.from({length: Math.ceil(W / COL) + 2}, (_, c) => {
       const id = row * 97 + c, x = c * COL + (row % 2) * COL / 2 + hash(id) * 16 - 30, y = H + 10 - row * ROW + hash(id + 5) * 10;
       const edge = GROUND - height - 12 * Math.sin(x / 260) - 8 * Math.sin(x / 90);
-      return y < edge ? null : <Pebble key={id} x={x} y={y} r={30 + hash(id + 2) * 8} turn={hash(id + 8) * 60 - 30}/>;
+      return y < edge ? null : <Pebble key={id} x={x} y={y} r={30 + hash(id + 2) * 8} turn={hash(id + 8) * 60 - 30} stone={stone}/>;
     });
   })}</g>
 );
@@ -62,7 +63,8 @@ const TH = {x: 1150, zero: 800, perDeg: 4.6};
 const TILE_REST = 46;                             // the stone sits ON the top curve of the tile picture
 const degY = (c: number) => TH.zero - c * TH.perDeg;
 
-export const HotStoneProof: React.FC = () => {
+/** white = white paper: the orange heat only flashes instead of staying. */
+export const HotStoneProof: React.FC<{white?: boolean}> = ({white}) => {
   const f = useCurrentFrame();
   const man = t(1.45), lens = t(2.42), flip = t(4.0), rain = t(5.0);
   const hot = h(1.12), tile = h(1.96), rise = h(2.82), top = h(3.75), boil = h(5.2), grow = h(6.4);
@@ -80,10 +82,10 @@ export const HotStoneProof: React.FC = () => {
   const land = {x: 1500, y: degY(deg) - 70 + TILE_REST};
   const stone = {x: HAND.x + (land.x - HAND.x) * fly, y: HAND.y + (land.y - HAND.y) * fly - Math.sin(fly * Math.PI) * 420};
   return (
-    <AbsoluteFill style={{background: '#a8c4d1', overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: white ? '#fff' : '#a8c4d1', overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: shake(f, hot, 12)}}>
         <Svg>
-          <circle cx={HAND.x} cy={HAND.y} r={flash} fill="#f3a95c"/>
+          <circle cx={HAND.x} cy={HAND.y} r={flash} fill="#f3a95c" opacity={white ? 1 - ramp(f, hot + 6, hot + 18) : 1}/>
           <Rain f={f} density={density}/>
           <rect x={-40} y={GROUND} width={W + 80} height={200} fill={f >= hot ? '#c9793a' : '#86a3b1'}/>
           <path d={`M-40 ${GROUND} L${W + 40} ${GROUND}`} stroke={INK} strokeWidth={9}/>

@@ -11,8 +11,8 @@ export const beatAt = (b: Beat) => t(voice[b].start);
 /** Frame, counted from the start of beat `from`, where second `sec` of beat `b` is heard. */
 export const since = (from: Beat, b: Beat, sec: number) => t(voice[b].start + sec) - beatAt(from);
 
-/** 'mix' = the one we ship: white main, `keep` cards stay coloured (Zen 2026-12-12: "both good in own way").
- *  'white' = all white, 'colour' = a colour on every card; both stay renderable. */
+/** The whole video ships in both 'white' (all white) and 'colour' (a colour on every card) (Zen 2026-12-12: "Just do both lol").
+ *  'mix' = white main, `keep` cards stay coloured; no longer rendered. */
 export type Look = 'mix' | 'white' | 'colour';
 export const coloured = (look: Look, keep?: boolean) => look === 'colour' || (look === 'mix' && !!keep);
 export const Card: React.FC<{look: Look; colour: string; keep?: boolean; children: React.ReactNode}> = ({look, colour, keep, children}) => (

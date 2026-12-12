@@ -41,7 +41,7 @@ const plumePuffs = (f: number, x: number, base: number, top: number, p: number, 
   return out;
 };
 /** One cartoon mass: one outline around all puffs, then a light side on each puff. */
-const Mass: React.FC<{puffs: Puff[]; base: string; light: string; line: number}> = ({puffs, base, light, line}) => (
+export const Mass: React.FC<{puffs: Puff[]; base: string; light: string; line: number}> = ({puffs, base, light, line}) => (
   <g>
     {puffs.map((q, i) => <circle key={`o${i}`} cx={q.x} cy={q.y} r={q.r + line} fill={INK}/>)}
     {puffs.map((q, i) => <circle key={`b${i}`} cx={q.x} cy={q.y} r={q.r} fill={base}/>)}
@@ -64,7 +64,7 @@ const FromBehind: React.FC<{n: string; x: number; top: number; h: number; tilt: 
 // ---------- card 1: how high is 33 km ----------
 const PX = 800, EX = 1500, EH = EVEREST_KM * PX_PER_KM, EW = EH * 445 / 363;
 const DROPS = [9.6, 10.0, 10.45, 10.95];   // four Everests land on "nearly four Everests"
-const HowHigh: React.FC = () => {
+export const HowHigh: React.FC<{bg?: string}> = ({bg = '#fff'}) => {
   const f = useCurrentFrame();
   const fast = w31(5.56), top = w31(7.4);
   const cam = interpolate(f, [0, fast - 4, fast + 34], [6.2, 5.6, 1], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
@@ -78,7 +78,7 @@ const HowHigh: React.FC = () => {
   const tx = interpolate(look, [0, 1], [0, 960 - PX * 6.2]), ty = interpolate(look, [0, 1], [0, 900 - GROUND * 6.2]);
   const done = w31(11.36);
   return (
-    <AbsoluteFill style={{background: '#fff', overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: bg, overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: DROPS.map((d) => shake(f, w31(d) + 5, 5, 7)).join(' ')}}>
         <Svg>
           <g transform={`translate(${tx} ${ty}) scale(${cam})`}>
@@ -112,7 +112,7 @@ const HowHigh: React.FC = () => {
 
 // ---------- card 2: why a pine tree ----------
 const TX = 1210, TBASE = 930, TTOP = 110;
-const PineTree: React.FC = () => {
+export const PineTree: React.FC<{bg?: string}> = ({bg = '#f6c667'}) => {
   const f = useCurrentFrame();
   const pine = t(3.7), trunk = t(4.8), out = t(5.9), half = t(6.62);
   const turn = ramp(f, pine, pine + 12);
@@ -124,7 +124,7 @@ const PineTree: React.FC = () => {
   const splitY = split * 940;
   const smokeHalf = [...puffs.filter((q) => q.id < 50), ...puffs.filter((q) => q.id >= 50)];
   return (
-    <AbsoluteFill style={{background: '#f6c667', overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: bg, overflow: 'hidden'}}>
       <Svg>
         <circle cx={520} cy={330} r={120} fill="#fbe3a1"/>
         <path d="M-20 850 L1940 850 L1940 1100 L-20 1100 Z" fill="#4f9aa8" stroke={INK} strokeWidth={8}/>

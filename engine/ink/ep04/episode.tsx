@@ -6,6 +6,9 @@ import {Beat, beatAt, Look} from './kit';
 import {MINUTE1} from './minute1';
 import {MINUTE2} from './minute2';
 import {MINUTE3} from './minute3';
+import {MINUTE4} from './minute4';
+import {MINUTE5} from './minute5';
+import {MINUTE6} from './minute6';
 import voice from './voice.json';
 
 export type CardProps = {look: Look};
@@ -15,7 +18,7 @@ export type CardRow = [Beat, React.FC<CardProps>, Beat, number?];
 export type Hit = [Beat, string, number, ...number[]];
 export type Part = {cards: CardRow[]; hits: Hit[]};
 
-export const EP04_PARTS: Part[] = [MINUTE1, MINUTE2, MINUTE3];
+export const EP04_PARTS: Part[] = [MINUTE1, MINUTE2, MINUTE3, MINUTE4, MINUTE5, MINUTE6];
 const BEATS = Object.keys(voice) as Beat[];
 const SFX_TAIL = 45;
 
