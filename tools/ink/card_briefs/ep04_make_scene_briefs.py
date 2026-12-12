@@ -77,7 +77,8 @@ SCENES = {
    "pine tree.", False),
  's75-family-leave': ("shot 75: kids, coins, a cooking pot",
    "a ROMAN family (two adults, two small children) walking out to the right carrying bundles, a small coin bag and a "
-   "cooking pot; one child holds the pot lid.", False),
+   "cooking pot; one child holds the pot lid. They are FLEEING: worried eyebrows, small open frightened mouths, NOBODY smiles, "
+   "hurrying, looking back over their shoulders; a dark grey ash cloud fills the top of the sky.", False),
  's89-road-stones': ("shot 89: many people do leave",
    "a road leading out of town with a line of ROMAN stick figures (five) walking away to the right, hunched, some with "
    "bundles over their heads; small grey stones falling all around from a grey sky band.", False),
