@@ -13,6 +13,7 @@ PUBLIC = ROOT / '.build/ep04/public'
 SFX = ROOT / '.build/buildcard/public/sfx'
 CODE = ROOT / 'engine/ink/ep04'
 EP03_STICKERS = ['gavel', 'stopwatch']   # reused drawings
+END_HOLD = 1.7   # seconds the last card stays after the last word
 
 
 def main():
@@ -23,6 +24,7 @@ def main():
             sec = w.getnframes() / w.getframerate()
         voice[beat['id']] = {'start': round(now, 3), 'sec': round(sec, 3)}
         now += sec + spec['gapSeconds']
+    voice['end'] = {'start': round(now + END_HOLD, 3), 'sec': 0}   # not a beat: where the last picture stops
     CODE.mkdir(exist_ok=True)
     (CODE / 'voice.json').write_text(json.dumps(voice, indent=1) + '\n', encoding='utf8', newline='\n')
     for name in ('scenes_v2', 'photos', 'cards', 'stickers', 'cast_card'):
@@ -30,10 +32,10 @@ def main():
     for name in EP03_STICKERS:
         shutil.copy2(ROOT / f'videos/pastly-life/03-brinksmat-ink/assets/ink/stickers/{name}.png', PUBLIC / 'ink/stickers')
     (PUBLIC / 'vo').mkdir(parents=True, exist_ok=True)
-    for beat in voice:
+    for beat in [b for b in voice if b != 'end']:
         shutil.copy2(EP / f'vo/{beat}.wav', PUBLIC / 'vo')
     shutil.copytree(SFX, PUBLIC / 'sfx', dirs_exist_ok=True)
-    print(len(voice), 'beats,', round(now, 1), 's')
+    print(len(voice) - 1, 'beats,', round(now, 1), 's')
 
 
 if __name__ == '__main__':

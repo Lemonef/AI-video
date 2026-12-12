@@ -102,7 +102,7 @@ b61 | S | s119-dawn-cups | grey morning, cups shake | art
 b62 | S | s119-dawn-cups | closer on the cups | art
 b63 | S | s119-dawn-cups | camera goes to the window; the cups stop on "isn't the earth" | art
 b64 | W | black | "A CLOUD." no music | new
-b65 | P | b66_real_hot_cloud | real hot cloud, clear label "MAYON, PHILIPPINES, 2010", held until "faster than" in b66 | photo
+b65 | P | b66_real_hot_cloud | real hot cloud, clear label "MAYON, PHILIPPINES, 1984", held until "faster than" in b66 | photo
 b66 | E | black | from "faster than": a runner and the cloud on one road; the cloud passes | new
 b67 | E | black | the same road, only heat shimmer | new
 b68 | W | black | empty black, sound off, word "Silence" only in the voice | new

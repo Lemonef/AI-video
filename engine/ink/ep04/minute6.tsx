@@ -138,9 +138,9 @@ const B56: React.FC<P> = ({look}) => {
 };
 
 // b57: "Of the roughly 1,150 people found in Pompeii, / about four in ten died in this part. / Indoors. Under the falling stone."  Ten lamps, four go out.
-const LAMP = {gap: 178, h: 118, y: 660};
-const OUT = 4;
-const lampX = (i: number) => 960 + (i - 4.5) * LAMP.gap;
+export const LAMP = {gap: 178, h: 118, y: 660};
+export const OUT = 4;
+export const lampX = (i: number) => 960 + (i - 4.5) * LAMP.gap;
 export const Lamp: React.FC<{x: number; y: number; h: number; out: number; f: number; i: number}> = ({x, y, h, out, f, i}) => (
   <div style={{position: 'absolute', left: x, top: y, transform: 'translate(-50%, -50%)'}}>
     {out < 1 && <div style={{position: 'absolute', left: -h * 0.75, top: -h * 0.95, width: h * 2, height: h * 2, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,190,90,.5), rgba(255,190,90,0) 68%)', opacity: (1 - out) * (0.9 + 0.1 * Math.sin(f / 3 + i * 2))}}/>}

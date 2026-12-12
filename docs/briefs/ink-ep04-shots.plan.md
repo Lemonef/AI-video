@@ -94,7 +94,7 @@ Written by `tools/ink/ep04_shot_plan.py` from the real voice; edit the script, n
 | 6:48 | b62 | 3.7 | Same little shiver as yesterday at the oven. You barely notice. | scene | s119-dawn-cups | closer on the cups | art |
 | 6:52 | b63 | 3.4 | But this time it isn't the earth. | scene | s119-dawn-cups | camera goes to the window; the cups stop on "isn't the earth" | art |
 | 6:55 | b64 | 2.1 | A cloud. | words | black | "A CLOUD." no music | new |
-| 6:58 | b65 | 1.5 | Hot gas. And ash. | photo | b66_real_hot_cloud | real hot cloud, clear label "MAYON, PHILIPPINES, 2010", held until "faster than" in b66 | photo |
+| 6:58 | b65 | 1.5 | Hot gas. And ash. | photo | b66_real_hot_cloud | real hot cloud, clear label "MAYON, PHILIPPINES, 1984", held until "faster than" in b66 | photo |
 | 7:00 | b66 | 3.4 | Rolling down the mountain. Faster than anyone can run. | explain | black | from "faster than": a runner and the cloud on one road; the cloud passes | new |
 | 7:03 | b67 | 2.3 | Hot enough to kill in moments. | explain | black | the same road, only heat shimmer | new |
 | 7:06 | b68 | 3.1 | And then. Silence. | words | black | empty black, sound off, word "Silence" only in the voice | new |
