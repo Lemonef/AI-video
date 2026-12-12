@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s63-street-lookup
-brief-sha256: 916bead1cad8123cb7761f8088974de45b6f8e6cd916062f6176870b82f5272c
+brief-sha256: 99831ef13387cc126b887a0d7ef2f40a3cba4effa48d047f27d9150a9483cafa
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

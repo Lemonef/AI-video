@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s118-night-heap
-brief-sha256: 30967327c14cee78bd66611c99f3dccd073b6d9e4c3ee3600ed7ff0c741da0d1
+brief-sha256: da5a360bebc254944f23b0d3015da0b39c41712cd4f962e2fb36558bc1263d3e
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

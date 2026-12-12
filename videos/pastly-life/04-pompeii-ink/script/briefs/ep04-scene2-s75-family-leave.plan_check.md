@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s75-family-leave
-brief-sha256: 5873ccb1db8660b95afab78789d40e2cbcc14dd6b3d1b8aa49d4a26cd700ae9f
+brief-sha256: 64b15012ed83171d4d52dc5fb60fd2cc37dbded037d3c873042aeaf5c871baad
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 
