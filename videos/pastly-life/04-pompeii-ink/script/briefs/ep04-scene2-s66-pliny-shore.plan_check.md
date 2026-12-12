@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s66-pliny-shore
-brief-sha256: c8086727672666bba64db4294d750b4a4ede915bfe6343548b52ad07c3330a8d
+brief-sha256: 777cd2d256315fc454d348fff02901230661436a0fe42e67e0be6e25ad86c4de
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

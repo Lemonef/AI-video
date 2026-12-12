@@ -1,5 +1,5 @@
 # Plan check: ep04-scene2-s116-lamp-sit
-brief-sha256: dfeae4df4ebb31675c234de13760417ba08fe348e4a892e2563c07afad197adc
+brief-sha256: a35bf1f34ea38fb3a17e089a0dcd74f6a952c278b310b97cd0bd3ca3de0274a2
 
 Redo after Zen 12-12 'way worse': ep03 scene look, full set, shading, depth.
 

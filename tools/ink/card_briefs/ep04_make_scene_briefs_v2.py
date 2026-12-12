@@ -18,7 +18,7 @@ BAKER = f'{EP}/assets/ink/sheets/master_baker.png'
 # The "LIGHT IS THE STAR" + surface-detail wording (13:50-13:58) gave 2x bright orange and the roughest surfaces: rejected, do not bring back.
 S03, S13 = f'{EP}/assets/ink/scenes_v2/s03-door-eruption.png', f'{EP}/assets/ink/scenes_v2/s13-bakery-dark.png'
 S66 = f'{EP}/assets/ink/scenes_v2/s66-pliny-shore.png'
-STYLE = [S13, S66]
+STYLE_IN, STYLE_OUT = [S13, S66], [S03, S66]   # bakery-room scenes / outdoor scenes
 PROTECTED = ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "package-lock.json", "tsconfig.json",
              "conftest.py", "**/conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg",
              "videos/pastly-life/01-eiffel-ink/**", "videos/pastly-life/02-blackbeard-ink/**", "videos/pastly-life/03-brinksmat-ink/**",
@@ -29,10 +29,13 @@ LOOK = ("Hand-inked storybook illustration, thick charcoal outlines, soft cel sh
         "every figure, wall and object, muted desaturated vintage palette, clean crisp ink lines, smooth flat colour fills with ONE simple shadow shape each: no stipple, no hatching, no scratchy texture, no grain. The set FILLS THE "
         "WHOLE FRAME edge to edge: real walls, floor, ceiling or sky, never a blank or white background. Three depth layers: a "
         "darker FOREGROUND object cut off by the frame edge, the action in the MIDDLE, a detailed BACKGROUND. Every figure and "
-        "object casts a soft contact shadow. Small lived-in props everywhere, each readable. Place: Pompeii, Roman town, 79 AD. COMPOSITION: a WIDE shot of one connected place that opens up behind the action. The main figure stands in the middle distance, about half the frame height, with open floor and air on every side, never pressed against the frame edge. The figure is BUSY with something or looks at the thing that matters, never posing for the viewer. Walls run away into the depth; no big flat front-on wall in the middle. "
+        "object casts a soft contact shadow. Small lived-in props everywhere, each readable. Place: Pompeii, Roman town, 79 AD.")
+PEOPLE_CUE = (" COMPOSITION: a WIDE shot of one connected place that opens up behind the action. The main figure stands in the middle distance, about half the frame height, with open floor and air on every side, never pressed against the frame edge. The figure is BUSY with something or looks at the thing that matters, never posing for the viewer. Walls run away into the depth; no big flat front-on wall in the middle. "
         "BODY: every figure reads at a glance from its outline alone: both arms and both legs separate and visible, weight on flat feet, "
         "body leaning or turning with the action, face matching the moment. NO folded arms, NO crossed legs, NO hands on hips, NO stock "
         "smile at the camera. ")
+OBJECT_CUE = (" COMPOSITION: a medium shot of one connected place: the important object is clear and near the middle but takes at most half of the "
+              "frame width, the room or street stays readable around and behind it, walls run away into the depth, no big plain wall. ")
 BAKER_CUE = ("YOU (the baker) = copy the character sheet exactly: big round white head, puffy white cap, off-white tunic, brown belt, "
         "brown apron, thin solid BLACK arms and BLACK legs, white gloves, brown sandals. ")
 ROMAN_CUE = ("ROMANS = same drawing style as the baker: big round white head, two black dot eyes, simple mouth, thin solid BLACK arms "
@@ -73,46 +76,27 @@ SCENES = {
    "plaster walls, ceiling beams with hanging baskets, flour sacks, shelves of round loaves, water jars, a wooden peel against a "
    "domed brick oven, flour on the floor, straw by the donkeys, a small window with a dark blue sky and one star. FOREGROUND: a "
    "stack of flour sacks cut off by the bottom left edge."),
- 's17-cups-shelf': ("the floor shivers under your feet, the cups on the shelf rattle",
-   "LIGHT: dim early morning, warm oven glow from the left, cool blue-grey light from the right. CAMERA: eye level, medium shot, YOU from "
-   "head to sandals on the left, the shelf at head height on the right. ACTION: exactly 1 figure, YOU, floury gloves held out for balance, "
-   f"looking DOWN at the floor with a puzzled frown; {SHELF}, all rattling, short black shake lines beside each cup and beside the "
-   "sandals. SET: work table edge with dough, flour puffing off the table, hanging basket swinging, sacks, jars. FOREGROUND: a dark "
-   "basket of loaves cut off by the bottom left edge."),
- 's18-cups-tip': ("just a little",
-   f"LIGHT: warm oven glow from the left, deep shadow under the shelf. CAMERA: tight close-up, the shelf fills the frame. ACTION: {SHELF}; "
-   "short black shake lines beside them, the cup at the right end is tipping over the edge, a little flour dust falling from the shelf. "
-   "SET: behind, out of the light, a string of garlic and part of a loaf shelf. FOREGROUND: the dark round shoulder of a jar cut off by "
-   "the bottom left corner."),
- 's21-street-work': ("the ground shakes so often that nobody bothers",
-   "LIGHT: warm low morning sun from the left, long clear shadows across the street, pale blue-grey sky. CAMERA: eye level down a narrow "
-   "Pompeii street. ACTION: exactly 3 ROMANS, all calmly busy and NOT looking at the ground: one sweeping a doorstep, one carrying a jar on "
-   "the shoulder, one selling round loaves over a stone counter; small black shake lines at the paving and at a wobbling stack of bowls. "
-   "SET: big stepping stones across the road, cart ruts, shop fronts with awnings, cracked plaster with dull red lower band, a wooden "
-   "prop holding up one cracked wall, a street fountain, the green mountain small at the end of the street. FOREGROUND: a dark cart "
-   "wheel cut off by the bottom right edge."),
+ 's17-cups-shelf': ('the floor shivers under your feet, the cups on the shelf rattle',
+   'LIGHT: dim early morning, small warm oven glow on the left, cool violet-grey light from the window. CAMERA: wide, eye level, three-quarter view into the bakery, from a different corner than the bakery image. ACTION: exactly 1 figure, YOU, left of the middle, carrying a flour sack in both arms and stopping mid-step, looking down at the floor, puzzled eyebrows, small mouth. Right of the middle a wooden wall shelf with exactly four plain terracotta cups without handles, all rattling, short black shake lines at the cups and at the floor by the sandals. SET: work table with dough, hanging basket swinging, loaf shelves, jars, one donkey in harness behind lifting its head. FOREGROUND: a basket of loaves cut off by the bottom left edge.'),
+ 's18-cups-tip': ('just a little',
+   'LIGHT: small warm glow from the left, cool violet-grey shadow on the right. CAMERA: eye level, along the wall at an angle so the shelf runs away into the depth. ACTION: a wooden wall shelf with exactly four plain terracotta cups without handles, short black shake lines beside them, the nearest cup tipping over the edge. SET: behind it, out of focus of the action but fully drawn: the bakery room with the domed oven, loaf shelf, hanging garlic, a window with dawn sky, the end of the work table with flour. FOREGROUND: the dark round shoulder of a jar cut off by the bottom right corner.'),
+ 's21-street-work': ('the ground shakes so often that nobody bothers',
+   'LIGHT: soft pale morning light, quiet stone and slate colours, long soft shadows. CAMERA: wide, eye level from a street corner. ACTION: exactly 3 ROMANS at different distances, each busy and calm, none looking at the ground: one sweeping a doorstep, one walking with a jar on the shoulder, one laying loaves on a stone counter; short black shake lines at a small stack of bowls on the counter and at the paving. SET: a quiet Pompeii street that opens to a small square, big stepping stones, a stone street fountain, columns, tiled roofs, the calm green mountain big at the end. FOREGROUND: a dark cart wheel cut off by the bottom right edge.'),
  's33-jar-stare': ("do not drink from the jar by the laundry",
-   "LIGHT: hard midday sun from the right, YOU half in the shade of an awning. CAMERA: low, close behind the jar. ACTION: exactly 1 figure, "
+   "LIGHT: soft pale midday light, quiet stone colours, YOU half in the shade of an awning. CAMERA: wide, eye level. ACTION: exactly 1 figure, "
    "YOU, leaning back with hands up, staring with narrowed very suspicious eyes at ONE big clay amphora standing alone by a doorway, one "
    "sweat drop on the head, two flies and thin wavy smell lines above the jar mouth. SET: the street outside a Roman laundry: wet togas "
    "hanging on lines, a stone wash tub, a wooden bucket, puddles, plaster wall with dull red lower band. FOREGROUND: the edge of a "
    "hanging cream cloth cut off by the top left edge."),
  's51-door-shrug': ("and you don't have to take my word for it",
-   "LIGHT: late morning sun, YOU lit from the right, the inside of the bakery dark and warm behind. CAMERA: eye level, YOU big on the left. "
-   "ACTION: exactly 1 figure, YOU, in the bakery doorway, shrugging at the viewer with both palms up and a small knowing smile. SET: the "
-   "street falls away to the right between tiled roofs and opens to a wide calm slate-blue bay, with far hills on the other side and two "
-   "small sailing boats; olive branch, shutters, jars, a basket of loaves by the door. FOREGROUND: a big clay jar cut off by the bottom right edge."),
+   "LIGHT: soft pale late-morning light, calm slate-blue water. CAMERA: wide, eye level on the bakery's open front terrace. ACTION: exactly 1 figure, YOU, left of the middle, half turned to the bay, one hand on the low terrace wall, the other open hand pointing out across the water, raised eyebrows, small knowing smile. SET: on the left the bakery front with awning and a counter of loaves runs into the depth; below, tiled roofs and a small harbour; a wide calm bay with far hills and villas on the other side, two small sailing boats. FOREGROUND: a hanging olive branch cut off by the top left edge, a jar cut off by the bottom right corner."),
  's60-pulling-loaves': ("your day goes sideways",
-   "LIGHT: strong orange oven light on YOU from the left, warm daylight through a small window, deep corners. CAMERA: eye level, close. "
+   "LIGHT: small warm oven glow on the left, soft pale daylight through a small window, violet-grey room. CAMERA: wide, eye level. "
    "ACTION: exactly 1 figure, YOU, happy closed-eye smile, sliding three round scored loaves out of the glowing domed oven on a long wooden "
    "peel, steam curling up. SET: a cooling rack full of round loaves, hanging baskets, flour on the floor, sacks, cups on a shelf; in the "
    "window the calm green mountain. FOREGROUND: a big basket of loaves cut off by the bottom right edge."),
  's63-street-lookup': ("you run outside, everyone's outside",
-   "LIGHT: afternoon sun going dim, a huge cold shadow sliding over the far half of the street. CAMERA: from slightly above, looking down the "
-   "street to the mountain. ACTION: exactly 6 figures: YOU in front, and 5 ROMANS spread at different distances, all frozen, heads tilted "
-   "up, mouths open; one ROMAN points up. Above the roofs at the end of the street a giant grey column of ash shoots up from the mountain "
-   "and starts to spread at the top, still blue-grey sky at the sides. SET: dropped broom, dropped basket with rolling loaves, stepping "
-   "stones, awnings, shutters, tiled roofs. FOREGROUND: a dark awning edge cut off by the top left corner."),
+   "LIGHT: dim violet-grey ash daylight over everything, no sun. CAMERA: wide, eye level, from a street corner. ACTION: exactly 5 figures at clearly different distances with empty paving between them: YOU left of the middle, about half the frame height, flour on the gloves, caught mid-step running out; 4 ROMANS further away: one pointing up, one shading the eyes with a hand, one holding a child's toy cart on a string, one far off by the gate; every head is tilted up to the mountain, mouths open. On the right the mountain is BIG with an enormous dark ash column spreading flat over the town. SET: bakery front on the left running into the depth, columns, tiled roofs, stepping stones, one dropped basket with loaves. FOREGROUND: a dark awning edge cut off by the top left corner."),
  's66-pliny-shore': ("across the bay, young Pliny sees it too: it looks like a pine tree",
    "LIGHT: soft grey afternoon, the boy lit from the left, the far shore hazy. CAMERA: wide, from behind and beside the boy. ACTION: exactly "
    "1 ROMAN, a teenage boy with short brown hair and a cream tunic, standing on a stone terrace on the left with a scroll hanging from one "
@@ -137,20 +121,14 @@ SCENES = {
    "onto the floor; more grey stones fall outside like heavy rain. SET: open wooden shutters, cracked plaster, a loaf and a bowl on the "
    "ledge half covered by stones, a garlic string. FOREGROUND: the dark edge of the work table with a cold lump of dough, cut off by the "
    "bottom edge."),
- 's108-beam-look': ("then you hear the roof",
-   "LIGHT: one oil lamp on the table lights YOU from below, the ceiling is in deep shadow. CAMERA: from high up near the beam, looking down "
-   "past it at YOU. ACTION: exactly 1 figure, YOU, standing still with the head tilted straight up, wide worried eyes, small tight mouth, "
-   "hands half raised; dust trickles from a huge sagging wooden beam that crosses the top of the frame. SET: oven gone dark with a few "
-   "embers, loaf shelves, grey stones spilled in at the window, jars. FOREGROUND: the thick beam itself, dark, crossing the top edge."),
- 's109-beam-crack': ("that creak is fine, that creak is totally fine",
-   "LIGHT: weak lamp light from below, black gaps between the roof boards. CAMERA: tight close-up from below. ACTION: one thick wooden "
-   "ceiling beam bends down in the middle with ONE long jagged black crack, splinters sticking out, dust and three small grey stones "
-   "falling through the gaps. SET: roof boards pressed down by the weight above, a rope and a hanging basket tilted to one side, cracked "
-   "plaster where the beam meets the wall. FOREGROUND: a dark second beam cut off by the top right corner."),
+ 's108-beam-look': ('then you hear the roof',
+   'LIGHT: dark violet-grey room, one oil lamp on the table is the only warm light. CAMERA: wide, low eye level, three-quarter view into the bakery so that the ceiling is big in the picture. ACTION: exactly 1 figure, YOU, left of the middle, standing still with one hand on the table, head tilted straight up, wide worried eyes, small open mouth. Above, one huge old ceiling beam sags in the middle and a thin stream of dust falls from it. SET: oven gone dark with a few embers, loaf shelves, grey stones spilled in through the window, jars, a hanging basket tilted to one side. FOREGROUND: a flour sack cut off by the bottom left edge.'),
+ 's109-beam-crack': ('that creak is fine, that creak is totally fine',
+   'LIGHT: weak warm lamp light from below left, cool violet-grey dark above. CAMERA: looking up at an angle along the ceiling into the depth of the room. ACTION: one huge old ceiling beam bends down in the middle with ONE long jagged black crack, a few splinters, dust and three small grey stones falling. SET: the other beams in a row behind it, roof boards, a tilted hanging basket, the top of the domed oven and loaf shelves below. FOREGROUND: the dark end of another beam cut off by the top right corner.'),
  's116-lamp-sit': ("if the roof holds till morning, we walk out at sunrise",
    "LIGHT: night, ONE small oil lamp on the floor is the only light, warm on the faces, big shadows on the wall behind. CAMERA: low, at "
-   "floor level. ACTION: exactly 3 figures sitting on the floor around the lamp hugging their knees: YOU in the middle, one ROMAN on "
-   "each side, tired worried faces, one looks up at the ceiling. SET: dead oven, loaf shelves, the window blocked by grey stones, dust "
+   "floor level. ACTION: exactly 3 figures sitting on the floor around the lamp warming themselves: YOU in the middle holding both hands to the lamp, one ROMAN on "
+   "each side, one holding a torn loaf, one looking up at the ceiling, all legs stretched forward and readable, tired worried faces. SET: dead oven, loaf shelves, the window blocked by grey stones, dust "
    "on everything, a jug and a torn loaf beside the lamp, a wooden prop holding up the beam. FOREGROUND: a dark flour sack cut off by the "
    "bottom right edge."),
  's118-night-heap': ("you've got a few hours left, and you don't know it",
@@ -159,16 +137,10 @@ SCENES = {
    "window ledges, roof tiles sagging under stones, the one lit window just above the heap; stones still falling. SET: the whole street "
    "filled with grey stones, other roofs broken in, the top of a buried cart and an awning pole sticking out, the dark mountain behind. "
    "FOREGROUND: a dark broken roof edge with tiles cut off by the bottom left corner."),
- 's119-dawn-cups': ("early the next morning, the ground trembles again",
-   f"LIGHT: weak cold grey dawn from the right, no oven glow at all. CAMERA: tight close-up, the shelf fills the frame. ACTION: {SHELF}; "
-   "everything covered in a layer of grey ash dust, one cup lying on its side, the other three rattling, short black shake lines beside "
-   "them, dust falling off the shelf edge. SET: new long cracks in the plaster, a few small grey stones on the shelf, garlic string grey "
-   "with dust. FOREGROUND: the dark round shoulder of a jar cut off by the bottom left corner."),
- 's162-pillow-door': ("do you grab a pillow and walk, or do you wait it out?",
-   "LIGHT: warm lamp light from the bakery behind YOU, cold dark grey street in front. CAMERA: three-quarter view from inside the street, YOU "
-   "big on the left in the doorway. ACTION: exactly 1 figure, YOU, hugging a fat cream pillow with both arms, biting the lip, eyes looking "
-   "out along the street, undecided. SET: pale stones knee deep in the street and falling, a trail of footprints leading away to the right "
-   "to the town gate, abandoned cart, broken awning, black sky. FOREGROUND: a dark jar half filled with stones cut off by the bottom right edge."),
+ 's119-dawn-cups': ('early the next morning, the ground trembles again',
+   'LIGHT: weak cold grey dawn from a window half blocked by grey stones, no oven glow at all. CAMERA: eye level, along the wall at an angle, the SAME shelf and angle as in a calm morning scene. ACTION: a wooden wall shelf with exactly four plain terracotta cups without handles under a thin layer of grey ash dust, one cup lying on its side, the others rattling, short black shake lines beside them. SET: behind it the cold bakery room fully drawn: dead domed oven, loaf shelf, work table, all grey with dust, small heaps of grey stones on the floor. FOREGROUND: the dark round shoulder of a jar cut off by the bottom right corner.'),
+ 's162-pillow-door': ('do you grab a pillow and walk, or do you wait it out?',
+   "LIGHT: small warm lamp light inside the bakery on the left, cold violet-grey ash daylight outside. CAMERA: wide, eye level on the bakery's front terrace, same place as the first eruption scene. ACTION: exactly 1 figure, YOU, left of the middle, one foot already on the step down to the street, carrying a fat cream pillow under one arm, the other hand still on the door post, head turned to the road, unsure eyebrows, small tight mouth. SET: the road to the town gate under ankle-deep pale stones with one line of footprints leading away, stones falling, abandoned handcart, torn awning, jars half filled with stones, the dark ash cloud over everything. FOREGROUND: a dark hanging olive branch cut off by the top left edge."),
 }
 # cues per scene: who is drawn, whether it is before the bang, whether it plays in the bakery room
 WHO = {'s18-cups-tip': 'E', 's21-street-work': 'R', 's63-street-lookup': 'BR', 's66-pliny-shore': 'R', 's75-family-leave': 'R',
@@ -176,6 +148,7 @@ WHO = {'s18-cups-tip': 'E', 's21-street-work': 'R', 's63-street-lookup': 'BR', '
        's119-dawn-cups': 'E'}   # default 'B' = baker only
 IS_BEFORE = {'s13-bakery-dark', 's17-cups-shelf', 's18-cups-tip', 's21-street-work', 's33-jar-stare', 's51-door-shrug', 's60-pulling-loaves'}
 # Redraws that keep an existing composition: the old PNG goes in as LAYOUT only.
+# s03b (Zen: "both good") = bonus scene for b38 'The oven's still full, though. Can't waste a whole batch.'
 # s03: the old layout went through 5 colour fixes and Zen still said "middle look bad" (12-12 14:0x), so it is dropped.
 LAYOUT = {}
 IN_BAKERY = {'s03b-inside-out', 's17-cups-shelf', 's18-cups-tip', 's60-pulling-loaves', 's103-window-stones', 's108-beam-look', 's109-beam-crack',
@@ -187,7 +160,8 @@ for key, (vo, scene) in SCENES.items():
     jid = f'ep04-scene2-{key}'
     out = f'{EP}/assets/ink/scenes_v2/{key}.png'
     who = WHO.get(key, 'B')
-    cues = ((BAKER_CUE if 'B' in who else '') + (ROMAN_CUE if 'R' in who else '') + (EMPTY_CUE if 'E' in who else '')
+    STYLE = STYLE_IN if key in IN_BAKERY or key in ('s13-bakery-dark', 's03-door-eruption') else STYLE_OUT
+    cues = ((OBJECT_CUE if who == 'E' else PEOPLE_CUE) + (BAKER_CUE if 'B' in who else '') + (ROMAN_CUE if 'R' in who else '') + (EMPTY_CUE if 'E' in who else '')
             + (BAKERY if key in IN_BAKERY else '') + (BEFORE if key in IS_BEFORE else '') + 'Wide 16:9.')
     identity = f'- CHARACTER IDENTITY: {BAKER}\n' if 'B' in who else ''
     layout = (f'- LAYOUT (keep this camera, pose and placing of things, but REDRAW it from zero in the calm colours and clean surfaces of '
