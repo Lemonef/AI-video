@@ -12,6 +12,10 @@ import subprocess
 import sys
 import tempfile
 
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/ink/card_briefs'))
 from ep04_sticker_list import SHEETS  # noqa: E402
@@ -31,7 +35,29 @@ EXP = ['neutral', 'happy', 'smug', 'worried', 'nervous_smile', 'shocked', 'terri
 CARD_CAST = {
     'card_baker_a': ['you_stand', 'you_look_up', 'you_point_up', 'you_shrug', 'you_run', 'you_flinch', 'you_think', 'you_behind'],
     'card_behind': ['you_behind_big', 'pliny_behind_big'],
+    'card_hot_stone': ['you_hold_stone', 'you_burnt', 'you_tray'],
 }
+# sheet background closed in by arms / tray: seed points (share of width, height) inside each hole, checked by eye
+HOLES = {
+    'you_flinch': [(0.12, 0.34), (0.88, 0.25)], 'you_think': [(0.87, 0.48)],
+    'you_tray': [(0.155, 0.127), (0.19, 0.35), (0.76, 0.19)],
+}
+NEAR_WHITE = 235   # = cut_sprites.NEAR_WHITE
+
+
+def clear_holes(path, seeds):
+    """Make the white area around each seed transparent."""
+    im = np.array(Image.open(path).convert('RGBA'))
+    white = (im[..., :3].min(-1) >= NEAR_WHITE) & (im[..., 3] > 0)
+    labels, _ = ndi.label(white)
+    h, w = white.shape
+    for x, y in seeds:
+        hit = labels[int(y * h), int(x * w)]
+        if not hit:
+            sys.exit(f'{path.name}: hole seed {x, y} is not on white')
+        hole = ndi.binary_dilation(labels == hit, iterations=1)
+        im[hole, 3] = 0
+    Image.fromarray(im).save(path)
 
 
 def cut(sheet, names, out, *extra):
@@ -55,6 +81,9 @@ def main():
     (INK / 'cast/master_baker.order.json').write_text(json.dumps(cast, indent=1), encoding='utf-8')
     for key, names in CARD_CAST.items():
         bad.append(cut(INK / 'sheets' / f'{key}.png', names, INK / 'cast_card', '--merge', str(STICKER_MERGE)))
+    if not any(bad):
+        for name, seeds in HOLES.items():
+            clear_holes(INK / 'cast_card' / f'{name}.png', seeds)
     for key, items in SHEETS.items():
         sheet = INK / 'sheets' / f'stickers_{key}.png'
         if sheet.exists():
