@@ -48,7 +48,7 @@ BAKERY = ("The room is the SAME bakery as the bakery reference image: purple-gre
 BEFORE = ("STORY TIME: a normal day BEFORE the eruption. The mountain, if seen, is a calm green hill: NO smoke, NO ash, NO falling stones. ")
 SHELF = ("one thick wooden plank shelf on two wooden brackets, on the cracked purple-grey plaster bakery wall, holding exactly four plain "
          "terracotta cups without handles")
-AVOID = ("AVOID: flat clipart look, blank or pale empty background, floating objects, missing shadows, orange glow over everything, strong saturated colours, busy rough textures, crowded clutter, "
+AVOID = ("AVOID: a big clay jar or amphora in a bottom corner (the style images have one; do NOT copy it, use only the named FOREGROUND object), flat clipart look, blank or pale empty background, floating objects, missing shadows, orange glow over everything, strong saturated colours, busy rough textures, crowded clutter, "
          "bright cheerful colours, lava rivers, tomatoes, glass windows, photoreal, 3D render, glossy shine, bloom, text, letters, numbers, gore.")
 
 SCENES = {
@@ -139,7 +139,7 @@ SCENES = {
    "filled with grey stones, other roofs broken in, the top of a buried cart and an awning pole sticking out, the dark mountain behind. "
    "FOREGROUND: a dark broken roof edge with tiles cut off by the bottom left corner."),
  's119-dawn-cups': ('early the next morning, the ground trembles again',
-   'LIGHT: weak cold grey dawn from a window half blocked by grey stones, no oven glow at all. CAMERA: eye level, along the wall at an angle, the SAME shelf and angle as in a calm morning scene. ACTION: a wooden wall shelf with exactly four plain terracotta cups without handles under a thin layer of grey ash dust, one cup lying on its side, the others rattling, short black shake lines beside them. SET: behind it the cold bakery room fully drawn: dead domed oven, loaf shelf, work table, all grey with dust, small heaps of grey stones on the floor. FOREGROUND: the dark round shoulder of a jar cut off by the bottom right corner.'),
+   'LIGHT: weak cold grey dawn from a window half blocked by grey stones, no oven glow at all. CAMERA: eye level, along the wall at an angle, the SAME shelf and angle as in a calm morning scene. ACTION: a wooden wall shelf with exactly four plain terracotta cups without handles under a thin layer of grey ash dust, one cup lying on its side, the others rattling, short black shake lines beside them. SET: behind it the cold bakery room fully drawn: dead domed oven, loaf shelf, work table, all grey with dust, small heaps of grey stones on the floor. FOREGROUND: the dark corner of the work table with a tipped-over cup, cut off by the bottom right corner.'),
  's162-pillow-door': ('do you grab a pillow and walk, or do you wait it out?',
    "LIGHT: small warm lamp light inside the bakery on the left, cold violet-grey ash daylight outside. CAMERA: wide, eye level on the bakery's front terrace, same place as the first eruption scene. ACTION: exactly 1 figure, YOU, left of the middle, one foot already on the step down to the street, carrying a fat cream pillow under one arm, the other hand still on the door post, head turned to the road, unsure eyebrows, small tight mouth. SET: the road to the town gate under ankle-deep pale stones with one line of footprints leading away, stones falling, abandoned handcart, torn awning, jars half filled with stones, the dark ash cloud over everything. FOREGROUND: a dark hanging olive branch cut off by the top left edge."),
 }
