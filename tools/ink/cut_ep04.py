@@ -27,6 +27,12 @@ POSES = ['stand', 'thumbs_up', 'knead', 'oven_peel', 'carry_loaves', 'walk', 'ru
 EXP = ['neutral', 'happy', 'smug', 'worried', 'nervous_smile', 'shocked', 'terrified', 'relieved', 'confused',
        'thinking', 'sad', 'determined']
 
+# card stickmen: simple figures for explain / interrupt cards, pose order = card_briefs/ep04_make_card_baker_brief.py SHEETS
+CARD_CAST = {
+    'card_baker_a': ['you_stand', 'you_look_up', 'you_point_up', 'you_shrug', 'you_run', 'you_flinch', 'you_think', 'you_behind'],
+    'card_behind': ['you_behind_big', 'pliny_behind_big'],
+}
+
 
 def cut(sheet, names, out, *extra):
     """Cut one sheet into exactly len(names) sprites; returns an error text or None."""
@@ -47,6 +53,8 @@ def main():
     cast = [f'you_{n}' for n in TURN6 + POSES] + [f'you_exp_{n}' for n in EXP]
     bad = [cut(INK / 'sheets/master_baker.png', cast, INK / 'cast')]
     (INK / 'cast/master_baker.order.json').write_text(json.dumps(cast, indent=1), encoding='utf-8')
+    for key, names in CARD_CAST.items():
+        bad.append(cut(INK / 'sheets' / f'{key}.png', names, INK / 'cast_card', '--merge', str(STICKER_MERGE)))
     for key, items in SHEETS.items():
         sheet = INK / 'sheets' / f'stickers_{key}.png'
         if sheet.exists():

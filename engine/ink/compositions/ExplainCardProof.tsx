@@ -2,7 +2,7 @@
 // Card 1 (white): how high is 33 km. Plume and Everests share ONE scale (PX_PER_KM). Card 2 (colour): why Pliny said "pine tree".
 // Word times come from Whisper on vo/b31 and b32. Public dir = the slim .build/buildcard/public folder.
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, interpolate, interpolateColors, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, interpolate, interpolateColors, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {At, Draw, Hand, INK, Marker, Pic, pop, ramp, shake, soft, Svg, t} from './BuildCardProof';
 
 const RED = '#c8372d';
@@ -56,20 +56,9 @@ const Hill: React.FC<{x: number; y: number; line: number}> = ({x, y, line}) => (
     {[-104, -92, 86, 100].map((cx, i) => <ellipse key={cx} cx={cx} cy={-9 - i % 2 * 3} rx={4.2} ry={12 + i % 2 * 3} fill="#466a34" stroke={INK} strokeWidth={line * 0.6}/>)}
   </g>
 );
-/** Somebody close to the camera, seen from behind, cut off by the frame. */
-const FromBehind: React.FC<{x: number; y: number; s: number; tilt: number; who: 'baker' | 'pliny'}> = ({x, y, s, tilt, who}) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} stroke={INK} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round">
-    <path d="M-150 330 C-150 190 -110 130 0 126 C110 130 150 190 150 330 Z" fill={who === 'baker' ? '#f3e7cf' : '#fbf7ee'}/>
-    {who === 'baker'
-      ? <path d="M-62 138 L-40 330 M62 138 L40 330" stroke="#8a4f2b" strokeWidth={30} strokeLinecap="butt"/>
-      : <path d="M-86 148 C-20 200 60 250 132 250 M-60 138 C10 190 80 215 144 216" stroke="#b03a48" strokeWidth={17} fill="none"/>}
-    <g transform={`rotate(${tilt} 0 110)`}>
-      <circle cx={0} cy={20} r={108} fill="#fff"/>
-      {who === 'baker'
-        ? <path d="M-92 -28 C-150 -60 -120 -150 -54 -138 C-30 -186 46 -186 62 -138 C126 -146 146 -62 92 -28 C40 -8 -40 -8 -92 -28 Z" fill="#f6ecd8"/>
-        : <path d="M-108 34 C-122 -40 -70 -104 4 -100 C78 -100 124 -36 108 34 C96 62 80 54 70 78 C52 62 40 88 22 92 C6 74 -14 96 -30 88 C-44 70 -58 82 -72 72 C-82 52 -96 58 -108 34 Z" fill="#6b4126"/>}
-    </g>
-  </g>
+/** Somebody close to the camera, seen from behind, cut off by the bottom of the frame; x = middle, top = top of the head. */
+const FromBehind: React.FC<{n: string; x: number; top: number; h: number; tilt: number}> = ({n, x, top, h, tilt}) => (
+  <Img src={staticFile(`ink/cast_card/${n}.png`)} style={{position: 'absolute', left: x, top, height: h, transform: `translateX(-50%) rotate(${tilt}deg)`, transformOrigin: '50% 70%'}}/>
 );
 
 // ---------- card 1: how high is 33 km ----------
@@ -116,7 +105,7 @@ const HowHigh: React.FC = () => {
       </AbsoluteFill>
       {f >= w31(6.5) && <At x={262} y={235} s={pop(f, w31(6.5))} r={-4}><Marker size={250} color={RED}>{count}</Marker></At>}
       {f >= w31(7.4) && <At x={268} y={415} s={pop(f, w31(7.4))} r={-4}><Hand size={74}>km high</Hand></At>}
-      <Svg><FromBehind x={interpolate(soft(f, fast), [0, 1], [-260, 235])} y={830} s={1.12} tilt={-6 + ramp(f, fast + 6, top) * 14} who="baker"/></Svg>
+      <FromBehind n="you_behind_big" x={interpolate(soft(f, fast), [0, 1], [-260, 245])} top={590} h={800} tilt={4 - ramp(f, fast + 6, top) * 7}/>
     </AbsoluteFill>
   );
 };
@@ -161,8 +150,8 @@ const PineTree: React.FC = () => {
       {f >= out + 3 && <At x={1700} y={250} s={pop(f, out + 3)} r={4}><div style={{textAlign: 'center'}}><Hand size={84}>wide</Hand><Hand size={84}>top</Hand></div></At>}
       <Svg>
         <path d="M-20 1100 L-20 900 C160 850 420 880 600 1100 Z" fill="#c98a4b" stroke={INK} strokeWidth={9}/>
-        <FromBehind x={interpolate(soft(f, t(1.0)), [0, 1], [-300, 290])} y={735} s={1.25} tilt={6 + Math.sin(f / 26) * 1.5} who="pliny"/>
       </Svg>
+      <FromBehind n="pliny_behind_big" x={interpolate(soft(f, t(1.0)), [0, 1], [-300, 300])} top={575} h={820} tilt={Math.sin(f / 26) * 1.2}/>
       {f >= t(1.5) && <At x={300} y={505} s={pop(f, t(1.5))} r={-4}><Marker size={92} color="#fff" line={16}>PLINY</Marker></At>}
     </AbsoluteFill>
   );
