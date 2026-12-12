@@ -91,10 +91,17 @@ const B16: React.FC<P> = () => {
   );
 };
 
-// b17: the warning sign; the second time we see who it is for, then the sign hits back
+// b17: the warning sign, loud; then the same line again as a slow scared whisper (2.6 s on): the sign is gone, it is only you and the jar, and it gets dark around you
 const B17: React.FC<P> = () => {
-  const f = useCurrentFrame(), who = t(2.2), back = t(3.36);
-  return f >= who && f < back ? <Scene n="s33-jar-stare" f={f} keys={[[who, 0.62, 0.5, 1.25], [back, 0.78, 0.58, 1.85]]}/> : <WarningSign/>;
+  const f = useCurrentFrame(), who = t(2.52), end = t(6.8);
+  if (f < who) return <WarningSign/>;
+  const dark = ramp(f, who, t(5.2), 0.25, 0.9, Easing.linear);
+  return (
+    <AbsoluteFill>
+      <Scene n="s33-jar-stare" f={f} keys={[[who, 0.62, 0.5, 1.25], [end, 0.66, 0.5, 1.75]]}/>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 62% 68% at 50% 50%, rgba(12,10,16,0) 45%, rgba(12,10,16,${dark}) 100%)`}}/>
+    </AbsoluteFill>
+  );
 };
 
 // b18: "dinner tonight comes with garum. A sauce made of fermented fish guts. Everybody loves it."
@@ -177,7 +184,7 @@ const hits: Hit[] = [
   ['b14', 'pop', 0.45, 0.3, 4.66, 6.9, 7.64], ['b14', 'tick', 0.5, 0.5, 0.7, 0.9, 1.1, 1.3, 1.5], ['b14', 'whoosh', 0.3, 1.96], ['b14', 'slam_thud', 0.4, 3.45, 5.57], ['b14', 'swish', 0.35, 6.0],
   ['b15', 'pop', 0.4, 0.05, 0.95, 1.6], ['b15', 'whoosh', 0.3, 1.5], ['b15', 'swish', 0.45, 2.2, 2.34], ['b15', 'slam_thud', 0.4, 3.5],
   ['b16', 'whoosh', 0.4, 0.02, 1.4, 5.4], ['b16', 'pop', 0.45, 2.02, 2.72, 3.76, 8.46], ['b16', 'slam_thud', 0.7, 4.48], ['b16', 'swish', 0.35, 7.8],
-  ['b17', 'slam_thud', 0.7, 0.14, 3.4], ['b17', 'swish', 0.5, 1.24], ['b17', 'whoosh', 0.35, 2.2],
+  ['b17', 'slam_thud', 0.7, 0.14], ['b17', 'swish', 0.5, 1.24], ['b17', 'whoosh', 0.25, 2.4],
   ['b18', 'pop', 0.4, 0.05, 4.86, 5.0, 5.13], ['b18', 'slam_thud', 0.35, 1.87], ['b18', 'tick', 0.5, 2.9, 4.05, 4.28, 4.5], ['b18', 'pop', 0.35, 4.08],
   ['b19', 'pop', 0.4, 1.1], ['b19', 'swish', 0.35, 2.5], ['b19', 'slam_thud', 0.35, 5.58], ['b19', 'slam_thud', 0.8, 7.75], ['b19', 'slam_thud', 0.5, 7.9],
   ['b20', 'swish', 0.35, 0.1], ['b20', 'pop', 0.4, 0.4, 0.98], ['b20', 'slam_thud', 0.45, 1.85],
