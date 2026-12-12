@@ -6,13 +6,14 @@ One 29 second Remotion composition `BuildCardProof` (1920x1080, 30 fps, 880 fram
 
 # Files
 - NEW `engine/ink/compositions/BuildCardProof.tsx`: the composition and its small helpers.
-- `engine/ink/Root.tsx`: register it (id `BuildCardProof`, 1920x1080, 30 fps, durationInFrames from an exported const `BUILD_CARD_PROOF_FRAMES`). Change nothing else there.
+- `engine/ink/Root.tsx`: register it (id BuildCardProof, 1920x1080, 30 fps, durationInFrames from an exported const BUILD_CARD_PROOF_FRAMES). Change nothing else there.
 
 # Assets (staticFile paths; the public dir is videos/pastly-life/04-pompeii-ink/assets; all have transparent backgrounds)
 Stickers `ink/stickers/<name>.png`, all PORTRAIT or square-ish unless noted: stopwatch, tap, fountain, bath_tub, food_counter, toga, soda_box, jar, walker_worried (230x513), door_jars (687x611), town_row (1555x295, very wide row of houses).
 Voice: `vo/b13.wav` starts at frame 0, `vo/b16.wav` at frame 421, `vo/b17.wav` at frame 723. Use `Audio` inside `Sequence`.
 
 # Helpers to write
+These are drawing helpers only, NOT card templates: each of the three cards is composed by hand for its own sentence.
 - `t(sec)` = Math.round(sec*30).
 - `Sticker({src, at, keys, h, tilt})`: an Img of height h whose centre sits at an animated point. `keys` is a list of `{f, x, y, s, r}` (absolute frames inside the card; position, scale, rotation) joined with `spring`-driven easing over 12 frames, so a sticker moves softly to its next place. Entry at frame `at`: scale from 0.2 to 1 with spring config {damping: 11, stiffness: 190, mass: 0.7} (one visible overshoot) and rotation from tilt-14 deg to tilt. Before `at` render nothing. Idle: after entry add a tiny life, rotation +-1 deg with a sine of period about 70 frames, phase different per sticker.
   Die-cut look: CSS filter with 8 chained `drop-shadow` calls of 7px in pure white with zero blur (right, left, down, up and 4 diagonals at 5px), then one last `drop-shadow(0 9px 0 rgba(0,0,0,.18))`. No blurred shadows anywhere.
