@@ -11,22 +11,27 @@ export const beatAt = (b: Beat) => t(voice[b].start);
 /** Frame, counted from the start of beat `from`, where second `sec` of beat `b` is heard. */
 export const since = (from: Beat, b: Beat, sec: number) => t(voice[b].start + sec) - beatAt(from);
 
-/** 'white' = version A (white main), 'colour' = version B (a colour per card). Zen asked for both, 2026-12-12. */
-export type Look = 'white' | 'colour';
-export const Card: React.FC<{look: Look; colour: string; children: React.ReactNode}> = ({look, colour, children}) => (
-  <AbsoluteFill style={{background: look === 'white' ? '#fff' : colour, overflow: 'hidden'}}>{children}</AbsoluteFill>
+/** 'mix' = the one we ship: white main, `keep` cards stay coloured (Zen 2026-12-12: "both good in own way").
+ *  'white' = all white, 'colour' = a colour on every card; both stay renderable. */
+export type Look = 'mix' | 'white' | 'colour';
+export const coloured = (look: Look, keep?: boolean) => look === 'colour' || (look === 'mix' && !!keep);
+export const Card: React.FC<{look: Look; colour: string; keep?: boolean; children: React.ReactNode}> = ({look, colour, keep, children}) => (
+  <AbsoluteFill style={{background: coloured(look, keep) ? colour : '#fff', overflow: 'hidden'}}>{children}</AbsoluteFill>
 );
 
 /** [frame, centre x 0..1, centre y 0..1, zoom]; two keys one frame apart = a cut. */
 export type CamKey = [number, number, number, number];
-export const Scene: React.FC<{n: string; f: number; keys: CamKey[]; move?: string}> = ({n, f, keys, move}) => {
+/** children = drawn on the picture itself, in 1920x1080 picture coordinates. */
+export const Scene: React.FC<{n: string; f: number; keys: CamKey[]; move?: string; children?: React.ReactNode}> = ({n, f, keys, move, children}) => {
   const v = (i: 1 | 2 | 3) => interpolate(f, keys.map((k) => k[0]), keys.map((k) => k[i]), {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
   const z = v(3), edge = 0.5 / z; // keep the picture covering the frame
   const cx = Math.min(1 - edge, Math.max(edge, v(1))), cy = Math.min(1 - edge, Math.max(edge, v(2)));
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: INK}}>
       <AbsoluteFill style={{transform: move}}>
-        <Img src={staticFile(`ink/scenes_v2/${n}.png`)} style={{position: 'absolute', width: 1920, height: 1080, transformOrigin: '0 0', transform: `translate(${960 - cx * 1920 * z}px, ${540 - cy * 1080 * z}px) scale(${z})`}}/>
+        <div style={{position: 'absolute', width: 1920, height: 1080, transformOrigin: '0 0', transform: `translate(${960 - cx * 1920 * z}px, ${540 - cy * 1080 * z}px) scale(${z})`}}>
+          <Img src={staticFile(`ink/scenes_v2/${n}.png`)} style={{position: 'absolute', width: 1920, height: 1080}}/>{children}
+        </div>
       </AbsoluteFill>
     </AbsoluteFill>
   );

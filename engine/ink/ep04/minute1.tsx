@@ -1,10 +1,10 @@
 // ep04 minute 1: b1-b10. Plan = docs/briefs/ink-ep04-shots.plan.md, word times = assets/vo/words.json (seconds inside the beat).
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Img, staticFile, useCurrentFrame} from 'remotion';
 import {At, Draw, Hand, INK, Marker, Pic, pop, ramp, shake, slam, soft, Svg, t} from '../compositions/BuildCardProof';
-import {Beat, beatAt, Card, Door, DOOR_FOOT, doorX, Look, PAPER, Person, Print, RED, Scene, since} from './kit';
+import {Card, coloured, Door, DOOR_FOOT, doorX, PAPER, Person, Print, RED, Scene, since} from './kit';
+import type {CardProps as P, CardRow, Hit, Part} from './episode';
 
-type P = {look: Look};
 const wob = (f: number, px: number) => Math.sin(f / 16) * px;
 
 // b1: "In eighteen hours, everyone still in Pompeii will be dead."  Black in both versions: the line is grim.
@@ -25,7 +25,7 @@ const B2: React.FC<P> = ({look}) => {
   const f = useCurrentFrame(), you = t(0.34), here = t(1.22);
   const tipX = 1010 + wob(f, 7) + (1 - soft(f, you)) * 1300;
   return (
-    <Card look={look} colour="#d9503f">
+    <Card look={look} colour="#d9503f" keep>
       <Svg><path d="M-20 965 H1940" stroke={INK} strokeWidth={9}/></Svg>
       <Person n={f < here ? 'you_stand' : 'you_flinch'} x={760} foot={970} h={f < here ? 560 : 538}/>
       <Svg><g transform={`translate(${tipX} 520) rotate(-7)`} stroke={INK} strokeWidth={13} strokeLinejoin="round" strokeLinecap="round">
@@ -33,7 +33,7 @@ const B2: React.FC<P> = ({look}) => {
         <path d="M48 -48 H330 C350 -118 420 -140 520 -134 H600 V160 H420 C340 160 318 120 322 56 L48 52 C-16 50 -16 -46 48 -48 Z" fill="#fff"/>
         <path d="M322 56 C372 62 402 42 404 4 M340 110 C390 114 418 92 420 60" fill="none"/>
       </g></Svg>
-      {f >= you && <At x={430} y={240} s={slam(f, you)} r={-5}><Marker size={300} color={look === 'white' ? RED : '#fff'} line={26}>YOU</Marker></At>}
+      {f >= you && <At x={430} y={240} s={slam(f, you)} r={-5}><Marker size={300} color={coloured(look, true) ? '#fff' : RED} line={26}>YOU</Marker></At>}
     </Card>
   );
 };
@@ -54,8 +54,9 @@ const B4: React.FC<P> = ({look}) => {
   const walk = ramp(f, b5, which, -160, 690, Easing.linear), walking = f < which;
   return (
     <Card look={look} colour="#f3e2b8">
+      {gone < 1 && <Person n="you_shrug" x={960} foot={1010 + gone * 900} h={820} s={0.6 + 0.4 * pop(f, -2)}/>}
       {f >= stupid && gone < 1 && <At x={960} y={540 - gone * 900} s={slam(f, stupid)} r={-3}>
-        <Marker size={370}>STUPID</Marker>
+        <Marker size={370} color="#fff" line={34}>STUPID</Marker>
         <svg width={1200} height={300} style={{position: 'absolute', left: -40, top: 90, overflow: 'visible'}}><Draw d="M0 170 L1130 70" p={ramp(f, cross, cross + 6)} w={44} c={RED}/></svg>
       </At>}
       <AbsoluteFill style={{transformOrigin: `${doorX(2)}px ${DOOR_FOOT - 160}px`, transform: `${doors.map((d) => shake(f, d + 6, 8, 8)).join(' ')} ${shake(f, trap + 2, 18)} scale(${1 + 0.55 * near})`}}>
@@ -112,7 +113,7 @@ const B6: React.FC<P> = ({look}) => {
   if (f >= monk) return <Monk f={f} from={monk} lensAt={t(8.55)} blot={t(9.02)}/>;
   const bookIn = soft(f, aug);
   return (
-    <Card look={look} colour="#f6c667">
+    <Card look={look} colour="#f6c667" keep>
       {f >= autumn - 4 && <Svg><g opacity={ramp(f, autumn - 4, autumn + 4)}>{Array.from({length: 15}, (_, i) => <Leaf key={i} i={i} f={f}/>)}</g></Svg>}
       <AbsoluteFill style={{transform: `rotate(${wob(f, 0.3)}deg)`}}>
         <Page>
@@ -251,14 +252,10 @@ const B10: React.FC<P> = () => {
   return <Scene n="s17-cups-shelf" f={f} move={`${shake(f, hit, 13, 34)} ${shake(f, rattle, 9, 30)}`} keys={[[0, 0.4, 0.6, 1.2], [cups - 1, 0.36, 0.62, 1.34], [cups, 0.88, 0.3, 1.9], [t(4.6), 0.9, 0.28, 2.15]]}/>;
 };
 
-const CARDS: [Beat, React.FC<P>, Beat][] = [ // [first beat, picture, beat that ends it]
+const cards: CardRow[] = [
   ['b1', B1, 'b2'], ['b2', B2, 'b3'], ['b3', B3, 'b4'], ['b4', B4, 'b6'], ['b6', B6, 'b7'], ['b7', B7, 'b8'], ['b8', B8, 'b9'], ['b9', B9, 'b10'], ['b10', B10, 'b11'],
 ];
-const VOICES: Beat[] = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10'];
-export const MINUTE1_FRAMES = beatAt('b11');
-
-type Hit = [Beat, string, number, ...number[]]; // [beat, file, volume, seconds inside the beat...]
-const HITS: Hit[] = [
+const hits: Hit[] = [
   ['b1', 'slam_thud', 0.55, 0.35, 3.74], ['b1', 'pop', 0.35, 0.72], ['b1', 'whoosh', 0.3, 1.9],
   ['b2', 'whoosh', 0.4, 0.34], ['b2', 'slam_thud', 0.4, 0.48], ['b3', 'slam_thud', 0.5, 1.1],
   ['b4', 'slam_thud', 0.4, 1.2, 2.66, 3.0, 3.44], ['b4', 'swish', 0.45, 1.5], ['b4', 'pop', 0.35, 4.0, 4.1, 4.2], ['b4', 'whoosh', 0.3, 5.1], ['b4', 'slam_thud', 0.6, 6.2],
@@ -268,12 +265,4 @@ const HITS: Hit[] = [
   ['b8', 'swish', 0.4, 4.9], ['b8', 'pop', 0.3, 5.8], ['b9', 'swish', 0.3, 1.32], ['b9', 'slam_thud', 0.45, 3.7], ['b9', 'pop', 0.35, 3.92],
   ['b10', 'tick', 0.45, 3.76, 3.86, 3.96, 4.06, 4.16],
 ];
-const SFX_TAIL = 45;
-
-export const Minute1: React.FC<P> = ({look}) => (
-  <AbsoluteFill style={{background: '#fff'}}>
-    {CARDS.map(([b, C, end]) => <Sequence key={b} from={beatAt(b)} durationInFrames={beatAt(end) - beatAt(b)}><C look={look}/></Sequence>)}
-    {VOICES.map((b) => <Sequence key={b} from={beatAt(b)}><Audio src={staticFile(`vo/${b}.wav`)}/></Sequence>)}
-    {HITS.flatMap(([b, n, v, ...secs]) => secs.map((s) => <Sequence key={`${b}-${n}-${s}`} from={beatAt(b) + t(s)} durationInFrames={SFX_TAIL}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v}/></Sequence>))}
-  </AbsoluteFill>
-);
+export const MINUTE1: Part = {cards, hits};

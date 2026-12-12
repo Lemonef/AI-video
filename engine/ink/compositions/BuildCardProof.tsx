@@ -59,10 +59,10 @@ export const Draw: React.FC<{d: string; p: number; w: number; c?: string}> = ({d
 );
 
 // ---------- A: QUIZ SHOW ----------
-const CLUES = [
+const CLUES: {n: string; label: string; at: number; h: number; photo?: string}[] = [
   {n: 'tap', label: 'running water', at: t(2.0), h: 230},
-  {n: 'fountain', label: 'fountains', at: t(3.14), h: 290},
-  {n: 'bath_tub', label: '4+ public baths', at: t(5.06), h: 280},
+  {n: 'fountain', label: 'fountains', at: t(3.14), h: 290, photo: 'b13_fountain'},
+  {n: 'bath_tub', label: '4+ public baths', at: t(5.06), h: 280, photo: 'b13_baths'},
   {n: 'food_counter', label: 'hot food', at: t(6.9), h: 270},
 ];
 const TILE_SCALE = [1.35, 1.25, 1.12, 1]; // fewer tiles on screen = bigger tiles
@@ -74,7 +74,8 @@ const Town: React.FC<{x: number; y: number; w: number; p: number}> = ({x, y, w, 
   <div style={{position: 'absolute', left: x - w / 2, top: y - w * 295 / 1555 + (1 - p) * 320, width: w}}><Img src={staticFile('ink/stickers/town_row.png')} style={{width: w, display: 'block'}}/></div>
 );
 
-const QuizShow: React.FC = () => {
+/** photos = show the real place on a clue tile where we have one. */
+export const QuizShow: React.FC<{photos?: boolean}> = ({photos}) => {
   const f = useCurrentFrame();
   const small = soft(f, t(1.6));
   const out = t(9.88), btn = t(10.1), pick = t(12.6);
@@ -112,7 +113,7 @@ const QuizShow: React.FC = () => {
           return (
             <At key={c.n} x={x} y={545} s={s} sx={ramp(f, c.at, c.at + 6)} r={Math.sin(f / 22 + i * 1.7) * 0.8}>
               <div style={{width: 390, height: 470, boxSizing: 'border-box', borderRadius: 30, background: PAPER, border: `10px solid ${INK}`, boxShadow: `0 12px 0 ${INK}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', padding: '34px 0 22px'}}>
-                <div style={{height: 310, display: 'flex', alignItems: 'center', transform: `scale(${pop(f, c.at + 3)}) rotate(${Math.sin(f / 14 + i) * 1.5}deg)`}}><Pic n={c.n} h={c.h} die/></div>
+                <div style={{height: 310, display: 'flex', alignItems: 'center', transform: `scale(${pop(f, c.at + 3)}) rotate(${Math.sin(f / 14 + i) * 1.5}deg)`}}>{photos && c.photo ? <Img src={staticFile(`ink/photos/${c.photo}.jpg`)} style={{width: 344, height: 300, objectFit: 'cover', objectPosition: '45% 60%', border: `7px solid ${INK}`, borderRadius: 16}}/> : <Pic n={c.n} h={c.h} die/>}</div>
                 <Hand size={52}>{c.label}</Hand>
               </div>
             </At>
@@ -160,7 +161,7 @@ const Cloth: React.FC<{w: number; h: number; children: React.ReactNode}> = ({w, 
 );
 const TITLE = 'LAUNDRY'.split('');
 
-const WashingLine: React.FC = () => {
+export const WashingLine: React.FC = () => {
   const f = useCurrentFrame();
   const urine = t(4.38), pull = t(5.35);
   const arrive = ramp(f, 0, 9, -H, 0);
@@ -204,7 +205,7 @@ const WashingLine: React.FC = () => {
 };
 
 // ---------- C: WARNING SIGN ----------
-const WarningSign: React.FC = () => {
+export const WarningSign: React.FC = () => {
   const f = useCurrentFrame();
   const again = t(2.4), hit = t(3.4);
   const inv = f >= again;
@@ -301,7 +302,7 @@ const Plaster: React.FC<{f: number}> = ({f}) => (
   </AbsoluteFill>
 );
 
-const TheWall: React.FC = () => {
+export const TheWall: React.FC = () => {
   const f = useCurrentFrame();
   const fall = t(7.72);
   if (f < fall) return <AbsoluteFill style={{transform: shake(f, t(5.58), 8)}}><Plaster f={f}/></AbsoluteFill>;
