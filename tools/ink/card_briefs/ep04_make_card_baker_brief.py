@@ -34,6 +34,12 @@ SHEETS = {  # key -> (file, number of figures, style reference, what to draw)
         + 'LEFT figure = the same baker as the last drawing in the first reference image: small soft off-white baker cap, plain knee-length off-white tunic, brown apron straps tied at the back. '
         'RIGHT figure = PLINY, a 17 year old rich Roman student: the back of the round white head is covered by short plain flat brown hair (one simple shape, a few curls on the edge), '
         'plain knee-length off-white tunic with one thin dark red stripe down each shoulder, one rolled-up scroll held under the arm, NO cap and NO apron. Same head size and same line weight in both. ' + END),
+    'ep04-card-hot-stone': ('card_hot_stone', 3, f'{EP}/assets/ink/sheets/card_baker_a.png',
+        'One 16:9 picture with exactly 3 separate drawings of the SAME stick figure side by side, all LARGE (about 80% of the picture height), wide empty white space between them, nothing overlapping. '
+        + LOOK + BAKER + 'It is the same baker as in the first reference image. Same head size, same body size and same line weight in all 3. ' + END
+        + 'Left: standing in side view facing right, one arm stretched out in front holding ONE small light grey stone full of little holes on the end of the arm, head bent to look at the stone, curious little smile. '
+        'Middle: the stone burns: leaning back, the stone has just left the hand and hangs in the air with three short red heat lines above it, the end of that arm is red, eyes wide, mouth open in pain. '
+        'Right: standing under a flat wooden tray held over the head with both arms, looking up at it, worried, the tray is empty.'),
 }
 
 
