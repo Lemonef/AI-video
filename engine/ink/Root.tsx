@@ -4,6 +4,7 @@ import {CardLibrary, CARD_LIBRARY_FRAMES} from './compositions/CardLibrary';
 import {CardLibrary2, CARD_LIBRARY2_FRAMES} from './compositions/CardLibrary2';
 import {InkFirstMin, INK_FIRSTMIN_FRAMES, InkFirstMinV2, INK_FIRSTMIN_V2_FRAMES, InkFirstMinV3, INK_FIRSTMIN_V3_FRAMES, InkFirstMinV5, INK_FIRSTMIN_V5_FRAMES, InkFirstMinV6, INK_FIRSTMIN_V6_FRAMES, InkBuilt, INK_BUILT_FRAMES, InkEp01Full, INK_EP01_FULL_FRAMES, InkEp01V11B, INK_EP01_V11B_FRAMES, InkEp02Min1Hybrid, INK_EP02_MIN1_HYBRID_FRAMES, InkEp02Min1Straight, INK_EP02_MIN1_STRAIGHT_FRAMES, InkEp02Full, INK_EP02_FULL_FRAMES, InkEp03Full, INK_EP03_FULL_FRAMES, InkCardTest, INK_CARDTEST_FRAMES} from './compositions/InkParts';
 import {Test10} from './compositions/Test10';
+import {BuildCardProof, BUILD_CARD_PROOF_FRAMES} from './compositions/BuildCardProof';
 import {SlideProof, SLIDE_PROOF_FRAMES} from './compositions/SlideProof';
 import {InkProof, INK_PROOF_FRAMES, Ink10, INK10_FRAMES} from './compositions/InkProof';
 import {InkFull, INKFULL_FRAMES} from './ink/ep_full';
@@ -34,6 +35,7 @@ export const Root = () => (
     <Composition id="InkEp02Full" component={InkEp02Full} width={1920} height={1080} fps={30} durationInFrames={INK_EP02_FULL_FRAMES}/>
     <Composition id="InkEp03Full" component={InkEp03Full} width={1920} height={1080} fps={30} durationInFrames={INK_EP03_FULL_FRAMES}/>
     <Composition id="InkCardTest" component={InkCardTest} width={1920} height={1080} fps={30} durationInFrames={INK_CARDTEST_FRAMES}/>
+    <Composition id="BuildCardProof" component={BuildCardProof} width={1920} height={1080} fps={30} durationInFrames={BUILD_CARD_PROOF_FRAMES}/>
     <Composition id="Test10" component={Test10} width={1920} height={1080} fps={30} durationInFrames={330}/>
     <Composition id="SlideProof" component={SlideProof} width={1920} height={1080} fps={30} durationInFrames={SLIDE_PROOF_FRAMES}/>
     <Composition id="InkProof" component={InkProof} width={1920} height={1080} fps={30} durationInFrames={INK_PROOF_FRAMES}/>
