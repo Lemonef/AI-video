@@ -3,7 +3,7 @@
 Written by `tools/ink/ep04_shot_plan.py` from the real voice; edit the script, not this file. Length 9:32 with 0.3 s gaps. Card ideas come from `ink-ep04-cards.plan.md`, whose shot numbers were a word split and are replaced by this table.
 
 - Pictures: 113 (scene 24, photo 21, explain 41, interrupt 23, words 4)
-- State: art 24, photo 21, built 8, plate 6, redo 1, new 52, same 1
+- State: art 24, photo 21, built 8, plate 7, redo 0, new 52, same 1
 - White cards: 28 of 68
 - Stretches over 75 s without a real photo: 5:18-6:58
 
@@ -76,7 +76,7 @@ Written by `tools/ink/ep04_shot_plan.py` from the real voice; edit the script, n
 | 5:13 | b46 | 5.0 | It sounds ridiculous. It's genius. A pillow is a helmet you already own. | interrupt | pink | TV shop advert for a pillow: "HELMET", you already own it | new |
 | 5:18 | b47 | 11.0 | Meanwhile, Pliny's uncle, Pliny the Elder, is an admiral. Everyone else is running away from the mountain. He sails toward it, to rescue a friend. His words: "Fortune favours the brave." | photo | b47_pliny_elder | old print of him, framed | photo |
 |  | b47 | 11.0 | (same line) | explain | sea blue | bay map: all little boats go one way, one ship the other | new |
-| 5:30 | b48 | 8.2 | He reaches the beach at Stabiae. He never leaves it. And no, probably not poison gas. Most likely his heart or his breathing gave out. His friends survived. | explain | grey | plate ep04-beach-sheet: his empty sheet and cups on the sand, the ship waits; "POISON GAS" struck | redo |
+| 5:30 | b48 | 8.2 | He reaches the beach at Stabiae. He never leaves it. And no, probably not poison gas. Most likely his heart or his breathing gave out. His friends survived. | explain | grey | plate ep04-beach-sheet: his empty sheet and cups on the sand, the ship waits; "POISON GAS" struck | plate |
 | 5:38 | b49 | 7.8 | And you? You make the choice that sounds smartest. Reason number three: stay indoors until it stops. | explain | white | three doors, door 3 opens: a cosy room with a lamp; the baker walks in and the door shuts | new |
 | 5:46 | b50 | 1.6 | It doesn't stop. | words | black | "IT DOESN'T STOP." stones already falling through the letters | new |
 | 5:48 | b51 | 9.6 | The stones turn grey and keep falling. For about eighteen hours. Outside, the pile reaches almost three metres. Taller than your front door. | scene | s103-window-stones | stones come in through the window | art |

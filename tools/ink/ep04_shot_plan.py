@@ -84,7 +84,7 @@ b45 | E | white | plate ep04-pillow-walkers, walkers cross from left to right, s
 b46 | I | pink | TV shop advert for a pillow: "HELMET", you already own it | new
 b47 | P | b47_pliny_elder | old print of him, framed | photo
 b47 | E | sea blue | bay map: all little boats go one way, one ship the other | new
-b48 | E | grey | plate ep04-beach-sheet: his empty sheet and cups on the sand, the ship waits; "POISON GAS" struck | redo
+b48 | E | grey | plate ep04-beach-sheet: his empty sheet and cups on the sand, the ship waits; "POISON GAS" struck | plate
 b49 | E | white | three doors, door 3 opens: a cosy room with a lamp; the baker walks in and the door shuts | new
 b50 | W | black | "IT DOESN'T STOP." stones already falling through the letters | new
 b51 | S | s103-window-stones | stones come in through the window | art

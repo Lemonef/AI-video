@@ -36,6 +36,7 @@ CARD_CAST = {
     'card_baker_a': ['you_stand', 'you_look_up', 'you_point_up', 'you_shrug', 'you_run', 'you_flinch', 'you_think', 'you_behind'],
     'card_behind': ['you_behind_big', 'pliny_behind_big'],
     'card_hot_stone': ['you_hold_stone', 'you_burnt', 'you_tray'],
+    'card_people_b': ['you_phone', 'you_adore', 'you_sit', 'you_loaf', 'you_walk', 'today_sit', 'roman_point', 'roman_bowl'],
 }
 # sheet background closed in by arms / tray: seed points (share of width, height) inside each hole, checked by eye
 HOLES = {
