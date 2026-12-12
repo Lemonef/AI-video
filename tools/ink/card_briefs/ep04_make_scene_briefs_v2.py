@@ -49,6 +49,10 @@ SHOT = {
     "cut off by the left and bottom edges, about 80% of the frame height. Beyond that shoulder, clearly smaller (about 40%), sit the baker at the lamp and the second ROMAN further back (about 30%)."),
  's162-pillow-door': ("A shot FROM BEHIND the main figure: the baker stands very near the camera on the left, seen from the back and slightly from the side, cut off at the "
     "hips by the bottom edge, about 85% of the frame height, a fat pillow under one arm. The long empty road runs from there far into the distance and takes the right two thirds of the picture."),
+ 's60c-boat-houses': ("A WIDE shot from out on the sand, low: the row of stone arches runs away into the depth from the near right to the far left, so the nearest arch is tall "
+    "and the last one tiny. The crowd is seen from the front at many sizes: the nearest people about 35% of the frame height, the ones deep inside only heads in the half dark. The open dark sea lies on the left."),
+ 's60e-awake-dark': ("A shot from HIGH ABOVE, looking almost straight down from the ceiling beams: the baker is small, about 35% of the frame height, lying on a blanket on the floor right of the middle, with a lot of "
+    "dark empty floor around. One sagging beam crosses the top left corner very close to the camera."),
 }
 OBJECT_CUE = (" COMPOSITION: a medium shot of one connected place: the important object is clear and near the middle but takes at most half of the "
               "frame width, the room or street stays readable around and behind it, walls run away into the depth, no big plain wall. ")
@@ -161,18 +165,26 @@ SCENES = {
    'LIGHT: weak cold grey dawn from a window half blocked by grey stones, no oven glow at all. CAMERA: eye level, along the wall at an angle, the SAME shelf and angle as in a calm morning scene. ACTION: a wooden wall shelf with exactly four plain terracotta cups without handles under a thin layer of grey ash dust, one cup lying on its side, the others rattling, short black shake lines beside them. SET: behind it the cold bakery room fully drawn: dead domed oven, loaf shelf, work table, all grey with dust, small heaps of grey stones on the floor. FOREGROUND: the dark corner of the work table with a tipped-over cup, cut off by the bottom right corner.'),
  's162-pillow-door': ('do you grab a pillow and walk, or do you wait it out?',
    "LIGHT: small warm lamp light inside the bakery on the left, cold violet-grey ash daylight outside. CAMERA: right behind the baker in the bakery doorway, looking out over the front terrace, same place as the first eruption scene. ACTION: exactly 1 figure, YOU, a fat cream pillow under one arm, the other hand on the door post, head turned enough to show one eye, an unsure eyebrow and a small tight mouth. SET: the road to the town gate under ankle-deep pale stones with one line of footprints leading away, stones falling, abandoned handcart, torn awning, jars half filled with stones, the dark ash cloud over everything. FOREGROUND: a dark hanging olive branch cut off by the top left edge."),
+ 's60c-boat-houses': ("around three hundred are still down at the beach, squeezed into the boat houses, probably waiting for a boat",
+   "LIGHT: deep night, dark blue-violet, a few small oil lanterns on the sand and inside the arches give the only warm light. ACTION: a long row of identical stone boat houses (big open round-arched vaults at the back of a "
+   "narrow beach), each packed with waiting ROMANS of all ages, about 30 in total, standing and sitting close together, some hugging a child or a small bundle, all looking out at the sea, quiet worried faces, nobody panics, nobody lies down. "
+   "SET: high stone terrace wall with the dark town roofs above the arches, narrow strip of dark sand, small waves, one upturned wooden rowing boat, coiled rope, NO ship and NO boat anywhere on the sea. "
+   "FOREGROUND: a dark wooden mooring post with rope cut off by the bottom left corner."),
+ 's60e-awake-dark': ("you're in the dark, in your bakery, listening to the roof, still waiting for sunrise",
+   "LIGHT: almost dark, black-blue room, one tiny oil lamp near the blanket throws a small warm circle. ACTION: exactly 1 figure, YOU, lying on the back on a thin blanket, wide awake, eyes wide open looking straight up at the roof, hands holding the "
+   "edge of the blanket at the chest, small worried mouth; thin lines of dust falling from above through the light. SET: stone floor with flour sacks, the end of the work table, two jars, a few small grey stones that rolled in, dead oven mouth at the edge, all dim."),
 }
 # cues per scene: who is drawn, whether it is before the bang, whether it plays in the bakery room
 WHO = {'s18-cups-tip': 'E', 's21-street-work': 'R', 's63-street-lookup': 'BR', 's66-pliny-shore': 'R', 's75-family-leave': 'R',
        's89-road-stones': 'R', 's103-window-stones': 'E', 's109-beam-crack': 'E', 's116-lamp-sit': 'BR', 's118-night-heap': 'E',
-       's119-dawn-cups': 'E'}   # default 'B' = baker only
+       's119-dawn-cups': 'E', 's60c-boat-houses': 'R'}   # default 'B' = baker only
 IS_BEFORE = {'s13-bakery-dark', 's17-cups-shelf', 's18-cups-tip', 's21-street-work', 's33-jar-stare', 's51-door-shrug', 's60-pulling-loaves'}
 # Redraws that keep an existing composition: the old PNG goes in as LAYOUT only.
 # s03b (Zen: "both good") = bonus scene for b38 'The oven's still full, though. Can't waste a whole batch.'
 # s03: the old layout went through 5 colour fixes and Zen still said "middle look bad" (12-12 14:0x), so it is dropped.
 LAYOUT = {}
 IN_BAKERY = {'s03b-inside-out', 's17-cups-shelf', 's18-cups-tip', 's60-pulling-loaves', 's103-window-stones', 's108-beam-look', 's109-beam-crack',
-             's116-lamp-sit', 's119-dawn-cups'}
+             's116-lamp-sit', 's119-dawn-cups', 's60e-awake-dark'}
 
 for key, (vo, scene) in SCENES.items():
     if sys.argv[1:] and key not in sys.argv[1:]:
