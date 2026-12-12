@@ -2,12 +2,8 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {At, Draw, Hand, INK, Marker, Pic, pop, QuizShow, ramp, shake, slam, soft, Svg, t, TheWall, WarningSign, WashingLine} from '../compositions/BuildCardProof';
-import {Card, PAPER, Person, Print, RED, Scene} from './kit';
+import {Card, PAPER, Person, Print, RED, Scene, Tag} from './kit';
 import type {CardProps as P, CardRow, Hit, Part} from './episode';
-
-const Tag: React.FC<{children: React.ReactNode; size?: number}> = ({children, size = 66}) => (
-  <div style={{background: PAPER, border: `8px solid ${INK}`, padding: '8px 34px'}}><Hand size={size}>{children}</Hand></div>
-);
 
 // b11: "Again? That's the third time this week."  Two old chalk marks under the shelf, the third one is drawn now.
 const B11: React.FC<P> = () => {

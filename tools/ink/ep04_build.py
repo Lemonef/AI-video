@@ -12,6 +12,7 @@ EP = ROOT / 'videos/pastly-life/04-pompeii-ink/assets'
 PUBLIC = ROOT / '.build/ep04/public'
 SFX = ROOT / '.build/buildcard/public/sfx'
 CODE = ROOT / 'engine/ink/ep04'
+EP03_STICKERS = ['gavel', 'stopwatch']   # reused drawings
 
 
 def main():
@@ -26,6 +27,8 @@ def main():
     (CODE / 'voice.json').write_text(json.dumps(voice, indent=1) + '\n', encoding='utf8', newline='\n')
     for name in ('scenes_v2', 'photos', 'cards', 'stickers', 'cast_card'):
         shutil.copytree(EP / 'ink' / name, PUBLIC / 'ink' / name, dirs_exist_ok=True)
+    for name in EP03_STICKERS:
+        shutil.copy2(ROOT / f'videos/pastly-life/03-brinksmat-ink/assets/ink/stickers/{name}.png', PUBLIC / 'ink/stickers')
     (PUBLIC / 'vo').mkdir(parents=True, exist_ok=True)
     for beat in voice:
         shutil.copy2(EP / f'vo/{beat}.wav', PUBLIC / 'vo')
