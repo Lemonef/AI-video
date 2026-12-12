@@ -34,6 +34,22 @@ PEOPLE_CUE = (" COMPOSITION: a WIDE shot of one connected place that opens up be
         "BODY: every figure reads at a glance from its outline alone: both arms and both legs separate and visible, weight on flat feet, "
         "body leaning or turning with the action, face matching the moment. NO folded arms, NO crossed legs, NO hands on hips, NO stock "
         "smile at the camera. ")
+BODY_CUE = PEOPLE_CUE[PEOPLE_CUE.index("BODY:"):]
+# Zen 12-12 on s60 + s75: "why do i feel like all scene character are at the same depth". Cause: PEOPLE_CUE gives every scene the same
+# camera distance. A key in SHOT replaces the COMPOSITION half with its own camera distance; mix close, deep and far over the episode.
+SHOT = {
+ 's75-family-leave': ("A DEEP shot: the family is strung out along the street, so their sizes differ a LOT. The father is nearest the camera, on the right, "
+    "cut off at the knees by the bottom edge, about 85% of the frame height, looking back over his shoulder at the others; the mother, holding the small boy by the hand, "
+    "is several steps behind him near the middle, she about 45% of the frame height; the girl with the coin bag has only just come out of the house door far back on the left, about 22%, running to catch up."),
+ 's89-road-stones': ("An EXTREME WIDE shot from high up: the landscape rules the picture. The line of people is tiny, the nearest about 14% of the frame "
+    "height and the last ones only dots near the horizon; the road winds from the bottom left corner far into the distance."),
+ 's108-beam-look': ("A CLOSE-UP from slightly below: the baker's head and shoulders fill about 80% of the frame height, left of the middle, cut off at the chest by the bottom "
+    "edge. The sagging beam crosses the top of the picture close to the camera. The room behind is small, far away and simple."),
+ 's116-lamp-sit': ("An OVER-THE-SHOULDER shot: one ROMAN sits right in front of the camera seen from behind, a big dark shape, head and shoulder only, "
+    "cut off by the left and bottom edges, about 80% of the frame height. Beyond that shoulder, clearly smaller (about 40%), sit the baker at the lamp and the second ROMAN further back (about 30%)."),
+ 's162-pillow-door': ("A shot FROM BEHIND the main figure: the baker stands very near the camera on the left, seen from the back and slightly from the side, cut off at the "
+    "hips by the bottom edge, about 85% of the frame height, a fat pillow under one arm. The long empty road runs from there far into the distance and takes the right two thirds of the picture."),
+}
 OBJECT_CUE = (" COMPOSITION: a medium shot of one connected place: the important object is clear and near the middle but takes at most half of the "
               "frame width, the room or street stays readable around and behind it, walls run away into the depth, no big plain wall. ")
 BAKER_CUE = ("YOU (the baker) = copy the character sheet exactly: big round white head, puffy white cap, off-white tunic, brown belt, "
@@ -105,14 +121,14 @@ SCENES = {
    "into flat branches at the top, shaped like an umbrella pine tree; its reflection in the water. SET: villa terrace with columns, a "
    "stone bench with scrolls, potted laurel, a small moored boat below. FOREGROUND: a dark pine branch cut off by the top left edge."),
  's75-family-leave': ("they grab the kids, a bag of coins, a cooking pot, and they go",
-   "LIGHT: gloomy brown-grey light, a warm lamp left burning in the open doorway behind them. CAMERA: eye level from across the street. "
-   "ACTION: exactly 4 ROMANS, a family hurrying to the right: a mother pulling a small child by the hand, a father with a bundle on the "
+   "LIGHT: gloomy brown-grey light, a warm lamp left burning in the open doorway behind them. CAMERA: low eye level in the middle of the street, looking along it. "
+   "ACTION: exactly 4 ROMANS, a family hurrying towards the camera and past it to the right: a mother pulling a small child by the hand, a father with a bundle on the "
    "back and a cooking pot under one arm, a second small child hugging a little coin bag; worried eyebrows, small open mouths, nobody "
    "smiles, the father looks back over the shoulder. SET: their open house door, a spilled stool, scattered clothes, shutters, stepping "
    "stones, a dark ash cloud rolling over the rooftops. FOREGROUND: a dark fountain edge cut off by the bottom left corner."),
  's89-road-stones': ("many people do leave, walking out through the stones",
-   "LIGHT: almost dark in the afternoon, thick grey air, one small oil lantern carried in the line gives the only warm light. CAMERA: low, "
-   "from the roadside. ACTION: exactly 5 ROMANS in a loose line walking away to the right, hunched, cloths held over their mouths, bundles "
+   "LIGHT: almost dark in the afternoon, thick grey air, one small oil lantern carried in the line gives the only warm light. CAMERA: high, from a "
+   "hill beside the road. ACTION: a long thin line of about 12 tiny ROMANS walking away along the road into the distance, hunched, bundles "
    "on their backs; small pale stones falling everywhere and bouncing. SET: a paved Roman road out of the town gate, pale stones already "
    "ankle deep, roadside stone tombs, cypress trees bent under ash, an abandoned cart. FOREGROUND: a dark stone milestone without any "
    "writing cut off by the bottom left edge."),
@@ -123,13 +139,13 @@ SCENES = {
    "ledge half covered by stones, a garlic string. FOREGROUND: the dark edge of the work table with a cold lump of dough, cut off by the "
    "bottom edge."),
  's108-beam-look': ('then you hear the roof',
-   'LIGHT: dark violet-grey room, one oil lamp on the table is the only warm light. CAMERA: wide, low eye level, three-quarter view into the bakery so that the ceiling is big in the picture. ACTION: exactly 1 figure, YOU, left of the middle, standing still with one hand on the table, head tilted straight up, wide worried eyes, small open mouth. Above, one huge old ceiling beam sags in the middle and a thin stream of dust falls from it. SET: oven gone dark with a few embers, loaf shelves, grey stones spilled in through the window, jars, a hanging basket tilted to one side. FOREGROUND: a flour sack cut off by the bottom left edge.'),
+   'LIGHT: dark violet-grey room, one oil lamp on the table is the only warm light. CAMERA: close, slightly below the face. ACTION: exactly 1 figure, YOU, head tilted up, eyes rolled up to the ceiling, worried eyebrows, small tight open mouth, one gloved hand raised near the chest, a little dust landing on the cap. Above, one huge old ceiling beam sags in the middle and a thin stream of dust falls from it. SET: oven gone dark with a few embers, loaf shelves, grey stones spilled in through the window, jars, a hanging basket tilted to one side. FOREGROUND: a flour sack cut off by the bottom left edge.'),
  's109-beam-crack': ('that creak is fine, that creak is totally fine',
    'LIGHT: weak warm lamp light from below left, cool violet-grey dark above. CAMERA: looking up at an angle along the ceiling into the depth of the room. ACTION: one huge old ceiling beam bends down in the middle with ONE long jagged black crack, a few splinters, dust and three small grey stones falling. SET: the other beams in a row behind it, roof boards, a tilted hanging basket, the top of the domed oven and loaf shelves below. FOREGROUND: the dark end of another beam cut off by the top right corner.'),
  's116-lamp-sit': ("if the roof holds till morning, we walk out at sunrise",
-   "LIGHT: night, ONE small oil lamp on the floor is the only light, warm on the faces, big shadows on the wall behind. CAMERA: low, at "
-   "floor level. ACTION: exactly 3 figures sitting on the floor around the lamp warming themselves: YOU in the middle holding both hands to the lamp, one ROMAN on "
-   "each side, one holding a torn loaf, one looking up at the ceiling, all legs stretched forward and readable, tired worried faces. SET: dead oven, loaf shelves, the window blocked by grey stones, dust "
+   "LIGHT: night, ONE small oil lamp on the floor is the only light, warm on the faces, big shadows on the wall behind. CAMERA: low, "
+   "over the shoulder of the nearest person. ACTION: exactly 3 figures sitting on the floor around the lamp: the nearest ROMAN seen from behind, YOU facing us holding both hands to the lamp, "
+   "the second ROMAN further back against the wall looking up at the ceiling, tired worried faces. SET: dead oven, loaf shelves, the window blocked by grey stones, dust "
    "on everything, a jug and a torn loaf beside the lamp, a wooden prop holding up the beam. FOREGROUND: a dark flour sack cut off by the "
    "bottom right edge."),
  's118-night-heap': ("you've got a few hours left, and you don't know it",
@@ -141,7 +157,7 @@ SCENES = {
  's119-dawn-cups': ('early the next morning, the ground trembles again',
    'LIGHT: weak cold grey dawn from a window half blocked by grey stones, no oven glow at all. CAMERA: eye level, along the wall at an angle, the SAME shelf and angle as in a calm morning scene. ACTION: a wooden wall shelf with exactly four plain terracotta cups without handles under a thin layer of grey ash dust, one cup lying on its side, the others rattling, short black shake lines beside them. SET: behind it the cold bakery room fully drawn: dead domed oven, loaf shelf, work table, all grey with dust, small heaps of grey stones on the floor. FOREGROUND: the dark corner of the work table with a tipped-over cup, cut off by the bottom right corner.'),
  's162-pillow-door': ('do you grab a pillow and walk, or do you wait it out?',
-   "LIGHT: small warm lamp light inside the bakery on the left, cold violet-grey ash daylight outside. CAMERA: wide, eye level on the bakery's front terrace, same place as the first eruption scene. ACTION: exactly 1 figure, YOU, left of the middle, one foot already on the step down to the street, carrying a fat cream pillow under one arm, the other hand still on the door post, head turned to the road, unsure eyebrows, small tight mouth. SET: the road to the town gate under ankle-deep pale stones with one line of footprints leading away, stones falling, abandoned handcart, torn awning, jars half filled with stones, the dark ash cloud over everything. FOREGROUND: a dark hanging olive branch cut off by the top left edge."),
+   "LIGHT: small warm lamp light inside the bakery on the left, cold violet-grey ash daylight outside. CAMERA: right behind the baker in the bakery doorway, looking out over the front terrace, same place as the first eruption scene. ACTION: exactly 1 figure, YOU, a fat cream pillow under one arm, the other hand on the door post, head turned enough to show one eye, an unsure eyebrow and a small tight mouth. SET: the road to the town gate under ankle-deep pale stones with one line of footprints leading away, stones falling, abandoned handcart, torn awning, jars half filled with stones, the dark ash cloud over everything. FOREGROUND: a dark hanging olive branch cut off by the top left edge."),
 }
 # cues per scene: who is drawn, whether it is before the bang, whether it plays in the bakery room
 WHO = {'s18-cups-tip': 'E', 's21-street-work': 'R', 's63-street-lookup': 'BR', 's66-pliny-shore': 'R', 's75-family-leave': 'R',
@@ -162,7 +178,7 @@ for key, (vo, scene) in SCENES.items():
     out = f'{EP}/assets/ink/scenes_v2/{key}.png'
     who = WHO.get(key, 'B')
     STYLE = STYLE_IN if key in IN_BAKERY or key in ('s13-bakery-dark', 's03-door-eruption') else STYLE_OUT
-    cues = ((OBJECT_CUE if who == 'E' else PEOPLE_CUE) + (BAKER_CUE if 'B' in who else '') + (ROMAN_CUE if 'R' in who else '') + (EMPTY_CUE if 'E' in who else '')
+    cues = ((OBJECT_CUE if who == 'E' else f" COMPOSITION: {SHOT[key]} The figure is busy or looks at the thing that matters, never posing for the viewer. {BODY_CUE}" if key in SHOT else PEOPLE_CUE) + (BAKER_CUE if 'B' in who else '') + (ROMAN_CUE if 'R' in who else '') + (EMPTY_CUE if 'E' in who else '')
             + (BAKERY if key in IN_BAKERY else '') + (BEFORE if key in IS_BEFORE else '') + 'Wide 16:9.')
     identity = f'- CHARACTER IDENTITY: {BAKER}\n' if 'B' in who else ''
     layout = (f'- LAYOUT (keep this camera, pose and placing of things, but REDRAW it from zero in the calm colours and clean surfaces of '
@@ -174,20 +190,22 @@ for key, (vo, scene) in SCENES.items():
     front = {"id": jid, "type": "creative", "risk": "high", "repo": "D:/AI-video", "builders": ["codex"],
              "gates": [f"python -I tools/ink/check_art.py {manifest}"], "protected": PROTECTED,
              "context_files": ([BAKER] if 'B' in who else []) + STYLE + ([LAYOUT[key]] if key in LAYOUT else []), "plan_check": f"{EP}/script/briefs/{plan.name}"}
+    look = LOOK.replace('Three depth layers: a darker FOREGROUND object cut off by the frame edge, the action in the MIDDLE, a detailed BACKGROUND.', 'Clear depth from very near to very far.') if key in SHOT else LOOK
+    assert key not in SHOT or look != LOOK
     body = f"""# Goal
 ONE story scene for ep04 (Pompeii), VO: "{vo}". It must look like the next episode of the SAME show as the two STYLE MATCH scenes: same ink, shading, depth and richness.
 
 # Files
-- {'MODIFY' if key in LAYOUT else 'NEW'} `{out}`
+- {'MODIFY' if (REPO / out).exists() else 'NEW'} `{out}`
 
 # Steps
 Use your built-in image generation tool, 16:9, never below 1672x941. Pass these images to it:
-{identity}- STYLE MATCH (copy line weight, shading, grading, depth, amount of set detail; NOT {place}): {STYLE[0]} and {STYLE[1]}
+{identity}- STYLE MATCH (copy line weight, shading, grading, amount of set detail; NOT the camera distance or figure size, NOT {place}): {STYLE[0]} and {STYLE[1]}
 {layout}The diff may hold ONLY the scene PNG: never save comparison sheets or scratch files in the repo.
-Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the two STYLE MATCH images and LOOK. Redo (up to 3 times) if it is more orange or rougher than they are, if it is flatter, paler or emptier than they are, if the main figure is taller than 60% of the frame, squeezed against an edge or posing at the viewer, if arms or legs are tangled, crossed or look broken, if the face does not fit the moment, if any background is blank, if a figure has no shadow, if walls or stone look scratchy or stippled, if the baker does not match the sheet (arms and legs must be BLACK), if the figure count is wrong, or if any text appears.
+Send the PROMPT verbatim, save the PNG at the exact path, then put it next to the two STYLE MATCH images and LOOK. Redo (up to 3 times) if it is more orange or rougher than they are, if it is flatter, paler or emptier than they are, {"if the camera distance or the figure sizes differ from COMPOSITION (the sizes are the whole point of this picture), if a figure poses at the viewer," if key in SHOT else "if the main figure is taller than 60% of the frame, squeezed against an edge or posing at the viewer,"} if arms or legs are tangled, crossed or look broken, if the face does not fit the moment, if any background is blank, if a figure has no shadow, if walls or stone look scratchy or stippled, if the baker does not match the sheet (arms and legs must be BLACK), if the figure count is wrong, or if any text appears.
 
 PROMPT:
-{LOOK}{cues}
+{look}{cues}
 {scene}
 {AVOID}
 
