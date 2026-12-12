@@ -5,8 +5,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, cancelRender, continueRender, delayRender, Easing, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
 
 const FPS = 30;
-const t = (sec: number) => Math.round(sec * FPS);
-const INK = '#1d1a18', PAPER = '#f5eedb', RED = '#c8372d', MAROON = '#7a1f1f', YELLOW = '#ffd84d';
+export const t = (sec: number) => Math.round(sec * FPS);
+export const INK = '#1d1a18', PAPER = '#f5eedb', RED = '#c8372d', MAROON = '#7a1f1f', YELLOW = '#ffd84d';
 const HAND = "'Ink Free','Segoe Print',cursive";
 const MARKER = 'AntonBuildCard';
 const W = 1920, H = 1080;
@@ -26,35 +26,35 @@ if (typeof FontFace !== 'undefined') {
 
 // ---------- motion ----------
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const ramp = (f: number, a: number, b: number, from = 0, to = 1, easing = Easing.out(Easing.cubic)) => interpolate(f, [a, b], [from, to], {...clamp, easing});
-const pop = (f: number, at: number) => f < at ? 0 : spring({frame: f - at, fps: FPS, config: {damping: 11, stiffness: 190, mass: 0.7}});
-const soft = (f: number, at: number) => f < at ? 0 : spring({frame: f - at, fps: FPS, config: {damping: 16, stiffness: 120, mass: 0.8}});
+export const ramp = (f: number, a: number, b: number, from = 0, to = 1, easing = Easing.out(Easing.cubic)) => interpolate(f, [a, b], [from, to], {...clamp, easing});
+export const pop = (f: number, at: number) => f < at ? 0 : spring({frame: f - at, fps: FPS, config: {damping: 11, stiffness: 190, mass: 0.7}});
+export const soft = (f: number, at: number) => f < at ? 0 : spring({frame: f - at, fps: FPS, config: {damping: 16, stiffness: 120, mass: 0.8}});
 /** Glide between values: [[frame, value], ...]; the first value holds before its frame. */
-const glide = (f: number, keys: [number, number][]) => keys.slice(1).reduce((v, [at, to], i) => v + soft(f, at) * (to - keys[i][1]), keys[0][1]);
-const slam = (f: number, at: number, from = 2) => ramp(f, at, at + 5, from, 1, Easing.in(Easing.quad));
-const shake = (f: number, at: number, px: number, len = 10) => {
+export const glide = (f: number, keys: [number, number][]) => keys.slice(1).reduce((v, [at, to], i) => v + soft(f, at) * (to - keys[i][1]), keys[0][1]);
+export const slam = (f: number, at: number, from = 2) => ramp(f, at, at + 5, from, 1, Easing.in(Easing.quad));
+export const shake = (f: number, at: number, px: number, len = 10) => {
   const k = f < at || f > at + len ? 0 : 1 - (f - at) / len;
   return `translate(${Math.sin(f * 2.4) * px * k}px, ${Math.cos(f * 3.1) * px * k}px)`;
 };
 
 // ---------- drawing helpers (not templates) ----------
 /** Anything centred on a point. */
-const At: React.FC<{x: number; y: number; s?: number; sx?: number; r?: number; o?: number; children: React.ReactNode}> = ({x, y, s = 1, sx = 1, r = 0, o = 1, children}) => (
+export const At: React.FC<{x: number; y: number; s?: number; sx?: number; r?: number; o?: number; children: React.ReactNode}> = ({x, y, s = 1, sx = 1, r = 0, o = 1, children}) => (
   <div style={{position: 'absolute', left: x, top: y, opacity: o, transform: `translate(-50%, -50%) rotate(${r}deg) scale(${s * sx}, ${s})`}}>{children}</div>
 );
 const DIE = [[6, 0], [-6, 0], [0, 6], [0, -6], [4, 4], [-4, 4], [4, -4], [-4, -4]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`).join(' ') + ' drop-shadow(0 9px 0 rgba(0,0,0,.2))';
-const Pic: React.FC<{n: string; h: number; die?: boolean}> = ({n, h, die}) => (
+export const Pic: React.FC<{n: string; h: number; die?: boolean}> = ({n, h, die}) => (
   <Img src={staticFile(`ink/stickers/${n}.png`)} style={{height: h, display: 'block', filter: die ? DIE : undefined}}/>
 );
-const Marker: React.FC<{size: number; color?: string; line?: number; children: React.ReactNode}> = ({size, color = INK, line = 0, children}) => (
+export const Marker: React.FC<{size: number; color?: string; line?: number; children: React.ReactNode}> = ({size, color = INK, line = 0, children}) => (
   <div style={{fontFamily: MARKER, fontSize: size, lineHeight: 1.1, color, whiteSpace: 'nowrap', letterSpacing: size * 0.015, WebkitTextStroke: line ? `${line}px ${INK}` : undefined, paintOrder: 'stroke fill'}}>{children}</div>
 );
-const Hand: React.FC<{size?: number; color?: string; children: React.ReactNode}> = ({size = 56, color = INK, children}) => (
+export const Hand: React.FC<{size?: number; color?: string; children: React.ReactNode}> = ({size = 56, color = INK, children}) => (
   <div style={{fontFamily: HAND, fontWeight: 700, fontSize: size, lineHeight: 1.1, color, whiteSpace: 'nowrap'}}>{children}</div>
 );
-const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>{children}</svg>;
+export const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>{children}</svg>;
 /** A stroke that draws itself; p = 0..1. */
-const Draw: React.FC<{d: string; p: number; w: number; c?: string}> = ({d, p, w, c = INK}) => p <= 0 ? null : (
+export const Draw: React.FC<{d: string; p: number; w: number; c?: string}> = ({d, p, w, c = INK}) => p <= 0 ? null : (
   <path d={d} pathLength={1} strokeDasharray="1 2" strokeDashoffset={1 - p} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round"/>
 );
 
