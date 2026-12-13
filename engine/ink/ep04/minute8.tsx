@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {At, Draw, Hand, INK, Marker, Pic, pop, ramp, shake, slam, soft, Svg, t} from '../compositions/BuildCardProof';
-import {BayMap, Card, coloured, Door, DOOR_FOOT, doorX, PAPER, Person, Print, RED, Scene, since, Tag, VESUVIUS} from './kit';
+import {BayMap, Card, coloured, Door, DOOR_FOOT, doorX, PAPER, Person, Print, RED, Scene, Seated, since, Tag, VESUVIUS} from './kit';
 import type {CardProps as P, CardRow, Hit, Part} from './episode';
 
 const inOut = Easing.inOut(Easing.cubic), linear = Easing.linear;
@@ -291,8 +291,8 @@ const B82: React.FC<P> = ({look}) => {
     <Card look={look} colour="#e8c7a0">
       <Svg><path d="M-40 990 H1960" stroke={INK} strokeWidth={9}/></Svg>
       <At x={960} y={760}><Pic n="stone_step" h={500}/></At>
-      <Person n="you_sit" x={720} foot={800} h={560}/>
-      <Person n="today_sit" x={1210} foot={800} h={560} s={pop(f, me)}/>
+      <Seated n="you_sit" x={735} seat={604} floor={806} h={520}/>
+      <Seated n="today_sit" x={1185} seat={604} floor={806} h={520} s={pop(f, me)}/>
       {f >= me + 6 && <At x={1620} y={300} s={pop(f, me + 6)} r={5}><Hand size={120}>me too</Hand></At>}
     </Card>
   );

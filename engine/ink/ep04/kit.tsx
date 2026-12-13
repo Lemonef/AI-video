@@ -41,6 +41,21 @@ export const Person: React.FC<{n: string; x: number; foot: number; h: number; s?
   <Img src={staticFile(`ink/cast_card/${n}.png`)} style={{position: 'absolute', left: x, top: foot - h, height: h, transformOrigin: '50% 100%', transform: `translateX(-50%) rotate(${r}deg) scale(${flip ? -s : s}, ${s})`}}/>
 );
 
+/** Somebody ON a seat (sofa, step). The *_sit drawings sit on the ground, so on furniture the body hangs in front of it (Zen 2026-12-13).
+ *  Here only the upper body is used: its hem rests at `seat`, the legs are drawn new, knees at the seat edge, feet on `floor`. h = size of the whole drawing. */
+const SIT = {today_sit: {w: 171, h: 317, hem: 280}, you_sit: {w: 162, h: 318, hem: 284}};
+export const Seated: React.FC<{n: keyof typeof SIT; x: number; seat: number; floor: number; h: number; s?: number}> = ({n, x, seat, floor, h, s = 1}) => {
+  const {w, h: H, hem} = SIT[n], k = h / H, m = w / 2, foot = hem + (floor - seat) / k;
+  return (
+    <div style={{position: 'absolute', left: x - m * k, top: seat - hem * k, width: w * k, height: foot * k, transformOrigin: '50% 100%', transform: `scale(${s})`}}>
+      <svg width={w * k} height={foot * k} viewBox={`0 0 ${w} ${foot}`} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+        {[-1, 1].map((d) => <path key={d} d={`M${m + d * 17} ${hem - 6} Q${m + d * 40} ${hem - 4} ${m + d * 41} ${hem + 14} L${m + d * 37} ${foot - 5} l${d * 23} 4`} fill="none" stroke={INK} strokeWidth={6.6} strokeLinecap="round" strokeLinejoin="round"/>)}
+      </svg>
+      <Img src={staticFile(`ink/cast_card/${n}.png`)} style={{position: 'absolute', left: 0, top: 0, width: w * k, height: H * k, clipPath: `polygon(${[[0, 0], [w, 0], [w, 227], [m + 60, 229], [m + 55, 238], [m + 35, hem], [m - 35, hem], [m - 55, 238], [m - 60, 229], [0, 227]].map(([a, b]) => `${a * k}px ${b * k}px`).join(',')})`}}/>
+    </div>
+  );
+};
+
 /** Real photo as a print lying on the card. */
 export const Print: React.FC<{n: string; w: number; x: number; y: number; r: number; s: number}> = ({n, w, x, y, r, s}) => (
   <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) rotate(${r}deg) scale(${s})`, background: '#fff', border: `7px solid ${INK}`, padding: 22, boxShadow: '0 16px 0 rgba(29,26,24,.22)'}}>

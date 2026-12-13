@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, staticFile, useCurrentFrame} from 'remotion';
 import {At, Draw, Hand, INK, Marker, Pic, pop, ramp, shake, soft, Svg, t} from '../compositions/BuildCardProof';
-import {Card, Person, Scene, since, Tag} from './kit';
+import {Card, Person, Scene, Seated, since, Tag} from './kit';
 import {BOATHOUSE_CARDS, BOATHOUSE_HITS} from './boathouse';
 import {Lamp, LAMP, lampX, OUT} from './minute6';
 import type {CardProps as P, CardRow, Hit, Part} from './episode';
@@ -118,7 +118,7 @@ const B70: React.FC<P> = ({look}) => {
         </Svg>
         <At x={960} y={floor - 178} s={0.7 + 0.3 * soft(f, 6)} o={ramp(f, 4, 12)}><Pic n="sofa" h={470}/></At>
         <At x={1590} y={floor - 245} s={0.7 + 0.3 * soft(f, room)} o={ramp(f, room, room + 8)}><Pic n="floor_lamp" h={560}/></At>
-        <Person n="today_sit" x={930} foot={floor + 40} h={510} s={0.85 + 0.15 * soft(f, room + 4)}/>
+        <Seated n="today_sit" x={960} seat={floor - 142} floor={floor + 36} h={480} s={0.85 + 0.15 * soft(f, room + 4)}/>
       </AbsoluteFill>
       <AbsoluteFill style={{background: '#b3201c', mixBlendMode: 'multiply', opacity: Math.min(1, red)}}/>
       {f >= all && <AbsoluteFill style={{background: '#2a0706', opacity: 0.55 * ramp(f, all, all + 20)}}/>}

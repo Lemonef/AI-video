@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {At, Draw, Hand, INK, Marker, Pic, pop, QuizShow, ramp, shake, slam, soft, Svg, t, TheWall, WarningSign, WashingLine} from '../compositions/BuildCardProof';
-import {Card, PAPER, Person, Print, RED, Scene, Tag} from './kit';
+import {Card, PAPER, Person, Print, RED, Scene, Seated, Tag} from './kit';
 import type {CardProps as P, CardRow, Hit, Part} from './episode';
 
 // b11: "Again? That's the third time this week."  Two old chalk marks under the shelf, the third one is drawn now.
@@ -165,7 +165,7 @@ const B20: React.FC<P> = ({look}) => {
       <Svg><path d="M-20 940 H1940" stroke={INK} strokeWidth={10}/><Draw d="M560 690 H1330 M1276 636 L1332 690 L1276 744" p={ramp(f, 2, years + 10)} w={22} c={RED}/></Svg>
       <Person n="roman_point" x={330} foot={946} h={500}/>
       <div style={{position: 'absolute', left: 1430, top: 946 - 250}}><Pic n="stone_step" h={250}/></div>
-      {f >= years && <Person n="today_sit" x={1705} foot={860} h={430} s={pop(f, years + 4)}/>}
+      {f >= years && <Seated n="today_sit" x={1703} seat={744} floor={838} h={335} s={pop(f, years + 4)}/>}
       {f >= years && <At x={945} y={600} s={pop(f, years)}><Hand size={104}>2,000 years</Hand></At>}
       <Bubble x={420} y={290} s={pop(f, 1)} tail={1}/>
       {f >= still && <Bubble x={1560} y={290} s={pop(f, still)} tail={-1}/>}
