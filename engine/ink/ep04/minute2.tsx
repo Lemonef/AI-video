@@ -91,9 +91,9 @@ const B16: React.FC<P> = () => {
   );
 };
 
-// b17: the warning sign, loud; then the same line again as a slow scared whisper (2.6 s on): the sign is gone, it is only you and the jar, and it gets dark around you
+// b17: the warning sign, loud; then the same line again as a slow scared whisper (cut at 2.4 s = before WarningSign flips to its second look): the sign is gone, it is only you and the jar, and it gets dark around you
 const B17: React.FC<P> = () => {
-  const f = useCurrentFrame(), who = t(2.52), end = t(6.8);
+  const f = useCurrentFrame(), who = t(2.4), end = t(6.8);
   if (f < who) return <WarningSign/>;
   const dark = ramp(f, who, t(5.2), 0.25, 0.9, Easing.linear);
   return (
