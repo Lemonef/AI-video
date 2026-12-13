@@ -15,7 +15,14 @@ Test & Compare (Studio only): D:/AI-video/videos/pastly-life/04-pompeii-ink/fina
 Altered content: No (ink drawings; the real photos are only cropped and zoomed). Language English. Category Education. Not made for kids.
 
 ## 2. Video elements
-End screen: plate starts 10:07 (after the last word) -> ONE big Video element in the centre, 10:07 to the end (7 s). No Subscribe, no playlist.
+End screen (set 12-13): playlist + Subscribe, 10:06 to 10:13.
+
+A/B test running since 12-13, title + thumbnail pairs:
+1. (main) JUST SMOKE? + "Why Didn't People in Pompeii Run From the Volcano?"
+2. POMPEII BURIED + "What Was It Like When the Volcano Buried Pompeii?"
+3. A PILLOW? + "Could a Pillow Save You From Pompeii's Volcano?"
+
+Do not edit the title or thumbnail while it runs.
 
 ## Title (locked 12-11)
 ```
@@ -68,7 +75,7 @@ Other photos and all music and sounds: public domain / CC0.
 pompeii, pompeii explained, mount vesuvius, vesuvius eruption 79 ad, why didn't people leave pompeii, pompeii documentary, herculaneum, pliny the younger, pliny the elder, roman history, ancient rome daily life, pompeii bodies, history explained, stickman history, pastly life
 ```
 
-## Pinned comment
+## Pinned comment (posted + pinned 12-14)
 ```
 Black sky by afternoon, stones on the roof. Pillow on your head and walk, or wait it out? Be honest 👇
 ```
