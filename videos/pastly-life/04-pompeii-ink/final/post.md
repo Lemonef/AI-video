@@ -1,6 +1,6 @@
 # Episode 04 - post pack (Pompeii) - FINAL, Zen 2026-12-13 "Good now post"
 
-Uploaded by Claude with tools/yt_upload.py 2026-12-13 23:41: https://www.youtube.com/watch?v=1m-TsZm3hgo , private, public by itself Mon 2026-12-14 00:30 Bangkok (the 22:00 slot was missed: laptop asleep).
+LIVE since Sun 2026-12-13 23:46 Bangkok (11:46 New York): https://www.youtube.com/watch?v=1m-TsZm3hgo . Uploaded, set public and added to the playlist by Claude through the API on Zen's word.
 
 Video: D:/AI-video/videos/pastly-life/04-pompeii-ink/final/04-v7.mp4 (10:14, 1080p)
 Thumb main: D:/AI-video/videos/pastly-life/04-pompeii-ink/final/thumbT1_just_smoke.jpg
@@ -9,7 +9,7 @@ Test & Compare (Studio only): D:/AI-video/videos/pastly-life/04-pompeii-ink/fina
 ## Posting time (Sunday slot, set in Thai time)
 | Thailand (Bangkok) | US East (New York) | US West (LA) |
 |---|---|---|
-| **Mon 2026-12-14 00:30** | Sun 12:30 | Sun 09:30 |
+| **Sun 2026-12-13 23:46** (live) | Sun 11:46 | Sun 08:46 |
 
 ## 1. Details: same values as ep03 (post-template)
 Altered content: No (ink drawings; the real photos are only cropped and zoomed). Language English. Category Education. Not made for kids.
