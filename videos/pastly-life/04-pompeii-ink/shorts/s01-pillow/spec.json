@@ -1,0 +1,70 @@
+{
+  "_doc": "ep04 Short, cut from the finished v7 video. Read by tools/ink/make_short.py -> engine/ink/parts/shorts/.",
+  "id": "ep04-s01",
+  "fps": 30,
+  "video": "videos/pastly-life/04-pompeii-ink/final/04-v7.mp4",
+  "voice": "engine/ink/ep04/voice.json",
+  "script": "videos/pastly-life/04-pompeii-ink/assets/vo/beats.json",
+  "words": "videos/pastly-life/04-pompeii-ink/shorts/words.json",
+  "beats": [
+    "b1",
+    "b2",
+    "b40",
+    "b41",
+    "b42",
+    "b43",
+    "b44",
+    "b45",
+    "b46",
+    "b60"
+  ],
+  "hook": [
+    {
+      "text": "WHY DID THEY"
+    },
+    {
+      "text": "TIE PILLOWS TO"
+    },
+    {
+      "text": "THEIR HEADS?",
+      "color": "orange"
+    }
+  ],
+  "end_card": {
+    "seconds": 2.5,
+    "sound_from": "end",
+    "lines": [
+      {
+        "text": "WHAT CAME"
+      },
+      {
+        "text": "AT SUNRISE?",
+        "color": "orange"
+      },
+      {
+        "text": "FULL STORY BELOW"
+      }
+    ]
+  },
+  "captions": {
+    "max_words": 3,
+    "hold_gap_frames": 10
+  },
+  "thumb": {
+    "out": "thumb_s01_pillow.jpg",
+    "scene": "videos/pastly-life/04-pompeii-ink/shorts/s01-pillow/scene.png",
+    "focus_x": 0.5,
+    "lines": [
+      [
+        "PILLOW",
+        "white",
+        0.4
+      ],
+      [
+        "HELMET?",
+        "yellow",
+        0.4
+      ]
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_doc": "ep04 Short, cut from the finished v7 video. Read by tools/ink/make_short.py -> engine/ink/parts/shorts/.",
+  "id": "ep04-s03",
+  "fps": 30,
+  "video": "videos/pastly-life/04-pompeii-ink/final/04-v7.mp4",
+  "voice": "engine/ink/ep04/voice.json",
+  "script": "videos/pastly-life/04-pompeii-ink/assets/vo/beats.json",
+  "words": "videos/pastly-life/04-pompeii-ink/shorts/words.json",
+  "beats": [
+    "b74",
+    "b73",
+    "b75",
+    "b77"
+  ],
+  "hook": [
+    {
+      "text": "THE POMPEII"
+    },
+    {
+      "text": "BODIES AREN'T"
+    },
+    {
+      "text": "WHAT YOU THINK",
+      "color": "orange"
+    }
+  ],
+  "end_card": {
+    "seconds": 2.5,
+    "sound_from": "end",
+    "lines": [
+      {
+        "text": "IT WASN'T"
+      },
+      {
+        "text": "STUPIDITY",
+        "color": "orange"
+      },
+      {
+        "text": "FULL STORY BELOW"
+      }
+    ]
+  },
+  "captions": {
+    "max_words": 3,
+    "hold_gap_frames": 10
+  },
+  "thumb": {
+    "out": "thumb_s03_bodies.jpg",
+    "scene": "videos/pastly-life/04-pompeii-ink/shorts/s03-bodies/scene.png",
+    "focus_x": 0.5,
+    "lines": [
+      [
+        "NOT WHAT",
+        "white",
+        0.36
+      ],
+      [
+        "YOU THINK",
+        "yellow",
+        0.36
+      ]
+    ]
+  }
+}

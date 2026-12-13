@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {fitText} from '@remotion/layout-utils';
 import {FONT, INK, LINE, ORANGE, PAPER} from './InkProof';
 import {EP01_V11B_PARTS, EP02_FULL_PARTS, EP03_FULL_PARTS, InkParts, MeterSfx, SlamSfx} from './InkParts';
@@ -12,6 +12,9 @@ import ep02s03 from '../parts/shorts/ep02-s03.json';
 import ep03s01 from '../parts/shorts/ep03-s01.json';
 import ep03s02 from '../parts/shorts/ep03-s02.json';
 import ep03s03 from '../parts/shorts/ep03-s03.json';
+import ep04s01 from '../parts/shorts/ep04-s01.json';
+import ep04s02 from '../parts/shorts/ep04-s02.json';
+import ep04s03 from '../parts/shorts/ep04-s03.json';
 
 // Canvas mirrors Root; source stage is the episode's native canvas.
 const SHORT_W = 1080, SHORT_H = 1920;
@@ -32,6 +35,7 @@ const KEYLINE = {WebkitTextStroke: `${KEYLINE_W}px ${INK}`, paintOrder: 'stroke 
 const TEXT_WEIGHT = 700; // Same hand-lettered weight as InkProof Words.
 const END_FADE = 12; // 0.4 s at the composition's 30 fps.
 const MUSIC_FADE = 30; // Last second of the end card.
+const CUT_FADE = 4; // Frames of sound fade at a cut in a finished video, so the music does not click.
 const CAPTION_LINES = 2; // Caption band (CAPTION_H) holds two lines; one line made long groups tiny.
 
 type TextLine = {text: string; color?: string};
@@ -42,6 +46,8 @@ export type ShortData = {
   clips: {beat: string; src0: number; len: number; dst0: number}[];
   captions: {beat: string; f0: number; f1: number; words: Word[]}[];
   endCard: {f0: number; f1: number; lines: TextLine[]}; totalFrames: number;
+  /** Finished episode video (ep04 on): picture + sound come from it; `outro` = frame of its music-only end plate. */
+  video?: {src: string; outro: number};
 };
 
 // Measured fit (canvas metrics of the real font, uppercase, same weight), minus both stroke edges.
@@ -68,7 +74,7 @@ const lineStyle = (line: TextLine): React.CSSProperties =>
   line.color === 'orange' ? {color: ORANGE, ...KEYLINE} : {color: INK};
 
 // effects: the episode was rendered with InkParts effects + meter/slam SFX (ep02 on); the Short replays the same.
-export const InkShort: React.FC<{data: ShortData; parts: Part[]; effects?: boolean}> = ({data, parts, effects = false}) => {
+export const InkShort: React.FC<{data: ShortData; parts?: Part[]; effects?: boolean}> = ({data, parts = [], effects = false}) => {
   const frame = useCurrentFrame();
   const inStory = frame < data.endCard.f0;
   const caption = data.captions.find(g => g.f0 <= frame && frame < g.f1);
@@ -93,7 +99,7 @@ export const InkShort: React.FC<{data: ShortData; parts: Part[]; effects?: boole
       <div style={{position: 'absolute', top: SCENE_TOP, width: SHORT_W, height: SCENE_H, overflow: 'hidden'}}>
         <div style={{position: 'relative', width: STAGE_W, height: STAGE_H, transform: `scale(${SCALE})`, transformOrigin: '0 0'}}>
           {data.clips.map(clip => <Sequence key={clip.beat} from={clip.dst0} durationInFrames={clip.len} layout="none">
-            <Sequence from={-clip.src0} layout="none"><InkParts parts={parts} effects={effects}/>{effects && <><MeterSfx parts={parts}/><SlamSfx parts={parts}/></>}</Sequence>
+            {data.video ? <OffthreadVideo src={staticFile(data.video.src)} trimBefore={clip.src0} trimAfter={clip.src0 + clip.len} style={{width: STAGE_W, height: STAGE_H}} volume={f => interpolate(f, [0, CUT_FADE, clip.len - CUT_FADE, clip.len], [clip.dst0 ? 0 : 1, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}/> : <Sequence from={-clip.src0} layout="none"><InkParts parts={parts} effects={effects}/>{effects && <><MeterSfx parts={parts}/><SlamSfx parts={parts}/></>}</Sequence>}
           </Sequence>)}
         </div>
       </div>
@@ -107,7 +113,8 @@ export const InkShort: React.FC<{data: ShortData; parts: Part[]; effects?: boole
     {frame >= data.endCard.f0 && frame < data.endCard.f1 && <div style={{...textStyle, position: 'absolute', left: UI_RIGHT, top: UI_TOP, width: SAFE_W, height: SAFE_H, display: 'flex', flexDirection: 'column', justifyContent: 'center', opacity: interpolate(frame - data.endCard.f0, [0, END_FADE], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
       {data.endCard.lines.map((line, i) => <div key={i} style={{...lineStyle(line), fontSize: endSizes[i] * endScale}}>{line.text}</div>)}
     </div>}
-    {data.clips.map(clip => <Sequence key={clip.beat} from={clip.dst0} durationInFrames={clip.len}>
+    {data.video && <Sequence from={data.endCard.f0}><Audio src={staticFile(data.video.src)} trimBefore={data.video.outro} volume={f => interpolate(f, [0, CUT_FADE, data.endCard.f1 - data.endCard.f0 - END_FADE, data.endCard.f1 - data.endCard.f0], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}/></Sequence>}
+    {!data.video && data.clips.map(clip => <Sequence key={clip.beat} from={clip.dst0} durationInFrames={clip.len}>
       <Audio src={staticFile(data.vo)} trimBefore={clip.src0} trimAfter={clip.src0 + clip.len}/>
     </Sequence>)}
     {data.music && <Audio src={staticFile(data.music.src)} volume={f => data.music!.volume * interpolate(f, [data.endCard.f1 - MUSIC_FADE, data.endCard.f1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}/>}
@@ -130,3 +137,9 @@ export const INK_SHORT_EP03_S02_FRAMES = ep03s02.totalFrames;
 export const InkShortEp03S02: React.FC = () => <InkShort data={ep03s02} parts={EP03_FULL_PARTS} effects/>;
 export const INK_SHORT_EP03_S03_FRAMES = ep03s03.totalFrames;
 export const InkShortEp03S03: React.FC = () => <InkShort data={ep03s03} parts={EP03_FULL_PARTS} effects/>;
+export const INK_SHORT_EP04_S01_FRAMES = ep04s01.totalFrames;
+export const InkShortEp04S01: React.FC = () => <InkShort data={ep04s01}/>;
+export const INK_SHORT_EP04_S02_FRAMES = ep04s02.totalFrames;
+export const InkShortEp04S02: React.FC = () => <InkShort data={ep04s02}/>;
+export const INK_SHORT_EP04_S03_FRAMES = ep04s03.totalFrames;
+export const InkShortEp04S03: React.FC = () => <InkShort data={ep04s03}/>;

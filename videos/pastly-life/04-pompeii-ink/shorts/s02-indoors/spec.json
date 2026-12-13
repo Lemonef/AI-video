@@ -1,0 +1,72 @@
+{
+  "_doc": "ep04 Short, cut from the finished v7 video. Read by tools/ink/make_short.py -> engine/ink/parts/shorts/.",
+  "id": "ep04-s02",
+  "fps": 30,
+  "video": "videos/pastly-life/04-pompeii-ink/final/04-v7.mp4",
+  "voice": "engine/ink/ep04/voice.json",
+  "script": "videos/pastly-life/04-pompeii-ink/assets/vo/beats.json",
+  "words": "videos/pastly-life/04-pompeii-ink/shorts/words.json",
+  "beats": [
+    "b53",
+    "b49:2-8",
+    "b49:12-16",
+    "b50",
+    "b51",
+    "b52",
+    "b54",
+    "b55",
+    "b56",
+    "b57",
+    "b58",
+    "b59"
+  ],
+  "hook": [
+    {
+      "text": "STAY INDOORS"
+    },
+    {
+      "text": "IN POMPEII?"
+    },
+    {
+      "text": "BAD IDEA",
+      "color": "orange"
+    }
+  ],
+  "end_card": {
+    "seconds": 2.5,
+    "sound_from": "end",
+    "lines": [
+      {
+        "text": "DID THEY"
+      },
+      {
+        "text": "MAKE SUNRISE?",
+        "color": "orange"
+      },
+      {
+        "text": "FULL STORY BELOW"
+      }
+    ]
+  },
+  "captions": {
+    "max_words": 3,
+    "hold_gap_frames": 10
+  },
+  "thumb": {
+    "out": "thumb_s02_indoors.jpg",
+    "scene": "videos/pastly-life/04-pompeii-ink/shorts/s02-indoors/scene.png",
+    "focus_x": 0.5,
+    "lines": [
+      [
+        "STAY",
+        "white",
+        0.36
+      ],
+      [
+        "INSIDE?",
+        "yellow",
+        0.4
+      ]
+    ]
+  }
+}
