@@ -32,6 +32,7 @@ engine/shared/sfx3d/
 engine/shared/reference-study/
 videos/*/*/final/*
 !videos/*/*/final/*.md
+!videos/*/*/final/studio.json
 videos/*/*/draft/
 videos/*/*/assets/ep*/
 videos/*/*/assets/flood*/
