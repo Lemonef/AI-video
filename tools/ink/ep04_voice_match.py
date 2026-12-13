@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from ep04_voice_joints import VO, read  # noqa: E402
 
 SHELF_HZ, MAX_SHELF_DB = 250, 3.0
-LEAVE = {'b17'}                       # the whisper is meant to sound different
+LEAVE = {'b17', *(f'b{i}' for i in range(49, 55))}   # the whisper is meant to sound different; b49-b54 already fit their neighbours
 SESSIONS = {'act0': ('b1', 'b12'), 'act1': ('b13', 'b28'), 'act2': ('b29', 'b48'), 'act3a': ('b49', 'b59'),
             'night': ('b60', 'b60e'), 'act3b': ('b61', 'b72'), 'act4': ('b73', 'b84')}
 

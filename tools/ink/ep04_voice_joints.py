@@ -23,7 +23,8 @@ BACK, AHEAD = 1.2, 0.5        # how far around the old cut to look for the pause
 QUIET_DB, MIN_PAUSE = -36, 0.08
 FADE = 0.008
 # beats whose wav is not the act recording any more -> the original slice, only used to find the position
-REPLACED = {'b17': VO / 'new-jar/b17-old.wav', 'b60': VO / 'acts-v5-flow/replaced/b60-v5.wav'}
+REPLACED = {'b17': VO / 'new-jar/b17-old.wav', 'b60': VO / 'acts-v5-flow/replaced/b60-v5.wav',
+            **{f'b{i}': VO / f'new-seam/before/b{i}.wav' for i in range(49, 55)}}   # ep04_voice_seam.py
 
 # checked by eye on the loudness curve: b22 = the closed T of "To" right after "dangerous"; b66 = already cut at the quietest point
 BY_HAND = {'b22': 3 / FPS, 'b66': 0.0}
