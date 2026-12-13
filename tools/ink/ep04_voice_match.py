@@ -76,7 +76,7 @@ def match_gains(target, have):
 
 
 def equalise(x, sr, gains):
-    """Linear-phase FIR with TAPS taps; centred, same length and RMS, peaks capped at 32000."""
+    """Linear-phase FIR with TAPS taps; centred, same length and RMS; a line that would peak above 32000 is turned down."""
     gains = np.asarray(gains, dtype=np.float64)
     freq = np.fft.rfftfreq(TAPS, 1 / sr)
     db = np.interp(np.log2(np.maximum(freq, 1e-6)), np.log2(CENTRES), gains,
@@ -91,7 +91,7 @@ def equalise(x, sr, gains):
     rms_out = np.sqrt((y ** 2).mean())
     if rms_out > 0:
         y *= rms_in / rms_out
-    return np.clip(y, -32000, 32000)
+    return y * min(1.0, 32000 / max(np.abs(y).max(), 1e-9))     # turn the line down, never cut peaks off (that crackles)
 
 
 def bass_of(x, sr):
