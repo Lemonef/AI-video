@@ -17,7 +17,7 @@ VOICE = json.loads((ROOT / "engine/ink/ep04/voice.json").read_text(encoding="utf
 RATE = 48000
 TARGET_LUFS, PEAK_DB = -14, -1.5
 BED_LUFS = -33          # music under speech, before ducking; the voice sits near -18
-VOICE_LUFS, EVEN, EVEN_MAX = -16, 0.7, 4   # the takes differ by up to 8 dB: pull each beat 70 % of the way, so quiet lines stay a bit quieter
+VOICE_LUFS, EVEN, EVEN_MAX = -16, 0.95, 7   # the takes differ by up to 8 dB: pull each beat 95 % of the way; at 70 % the softer sessions still sounded further away
 DUCK_DB = 5             # beds drop this much more while somebody speaks
 # file, first beat, (last beat, seconds into it), track start, fade in, fade out, level against BED_LUFS
 MUSIC = [
