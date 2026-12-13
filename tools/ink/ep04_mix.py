@@ -91,7 +91,7 @@ def speech_gate(n):
     """1 while a beat is spoken, 0 between beats, with soft edges."""
     gate = np.zeros(n)
     for beat, v in VOICE.items():
-        gate[at(beat):at(beat, v["sec"])] = 1
+        gate[at(beat, -v["lead"]):at(beat, v["sec"])] = 1
     k = int(0.25 * RATE)
     c = np.cumsum(np.concatenate([np.zeros(k), gate, np.zeros(k)]))
     return ((c[2 * k:] - c[:-2 * k]) / (2 * k))[:n]

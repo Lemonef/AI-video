@@ -37,7 +37,7 @@ export const Ep04: React.FC<CardProps & {part: number | null}> = ({look, part}) 
   return (
     <AbsoluteFill style={{background: '#fff'}}>
       {cards.map(([b, C, end, under = 0]) => <Sequence key={b} from={beatAt(b) - zero} durationInFrames={beatAt(end) - beatAt(b) + under}><C look={look}/></Sequence>)}
-      {BEATS.slice(BEATS.indexOf(from), BEATS.indexOf(to)).filter((b) => voice[b].sec > 0).map((b) => <Sequence key={b} from={beatAt(b) - zero}><Audio src={staticFile(`vo/${b}.wav`)}/></Sequence>)}
+      {BEATS.slice(BEATS.indexOf(from), BEATS.indexOf(to)).filter((b) => voice[b].sec > 0).map((b) => <Sequence key={b} from={beatAt(b) - zero - t(voice[b].lead)}><Audio src={staticFile(`vo/${b}.wav`)}/></Sequence>)}
       {hits.flatMap(([b, n, v, ...secs]) => secs.map((s) => <Sequence key={`${b}-${n}-${s}`} from={beatAt(b) - zero + t(s)} durationInFrames={SFX_TAIL}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v * HIT_LEVEL}/></Sequence>))}
     </AbsoluteFill>
   );

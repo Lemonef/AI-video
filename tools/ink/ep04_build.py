@@ -20,13 +20,17 @@ OUTRO = 7         # end-screen plate after that: 6-8 s rule (YouTube needs every
 def main():
     spec = json.loads((EP / 'vo/beats.json').read_text(encoding='utf8'))
     voice, now = {}, 0.0
-    for beat in spec['beats']:
+    leads = json.loads((EP / 'vo/leads.json').read_text(encoding='utf8'))   # ep04_voice_joints.py: the wav starts this much before its beat
+    ids = [b['id'] for b in spec['beats']]
+    for i, beat in enumerate(spec['beats']):
         with wave.open(str(EP / f"vo/{beat['id']}.wav")) as w:
             sec = w.getnframes() / w.getframerate()
-        voice[beat['id']] = {'start': round(now, 3), 'sec': round(sec, 3)}
+        lead = leads.get(beat['id'], 0)
+        sec += leads.get(ids[i + 1], 0) - lead if i + 1 < len(ids) else -lead   # the beat keeps its old length and place
+        voice[beat['id']] = {'start': round(now, 3), 'sec': round(sec, 3), 'lead': round(lead, 4)}
         now += sec + spec['gapSeconds']
-    voice['end'] = {'start': round(now + END_HOLD, 3), 'sec': 0}   # not a beat: last story picture stops, end-screen plate starts
-    voice['fin'] = {'start': round(now + END_HOLD + OUTRO, 3), 'sec': 0}   # not a beat: the video stops
+    voice['end'] = {'start': round(now + END_HOLD, 3), 'sec': 0, 'lead': 0}   # not a beat: last story picture stops, end-screen plate starts
+    voice['fin'] = {'start': round(now + END_HOLD + OUTRO, 3), 'sec': 0, 'lead': 0}   # not a beat: the video stops
     CODE.mkdir(exist_ok=True)
     (CODE / 'voice.json').write_text(json.dumps(voice, indent=1) + '\n', encoding='utf8', newline='\n')
     for name in ('scenes_v2', 'photos', 'cards', 'stickers', 'cast_card'):

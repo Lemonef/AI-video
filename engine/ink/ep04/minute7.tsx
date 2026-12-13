@@ -122,6 +122,7 @@ const B70: React.FC<P> = ({look}) => {
       </AbsoluteFill>
       <AbsoluteFill style={{background: '#b3201c', mixBlendMode: 'multiply', opacity: Math.min(1, red)}}/>
       {f >= all && <AbsoluteFill style={{background: '#2a0706', opacity: 0.55 * ramp(f, all, all + 20)}}/>}
+      <AbsoluteFill style={{background: '#0e0d12', opacity: ramp(f, since('b70', 'b71', -0.75), since('b70', 'b71', 0), 0, 1, Easing.linear)}}/>{/* into the black of b71, no hard jump (Zen 12-13) */}
     </Card>
   );
 };
