@@ -3,8 +3,8 @@
 Uploaded by Claude with tools/yt_upload.py 2026-12-13 23:41: https://www.youtube.com/watch?v=1m-TsZm3hgo , private, public by itself Mon 2026-12-14 00:30 Bangkok (the 22:00 slot was missed: laptop asleep).
 
 Video: D:/AI-video/videos/pastly-life/04-pompeii-ink/final/04-v7.mp4 (10:14, 1080p)
-Thumb main: D:/AI-video/videos/pastly-life/04-pompeii-ink/final/thumbT1_pompeii_buried.jpg
-Test & Compare (Studio only): D:/AI-video/videos/pastly-life/04-pompeii-ink/final/thumbT2_just_smoke.jpg + D:/AI-video/videos/pastly-life/04-pompeii-ink/final/thumbT3_a_pillow.jpg
+Thumb main: D:/AI-video/videos/pastly-life/04-pompeii-ink/final/thumbT1_just_smoke.jpg
+Test & Compare (Studio only): D:/AI-video/videos/pastly-life/04-pompeii-ink/final/thumbT2_pompeii_buried.jpg + D:/AI-video/videos/pastly-life/04-pompeii-ink/final/thumbT3_a_pillow.jpg
 
 ## Posting time (Sunday slot, set in Thai time)
 | Thailand (Bangkok) | US East (New York) | US West (LA) |
