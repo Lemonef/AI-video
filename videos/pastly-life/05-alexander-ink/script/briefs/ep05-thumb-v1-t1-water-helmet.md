@@ -22,7 +22,7 @@ Characters (1 king + 2 or 3 soldiers; nobody else):
 
 PROMPT:
 CLEAN CHANNEL CARTOON matching the STYLE ref exactly. NOT anime, NOT a storybook painting, NOT glossy 3D, NO hatching, NO texture.
-SCENE: On the RIGHT, big and close (head about 45% of frame height, waist-up): ALEXANDER in three-quarter view, chin up, eyes shut, a proud stubborn mouth, holding a bronze helmet upside down at arm's length and POURING a bright clear stream of water onto cracked dry sand; the splash is clearly visible. On the LEFT, smaller and further back: 2 or 3 parched SOLDIERS, tongues out, sweat drops, eyes huge in shock, one reaching toward the falling water. Plain hot ORANGE-to-yellow desert sky as a smooth gradient, a low dune line, nothing else. Keep the top-left ~25% calm sky for text added later.
+SCENE: On the RIGHT, big and close (head about 45% of frame height, waist-up): ALEXANDER in three-quarter view, chin up, eyes shut, a proud stubborn mouth, holding a bronze helmet upside down at arm's length and POURING a THICK bright blue-white arc of water onto cracked dry sand, as wide as his forearm, with a big splash: it must read at phone size. On the LEFT, smaller and further back: 2 or 3 parched SOLDIERS, tongues out, sweat drops, eyes huge in shock, one reaching toward the falling water. Plain hot ORANGE-to-yellow desert sky as a smooth gradient, a low dune line, nothing else. Keep the top-left ~25% calm sky for text added later.
 COMPOSITION: the idea and the main face must read at phone size (about 200 px wide). Wide 16:9 landscape, 1672x941 or the closest 16:9 size (never below 1500 px wide).
 
 AVOID (keep short): anime, nose, hair, detailed painting, hatching, texture, neon, glossy 3D, photoreal, extra limbs, text, gore.
