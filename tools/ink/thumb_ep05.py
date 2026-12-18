@@ -49,7 +49,20 @@ def thumb_t3():
     return save(img, 'v1_T3_3_days')
 
 
+# v2 (Zen 12-18: "8year and 3 day is so weid"): bare numbers fail the stranger test; same art, plain words.
+def thumb_v2():
+    for art_name, text, name in [
+        ('T2', [('NO.', YELLOW)], 'v2_T2_no'),
+        ('T2', [('WE', WHITE), ('QUIT', YELLOW)], 'v2_T2_we_quit'),
+        ('T3', [('HE', WHITE), ('QUIT?', YELLOW)], 'v2_T3_he_quit'),
+    ]:
+        img = art(art_name)
+        words(img, text, PAD, int(W * TEXT_COL), share=TEXT_SHARE)
+        save(img, name)
+
+
 if __name__ == '__main__':
     thumb_t1()
     thumb_t2()
     thumb_t3()
+    thumb_v2()
