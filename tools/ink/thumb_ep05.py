@@ -1,8 +1,9 @@
 """ep05 (Alexander) thumbnails v1: GPT-drawn art (pipeline briefs ep05-thumb-v1-*) + PIL text only.
 
 Title for both (Zen 2026-12-18, locked): "Alexander REFUSED". Concepts + cross-model check:
-D:/second-brain/research/channels/2026-12-18-ep05-hunt.md (army face-off T2 dropped, scored lowest).
+D:/second-brain/research/channels/2026-12-18-ep05-hunt.md (army face-off T2 scored lowest but is always shown: Zen picks from 3).
 T1 'WHY?!'  : Alexander pours a helmet of water onto the desert sand, parched soldiers stare (Arrian 6.26).
+T2 '8 YEARS': army face-off, furious soldiers point home, Alexander turned away arms crossed (Zen 12-18 "show me the army").
 T3 '3 DAYS' : Alexander sulks in his tent, two generals peek in (Arrian 5.28, after the Hyphasis refusal).
 Text reuses the ep04 helpers (self-measuring font fit, channel font + outline).
 """
@@ -36,6 +37,12 @@ def thumb_t1():
     return save(img, 'v1_T1_why')
 
 
+def thumb_t2():
+    img = art('T2')
+    words(img, [('8', YELLOW), ('YEARS', WHITE)], PAD, int(W * TEXT_COL), share=TEXT_SHARE)
+    return save(img, 'v1_T2_8_years')
+
+
 def thumb_t3():
     img = art('T3')
     words(img, [('3', YELLOW), ('DAYS', WHITE)], PAD, int(W * TEXT_COL), share=TEXT_SHARE)
@@ -44,4 +51,5 @@ def thumb_t3():
 
 if __name__ == '__main__':
     thumb_t1()
+    thumb_t2()
     thumb_t3()
