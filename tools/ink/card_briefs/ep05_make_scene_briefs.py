@@ -41,7 +41,7 @@ COSTUME = {
 }
 POSES = {
     "alexander": [
-        "stand listening, nod thanks, reach with both hands, receive helmet, inspect water, turn wrists outward, pour onto sand, return empty helmet",
+        "stand listening, nod thanks, reach with both hands, receive the helmet in both gloves, inspect the water inside the helmet, held open side up, lift the full helmet slightly with wrists turning outward, tip the helmet to pour water onto sand, hand back the empty helmet",
         "march left, stride right, walk away, swallow dryly, shield eyes from sun, turn to look back, point to horizon, glance away from fire",
         "address council, wait in silence, drop tent flap, step out, raise palm to halt, point left, crouch scraping beach pebbles, beckon men forward",
     ],
@@ -131,19 +131,26 @@ def main():
     masters = {who: f"{INK}/sheets/master_{who}.png" for who in COSTUME}
     for who, costume in COSTUME.items():
         rows = "\n".join(POSES[who])
-        props = ("Only in helmet poses, use this helmet: " + HELMET +
-                 " Show it only in action row one, cells 4 through 8 (receive, inspect, turn wrists, pour, return). No helmet in other cells."
+        props = ("Only in the five helmet-carrying cells (action row one, cells 4 through 8): one dull bronze Greek helmet, held in both gloves, "
+                 "opening upward like a bowl in cells 4-6 and 8; in cell 7 tilt the helmet opening downward to pour; never worn on his head; low round dome, narrow raised rim, two leaf-shaped cheek guards folded "
+                 "flat against the dome, no crest. He pours by tipping the helmet itself. No helmet in other cells. No jug, jar, cup or any other "
+                 "vessel anywhere on the sheet."
                  if who == "alexander" else
                  "Sling the shield on the back when both hands are busy. No helmet in any cell.")
         prompt = f"""One 16:9 character master sheet on pure white, Macedonian army, 325 BC. Repeat ONE character throughout.
-{BODY_CUE} {costume} Thick clean black ink, flat cel colour, light shading. Match the baker sheet proportions and spacing. No baker costume, borders or overlapping cells.
+{BODY_CUE if who == "soldier" else "Same stickman body as the reference sheet: thin white ink-outlined arms, thin solid black stick legs, white cartoon gloves, brown sandals, same plain round head."} {costume} Thick clean black ink, flat cel colour, light shading. {"Match the baker sheet proportions and spacing. No baker costume" if who == "soldier" else "Match the reference sheet proportions, spacing and limb drawing. No soldier costume, shield or pouch"}, borders or overlapping cells.
 Top row of six full figures in order: front, three-quarter front, left profile, right profile, three-quarter back, back.
 Three rows of eight full-body actions each. {props}
 {rows}
 Bottom row of twelve head and neck studies: calm, thirsty, exhausted, startled, worried, doubtful, thoughtful, grateful, sad, relieved, hopeful, determined."""
-        write(f"sheet-{who}", masters[who], [BAKER], f"One ep05 master character sheet for {who}.",
-              f"- FORMAT AND STYLE ONLY: {BAKER}", prompt,
-              "Redo for missing cells, costume drift, illegible silhouettes, overlap or lettering.")
+        # Alexander attempt 1 (12-20) copied the baker sheet's white outlined limbs and wore the helmet: the soldier sheet,
+        # already on main, is his ONLY reference so both men share one body drawing.
+        ref = masters["soldier"] if who == "alexander" else BAKER
+        label = ("FORMAT, STYLE AND BODY (not the costume, shield or pouch)" if who == "alexander" else "FORMAT AND STYLE ONLY")
+        write(f"sheet-{who}", masters[who], [ref], f"One ep05 master character sheet for {who}.",
+              f"- {label}: {ref}", prompt,
+              "Redo for missing cells, costume drift, illegible silhouettes, overlap or lettering"
+              + (", limbs drawn differently from the soldier reference, a worn helmet, a jug, jar, cup or any other vessel anywhere, or a helmet held dome-up instead of open side up." if who == "alexander" else "."))
     for key, (who, vo, action) in SCENES.items():
         identity = masters[who]
         role = ("BODY STYLE ONLY (stickman build and line weight; these are NOT the same man)"

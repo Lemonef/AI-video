@@ -1,6 +1,6 @@
 # Plan check: ep05-sheet-alexander
-brief-sha256: 9bb835472b5d349393cc90e2dd4de7c2bae6f4e314fc4f0e49056736790441cc
+brief-sha256: 7361607dcbe0270a7b81b6eba4ae7da1d1980955a0514c2c5aabcf3afb9c2ac4
 
-Checks 12-20: Codex Sol round 2 no blockers; Claude Opus round 3 no brief blockers (its one blocker was a shot-plan line, fixed). Reviews: docs/briefs/ink-ep05-samples.review1.md, review2.md.
+Checks 12-20: attempt 1 failed audit. Round 1 Sol + Opus FAIL; round 2 Sol FAIL (1 wording blocker) + Opus FAIL (1 wording blocker + 2 majors). All remaining items applied verbatim as the reviewers wrote them (helmet open side up, vessel ban in redo, body named in words).
 
 VERDICT: PASS
