@@ -26,12 +26,16 @@ for i, char in enumerate("briefs/"):
     if i:
         PROTECTED.append(prefix)
 
-BODY_CUE = ("Stickmen with oversized plain round white heads, no nose, ears or hair, dot eyes, simple brows "
+SOLDIER_BODY = ("Stickmen with oversized plain round white heads, no nose, ears or hair, dot eyes, simple brows "
             "and mouth, thin solid BLACK stick arms and legs, white cartoon gloves and brown leather sandals. "
             "Keep limbs distinct and silhouettes clear.")
+BODY_CUE = SOLDIER_BODY.replace("thin solid BLACK stick arms and legs",
+                                "thin white ink-outlined arms, thin solid black stick legs")
+HELMET_REF = f"{EP}/assets/thumbs_art/v1_T1_art.png"
+HELMET_LABEL = ("HELMET PROP ONLY: copy the shape of the bronze helmet being poured "
+                "(not the people, colours, orange sky or Alexander's crested helmet)")
 PEOPLE_CUE = BODY_CUE + " Show weight and effort in the pose. Nobody looks at the viewer."
-HELMET = ("One dull bronze Greek helmet with a low round dome, narrow raised rim, two hinged leaf-shaped "
-          "cheek guards and no crest. Keep both guards folded back against the dome while carrying water.")
+HELMET = ("One dull bronze Greek helmet with a deep rounded dome, thick rolled rim, a small round cheek disc on each side, no crest.")
 COSTUME = {
     "alexander": ("Alexander on foot, never on a horse. A muted red cloak pinned at one shoulder, simple white "
                   "diadem band outlined in ink, small plain bronze Greek cuirass over an ivory tunic. No shield."),
@@ -57,7 +61,7 @@ LOOK = ("Hand-inked storybook scene, wide 16:9. Thick crisp charcoal outlines, m
         "325 BC. Harsh white morning sun from upper left, pale ochre sand, bare brown ridges softened by heat haze.")
 SHOT = {
     "s01-shield": "MEDIUM at soldier eye level, exactly one soldier left of centre, head to knees filling 72% of frame height, eyes up and right toward Alexander off frame. Lower legs and sandals outside frame.",
-    "s03-relay": "WIDE at soldier eye level, exactly two runners side by side in full stride moving right, just right of centre, shoulders almost touching; nearer man 28% of frame height watching the path, partner half a step behind at 25% looking down at the helmet between them.",
+    "s03-relay": "WIDE at soldier eye level, small figures in a big landscape; the land fills most of the frame. Exactly two runners side by side in full stride moving right, just right of centre, shoulders almost touching; nearer man 28% of frame height watching the path, partner half a step behind at 25% looking down at the helmet between them.",
     "s02-spill": "CLOSE, camera at standing soldier eye height, tilted down. Exactly one figure, Alexander just right of centre, framed from the lower cuirass at his waist to his sandals at 65% of frame height, sandals just above the lower fifth. Head, mouth and shoulders outside frame above the top edge.",
 }
 SCENES = {
@@ -94,6 +98,14 @@ def write(key, out, context, goal, refs, prompt, review, *, scene=False):
     batch = ("\nAfter all three samples exist, Claude displays them together beside the approved ep04 style "
              "images and checks camera distance, pose, prop placement within the frame and colour before bulk "
              "approval. Do not save a contact sheet." if scene else "")
+    if key in ("sheet-alexander", "s02-spill", "s03-relay"):
+        context.append(HELMET_REF)
+        refs += f"\n- {HELMET_LABEL}: {HELMET_REF}"
+        review += " A helmet shaped like the thumbnail's poured helmet passes; small cheek guards are fine."
+    if scene:
+        review += (" Figure heights are targets. Within 10 percentage points of each target passes. "
+                   "Redo only for larger scale deviations. Framing rules (e.g. the helmet fully in frame) win over the height band; in s03 the nearer man must be taller than his partner. Reject rougher texture only if it shows hatching, "
+                   "stipple or grain. Otherwise note any extra roughness in the report.")
     body = f"""# Goal
 {goal}
 
@@ -103,7 +115,7 @@ def write(key, out, context, goal, refs, prompt, review, *, scene=False):
 # Steps
 {prerequisite}Use built-in image generation at 16:9, at least 1672x941. Pass these references.
 {refs}
-Send the prompt verbatim. Save only the named PNG. Inspect it full size beside the references. {review} After two failures on the same point, stop and report it for brief revision.
+Send the prompt verbatim. Save only the named PNG. Inspect it full size beside the references. {review} If both tries miss, save the closest candidate at the target path and report its flaws plainly. Claude judges it. Never finish two tries without a file.
 
 PROMPT:
 {prompt}
@@ -132,25 +144,25 @@ def main():
     for who, costume in COSTUME.items():
         rows = "\n".join(POSES[who])
         props = ("Only in the five helmet-carrying cells (action row one, cells 4 through 8): one dull bronze Greek helmet, held in both gloves, "
-                 "opening upward like a bowl in cells 4-6 and 8; in cell 7 tilt the helmet opening downward to pour; never worn on his head; low round dome, narrow raised rim, two leaf-shaped cheek guards folded "
-                 "flat against the dome, no crest. He pours by tipping the helmet itself. No helmet in other cells. No jug, jar, cup or any other "
+                 "opening upward like a bowl in cells 4-6 and 8; in cell 7 tilt the helmet opening downward to pour; never worn on his head; one dull bronze Greek helmet with a deep rounded dome, thick rolled rim, a small round cheek disc on each side, no crest."
+                 " He pours by tipping the helmet itself. No helmet in other cells. No jug, jar, cup or any other "
                  "vessel anywhere on the sheet."
                  if who == "alexander" else
                  "Sling the shield on the back when both hands are busy. No helmet in any cell.")
         prompt = f"""One 16:9 character master sheet on pure white, Macedonian army, 325 BC. Repeat ONE character throughout.
-{BODY_CUE if who == "soldier" else "Same stickman body as the reference sheet: thin white ink-outlined arms, thin solid black stick legs, white cartoon gloves, brown sandals, same plain round head."} {costume} Thick clean black ink, flat cel colour, light shading. {"Match the baker sheet proportions and spacing. No baker costume" if who == "soldier" else "Match the reference sheet proportions, spacing and limb drawing. No soldier costume, shield or pouch"}, borders or overlapping cells.
+{SOLDIER_BODY if who == "soldier" else "Same stickman body as the reference sheet: thin white ink-outlined arms, thin solid black stick legs, white cartoon gloves, brown sandals, same plain round head."} {costume} Thick clean black ink, flat cel colour, light shading. {"Match the baker sheet proportions and spacing. No baker costume" if who == "soldier" else "Match the reference sheet proportions, spacing and limb drawing. No soldier costume, shield or pouch"}, borders or overlapping cells.
 Top row of six full figures in order: front, three-quarter front, left profile, right profile, three-quarter back, back.
 Three rows of eight full-body actions each. {props}
 {rows}
 Bottom row of twelve head and neck studies: calm, thirsty, exhausted, startled, worried, doubtful, thoughtful, grateful, sad, relieved, hopeful, determined."""
         # Alexander attempt 1 (12-20) copied the baker sheet's white outlined limbs and wore the helmet: the soldier sheet,
-        # already on main, is his ONLY reference so both men share one body drawing.
+        # already on main, is his only body reference so both men share one body drawing.
         ref = masters["soldier"] if who == "alexander" else BAKER
         label = ("FORMAT, STYLE AND BODY (not the costume, shield or pouch)" if who == "alexander" else "FORMAT AND STYLE ONLY")
         write(f"sheet-{who}", masters[who], [ref], f"One ep05 master character sheet for {who}.",
               f"- {label}: {ref}", prompt,
               "Redo for missing cells, costume drift, illegible silhouettes, overlap or lettering"
-              + (", limbs drawn differently from the soldier reference, a worn helmet, a jug, jar, cup or any other vessel anywhere, or a helmet held dome-up instead of open side up." if who == "alexander" else "."))
+              + (", limbs drawn differently from the soldier reference, a worn helmet, a jug, jar, cup or any vessel other than the helmet (a helmet shaped like the thumbnail's poured helmet is not a vessel), or a helmet held dome-up instead of open side up (except cell 7, where the opening tilts downward to pour)." if who == "alexander" else "."))
     for key, (who, vo, action) in SCENES.items():
         identity = masters[who]
         role = ("BODY STYLE ONLY (stickman build and line weight; these are NOT the same man)"
@@ -159,12 +171,12 @@ Bottom row of twelve head and neck studies: calm, thirsty, exhausted, startled, 
                 f"- STYLE MATCH (copy ink, shading, grading and set richness only, never framing, place or people): "
                 f"{STYLE[0]} and {STYLE[1]}")
         people = PEOPLE_CUE
-        checks = "scale, count, gaze, costume or action"
+        checks = "count, gaze, costume or action"
         if key == "s02-spill":
-            people = ("Thin solid BLACK stick legs and arms, white cartoon gloves, brown leather sandals. "
+            people = ("Thin white ink-outlined arms, thin solid black stick legs, white cartoon gloves, brown leather sandals. "
                       "Lower edge of a plain bronze Greek cuirass over an ivory tunic. Show only the lower "
                       "hem of the muted red cloak behind his planted legs.")
-            checks = "scale, count, crop, costume or action"
+            checks = "count, crop, costume or action"
         elif key == "s01-shield":
             people = PEOPLE_CUE.replace(' and brown leather sandals', '') + " " + (COSTUME[who].replace("dusty sandals, ", "")
                 .replace("rim on the left arm.", "rim, left arm hanging, shield strap still on the forearm."))
@@ -174,7 +186,7 @@ Bottom row of twelve head and neck studies: calm, thirsty, exhausted, startled, 
 {action}
 Avoid blank backgrounds, flat clipart, hatching, stipple, grain, orange cast, glossy surfaces, glow and bloom."""
         write(key, f"{INK}/scenes/{key}.png", [identity, *STYLE], f'{SHOT[key]} Ep05 VO: "{vo}"',
-              refs, prompt, f"Redo for incorrect {checks}, tangled limbs, missing shadows, rougher or flatter art, or lettering.", scene=True)
+              refs, prompt, f"Redo for incorrect {checks}, tangled limbs, missing shadows, flatter art, or lettering.", scene=True)
 
 
 if __name__ == "__main__":
