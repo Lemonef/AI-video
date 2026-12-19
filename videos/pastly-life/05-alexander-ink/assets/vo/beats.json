@@ -1,0 +1,623 @@
+{
+ "voice": "Charon",
+ "gapSeconds": 0.3,
+ "phraseCuts": true,
+ "beats": [
+  {
+   "id": "b1",
+   "shots": 2,
+   "text": "You're one of Alexander's soldiers. You're dying of thirst. And Alexander just poured a helmet of water into the sand.",
+   "tag": null,
+   "section": 1
+  },
+  {
+   "id": "b2",
+   "shots": 1,
+   "text": "Why?",
+   "tag": null,
+   "section": 1
+  },
+  {
+   "id": "b3",
+   "shots": 2,
+   "text": "A few men found a little water in the rocks and ran it to him in a helmet, like treasure.",
+   "tag": null,
+   "section": 2
+  },
+  {
+   "id": "b4",
+   "shots": 2,
+   "text": "He took it. He thanked them. And he tipped it out, in front of everybody.",
+   "tag": null,
+   "section": 2
+  },
+  {
+   "id": "b5",
+   "shots": 1,
+   "text": "Now look at the faces around you.",
+   "tag": null,
+   "section": 2
+  },
+  {
+   "id": "b6",
+   "shots": 2,
+   "text": "They look better. Stronger. Arrian says the whole army picked up, as if every man had just had a drink.",
+   "tag": null,
+   "section": 3
+  },
+  {
+   "id": "b7",
+   "shots": 1,
+   "text": "From watching water hit the sand.",
+   "tag": null,
+   "section": 3
+  },
+  {
+   "id": "b8",
+   "shots": 2,
+   "text": "So what's happened to you, that an empty helmet feels like a drink? How did you even end up out here?",
+   "tag": null,
+   "section": 3
+  },
+  {
+   "id": "b9",
+   "shots": 2,
+   "text": "Out here, the mules keep dying \"of the heat\". And every time one does, there's meat for dinner. Nobody asks.",
+   "tag": null,
+   "section": 4
+  },
+  {
+   "id": "b10",
+   "shots": 1,
+   "text": "Funny how the heat only kills the ones you can eat.",
+   "tag": "YOU THINK",
+   "section": 4
+  },
+  {
+   "id": "b11",
+   "shots": 4,
+   "text": "The sun kills too, so you walk at night. But the water is far apart. So some mornings the sun comes up and you're still walking, because you can't stop until you reach water.",
+   "tag": null,
+   "section": 4
+  },
+  {
+   "id": "b12",
+   "shots": 2,
+   "text": "And the king? There's no horse. He's walking. Same sand as you. Just as thirsty as you.",
+   "tag": null,
+   "section": 4
+  },
+  {
+   "id": "b13",
+   "shots": 3,
+   "text": "He could have had that drink. You couldn't. So now, when you look up the line, the man leading you is going thirsty too.",
+   "tag": null,
+   "section": 4
+  },
+  {
+   "id": "b14",
+   "shots": 2,
+   "text": "And you know why that matters to him. You're not in this desert because you lost. You're here because you won.",
+   "tag": null,
+   "section": 5
+  },
+  {
+   "id": "b15",
+   "shots": 2,
+   "text": "About a year ago, at a river in India, his army told him no. Not one step further. And he gave in.",
+   "tag": null,
+   "section": 5
+  },
+  {
+   "id": "b16",
+   "shots": 1,
+   "text": "This desert is on the road home.",
+   "tag": null,
+   "section": 5
+  },
+  {
+   "id": "b17",
+   "shots": 2,
+   "text": "So you've seen what happens when this man asks his army for more than it's willing to give. And so has he.",
+   "tag": null,
+   "section": 5
+  },
+  {
+   "id": "b18",
+   "shots": 1,
+   "text": "How do you even say no to Alexander?",
+   "tag": null,
+   "section": 5
+  },
+  {
+   "id": "b19",
+   "shots": 2,
+   "text": "The river. Eight years since you left home. You've walked all the way to India.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b20",
+   "shots": 3,
+   "text": "Across the water, people say, the land is rich, the men are big and brave, and they have more elephants than anyone. Alexander wants to cross.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b21",
+   "shots": 2,
+   "text": "The camp doesn't. All over camp, men are saying it out loud. We're not going.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b22",
+   "shots": 2,
+   "text": "So he calls in his officers, makes his speech, and asks if anyone disagrees.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b23",
+   "shots": 1,
+   "text": "Silence.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b24",
+   "shots": 1,
+   "text": "A long one.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b25",
+   "shots": 1,
+   "text": "Then one older officer. Coenus.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b26",
+   "shots": 4,
+   "text": "He says what you're all thinking. Look how many of us set out, and how few are left. The men want to see their parents, their wives, their kids. Let them go home.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b27",
+   "shots": 1,
+   "text": "The officers clap. Some of them cry.",
+   "tag": null,
+   "section": 6
+  },
+  {
+   "id": "b28",
+   "shots": 4,
+   "text": "Alexander is furious. Next day he tells them he's going on anyway. He won't force anyone to come. The rest can go home, and tell their families they left their king in the middle of his enemies.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b29",
+   "shots": 1,
+   "text": "Then he goes into his tent. He won't see even his closest officers.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b30",
+   "shots": 1,
+   "text": "He's conquered Persia. Now he's sulking in his tent.",
+   "tag": "INTERRUPT",
+   "section": 7
+  },
+  {
+   "id": "b31",
+   "shots": 1,
+   "text": "He's waiting for you to crack.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b32",
+   "shots": 1,
+   "text": "But the camp just goes quiet. Nobody changes their mind.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b33",
+   "shots": 3,
+   "text": "About three days of that. Then he makes a sacrifice for the crossing, and the signs come out bad. So he tells the army: we're turning back.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b34",
+   "shots": 1,
+   "text": "The whole camp shouts. Most of you are crying.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b35",
+   "shots": 2,
+   "text": "So that's how you say no to Alexander. Nobody fights him. You just don't move.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b36",
+   "shots": 2,
+   "text": "Men go to his tent to bless him, Arrian says, because they're the only ones he ever let beat him.",
+   "tag": null,
+   "section": 7
+  },
+  {
+   "id": "b37",
+   "shots": 1,
+   "text": "So you're going home. Then how does going home turn into this?",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b38",
+   "shots": 2,
+   "text": "First you build boats and ride the rivers down toward the ocean. Months of it.",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b39",
+   "shots": 4,
+   "text": "On the way, part of the army gets sent home by an inland road, with the elephants. Later, more go by ship. The rest follow Alexander along the coast, through a desert called Gedrosia. That's you.",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b40",
+   "shots": 4,
+   "text": "Why this road? His admiral, Nearchus, says Alexander knew how bad it was. The locals told him a queen once came out of this desert with twenty men. And Cyrus, the great Persian king, with seven.",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b41",
+   "shots": 2,
+   "text": "You hear that and think: seven survivors. He hears that and thinks: so it can be done.",
+   "tag": "INTERRUPT",
+   "section": 8
+  },
+  {
+   "id": "b42",
+   "shots": 3,
+   "text": "That's one reason Nearchus gives: he wanted to beat them both. The other is practical: stay near the coast and get food to the ships.",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b43",
+   "shots": 2,
+   "text": "That's Nearchus's story. He's the only one who tells it, and nobody can check it.",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b44",
+   "shots": 2,
+   "text": "Sixty days to get across. What happens to the first man who can't keep up?",
+   "tag": null,
+   "section": 8
+  },
+  {
+   "id": "b45",
+   "shots": 4,
+   "text": "Arrian says the sand out here is like stepping into mud, or fresh snow. The wagons can't get through, so the whole army has to take the long way round, for the wagons.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b46",
+   "shots": 1,
+   "text": "So you smash the wagons.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b47",
+   "shots": 2,
+   "text": "But the wagons carried the sick. The mules could have, except you ate the mules.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b48",
+   "shots": 2,
+   "text": "And Alexander knows about the mules. He knew, and he decided to act like he didn't.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b49",
+   "shots": 1,
+   "text": "So now, if you can't walk, nobody's carrying you.",
+   "tag": null,
+   "section": 9
+  },
+  {
+   "id": "b50",
+   "shots": 2,
+   "text": "And you're still marching at night. So men fall asleep. On their feet, then in the sand.",
+   "tag": null,
+   "section": 10
+  },
+  {
+   "id": "b51",
+   "shots": 1,
+   "text": "The army doesn't stop. It can't. It has to reach water.",
+   "tag": null,
+   "section": 10
+  },
+  {
+   "id": "b52",
+   "shots": 3,
+   "text": "When they wake up, everyone's gone. A few follow the tracks and catch up. Most never do. Arrian says they died out there like men lost at sea.",
+   "tag": null,
+   "section": 10
+  },
+  {
+   "id": "b53",
+   "shots": 3,
+   "text": "And when you do reach water, some men drink so much, so fast, that it kills them. So Alexander starts making camp well short of the water, on purpose.",
+   "tag": null,
+   "section": 10
+  },
+  {
+   "id": "b54",
+   "shots": 1,
+   "text": "Out here, even the water can kill you.",
+   "tag": null,
+   "section": 10
+  },
+  {
+   "id": "b55",
+   "shots": 1,
+   "text": "And it does.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b56",
+   "shots": 3,
+   "text": "One night you camp beside a small stream, because it has water. Far off in the mountains, where none of you can see, it's raining.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b57",
+   "shots": 1,
+   "text": "Middle of the night.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b58",
+   "shots": 1,
+   "text": "A roar.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b59",
+   "shots": 1,
+   "text": "The stream is a river.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b60",
+   "shots": 1,
+   "text": "And it's in the camp.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b61",
+   "shots": 1,
+   "text": "You grab your weapons and run.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b62",
+   "shots": 3,
+   "text": "In the morning, the king's baggage is gone. So are the pack animals you had left. And most of the wives and children who followed the army are dead.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b63",
+   "shots": 1,
+   "text": "You camped there for the water.",
+   "tag": null,
+   "section": 11
+  },
+  {
+   "id": "b64",
+   "shots": 2,
+   "text": "Then the wind blows sand over the track, and the guides admit it. They're lost.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b65",
+   "shots": 3,
+   "text": "So Alexander picks a direction. Left. He rides ahead with a few men. Their horses give out in the heat. He keeps going with five.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b66",
+   "shots": 2,
+   "text": "And he finds the sea. He digs into the gravel on the beach, and there's fresh water under it.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b67",
+   "shots": 2,
+   "text": "He comes back for the rest of you. Seven days along the shore, drinking from holes dug in the beach.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b68",
+   "shots": 2,
+   "text": "You get out. A great part of the army doesn't. Arrian never gives a total.",
+   "tag": null,
+   "section": 12
+  },
+  {
+   "id": "b69",
+   "shots": 2,
+   "text": "But that's not the day Arrian picks. The helmet, he says, is perhaps the finest thing Alexander ever did.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b70",
+   "shots": 3,
+   "text": "He's careful about it. Some writers, he says, put it earlier, in another country, far from this desert. So, back to where you're standing.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b71",
+   "shots": 1,
+   "text": "The sun's already up. You haven't reached water. You can't stop.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b72",
+   "shots": 1,
+   "text": "A few men, running.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b73",
+   "shots": 1,
+   "text": "A helmet.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b74",
+   "shots": 1,
+   "text": "A little water.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b75",
+   "shots": 1,
+   "text": "He takes it.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b76",
+   "shots": 1,
+   "text": "He thanks them.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b77",
+   "shots": 1,
+   "text": "He pours it out.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b78",
+   "shots": 1,
+   "text": "And you feel better.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b79",
+   "shots": 2,
+   "text": "If he drinks, nothing changes for you. All you see is a king with water, and an army without.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b80",
+   "shots": 3,
+   "text": "But he pours it. And every man watching gets it, without a word. He's as thirsty as you. And he's staying that way.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b81",
+   "shots": 3,
+   "text": "And remember who's watching. An army that once told him no. That part is my read, not Arrian's: after that river, he knows you have to want to follow him.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b82",
+   "shots": 2,
+   "text": "Arrian's own verdict is three things. Endurance. Self-control. And skill at managing an army.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b83",
+   "shots": 2,
+   "text": "This is the man who watched you eat the mules and said nothing. He knows what you need to see.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b84",
+   "shots": 1,
+   "text": "And it still cost him a drink he badly wanted.",
+   "tag": null,
+   "section": 13
+  },
+  {
+   "id": "b85",
+   "shots": 3,
+   "text": "So here you are again. Sun up. Throat full of sand. And a king holding a helmet of water, tipping it out in front of you.",
+   "tag": null,
+   "section": 14
+  },
+  {
+   "id": "b86",
+   "shots": 1,
+   "text": "He could have drunk it. I don't think anyone would have blamed him.",
+   "tag": null,
+   "section": 14
+  },
+  {
+   "id": "b87",
+   "shots": 1,
+   "text": "So be honest. If they'd run that helmet to you instead.",
+   "tag": null,
+   "section": 14
+  },
+  {
+   "id": "b88",
+   "shots": 1,
+   "text": "Would you have drunk it?",
+   "tag": null,
+   "section": 14
+  }
+ ]
+}

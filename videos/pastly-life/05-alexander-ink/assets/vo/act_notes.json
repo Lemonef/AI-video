@@ -1,0 +1,76 @@
+{
+ "1": {
+  "punch": [
+   "dying of thirst",
+   "into the sand",
+   "Why?",
+   "tipped it out"
+  ],
+  "mood": "close and urgent, like you are pulling the listener into the scene, then curious",
+  "flow": true
+ },
+ "2": {
+  "punch": [
+   "drink",
+   "the ones you can eat",
+   "walking",
+   "thirsty too"
+  ],
+  "pause_before": "Funny how the heat only kills the ones you can eat.",
+  "mood": "storyteller, a little dry and amused at the mule joke, then warm on the king walking"
+ },
+ "3": {
+  "punch": [
+   "you won",
+   "no",
+   "Silence.",
+   "Let them go home."
+  ],
+  "pause_before": "Silence.",
+  "mood": "building tension at the river, then hushed for the silence, then heartfelt for Coenus"
+ },
+ "4": {
+  "punch": [
+   "furious",
+   "sulking",
+   "crying",
+   "you just don't move",
+   "seven"
+  ],
+  "pause_before": "He's conquered Persia. Now he's sulking in his tent.",
+  "mood": "energetic storyteller; dry and amused at the sulking line, emotional when the camp cries, then intrigued"
+ },
+ "5": {
+  "punch": [
+   "smash the wagons",
+   "ate the mules",
+   "nobody's carrying you",
+   "lost at sea",
+   "kill you"
+  ],
+  "pause_before": "So now, if you can't walk, nobody's carrying you.",
+  "mood": "grim and building dread, keep the story moving"
+ },
+ "6": {
+  "punch": [
+   "A roar.",
+   "river",
+   "dead",
+   "lost",
+   "fresh water"
+  ],
+  "pause_before": "A roar.",
+  "mood": "energetic, tense, building up like the scariest part; quiet before the roar, then fast; relief at the sea"
+ },
+ "7": {
+  "punch": [
+   "finest",
+   "pours it out",
+   "staying that way",
+   "a drink he badly wanted",
+   "Would you have drunk it?"
+  ],
+  "flow": true,
+  "mood": "energetic, tense, building up like the scariest part for the helmet moment, then warm and direct to the listener at the end"
+ }
+}
