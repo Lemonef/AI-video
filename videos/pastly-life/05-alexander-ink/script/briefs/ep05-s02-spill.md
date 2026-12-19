@@ -1,0 +1,27 @@
+---json
+{"id": "ep05-s02-spill", "type": "creative", "risk": "high", "repo": "D:/AI-video", "builders": ["codex"], "gates": ["python -I tools/ink/check_art.py videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/ep05-s02-spill.json"], "protected": ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "package-lock.json", "tsconfig.json", "conftest.py", "**/conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg", "videos/pastly-life/01-eiffel-ink/**", "videos/pastly-life/02-blackbeard-ink/**", "videos/pastly-life/03-brinksmat-ink/**", "videos/pastly-life/04-pompeii-ink/**", "videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/**", "videos/pastly-life/05-alexander-ink/assets/ink/cards/**", "videos/pastly-life/05-alexander-ink/final/**", "videos/pastly-life/05-alexander-ink/assets/thumbs_art/**", "videos/pastly-life/05-alexander-ink/script/[!b]*", "videos/pastly-life/05-alexander-ink/script/b[!r]*", "videos/pastly-life/05-alexander-ink/script/b", "videos/pastly-life/05-alexander-ink/script/br[!i]*", "videos/pastly-life/05-alexander-ink/script/br", "videos/pastly-life/05-alexander-ink/script/bri[!e]*", "videos/pastly-life/05-alexander-ink/script/bri", "videos/pastly-life/05-alexander-ink/script/brie[!f]*", "videos/pastly-life/05-alexander-ink/script/brie", "videos/pastly-life/05-alexander-ink/script/brief[!s]*", "videos/pastly-life/05-alexander-ink/script/brief", "videos/pastly-life/05-alexander-ink/script/briefs[!/]*", "videos/pastly-life/05-alexander-ink/script/briefs"], "context_files": ["videos/pastly-life/05-alexander-ink/assets/ink/sheets/master_alexander.png", "videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s03-door-eruption.png", "videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s66-pliny-shore.png"], "plan_check": "videos/pastly-life/05-alexander-ink/script/briefs/ep05-s02-spill.plan_check.md"}
+---
+# Goal
+CLOSE, camera at standing soldier eye height, tilted down. Exactly one figure, Alexander just right of centre, framed from the lower cuirass at his waist to his sandals at 65% of frame height, sandals just above the lower fifth. Head, mouth and shoulders outside frame above the top edge. Ep05 VO: "And Alexander just poured a helmet of water into the sand."
+
+# Files
+- NEW `videos/pastly-life/05-alexander-ink/assets/ink/scenes/s02-spill.png`
+
+# Steps
+Run only if the referenced master sheet PNG exists and is committed on main (`git ls-tree --name-only main -- <path>` lists it). If any reference file is missing, stop and report. Do not generate.
+Use built-in image generation at 16:9, at least 1672x941. Pass these references.
+- CHARACTER IDENTITY: videos/pastly-life/05-alexander-ink/assets/ink/sheets/master_alexander.png
+- STYLE MATCH (copy ink, shading, grading and set richness only, never framing, place or people): videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s03-door-eruption.png and videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s66-pliny-shore.png
+Send the prompt verbatim. Save only the named PNG. Inspect it full size beside the references. Redo for incorrect scale, count, crop, costume or action, tangled limbs, missing shadows, rougher or flatter art, or lettering. After two failures on the same point, stop and report it for brief revision.
+
+PROMPT:
+COMPOSITION: CLOSE, camera at standing soldier eye height, tilted down. Exactly one figure, Alexander just right of centre, framed from the lower cuirass at his waist to his sandals at 65% of frame height, sandals just above the lower fifth. Head, mouth and shoulders outside frame above the top edge.
+Hand-inked storybook scene, wide 16:9. Thick crisp charcoal outlines, muted vintage colour grading, smooth fills, soft cel shading with one simple shadow shape per form and grounded contact shadows. One connected set fills every edge with depth from near to far. Gedrosian desert, Makran coast, 325 BC. Harsh white morning sun from upper left, pale ochre sand, bare brown ridges softened by heat haze.
+Thin solid BLACK stick legs and arms, white cartoon gloves, brown leather sandals. Lower edge of a plain bronze Greek cuirass over an ivory tunic. Show only the lower hem of the muted red cloak behind his planted legs.
+At the pour. Both gloves hold the helmet at waist height fully inside the frame, rim and lip included, with clear space between the helmet and the top edge, tipped outward away from his body. One unbroken thread falls from the lip to a flat black pebble on the sand in front of his sandals, in the lower fifth of the frame. Show the whole drop and the first small dark splash. A heel print and layered shale at the edge of the wash give depth. No puddle. One dull bronze Greek helmet with a low round dome, narrow raised rim, two hinged leaf-shaped cheek guards and no crest. Keep both guards folded back against the dome while carrying water.
+Avoid blank backgrounds, flat clipart, hatching, stipple, grain, orange cast, glossy surfaces, glow and bloom.
+No text, letters, numbers, logos, photorealism or 3D.
+
+# Done when
+The PNG exists and `python -I tools/ink/check_art.py videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/ep05-s02-spill.json` prints OK. Report the visual comparison and any weak areas.
+After all three samples exist, Claude displays them together beside the approved ep04 style images and checks camera distance, pose, prop placement within the frame and colour before bulk approval. Do not save a contact sheet.

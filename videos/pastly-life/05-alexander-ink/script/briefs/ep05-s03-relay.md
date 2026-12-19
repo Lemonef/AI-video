@@ -1,0 +1,27 @@
+---json
+{"id": "ep05-s03-relay", "type": "creative", "risk": "high", "repo": "D:/AI-video", "builders": ["codex"], "gates": ["python -I tools/ink/check_art.py videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/ep05-s03-relay.json"], "protected": ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "package-lock.json", "tsconfig.json", "conftest.py", "**/conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg", "videos/pastly-life/01-eiffel-ink/**", "videos/pastly-life/02-blackbeard-ink/**", "videos/pastly-life/03-brinksmat-ink/**", "videos/pastly-life/04-pompeii-ink/**", "videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/**", "videos/pastly-life/05-alexander-ink/assets/ink/cards/**", "videos/pastly-life/05-alexander-ink/final/**", "videos/pastly-life/05-alexander-ink/assets/thumbs_art/**", "videos/pastly-life/05-alexander-ink/script/[!b]*", "videos/pastly-life/05-alexander-ink/script/b[!r]*", "videos/pastly-life/05-alexander-ink/script/b", "videos/pastly-life/05-alexander-ink/script/br[!i]*", "videos/pastly-life/05-alexander-ink/script/br", "videos/pastly-life/05-alexander-ink/script/bri[!e]*", "videos/pastly-life/05-alexander-ink/script/bri", "videos/pastly-life/05-alexander-ink/script/brie[!f]*", "videos/pastly-life/05-alexander-ink/script/brie", "videos/pastly-life/05-alexander-ink/script/brief[!s]*", "videos/pastly-life/05-alexander-ink/script/brief", "videos/pastly-life/05-alexander-ink/script/briefs[!/]*", "videos/pastly-life/05-alexander-ink/script/briefs"], "context_files": ["videos/pastly-life/05-alexander-ink/assets/ink/sheets/master_soldier.png", "videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s03-door-eruption.png", "videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s66-pliny-shore.png"], "plan_check": "videos/pastly-life/05-alexander-ink/script/briefs/ep05-s03-relay.plan_check.md"}
+---
+# Goal
+WIDE at soldier eye level, exactly two runners side by side in full stride moving right, just right of centre, shoulders almost touching; nearer man 28% of frame height watching the path, partner half a step behind at 25% looking down at the helmet between them. Ep05 VO: "A few men found a little water in the rocks and ran it to him in a helmet, like treasure."
+
+# Files
+- NEW `videos/pastly-life/05-alexander-ink/assets/ink/scenes/s03-relay.png`
+
+# Steps
+Run only if the referenced master sheet PNG exists and is committed on main (`git ls-tree --name-only main -- <path>` lists it). If any reference file is missing, stop and report. Do not generate.
+Use built-in image generation at 16:9, at least 1672x941. Pass these references.
+- BODY STYLE ONLY (stickman build and line weight; these are NOT the same man): videos/pastly-life/05-alexander-ink/assets/ink/sheets/master_soldier.png
+- STYLE MATCH (copy ink, shading, grading and set richness only, never framing, place or people): videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s03-door-eruption.png and videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s66-pliny-shore.png
+Send the prompt verbatim. Save only the named PNG. Inspect it full size beside the references. Redo for incorrect scale, count, gaze, costume or action, tangled limbs, missing shadows, rougher or flatter art, or lettering. After two failures on the same point, stop and report it for brief revision.
+
+PROMPT:
+COMPOSITION: WIDE at soldier eye level, exactly two runners side by side in full stride moving right, just right of centre, shoulders almost touching; nearer man 28% of frame height watching the path, partner half a step behind at 25% looking down at the helmet between them.
+Hand-inked storybook scene, wide 16:9. Thick crisp charcoal outlines, muted vintage colour grading, smooth fills, soft cel shading with one simple shadow shape per form and grounded contact shadows. One connected set fills every edge with depth from near to far. Gedrosian desert, Makran coast, 325 BC. Harsh white morning sun from upper left, pale ochre sand, bare brown ridges softened by heat haze.
+Stickmen with oversized plain round white heads, no nose, ears or hair, dot eyes, simple brows and mouth, thin solid BLACK stick arms and legs, white cartoon gloves and brown leather sandals. Keep limbs distinct and silhouettes clear. Show weight and effort in the pose. Nobody looks at the viewer.
+Before the handoff. Two other light-armed infantrymen, nearer in a sand tunic, partner in a faded blue-grey tunic, no waterskin, no shield, bare heads. Each steadies one side of the same level, upturned helmet between them. A bright rim of water catches the light inside. No spill. Their tracks lead back to a tiny wet seam under a sunlit split rock at left. Wind ripples cross the foreground. Leave open sky above the pass at right. One dull bronze Greek helmet with a low round dome, narrow raised rim, two hinged leaf-shaped cheek guards and no crest. Keep both guards folded back against the dome while carrying water.
+Avoid blank backgrounds, flat clipart, hatching, stipple, grain, orange cast, glossy surfaces, glow and bloom.
+No text, letters, numbers, logos, photorealism or 3D.
+
+# Done when
+The PNG exists and `python -I tools/ink/check_art.py videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/ep05-s03-relay.json` prints OK. Report the visual comparison and any weak areas.
+After all three samples exist, Claude displays them together beside the approved ep04 style images and checks camera distance, pose, prop placement within the frame and colour before bulk approval. Do not save a contact sheet.
