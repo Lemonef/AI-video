@@ -143,6 +143,7 @@ Arrian 6.25 ("some of the men were overcome by sleep on the road ... only a few 
 > And it's in the camp.
 > You grab your weapons and run.
 > In the morning, the king's baggage is gone. So are the pack animals you had left. And most of the wives and children who followed the army are dead.
+> You camped there for the water.
 
 Picture (one cut per staccato line, one big caption word each): a thin stream by sleeping tents / far lightning over black mountains, no sound / "NIGHT" / the water line rising, sound only / black water through the tents / you running with a spear and shield. Morning: flat wet sand, a few floating things at a distance, no bodies; soldiers standing very still.
 Arrian 6.25 (bivouac "near a small brook which was a winter torrent"; "about the second watch of the night"; "rains in the mountains which had fallen unperceived by the soldiers"; "destroy most of the wives and children of the men who followed the army, and to sweep away all the royal baggage as well as all the beasts of burden still remaining"; soldiers "hardly able to save themselves together with their weapons"). v2: "every animal" -> "the pack animals you had left" (Arrian: all the beasts of burden still remaining); "it hasn't rained here" cut.
