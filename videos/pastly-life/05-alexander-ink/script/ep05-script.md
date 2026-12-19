@@ -34,7 +34,7 @@ Real answers land at 0:26, 1:16, 1:38, 2:28, 3:25, 4:08, 4:34, 5:16, 5:40, 5:51,
 > You're one of Alexander's soldiers. You're dying of thirst. And Alexander just poured a helmet of water into the sand.
 > Why?
 
-Picture: frame 1 = the thumbnail action, already moving: gold-helmeted Alexander tipping a helmet, water in the air, dark splash on pale sand. Cut to YOU in the crowd of soldiers, cracked lips, staring. Big caption on the last word: "WHY?!" (thumbnail lettering). No date, no name card, no map.
+Picture: frame 1 = the thumbnail action, already moving: bare-headed Alexander in a red cloak with a white diadem band tipping a helmet, water in the air, dark splash on pale sand. Cut to YOU in the crowd of soldiers, cracked lips, staring. Big caption on the last word: "WHY?!" (thumbnail lettering). No date, no name card, no map.
 Arrian 6.26. Hook = Zen's own draft, verbatim. Read slowly (about 10 s).
 
 ## 2 · 0:08-0:25 · Same scene: how it got to him, then the faces
@@ -42,7 +42,7 @@ Arrian 6.26. Hook = Zen's own draft, verbatim. Read slowly (about 10 s).
 > He took it. He thanked them. And he tipped it out, in front of everybody.
 > Now look at the faces around you.
 
-Picture: three light-armed stickmen hurrying with the water, pouring it into a helmet as they reach him; Alexander on foot, taking it, a small nod; the tip (second angle of frame 1); slow pan across the soldiers' faces.
+Picture: two light-armed runners carrying the helmet of water to him; Alexander on foot, taking it, a small nod; the tip (second angle of frame 1); slow pan across the soldiers' faces.
 Arrian 6.26: "some of the light-armed soldiers ... found some collected in a shallow cleft, a small and mean spring"; "as if they were bringing him some great boon"; "As soon as they approached the king, they poured the water into a helmet and carried it to him"; "commending the men who brought it, immediately poured it upon the ground in the sight of all". ("Thanked" = Chinnock's "commending".)
 
 ## 3 · 0:25-0:44 · ANSWER 1: the men felt better (Q1 paid; Q2 + Q7 open)
