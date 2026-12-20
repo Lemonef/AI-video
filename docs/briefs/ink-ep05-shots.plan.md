@@ -1,6 +1,6 @@
 # ep05 shot plan (generated)
 
-**TIMES ESTIMATED (20 beats at 150 wpm)** | 9:01.8 | 0.3 s between beats. Within beats, cuts follow word proportions.
+**WAV beat durations** | 8:37.7 | 0.3 s between beats. Within beats, cuts follow word proportions.
 Edit tools/ink/ep05_shot_plan.py and rerun after recording.
 
 - 167 pictures (scene 92, photo 23, explain 44, interrupt 3, words 5)
@@ -8,7 +8,7 @@ Edit tools/ink/ep05_shot_plan.py and rerun after recording.
 - Reuses after first shot = s01-shield 3, s02-spill 3, s03-relay 4, s04-thanks 4, s05-faces 3, s06-file 4, s28-stain 1, s08-supper 2, s09-night 2, s10-skin 1, s11-stride 4, s07-bowl 3, s12-bank 4, s13-king 3, s14-camp 3, s15-council 2, s16-coenus 2, s17-tent 2, s18-cheers 1, s21-alone 2, s19-cart 1, s20-halter 2, s22-stream 1, s23-flood 1, s24-debris 1, s25-beach 1, s27-divide 3, s26-choice 1
 - Longest playback distance run = 2
 - E/I before 120 s = 0
-- Longest gap without a P = 63.5 s (7:16.9-8:20.4)
+- Longest gap without a P = 61.2 s (6:55.6-7:56.7)
 - Gaps over 75 s = none
 - Scene distance runs = close x1 (8 runs), medium x1 (8 runs), medium x2 (1 runs), wide x1 (8 runs), wide x2 (1 runs)
 
@@ -59,8 +59,8 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 2:09.4 | b21 | 2.7 | saying it out loud. We're not going. | W words | black | WE ARE NOT GOING | new |
 | 2:12.5 | b22 | 2.5 | So he calls in his officers, makes | S scene | s15-council | Push through the flap. | new |
 | 2:15.0 | b22 | 2.5 | his speech, and asks if anyone disagrees. | S scene | s15-council | Crop the open palm. | same |
-| 2:17.8 | b23 | 1.3 | Silence. | S scene | s16-coenus | Crop the seated officer looking down. | new |
-| 2:19.4 | b24 | 3.4 | A long one. | S scene | s15-council | Pan across silent officers. | same |
+| 2:17.8 | b23 | 2.9 | Silence. | S scene | s16-coenus | Crop the seated officer looking down. | new |
+| 2:21.0 | b24 | 1.7 | A long one. | S scene | s15-council | Pan across silent officers. | same |
 | 2:23.0 | b25 | 3.5 | Then one older officer. Coenus. | S scene | s16-coenus | Tilt up to Coenus. | same |
 | 2:26.9 | b26 | 3.5 | He says what you're all thinking. Look how many of | E explain | white | A long row of shields stretches beyond the edge on set out. | new |
 | 2:30.4 | b26 | 2.8 | us set out, and how few are left. | E explain | white | Most shields fade to outlines on few. Keep the spacing, no tally. | new |
@@ -126,63 +126,63 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 5:45.7 | b53 | 3.4 | starts making camp well short of the water, on purpose. | E explain | cream | Stop the tent symbol well short of the blue pool. Hold the gap. | new |
 | 5:49.4 | b54 | 4.0 | Out here, even the water can kill you. | E explain | white | Isolate one blue drop over the now empty cup. | new |
 | 5:53.7 | b55 | 1.4 | And it does. | W words | black | Black only. Hold through the breath. | new |
-| 5:55.4 | b56 | 4.5 | One night you camp beside a | S scene | s22-stream | Pan along the narrow bank. | new |
-| 5:59.9 | b56 | 4.5 | small stream, because it has water. | S scene | s22-stream | Crop your filling skin. | same |
-| 6:04.3 | b56 | 9.7 | Far off in the mountains, where none of you can see, it's raining. | P photo | makran-ridge | Makran watershed from the valley floor, upper slopes hidden. | source |
-| 6:14.3 | b57 | 13.1 | Middle of the night. | E explain | navy | A moon hangs above a tiny unlit tent. Hold. | new |
-| 6:27.6 | b58 | 1.4 | A roar. | W words | black | Black only. The roar fills the cut. | new |
-| 6:29.3 | b59 | 1.6 | The stream is a river. | E explain | navy | The thin blue stream expands across both banks in plan view. | new |
-| 6:31.2 | b60 | 1.4 | And it's in the camp. | S scene | s23-flood | Crop the snapping ropes. | new |
-| 6:32.9 | b61 | 1.8 | You grab your weapons and run. | S scene | s23-flood | Pan uphill toward your shield and spear. | same |
-| 6:35.1 | b62 | 3.0 | In the morning, the king's baggage is gone. So are | P photo | makran-wadi | Dry Makran flood channel with fresh scour lines. | source |
-| 6:38.0 | b62 | 2.7 | the pack animals you had left. And most of | E explain | cream | Fade the remaining pack animals from the baggage line. Leave only the tether. | new |
-| 6:40.7 | b62 | 3.0 | the wives and children who followed the army are dead. | S scene | s24-debris | Crop the two sandals together. | new |
-| 6:44.0 | b63 | 2.0 | You camped there for the water. | S scene | s24-debris | Push toward the trapped skin. | same |
-| 6:46.3 | b64 | 2.6 | Then the wind blows sand over the track, | P photo | makran-drift | Wind streaks crossing sand in the Makran desert, filling a trail. | source |
-| 6:48.9 | b64 | 2.3 | and the guides admit it. They're lost. | E explain | sand | Erase the last dotted trail beneath two stationary guide marks. | new |
-| 6:51.5 | b65 | 2.3 | So Alexander picks a direction. Left. He | E explain | white | Turn a red arrow left from the lost column. | new |
-| 6:53.8 | b65 | 4.2 | rides ahead with a few men. Their horses give out in the heat. | E explain | sand | Drop successive tack marks along the scouting trail. | new |
-| 6:58.0 | b65 | 1.6 | He keeps going with five. | S scene | s25-beach | Crop the six silhouettes against the cliffs. | new |
-| 6:59.9 | b66 | 2.9 | And he finds the sea. He digs into the gravel | P photo | makran-coast | Makran coast, Arabian Sea opening beyond a gravel beach. | source |
-| 7:02.8 | b66 | 2.6 | on the beach, and there's fresh water under it. | S scene | s25-beach | Tilt from gravel to reflected sky in the seep. | same |
-| 7:05.8 | b67 | 2.7 | He comes back for the rest of you. Seven days | E explain | white | Double the scout track back to the waiting shields. | new |
-| 7:08.5 | b67 | 2.7 | along the shore, drinking from holes dug in the beach. | E explain | sea-blue | Seven day marks follow the shore from hollow to hollow. | new |
-| 7:11.6 | b68 | 2.7 | You get out. A great part of the | P photo | makran-exit | Western Makran coastal plain opening beyond the last ridge. | source |
-| 7:14.3 | b68 | 2.4 | army doesn't. Arrian never gives a total. | E explain | cream | Let the file dissolve before a total can form. | new |
-| 7:16.9 | b69 | 4.0 | But that's not the day Arrian picks. The helmet, he | P photo | arrian-profile | Second view of the identified Arrian bust, side light on the profile. Slow push-in. | source |
-| 7:20.9 | b69 | 3.6 | says, is perhaps the finest thing Alexander ever did. | S scene | s07-bowl | Full frame on the bronze contour. Slow push-in. | same |
-| 7:24.8 | b70 | 3.2 | He's careful about it. Some writers, he says, | S scene | s03-relay | Far ridges in the haze above the pass at right. Slow push-in. | same |
-| 7:28.0 | b70 | 4.0 | put it earlier, in another country, far from this desert. | S scene | s04-thanks | Crop out all landmarks around the exchange. Slow push-in. | same |
-| 7:32.0 | b70 | 2.4 | So, back to where you're standing. | S scene | s01-shield | Your knuckles at the shield edge. Slow push-in. | same |
-| 7:34.7 | b71 | 4.4 | The sun's already up. You haven't reached water. You can't stop. | S scene | s10-skin | Dry mouth beneath the limp spout. Slow push-in. | same |
-| 7:39.4 | b72 | 1.6 | A few men, running. | S scene | s03-relay | Slow push toward the two runners. Slow push-in. | same |
-| 7:41.3 | b73 | 0.8 | A helmet. | S scene | s07-bowl | Tight on the paired cheek guards. Slow push-in. | same |
-| 7:42.4 | b74 | 1.2 | A little water. | S scene | s07-bowl | Extreme detail of reflected sun in water. Slow push-in. | same |
-| 7:43.9 | b75 | 1.2 | He takes it. | S scene | s04-thanks | Interlocking fingers at the handoff. Slow push-in. | same |
-| 7:45.4 | b76 | 1.2 | He thanks them. | S scene | s04-thanks | His lowered forehead beneath the diadem. Slow push-in. | same |
-| 7:46.9 | b77 | 1.6 | He pours it out. | S scene | s02-spill | Full vertical from rim to splash. Slow push-in. | same |
-| 7:48.8 | b78 | 1.6 | And you feel better. | S scene | s05-faces | Centre the neighbour lifting his chin. Slow push-in. | same |
-| 7:50.7 | b79 | 4.0 | If he drinks, nothing changes for you. All you see | S scene | s27-divide | Tight imagined rim just shy of his lips. Slow push-in. | new |
-| 7:54.7 | b79 | 3.6 | is a king with water, and an army without. | S scene | s27-divide | Reveal the gap to the seven thirsty men. Slow push-in. | same |
-| 7:58.6 | b80 | 3.2 | But he pours it. And every man watching | S scene | s02-spill | Wrists turning the helmet outward. Slow push-in. | same |
-| 8:01.8 | b80 | 2.8 | gets it, without a word. He's as | S scene | s05-faces | Three gazes converging off frame. Slow push-in. | same |
-| 8:04.6 | b80 | 3.2 | thirsty as you. And he's staying that way. | S scene | s11-stride | Cracked lips beneath the diadem. Slow push-in. | same |
-| 8:08.1 | b81 | 4.4 | And remember who's watching. An army that once told him no. | S scene | s12-bank | River line framed like the watchers. Slow push-in. | same |
-| 8:12.5 | b81 | 2.8 | That part is my read, not Arrian's: | S scene | s13-king | His eyes above the blurred ford. Slow push-in. | same |
-| 8:15.3 | b81 | 4.8 | after that river, he knows you have to want to follow him. | S scene | s11-stride | Your next step beside his. Slow push-in. | same |
-| 8:20.4 | b82 | 2.4 | Arrian's own verdict is three things. | P photo | arrian-detail | Identified Arrian bust, frontal detail on the attribution. Slow push-in. | source |
-| 8:22.8 | b82 | 0.4 | Endurance. | S scene | s06-file | Red cloak above the weary column. Slow push-in. | same |
-| 8:23.2 | b82 | 0.4 | Self-control. | S scene | s04-thanks | His hands around the level rim. Slow push-in. | same |
-| 8:23.6 | b82 | 2.4 | And skill at managing an army. | S scene | s11-stride | Matched walking rhythm from shoulder to knee. Slow push-in. | same |
-| 8:26.3 | b83 | 4.0 | This is the man who watched you eat the mules | S scene | s20-halter | His eye framed inside the leather loop. Slow push-in. | same |
-| 8:30.3 | b83 | 4.0 | and said nothing. He knows what you need to see. | S scene | s05-faces | Isolate the farthest witness. Slow push-in. | same |
-| 8:34.6 | b84 | 4.0 | And it still cost him a drink he badly wanted. | S scene | s27-divide | Imagined glint between mouth and water. Slow push-in. | same |
-| 8:38.9 | b85 | 2.8 | So here you are again. Sun up. | S scene | s03-relay | The two runners, split rock at left. Slow push-in. | same |
-| 8:41.7 | b85 | 4.0 | Throat full of sand. And a king holding a helmet | S scene | s01-shield | Opening swallow framed tighter. Slow push-in. | same |
-| 8:45.7 | b85 | 3.6 | of water, tipping it out in front of you. | S scene | s28-stain | Black pebble at the instant of impact. Slow push-in. | same |
-| 8:49.6 | b86 | 5.2 | He could have drunk it. I don't think anyone would have blamed him. | S scene | s27-divide | Imagined profile facing the silent rank. Slow push-in. | same |
-| 8:55.1 | b87 | 4.4 | So be honest. If they'd run that helmet to you instead. | S scene | s26-choice | Full shoulder view with bowl extended toward you. Slow push-in. | new |
-| 8:59.8 | b88 | 2.0 | Would you have drunk it? | S scene | s26-choice | Fill the frame with your thumbs and the untouched water. Hold. Slow push-in. | same |
+| 5:55.4 | b56 | 1.9 | One night you camp beside a | S scene | s22-stream | Pan along the narrow bank. | new |
+| 5:57.3 | b56 | 1.9 | small stream, because it has water. | S scene | s22-stream | Crop your filling skin. | same |
+| 5:59.2 | b56 | 4.1 | Far off in the mountains, where none of you can see, it's raining. | P photo | makran-ridge | Makran watershed from the valley floor, upper slopes hidden. | source |
+| 6:03.6 | b57 | 2.1 | Middle of the night. | E explain | navy | A moon hangs above a tiny unlit tent. Hold. | new |
+| 6:06.0 | b58 | 1.6 | A roar. | W words | black | Black only. The roar fills the cut. | new |
+| 6:07.8 | b59 | 1.7 | The stream is a river. | E explain | navy | The thin blue stream expands across both banks in plan view. | new |
+| 6:09.8 | b60 | 1.4 | And it's in the camp. | S scene | s23-flood | Crop the snapping ropes. | new |
+| 6:11.5 | b61 | 1.9 | You grab your weapons and run. | S scene | s23-flood | Pan uphill toward your shield and spear. | same |
+| 6:13.7 | b62 | 2.9 | In the morning, the king's baggage is gone. So are | P photo | makran-wadi | Dry Makran flood channel with fresh scour lines. | source |
+| 6:16.6 | b62 | 2.6 | the pack animals you had left. And most of | E explain | cream | Fade the remaining pack animals from the baggage line. Leave only the tether. | new |
+| 6:19.3 | b62 | 2.9 | the wives and children who followed the army are dead. | S scene | s24-debris | Crop the two sandals together. | new |
+| 6:22.5 | b63 | 2.0 | You camped there for the water. | S scene | s24-debris | Push toward the trapped skin. | same |
+| 6:24.8 | b64 | 2.5 | Then the wind blows sand over the track, | P photo | makran-drift | Wind streaks crossing sand in the Makran desert, filling a trail. | source |
+| 6:27.3 | b64 | 2.2 | and the guides admit it. They're lost. | E explain | sand | Erase the last dotted trail beneath two stationary guide marks. | new |
+| 6:29.7 | b65 | 2.3 | So Alexander picks a direction. Left. He | E explain | white | Turn a red arrow left from the lost column. | new |
+| 6:32.0 | b65 | 4.2 | rides ahead with a few men. Their horses give out in the heat. | E explain | sand | Drop successive tack marks along the scouting trail. | new |
+| 6:36.3 | b65 | 1.6 | He keeps going with five. | S scene | s25-beach | Crop the six silhouettes against the cliffs. | new |
+| 6:38.2 | b66 | 2.9 | And he finds the sea. He digs into the gravel | P photo | makran-coast | Makran coast, Arabian Sea opening beyond a gravel beach. | source |
+| 6:41.0 | b66 | 2.6 | on the beach, and there's fresh water under it. | S scene | s25-beach | Tilt from gravel to reflected sky in the seep. | same |
+| 6:43.9 | b67 | 2.8 | He comes back for the rest of you. Seven days | E explain | white | Double the scout track back to the waiting shields. | new |
+| 6:46.7 | b67 | 2.8 | along the shore, drinking from holes dug in the beach. | E explain | sea-blue | Seven day marks follow the shore from hollow to hollow. | new |
+| 6:49.9 | b68 | 2.9 | You get out. A great part of the | P photo | makran-exit | Western Makran coastal plain opening beyond the last ridge. | source |
+| 6:52.7 | b68 | 2.5 | army doesn't. Arrian never gives a total. | E explain | cream | Let the file dissolve before a total can form. | new |
+| 6:55.6 | b69 | 3.7 | But that's not the day Arrian picks. The helmet, he | P photo | arrian-profile | Second view of the identified Arrian bust, side light on the profile. Slow push-in. | source |
+| 6:59.3 | b69 | 3.3 | says, is perhaps the finest thing Alexander ever did. | S scene | s07-bowl | Full frame on the bronze contour. Slow push-in. | same |
+| 7:02.9 | b70 | 3.2 | He's careful about it. Some writers, he says, | S scene | s03-relay | Far ridges in the haze above the pass at right. Slow push-in. | same |
+| 7:06.0 | b70 | 4.0 | put it earlier, in another country, far from this desert. | S scene | s04-thanks | Crop out all landmarks around the exchange. Slow push-in. | same |
+| 7:10.0 | b70 | 2.4 | So, back to where you're standing. | S scene | s01-shield | Your knuckles at the shield edge. Slow push-in. | same |
+| 7:12.7 | b71 | 3.6 | The sun's already up. You haven't reached water. You can't stop. | S scene | s10-skin | Dry mouth beneath the limp spout. Slow push-in. | same |
+| 7:16.6 | b72 | 1.9 | A few men, running. | S scene | s03-relay | Slow push toward the two runners. Slow push-in. | same |
+| 7:18.7 | b73 | 0.8 | A helmet. | S scene | s07-bowl | Tight on the paired cheek guards. Slow push-in. | same |
+| 7:19.8 | b74 | 1.1 | A little water. | S scene | s07-bowl | Extreme detail of reflected sun in water. Slow push-in. | same |
+| 7:21.2 | b75 | 1.3 | He takes it. | S scene | s04-thanks | Interlocking fingers at the handoff. Slow push-in. | same |
+| 7:22.8 | b76 | 1.4 | He thanks them. | S scene | s04-thanks | His lowered forehead beneath the diadem. Slow push-in. | same |
+| 7:24.6 | b77 | 1.4 | He pours it out. | S scene | s02-spill | Full vertical from rim to splash. Slow push-in. | same |
+| 7:26.2 | b78 | 2.2 | And you feel better. | S scene | s05-faces | Centre the neighbour lifting his chin. Slow push-in. | same |
+| 7:28.7 | b79 | 3.5 | If he drinks, nothing changes for you. All you see | S scene | s27-divide | Tight imagined rim just shy of his lips. Slow push-in. | new |
+| 7:32.2 | b79 | 3.1 | is a king with water, and an army without. | S scene | s27-divide | Reveal the gap to the seven thirsty men. Slow push-in. | same |
+| 7:35.6 | b80 | 3.1 | But he pours it. And every man watching | S scene | s02-spill | Wrists turning the helmet outward. Slow push-in. | same |
+| 7:38.7 | b80 | 2.7 | gets it, without a word. He's as | S scene | s05-faces | Three gazes converging off frame. Slow push-in. | same |
+| 7:41.4 | b80 | 3.1 | thirsty as you. And he's staying that way. | S scene | s11-stride | Cracked lips beneath the diadem. Slow push-in. | same |
+| 7:44.8 | b81 | 4.3 | And remember who's watching. An army that once told him no. | S scene | s12-bank | River line framed like the watchers. Slow push-in. | same |
+| 7:49.1 | b81 | 2.7 | That part is my read, not Arrian's: | S scene | s13-king | His eyes above the blurred ford. Slow push-in. | same |
+| 7:51.8 | b81 | 4.7 | after that river, he knows you have to want to follow him. | S scene | s11-stride | Your next step beside his. Slow push-in. | same |
+| 7:56.7 | b82 | 3.1 | Arrian's own verdict is three things. | P photo | arrian-detail | Identified Arrian bust, frontal detail on the attribution. Slow push-in. | source |
+| 7:59.8 | b82 | 0.5 | Endurance. | S scene | s06-file | Red cloak above the weary column. Slow push-in. | same |
+| 8:00.4 | b82 | 0.5 | Self-control. | S scene | s04-thanks | His hands around the level rim. Slow push-in. | same |
+| 8:00.9 | b82 | 3.1 | And skill at managing an army. | S scene | s11-stride | Matched walking rhythm from shoulder to knee. Slow push-in. | same |
+| 8:04.3 | b83 | 3.0 | This is the man who watched you eat the mules | S scene | s20-halter | His eye framed inside the leather loop. Slow push-in. | same |
+| 8:07.3 | b83 | 3.0 | and said nothing. He knows what you need to see. | S scene | s05-faces | Isolate the farthest witness. Slow push-in. | same |
+| 8:10.6 | b84 | 3.8 | And it still cost him a drink he badly wanted. | S scene | s27-divide | Imagined glint between mouth and water. Slow push-in. | same |
+| 8:14.8 | b85 | 2.3 | So here you are again. Sun up. | S scene | s03-relay | The two runners, split rock at left. Slow push-in. | same |
+| 8:17.1 | b85 | 3.3 | Throat full of sand. And a king holding a helmet | S scene | s01-shield | Opening swallow framed tighter. Slow push-in. | same |
+| 8:20.4 | b85 | 3.0 | of water, tipping it out in front of you. | S scene | s28-stain | Black pebble at the instant of impact. Slow push-in. | same |
+| 8:23.7 | b86 | 5.5 | He could have drunk it. I don't think anyone would have blamed him. | S scene | s27-divide | Imagined profile facing the silent rank. Slow push-in. | same |
+| 8:29.5 | b87 | 4.4 | So be honest. If they'd run that helmet to you instead. | S scene | s26-choice | Full shoulder view with bowl extended toward you. Slow push-in. | new |
+| 8:34.2 | b88 | 3.5 | Would you have drunk it? | S scene | s26-choice | Fill the frame with your thumbs and the untouched water. Hold. Slow push-in. | same |
 
 ## Photo list
 
@@ -206,13 +206,13 @@ Sourcing targets only. Verify identity and public domain or CC rights, retain cr
 | 4:44.8 | makran-sand | b45 | Makran dune slip face, tight detail of loose sand cascading. |
 | 5:35.4 | makran-dunes | b52 | Makran dune crests rolling like waves to the horizon. |
 | 5:39.3 | makran-pool | b53 | Rock pool in a Makran wadi, water filling the lower edge. |
-| 6:04.3 | makran-ridge | b56 | Makran watershed from the valley floor, upper slopes hidden. |
-| 6:35.1 | makran-wadi | b62 | Dry Makran flood channel with fresh scour lines. |
-| 6:46.3 | makran-drift | b64 | Wind streaks crossing sand in the Makran desert, filling a trail. |
-| 6:59.9 | makran-coast | b66 | Makran coast, Arabian Sea opening beyond a gravel beach. |
-| 7:11.6 | makran-exit | b68 | Western Makran coastal plain opening beyond the last ridge. |
-| 7:16.9 | arrian-profile | b69 | Second view of the identified Arrian bust, side light on the profile. |
-| 8:20.4 | arrian-detail | b82 | Identified Arrian bust, frontal detail on the attribution. |
+| 5:59.2 | makran-ridge | b56 | Makran watershed from the valley floor, upper slopes hidden. |
+| 6:13.7 | makran-wadi | b62 | Dry Makran flood channel with fresh scour lines. |
+| 6:24.8 | makran-drift | b64 | Wind streaks crossing sand in the Makran desert, filling a trail. |
+| 6:38.2 | makran-coast | b66 | Makran coast, Arabian Sea opening beyond a gravel beach. |
+| 6:49.9 | makran-exit | b68 | Western Makran coastal plain opening beyond the last ridge. |
+| 6:55.6 | arrian-profile | b69 | Second view of the identified Arrian bust, side light on the profile. |
+| 7:56.7 | arrian-detail | b82 | Identified Arrian bust, frontal detail on the attribution. |
 
 ## Scene list
 
