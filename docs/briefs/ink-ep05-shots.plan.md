@@ -3,11 +3,11 @@
 **WAV beat durations** | 8:37.7 | 0.3 s between beats. Within beats, cuts follow word proportions.
 Edit tools/ink/ep05_shot_plan.py and rerun after recording.
 
-- 167 pictures (scene 93, photo 23, explain 43, interrupt 3, words 5)
+- 167 pictures (scene 93, photo 22, explain 44, interrupt 3, words 5)
 - Distinct scenes = 28 (cap 28)
 - Reuses after first shot = s01-shield 3, s02-spill 3, s03-relay 4, s04-thanks 4, s05-faces 3, s06-file 4, s28-stain 1, s08-supper 2, s09-night 2, s10-skin 1, s11-stride 4, s07-bowl 3, s12-bank 4, s13-king 3, s14-camp 3, s15-council 3, s16-coenus 2, s17-tent 2, s18-cheers 1, s21-alone 2, s19-cart 1, s20-halter 2, s22-stream 1, s23-flood 1, s24-debris 1, s25-beach 1, s27-divide 3, s26-choice 1
 - Longest playback distance run = 2
-- E/I before 120 s = 0
+- E/I before 120 s = 1 (Arrian only)
 - Longest gap without a P = 61.2 s (6:55.6-7:56.7)
 - Gaps over 75 s = none
 - Scene distance runs = close x1 (8 runs), medium x1 (7 runs), medium x2 (2 runs), wide x1 (9 runs)
@@ -25,7 +25,7 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 0:17.2 | b4 | 2.0 | tipped it out, in front of everybody. | S scene | s02-spill | Pull back from wrists to sandals. | same |
 | 0:19.6 | b5 | 2.1 | Now look at the faces around you. | S scene | s01-shield | Slow push from the shield to your swallow. | same |
 | 0:22.0 | b6 | 1.5 | They look better. Stronger. | S scene | s05-faces | Crop the nearest bright eyes. | new |
-| 0:23.5 | b6 | 2.3 | Arrian says the whole army picked | P photo | arrian-bust | Arrian portrait bust, verified museum identification. Push toward the eyes. | source |
+| 0:23.5 | b6 | 2.3 | Arrian says the whole army picked | E explain | cream | Plain stickman Arrian with a scroll; tags: wrote it ~450 years later, from men who were there. | new |
 | 0:25.8 | b6 | 3.8 | up, as if every man had just had a drink. | S scene | s06-file | Sweep along raised shields. | new |
 | 0:29.9 | b7 | 2.4 | From watching water hit the sand. | S scene | s28-stain | Macro crop of darkening sand. | new |
 | 0:32.6 | b8 | 2.8 | So what's happened to you, that an empty | S scene | s06-file | Push through the raised shields to the leader. | same |
@@ -190,7 +190,6 @@ Sourcing targets only. Verify identity and public domain or CC rights, retain cr
 
 | at | file | beat | subject |
 |---|---|---|---|
-| 0:23.5 | arrian-bust | b6 | Arrian portrait bust, verified museum identification. Push toward the eyes. |
 | 0:35.4 | makran-basin | b8 | Gedrosia today. Makran desert basin framed by bare ridges. |
 | 0:44.6 | greek-bowl | b9 | Classical Greek black-glaze bowl, museum object. Push into the empty interior. |
 | 0:59.0 | makran-dawn | b11 | Makran foothills at sunrise, light catching the upper folds. |

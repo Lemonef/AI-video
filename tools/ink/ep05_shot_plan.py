@@ -55,7 +55,7 @@ b4|S|s04-thanks|medium 3 Push toward the bow.|new
 b4|S|s02-spill|close 1 Pull back from wrists to sandals.|same
 b5|S|s01-shield|medium 1 Slow push from the shield to your swallow.|same
 b6|S|s05-faces|close 3 Crop the nearest bright eyes.|new
-b6|P|arrian-bust|Arrian portrait bust, verified museum identification. Push toward the eyes.|source
+b6|E|cream|Plain stickman Arrian with a scroll; tags: wrote it ~450 years later, from men who were there.|new
 b6|S|s06-file|wide 8 Sweep along raised shields.|new
 b7|S|s28-stain|close 0 Macro crop of darkening sand.|new
 b8|S|s06-file|wide 8 Push through the raised shields to the leader.|same
@@ -262,7 +262,7 @@ def main(vo=VO, out=OUT):
         for (_, kind, file, view, state), a, b in zip(shots, cuts, cuts[1:]):
             t = now + length * a / len(words)
             sec = length * (b - a) / len(words)
-            if kind in "EI" and t < 120:
+            if kind in "EI" and t < 120 and (beat, kind, file) != ("b6", "E", "cream"):
                 kind, file, view, state = "W", "black", " ".join(words[a:b]).upper(), "new"
             if kind in "EI" and t < 120:
                 early.append(beat)
@@ -294,14 +294,14 @@ def main(vo=VO, out=OUT):
     checks = [f"Distinct scenes = {len(uses)} (cap 28)",
               "Reuses after first shot = " + ", ".join(f"{key} {v-1}" for key, v in uses.items()),
               f"Longest playback distance run = {max(k for _, k in sequence)}",
-              f"E/I before 120 s = {len(early)}",
+              f"E/I before 120 s = {len(early)} (Arrian only)",
               f"Longest gap without a P = {longest:.1f} s ({clock(start)}-{clock(end)})",
               "Gaps over 75 s = " + (", ".join(flags) or "none"),
               "Scene distance runs = " + ", ".join(f"{d} x{size} ({count} runs)" for (d, size), count in sorted(runs.items()))]
     print(*checks, sep="\n")
     assert len(uses) <= 28 and all(2 <= v <= 5 for v in uses.values()), uses
     assert max(k for _, k in sequence) <= 2, sequence
-    assert not early and max(size for _, size in runs) <= 2
+    assert early == ["b6"] and max(size for _, size in runs) <= 2
     timing = f"TIMES ESTIMATED ({len(missing)} beats at 150 wpm)" if missing else "WAV beat durations"
     lines = ["# ep05 shot plan (generated)", "", f"**{timing}** | {clock(now)} | {GAP} s between beats. Within beats, cuts follow word proportions.",
              "Edit tools/ink/ep05_shot_plan.py and rerun after recording.", "",
@@ -316,7 +316,7 @@ def main(vo=VO, out=OUT):
              "", "## Scene list", "", "| id | distance | people | beat | composition |", "|---|---|---|---|---|",
              *["| " + " | ".join(s) + " |" for s in scenes]]
     out.write_text("\n".join(lines) + "\n", encoding="utf8", newline="\n")
-    print(timing, len(table), "pictures")
+    print(timing, len(table), "pictures,", counts["P"], "photos,", counts["E"], "explain")
 
 
 if __name__ == "__main__":
