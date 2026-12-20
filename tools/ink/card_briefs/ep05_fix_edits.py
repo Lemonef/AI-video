@@ -33,18 +33,19 @@ FIX = {
         "behind the collapsed tent at the left edge, with silver moonlit foam crests, white spray and broken "
         "sticks tumbling in it, swirling around the base of the tent, around the overturned basket (its rim still "
         "visible) and around the broken peg. The snapped tent rope stays fully visible with its frayed broken end; "
-        "its frayed end whips sideways in the current and is not reattached. The water's right edge stops at the "
-        "broken peg and stays below and left of the dust puffs and the rear sandal of the left running man; both "
+        "the snapped rope now sags slack from the tent down to the water, so its frayed end trails in the floodwater "
+        "beside the broken peg and is whipped sideways by the current; it is not tied to anything. The flood's "
+        "rightmost edge reaches the peg's right side, surrounding its base without extending farther right, and stays below and left of the dust puffs and the rear sandal of the left running man; both "
         "men and all their feet stay on dry rocky ground running uphill to the right. Keep the moonlit night "
         "palette and the sky.",
         "Redo if there is no clearly visible rushing floodwater in the bottom left, if the water touches either "
         "man or their feet, if it looks like a calm river, lake or the sea, if the snapped rope or the basket is "
-        "hidden, if the rope is reattached to the peg, or if the men, their poses, faces, shield, spear or the "
+        "hidden, if the rope is reattached to the peg, if the frayed rope end does not touch the water, or if the men, their poses, faces, shield, spear or the "
         "night palette changed."),
 }
 
 GOAL = {"s20-halter": "Edit s20-halter: the hanging rope becomes an empty leather mule halter.",
-        "s23-flood": "Edit s23-flood: add the flash flood in the bottom left."}
+        "s23-flood": "Edit s23-flood: add the flash flood in the bottom left, with the snapped tent rope's frayed end trailing in it."}
 
 
 def main(argv):
