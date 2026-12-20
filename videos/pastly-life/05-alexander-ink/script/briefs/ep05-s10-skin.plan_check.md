@@ -1,0 +1,4 @@
+# Plan check: ep05-s10-skin
+brief-sha256: b1410bb5c4581080adf338e441d0afce153b61806266b6531d7418a66d9c195e
+
+VERDICT: PENDING

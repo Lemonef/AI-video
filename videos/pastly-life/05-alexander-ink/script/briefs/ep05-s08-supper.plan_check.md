@@ -1,0 +1,4 @@
+# Plan check: ep05-s08-supper
+brief-sha256: 54bfa4a6263acd56ed79b9b67031f92cb34e8110225605da85958eb167bb2007
+
+VERDICT: PENDING

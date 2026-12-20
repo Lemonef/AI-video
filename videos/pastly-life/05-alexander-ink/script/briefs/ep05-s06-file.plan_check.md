@@ -1,0 +1,4 @@
+# Plan check: ep05-s06-file
+brief-sha256: d92eb351f59b6122ba4b9fb1a2c3c06c078871234ec9a105eb2e16b89174790e
+
+VERDICT: PENDING

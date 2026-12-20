@@ -1,4 +1,5 @@
-"""Write only the two masters and three stage-06 scene samples for ep05."""
+"""Write selected ep05 briefs. Default to the two masters and three samples."""
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -58,11 +59,31 @@ POSES = {
 LOOK = ("Hand-inked storybook scene, wide 16:9. Thick crisp charcoal outlines, muted vintage colour grading, "
         "smooth fills, soft cel shading with one simple shadow shape per form and grounded contact shadows. "
         "One connected set fills every edge with depth from near to far. Gedrosian desert, Makran coast, "
-        "325 BC. Harsh white morning sun from upper left, pale ochre sand, bare brown ridges softened by heat haze.")
+        "325 BC. ")
+SAMPLES = ("s01-shield", "s03-relay", "s02-spill")
+LIGHT = {
+    "s01-shield": "Harsh white morning sun from upper left",
+    "s02-spill": "Harsh white morning sun from upper left",
+    "s03-relay": "Harsh white morning sun from upper left",
+    "s04-thanks": "White morning sun from high right",
+    "s05-faces": "Low morning sun from the right catching the shield rims",
+    "s06-file": "Rising sun low behind the left ridge casting long shadows across the file",
+    "s28-stain": "Harsh white morning sun from upper left",
+    "s08-supper": "Late sun low on the right casting long shadows across camp",
+    "s09-night": "Night. Cool moonlight from high left, silver edges on bronze, blue-grey sand and dark ridges under stars.",
+    "s10-skin": "Hard morning sun from high on the left grazing the leather seams",
+}
 SHOT = {
     "s01-shield": "MEDIUM at soldier eye level, exactly one soldier left of centre, head to knees filling 72% of frame height, eyes up and right toward Alexander off frame. Lower legs and sandals outside frame.",
     "s03-relay": "WIDE at soldier eye level, small figures in a big landscape; the land fills most of the frame. Exactly two runners side by side in full stride moving right, just right of centre, shoulders almost touching; nearer man 28% of frame height watching the path, partner half a step behind at 25% looking down at the helmet between them.",
     "s02-spill": "CLOSE, camera at standing soldier eye height, tilted down. Exactly one figure, Alexander just right of centre, framed from the lower cuirass at his waist to his sandals at 65% of frame height, sandals just above the lower fifth. Head, mouth and shoulders outside frame above the top edge.",
+    "s04-thanks": "MEDIUM at eye level, exactly three men waist up. Two runners left, Alexander right at 75% of frame height. Centre the level helmet just below his bowed forehead. Keep the exchange against plain sky.",
+    "s05-faces": "CLOSE at eye level, exactly three faces above shield rims, stepping back from left to right. Heads fill 48%, 39% and 32% of frame height. Leave clear air around each face and beyond the farthest.",
+    "s06-file": "WIDE looking up the file, exactly eight men. Seven raised shields sweep from lower left toward Alexander on the right third. Nearest man 38% of frame height, leader 25%. Leave the front rank and red cloak clear against the ridge.",
+    "s28-stain": "CLOSE looking down, no people. Only the pouring helmet lip enters at top centre. Centre the flat black pebble and leave a broad ring of clean sand around the impact.",
+    "s08-supper": "MEDIUM at seated eye level, exactly three men and one live mule. Mule left, viewer-soldier centre at 65% of frame height, two companions behind. Keep the bowl and empty halter together on the lower right third.",
+    "s09-night": "WIDE from a low rise, exactly seven men. Six march away from mid-left to upper right between ridges, nearest 28% of frame height. Directly below the file leave the whole sleeper clear in the lower third.",
+    "s10-skin": "CLOSE in profile, exactly one soldier. Head fills 45% of frame height. Stack the entire flattened skin, limp spout and open mouth down the centre with room above the seams and below the chin.",
 }
 SCENES = {
     "s01-shield": ("soldier", "You're one of Alexander's soldiers. You're dying of thirst.",
@@ -80,6 +101,33 @@ SCENES = {
         "tipped outward away from his body. One unbroken thread falls from the lip to a flat black pebble "
         "on the sand in front of his sandals, in the lower fifth of the frame. Show the whole drop and the first small dark splash. A heel print and layered shale "
         "at the edge of the wash give depth. No puddle. " + HELMET),
+    "s04-thanks": ("alexander", "He took it. He thanked them. And he",
+        "The bareheaded runners in sand and faded blue-grey tunics watch Alexander nod thanks. Each still supports "
+        "one side as both his gloves close around the rim, fingers interlocking with theirs. Water level, no spill. "
+        "Keep the white band and lowered brow distinct. A coiled pack rope and wooden tent peg edge the near corner. " + HELMET),
+    "s05-faces": ("soldier", "They look better. Stronger.",
+        "Three bareheaded neighbours in dusty sand, grey and olive tunics straighten together. Bright eyes nearest, "
+        "middle chin lifting, far man's brows easing. All three look up at the same point off right. "
+        "A knotted leather sling and a bronze shield rim cross the near edge below their mouths."),
+    "s06-file": ("alexander", "up, as if every man had just had a drink.",
+        "Alexander strides right on foot, lips cracked, eyes ahead. His red cloak lifts above the weary front rank. "
+        "Seven bareheaded infantrymen in faded tunics look after him, lifting round bronze-rimmed wooden shields "
+        "to shoulder height as they step out. A broken spear shaft and cracked clay water jar flank the near tracks."),
+    "s28-stain": ("alexander", "From watching water hit the sand.",
+        "One thin thread from the tipped rim hits the pebble. A few sharp droplets jump as a small uneven patch "
+        "of pale sand turns dark beneath it. No puddle. A snapped sandal thong and clay jar sherd sit at the near corners. " + HELMET),
+    "s08-supper": ("soldier", 'Out here, the mules keep dying "of the heat". And',
+        "You sit facing a shallow clay bowl of cooked meat but cut your eyes left to the mule twitching one long ear. "
+        "Its own halter is buckled. A spare leather halter lies open beside the bowl on a reed mat, nose loop empty. "
+        "Two bareheaded men in grey tunics study the cooking embers behind you. No gore."),
+    "s09-night": ("soldier", "The sun kills too, so you walk at",
+        "You bring up the rear, eyes on five bareheaded men in dusty tunics ahead. Separate the six moonlit shield "
+        "rims along the bend. One other soldier sleeps curled in the sand, cheek on his arm. "
+        "A loose sandal and a rolled wool cloak lie beside him in the foreground."),
+    "s10-skin": ("soldier", "night. But the water is far apart. So some",
+        "Still walking, you tip your head back and squeeze your one brown waterskin between both gloves. "
+        "Pinched stitched seams meet above the spout. Eyes on the gap above cracked lips. No drop. "
+        "Shield slung on your back, its bronze rim and the slack leather carrying strap frame the near shoulder."),
 }
 
 
@@ -97,8 +145,8 @@ def write(key, out, context, goal, refs, prompt, review, *, scene=False):
                     "report. Do not generate.\n" if scene else "")
     batch = ("\nAfter all three samples exist, Claude displays them together beside the approved ep04 style "
              "images and checks camera distance, pose, prop placement within the frame and colour before bulk "
-             "approval. Do not save a contact sheet." if scene else "")
-    if key in ("sheet-alexander", "s02-spill", "s03-relay"):
+             "approval. Do not save a contact sheet." if key in SAMPLES else "")
+    if key in ("sheet-alexander", "s02-spill", "s03-relay", "s04-thanks", "s28-stain"):
         context.append(HELMET_REF)
         refs += f"\n- {HELMET_LABEL}: {HELMET_REF}"
         review += " A helmet shaped like the thumbnail's poured helmet passes; small cheek guards are fine."
@@ -126,10 +174,20 @@ The PNG exists and `{gate}` prints OK. Report the visual comparison and any weak
 """
     brief.parent.mkdir(parents=True, exist_ok=True)
     (REPO / manifest).parent.mkdir(parents=True, exist_ok=True)
-    brief.write_text("---json\n" + json.dumps(front) + "\n---\n" + body, encoding="utf-8", newline="\n")
-    (REPO / manifest).write_text(json.dumps(dict(kind="plates", files=[out])) + "\n", encoding="utf-8")
-    plan.write_text(f"# Plan check: {jid}\nbrief-sha256: {plan_check_hash(brief)}\n\nVERDICT: PENDING\n",
-                    encoding="utf-8", newline="\n")
+    data = ("---json\n" + json.dumps(front) + "\n---\n" + body).encode()
+    old = brief.read_bytes() if brief.exists() else None
+    # Creating the PNG alone must never invalidate a reviewed brief.
+    marker = b"\n# Files\n- "
+    alternate = (data.replace(marker + b"NEW ", marker + b"MODIFY ", 1)
+                 if marker + b"NEW " in data else data.replace(marker + b"MODIFY ", marker + b"NEW ", 1))
+    if old not in (data, alternate):
+        brief.write_bytes(data)
+        plan.write_text(f"# Plan check: {jid}\nbrief-sha256: {plan_check_hash(brief)}\n\nVERDICT: PENDING\n",
+                        encoding="utf-8", newline="\n")
+    target = REPO / manifest
+    payload = json.dumps(dict(kind="plates", files=[out])) + "\n"
+    if not target.exists() or target.read_text(encoding="utf-8") != payload:
+        target.write_text(payload, encoding="utf-8")
     try:
         load_brief(brief)
     except BriefError as exc:
@@ -140,8 +198,21 @@ The PNG exists and `{gate}` prints OK. Report the visual comparison and any weak
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scenes", help="Comma-separated scene keys")
+    parser.add_argument("--sheets", action="store_true")
+    args = parser.parse_args()
+    default = args.scenes is None and not args.sheets
+    selected = SAMPLES if default else ()
+    if args.scenes is not None:
+        selected = dict.fromkeys(k.strip() for k in args.scenes.split(","))
+        for key in selected:
+            if key not in SCENES:
+                parser.error(f"unknown scene: {key!r}")
     masters = {who: f"{INK}/sheets/master_{who}.png" for who in COSTUME}
     for who, costume in COSTUME.items():
+        if not (default or args.sheets):
+            continue
         rows = "\n".join(POSES[who])
         props = ("Only in the five helmet-carrying cells (action row one, cells 4 through 8): one dull bronze Greek helmet, held in both gloves, "
                  "opening upward like a bowl in cells 4-6 and 8; in cell 7 tilt the helmet opening downward to pour; never worn on his head; one dull bronze Greek helmet with a deep rounded dome, thick rolled rim, a small round cheek disc on each side, no crest."
@@ -163,10 +234,18 @@ Bottom row of twelve head and neck studies: calm, thirsty, exhausted, startled, 
               f"- {label}: {ref}", prompt,
               "Redo for missing cells, costume drift, illegible silhouettes, overlap or lettering"
               + (", limbs drawn differently from the soldier reference, a worn helmet, a jug, jar, cup or any vessel other than the helmet (a helmet shaped like the thumbnail's poured helmet is not a vessel), or a helmet held dome-up instead of open side up (except cell 7, where the opening tilts downward to pour)." if who == "alexander" else "."))
-    for key, (who, vo, action) in SCENES.items():
+    for key in selected:
+        who, vo, action = SCENES[key]
         identity = masters[who]
         role = ("BODY STYLE ONLY (stickman build and line weight; these are NOT the same man)"
-                if key == "s03-relay" else "CHARACTER IDENTITY")
+                if key in ("s03-relay", "s05-faces") else "CHARACTER IDENTITY")
+        if key == "s28-stain":
+            role = "POUR CONTINUITY ONLY (Alexander stays outside the crop)"
+        context = [identity, *STYLE]
+        if key in ("s04-thanks", "s06-file"):
+            context.append(masters["soldier"])
+            role += f" (Alexander): {identity}\n- BODY STYLE ONLY (other men)"
+            identity = masters["soldier"]
         refs = (f"- {role}: {identity}\n"
                 f"- STYLE MATCH (copy ink, shading, grading and set richness only, never framing, place or people): "
                 f"{STYLE[0]} and {STYLE[1]}")
@@ -180,12 +259,28 @@ Bottom row of twelve head and neck studies: calm, thirsty, exhausted, startled, 
         elif key == "s01-shield":
             people = PEOPLE_CUE.replace(' and brown leather sandals', '') + " " + (COSTUME[who].replace("dusty sandals, ", "")
                 .replace("rim on the left arm.", "rim, left arm hanging, shield strap still on the forearm."))
+        elif key == "s28-stain":
+            people = "No hands, feet, faces or reflections of people. Only the lip of the helmet is visible."
+            checks = "crop, water thread or impact"
+        elif who == "alexander":
+            people = (PEOPLE_CUE.replace("no nose, ears or hair", "no nose or ears") + " " + COSTUME[who]
+                      + " Keep Alexander's blond hair beneath the diadem. No helmet worn. Other men hairless.")
+        elif key in ("s08-supper", "s09-night", "s10-skin"):
+            costume = COSTUME[who]
+            if key == "s10-skin":
+                costume = costume.replace(" at the right hip", "").replace("on the left arm", "on the back")
+            people += " " + costume
+        light = LIGHT[key]
+        if key != "s09-night":
+            light += ", pale ochre sand, bare brown ridges softened by heat haze."
+            if key not in SAMPLES:
+                light += " Keep the sun disc outside the frame."
         prompt = f"""COMPOSITION: {SHOT[key]}
-{LOOK}
+{LOOK}{light}
 {people}
 {action}
 Avoid blank backgrounds, flat clipart, hatching, stipple, grain, orange cast, glossy surfaces, glow and bloom."""
-        write(key, f"{INK}/scenes/{key}.png", [identity, *STYLE], f'{SHOT[key]} Ep05 VO: "{vo}"',
+        write(key, f"{INK}/scenes/{key}.png", context, f'{SHOT[key]} Ep05 VO: "{vo}"',
               refs, prompt, f"Redo for incorrect {checks}, tangled limbs, missing shadows, flatter art, or lettering.", scene=True)
 
 

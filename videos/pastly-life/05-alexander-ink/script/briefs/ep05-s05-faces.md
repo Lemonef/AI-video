@@ -1,0 +1,26 @@
+---json
+{"id": "ep05-s05-faces", "type": "creative", "risk": "high", "repo": "D:/AI-video", "builders": ["codex"], "gates": ["python -I tools/ink/check_art.py videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/ep05-s05-faces.json"], "protected": ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "package-lock.json", "tsconfig.json", "conftest.py", "**/conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg", "videos/pastly-life/01-eiffel-ink/**", "videos/pastly-life/02-blackbeard-ink/**", "videos/pastly-life/03-brinksmat-ink/**", "videos/pastly-life/04-pompeii-ink/**", "videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/**", "videos/pastly-life/05-alexander-ink/assets/ink/cards/**", "videos/pastly-life/05-alexander-ink/final/**", "videos/pastly-life/05-alexander-ink/assets/thumbs_art/**", "videos/pastly-life/05-alexander-ink/script/[!b]*", "videos/pastly-life/05-alexander-ink/script/b[!r]*", "videos/pastly-life/05-alexander-ink/script/b", "videos/pastly-life/05-alexander-ink/script/br[!i]*", "videos/pastly-life/05-alexander-ink/script/br", "videos/pastly-life/05-alexander-ink/script/bri[!e]*", "videos/pastly-life/05-alexander-ink/script/bri", "videos/pastly-life/05-alexander-ink/script/brie[!f]*", "videos/pastly-life/05-alexander-ink/script/brie", "videos/pastly-life/05-alexander-ink/script/brief[!s]*", "videos/pastly-life/05-alexander-ink/script/brief", "videos/pastly-life/05-alexander-ink/script/briefs[!/]*", "videos/pastly-life/05-alexander-ink/script/briefs"], "context_files": ["videos/pastly-life/05-alexander-ink/assets/ink/sheets/master_soldier.png", "videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s03-door-eruption.png", "videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s66-pliny-shore.png"], "plan_check": "videos/pastly-life/05-alexander-ink/script/briefs/ep05-s05-faces.plan_check.md"}
+---
+# Goal
+CLOSE at eye level, exactly three faces above shield rims, stepping back from left to right. Heads fill 48%, 39% and 32% of frame height. Leave clear air around each face and beyond the farthest. Ep05 VO: "They look better. Stronger."
+
+# Files
+- NEW `videos/pastly-life/05-alexander-ink/assets/ink/scenes/s05-faces.png`
+
+# Steps
+Run only if the referenced master sheet PNG exists and is committed on main (`git ls-tree --name-only main -- <path>` lists it). If any reference file is missing, stop and report. Do not generate.
+Use built-in image generation at 16:9, at least 1672x941. Pass these references.
+- BODY STYLE ONLY (stickman build and line weight; these are NOT the same man): videos/pastly-life/05-alexander-ink/assets/ink/sheets/master_soldier.png
+- STYLE MATCH (copy ink, shading, grading and set richness only, never framing, place or people): videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s03-door-eruption.png and videos/pastly-life/04-pompeii-ink/assets/ink/scenes_v2/s66-pliny-shore.png
+Send the prompt verbatim. Save only the named PNG. Inspect it full size beside the references. Redo for incorrect count, gaze, costume or action, tangled limbs, missing shadows, flatter art, or lettering. Figure heights are targets. Within 10 percentage points of each target passes. Redo only for larger scale deviations. Framing rules (e.g. the helmet fully in frame) win over the height band; in s03 the nearer man must be taller than his partner. Reject rougher texture only if it shows hatching, stipple or grain. Otherwise note any extra roughness in the report. If both tries miss, save the closest candidate at the target path and report its flaws plainly. Claude judges it. Never finish two tries without a file.
+
+PROMPT:
+COMPOSITION: CLOSE at eye level, exactly three faces above shield rims, stepping back from left to right. Heads fill 48%, 39% and 32% of frame height. Leave clear air around each face and beyond the farthest.
+Hand-inked storybook scene, wide 16:9. Thick crisp charcoal outlines, muted vintage colour grading, smooth fills, soft cel shading with one simple shadow shape per form and grounded contact shadows. One connected set fills every edge with depth from near to far. Gedrosian desert, Makran coast, 325 BC. Low morning sun from the right catching the shield rims, pale ochre sand, bare brown ridges softened by heat haze. Keep the sun disc outside the frame.
+Stickmen with oversized plain round white heads, no nose, ears or hair, dot eyes, simple brows and mouth, thin white ink-outlined arms, thin solid black stick legs, white cartoon gloves and brown leather sandals. Keep limbs distinct and silhouettes clear. Show weight and effort in the pose. Nobody looks at the viewer.
+Three bareheaded neighbours in dusty sand, grey and olive tunics straighten together. Bright eyes nearest, middle chin lifting, far man's brows easing. All three look up at the same point off right. A knotted leather sling and a bronze shield rim cross the near edge below their mouths.
+Avoid blank backgrounds, flat clipart, hatching, stipple, grain, orange cast, glossy surfaces, glow and bloom.
+No text, letters, numbers, logos, photorealism or 3D.
+
+# Done when
+The PNG exists and `python -I tools/ink/check_art.py videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/ep05-s05-faces.json` prints OK. Report the visual comparison and any weak areas.
