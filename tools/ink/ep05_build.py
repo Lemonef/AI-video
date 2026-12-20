@@ -12,7 +12,9 @@ SFX = ROOT / '.build/buildcard/public/sfx'
 CODE = ROOT / 'engine/ink/ep05'
 END_HOLD = 1.7
 OUTRO = 7
-PHOTOS_USED = {'makran-basin', 'makran-dawn', 'greek-bowl'}
+PHOTOS_USED = {'makran-basin', 'makran-dawn', 'greek-bowl',
+               'alexander-portrait', 'alexander-victory', 'beas-bank',
+               'makran-track', 'beas-bend', 'alexander-herm'}
 # Fractional source bounds picked by eye on a gridded view.
 PHOTO_CROP = {
     'makran-basin': (0.10, 0.40, 0.90, 1.00),  # Drop empty sky.
@@ -42,10 +44,13 @@ def main():
     photos = PUBLIC / 'ink/photos'
     photos.mkdir(parents=True, exist_ok=True)
     for stale in photos.glob('*.jpg'):
-        if stale.stem not in PHOTOS_USED:
+        if stale.stem not in PHOTOS_USED or not (EP / 'ink/photos' / stale.name).exists():
             stale.unlink()
     for name in sorted(PHOTOS_USED):
         photo = EP / f'ink/photos/{name}.jpg'
+        if not photo.exists():
+            print('Placeholder:', name)
+            continue
         if name not in PHOTO_CROP:
             shutil.copy2(photo, photos)
             continue

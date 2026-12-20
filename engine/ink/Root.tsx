@@ -8,7 +8,7 @@ import {BuildCardProof, BUILD_CARD_PROOF_FRAMES} from './compositions/BuildCardP
 import {ExplainCardProof, EXPLAIN_CARD_PROOF_FRAMES} from './compositions/ExplainCardProof';
 import {HotStone, HOT_STONE_PROOF_FRAMES} from './compositions/HotStoneProof';
 import {Ep04, EP04_PARTS, partFrames} from './ep04/episode';
-import {Ep05, minuteFrames} from './ep05/episode';
+import {Ep05, minuteFrames, Ep05Min2, Ep05Min3, frames2, frames3} from './ep05/episode';
 import {SlideProof, SLIDE_PROOF_FRAMES} from './compositions/SlideProof';
 import {InkProof, INK_PROOF_FRAMES, Ink10, INK10_FRAMES} from './compositions/InkProof';
 import {InkFull, INKFULL_FRAMES} from './ink/ep_full';
@@ -44,6 +44,8 @@ export const Root = () => (
     <Composition id="InkCardTest" component={InkCardTest} width={1920} height={1080} fps={30} durationInFrames={INK_CARDTEST_FRAMES}/>
     <Composition id="BuildCardProof" component={BuildCardProof} width={1920} height={1080} fps={30} durationInFrames={BUILD_CARD_PROOF_FRAMES}/>
     <Composition id="Ep05Min1" component={Ep05} width={1920} height={1080} fps={30} durationInFrames={minuteFrames}/>
+    <Composition id="Ep05Min2" component={Ep05Min2} width={1920} height={1080} fps={30} durationInFrames={frames2}/>
+    <Composition id="Ep05Min3" component={Ep05Min3} width={1920} height={1080} fps={30} durationInFrames={frames3}/>
     <Composition id="Ep04" component={Ep04} defaultProps={{look: 'mix' as const, part: null as number | null}} width={1920} height={1080} fps={30} durationInFrames={partFrames(null)}/>
     {EP04_PARTS.map((_, i) => <Composition key={i} id={`Ep04Min${i + 1}`} component={Ep04} defaultProps={{look: 'mix' as const, part: i as number | null}} width={1920} height={1080} fps={30} durationInFrames={partFrames(i)}/>)}
     <Composition id="HotStoneProof" component={HotStone} width={1920} height={1080} fps={30} durationInFrames={HOT_STONE_PROOF_FRAMES}/>

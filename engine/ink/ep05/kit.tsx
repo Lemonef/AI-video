@@ -32,9 +32,9 @@ export const Picture: React.FC<{shot: Shot; frames: number}> = ({shot, frames}) 
       ))}
     </AbsoluteFill>
   );
-  if (name === 'WHY?') return (
+  if (['WHY?', 'NO', 'WE ARE NOT GOING'].includes(name)) return (
     <AbsoluteFill style={{background: dark}}>
-      <At x={960} y={540} s={slam(f, 0, 1.45)} r={-2}><Marker size={410} color={paper}>{name}</Marker></At>
+      <At x={960} y={540} s={slam(f, 0, name.length > 4 ? 1.12 : 1.45)} r={-2}><Marker size={name.length > 4 ? 184 : 410} color={paper}>{name}</Marker></At>
     </AbsoluteFill>
   );
 
