@@ -1,0 +1,4 @@
+# Plan check: ep05-s17-tent
+brief-sha256: 571d371686ebe5a0a8a471daee065df205d917ab002c318d3d678175c98e74bf
+
+VERDICT: PENDING

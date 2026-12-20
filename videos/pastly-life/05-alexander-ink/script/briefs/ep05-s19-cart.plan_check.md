@@ -1,0 +1,4 @@
+# Plan check: ep05-s19-cart
+brief-sha256: fa693c357dc065e028200b1bf7228625e438214547c809a554bcaa439f93cceb
+
+VERDICT: PENDING

@@ -1,0 +1,4 @@
+# Plan check: ep05-s12-bank
+brief-sha256: 56a5eb2b2fa80164a3357f1a81a770eb88add622284d95e093daef2d23069895
+
+VERDICT: PENDING
