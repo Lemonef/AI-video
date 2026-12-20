@@ -162,7 +162,7 @@ b56|P|makran-ridge|Makran watershed from the valley floor, upper slopes hidden.|
 b57|E|navy|A moon hangs above a tiny unlit tent. Hold.|new
 b58|W|black|Black only. The roar fills the cut.|new
 b59|E|navy|The thin blue stream expands across both banks in plan view.|new
-b60|S|s23-flood|medium 2 Crop the snapping ropes.|new
+b60|S|s23-flood|medium 2 Crop the snapped rope whipping in the floodwater.|new
 b61|S|s23-flood|medium 2 Pan uphill toward your shield and spear.|same
 b62|P|makran-wadi|Dry Makran flood channel with fresh scour lines.|source
 b62|E|cream|Fade the remaining pack animals from the baggage line. Leave only the tether.|new
@@ -204,7 +204,7 @@ b82|P|arrian-detail|Identified Arrian bust, frontal detail on the attribution.|s
 b82|S|s06-file|wide 8 Red cloak above the weary column.|same
 b82|S|s04-thanks|medium 3 His hands around the level rim.|same
 b82|S|s15-council|wide 6 Pan from his open palm to the silent officers.|same
-b83|S|s20-halter|close 1 His eye framed inside the leather loop.|same
+b83|S|s20-halter|close 1 From the leather loop to his averted eye.|same
 b83|S|s05-faces|close 3 Isolate the farthest witness.|same
 b84|S|s27-divide|medium 8 Imagined (grade cue). Glint between mouth and water.|same
 b85|S|s03-relay|wide 2 The two runners, split rock at left.|same

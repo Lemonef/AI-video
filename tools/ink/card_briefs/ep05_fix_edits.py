@@ -12,24 +12,39 @@ sys.path.insert(0, str(Path(__file__).parent))
 import ep05_make_scene_briefs as gen  # noqa: E402
 
 FIX = {
+    # Prompt + redo wording from the Opus r1 plan check (12-21), Sol r1 notes merged: name the ring and knot so they go,
+    # no single round hanging loop (the noose shape whatever the material), no lead rope, keep the pack ties.
     "s20-halter": (
-        "Replace ONLY the knotted rope loop hanging from the saddle horn on the left with an empty leather mule "
-        "halter hanging from the same horn: a flat brown leather headstall strap, a leather noseband loop, a "
-        "throat strap and one small bronze buckle, all clearly flat leather straps, not rope. It must not look "
-        "like a noose or a knotted rope loop. Same size and place as the old loop, same ink outline and colours.",
-        "Redo if anything still reads as a rope noose, a hangman's knot or a knotted loop, if the halter is not "
-        "made of flat leather straps with a noseband and buckle, or if Alexander, the saddle, packs, fire, bowl "
-        "or background changed."),
+        "Keep the rope ties on the pack, the loose bronze buckle on the ground and the bowl as they are. Replace "
+        "ONLY the rope and coiled knot hanging from the bronze ring on the saddle horn with an empty leather mule "
+        "halter hanging from that same ring. The wide brown crown strap passes through the ring and is fastened "
+        "with one small bronze buckle; no knot anywhere. Below it the halter hangs flattened and slightly twisted, "
+        "the way an empty halter really hangs: two broad flat straps with stitched edges, a cheek ring on each "
+        "side, and a wide noseband strap folded into a lopsided flattened oval about the same size as the old "
+        "loop, as wide as the saddle's stirrup strap. No lead rope, no rope, no cord, no knots. Same position, "
+        "same ink outline; leather colours like the saddle.",
+        "Redo if the item on the saddle horn shows any rope, cord, coiled wrap or knot, if it is a single round "
+        "hanging loop, if it is not flat stitched leather straps with a buckle, or if Alexander, the saddle, the "
+        "pack ties, the ground buckle, the bowl, the fire or the background changed."),
+    # The base already shows ONE snapped rope (frayed end loose): keep it visible, never reattach it (Opus + Sol r1).
+    # Water edge by landmarks, not "a quarter": the left man's rear sandal sits inside the lower-left quarter.
     "s23-flood": (
-        "Add the flash flood in the lower left: a surge of dark night floodwater rushing in from the left edge "
-        "across the lower-left ground, with silver moonlit foam crests and spray, pouring over and around the "
-        "collapsed tent, the slack tent rope, the broken peg and the overturned basket, pulling the rope taut. "
-        "The water fills roughly the lower-left quarter of the frame and stops behind the two running men, who "
-        "stay on dry rocky ground running uphill to the right. Keep the moonlit night palette.",
-        "Redo if there is no clearly visible rushing floodwater in the lower left, if the water covers the two "
-        "running men or their feet, if it looks like a calm river or the sea, or if the men, their poses, faces, "
-        "shield, spear or the night palette changed."),
+        "Add a violent flash flood in the bottom-left corner only: churning dark muddy floodwater surging in from "
+        "behind the collapsed tent at the left edge, with silver moonlit foam crests, white spray and broken "
+        "sticks tumbling in it, swirling around the base of the tent, around the overturned basket (its rim still "
+        "visible) and around the broken peg. The snapped tent rope stays fully visible with its frayed broken end; "
+        "its frayed end whips sideways in the current and is not reattached. The water's right edge stops at the "
+        "broken peg and stays below and left of the dust puffs and the rear sandal of the left running man; both "
+        "men and all their feet stay on dry rocky ground running uphill to the right. Keep the moonlit night "
+        "palette and the sky.",
+        "Redo if there is no clearly visible rushing floodwater in the bottom left, if the water touches either "
+        "man or their feet, if it looks like a calm river, lake or the sea, if the snapped rope or the basket is "
+        "hidden, if the rope is reattached to the peg, or if the men, their poses, faces, shield, spear or the "
+        "night palette changed."),
 }
+
+GOAL = {"s20-halter": "Edit s20-halter: the hanging rope becomes an empty leather mule halter.",
+        "s23-flood": "Edit s23-flood: add the flash flood in the bottom left."}
 
 
 def main(argv):
@@ -39,9 +54,9 @@ def main(argv):
         change, redo = FIX[key]
         refs = f"- IMAGE TO EDIT (keep everything else identical): {png}"
         prompt = ("EDIT the provided image. Keep the people, poses, faces, costumes, framing, camera, light, "
-                  "line weight and every other prop exactly as they are, and the colours outside the edited area. "
-                  + change)
-        gen.write(f"{key}-fix", png, [png], f"Edit {key}: {change.split(':')[0].split('.')[0].lower()}.", refs,
+                  "line weight and all objects except the named change exactly as they are, and the colours outside "
+                  "the edited area. " + change)
+        gen.write(f"{key}-fix", png, [png], GOAL[key], refs,
                   prompt, redo + " A file identical to the input is a failure, not a candidate.")
 
 

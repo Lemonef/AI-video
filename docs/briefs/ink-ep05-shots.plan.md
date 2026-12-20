@@ -132,7 +132,7 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 6:03.6 | b57 | 2.1 | Middle of the night. | E explain | navy | A moon hangs above a tiny unlit tent. Hold. | new |
 | 6:06.0 | b58 | 1.6 | A roar. | W words | black | Black only. The roar fills the cut. | new |
 | 6:07.8 | b59 | 1.7 | The stream is a river. | E explain | navy | The thin blue stream expands across both banks in plan view. | new |
-| 6:09.8 | b60 | 1.4 | And it's in the camp. | S scene | s23-flood | Crop the snapping ropes. | new |
+| 6:09.8 | b60 | 1.4 | And it's in the camp. | S scene | s23-flood | Crop the snapped rope whipping in the floodwater. | new |
 | 6:11.5 | b61 | 1.9 | You grab your weapons and run. | S scene | s23-flood | Pan uphill toward your shield and spear. | same |
 | 6:13.7 | b62 | 2.9 | In the morning, the king's baggage is gone. So are | P photo | makran-wadi | Dry Makran flood channel with fresh scour lines. | source |
 | 6:16.6 | b62 | 2.6 | the pack animals you had left. And most of | E explain | cream | Fade the remaining pack animals from the baggage line. Leave only the tether. | new |
@@ -174,7 +174,7 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 7:59.8 | b82 | 0.5 | Endurance. | S scene | s06-file | Red cloak above the weary column. Slow push-in. | same |
 | 8:00.4 | b82 | 0.5 | Self-control. | S scene | s04-thanks | His hands around the level rim. Slow push-in. | same |
 | 8:00.9 | b82 | 3.1 | And skill at managing an army. | S scene | s15-council | Pan from his open palm to the silent officers. Slow push-in. | same |
-| 8:04.3 | b83 | 3.0 | This is the man who watched you eat the mules | S scene | s20-halter | His eye framed inside the leather loop. Slow push-in. | same |
+| 8:04.3 | b83 | 3.0 | This is the man who watched you eat the mules | S scene | s20-halter | From the leather loop to his averted eye. Slow push-in. | same |
 | 8:07.3 | b83 | 3.0 | and said nothing. He knows what you need to see. | S scene | s05-faces | Isolate the farthest witness. Slow push-in. | same |
 | 8:10.6 | b84 | 3.8 | And it still cost him a drink he badly wanted. | S scene | s27-divide | Imagined (grade cue). Glint between mouth and water. Slow push-in. | same |
 | 8:14.8 | b85 | 2.3 | So here you are again. Sun up. | S scene | s03-relay | The two runners, split rock at left. Slow push-in. | same |
