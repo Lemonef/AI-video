@@ -1,0 +1,199 @@
+"""Mix Ep05Full v2 picture and narration. Run ep05_build and ep05_music_fetch first."""
+import io
+import json
+import shutil
+import subprocess
+import wave
+import sys
+from scipy.signal import resample_poly
+from pathlib import Path
+
+import numpy as np
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
+
+from ep05_music_fetch import ROOT, EP, ASSETS
+
+FF = shutil.which("ffmpeg") or ROOT / "node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe"
+WORK = ROOT / ".build/ep05"
+PREVIEW = EP / "draft/previews"
+RAW, OUT = (PREVIEW / f"ep05_full_v{v}.mp4" for v in (2, 3))
+MASTER = WORK / "master.wav"
+VOICE = json.loads((ROOT / "engine/ink/ep05/voice.json").read_text())
+RATE, FPS, CHANNELS = 48000, 30, 2
+TARGET, CEILING, AAC_MARGIN = -14, -1.5, 1.0
+VOICE_LEVEL, EVEN, MAX_GAIN = -16, .95, 7
+BED, DUCK, GATE_EDGE = -33, 5, .25
+CROSS, FINAL_FADE = 1.4, 4
+LOOKAHEAD, RELEASE = .004, .060
+PCM_SCALE = 32768
+PROBES = (20, 260, 450)
+WINDOW = 5
+# First sentence, file, source offset, lift over bed LUFS
+MUSIC = [
+    (1, "mystery.mp3", 4, 2), (12, "tension.ogg", 0, 0),
+    (31, "susp-strings.mp3", 5, 1), (41, "sad-war.mp3", 82, 1),
+    (56, "dark1.mp3", 60, 1), (63, "cine-h.mp3", 29, 0),
+    (70, "hope.mp3", 25, 1),
+]
+POUR, SURF = "water-pour-0.ogg", "sea-waves-1.mp3"
+# Picture clock, file, source offset, length, attack, release, LUFS
+HITS = [
+    (3.6, POUR, 2.65, 2.8, .06, .6, -27),
+    (8.4, "slam_thud.wav", 0, .45, 0, .07, -25),
+    (17.2, POUR, 3, 1.7, .08, .45, -32),
+    (40.7, "donkey-0.mp3", 1.15, 1.5, .06, .28, -30),
+    (49.4, "pop.wav", 0, .16, 0, .02, -31),
+    (173.9, "ash-wind-1.mp3", 3, 1.6, .13, .7, -35),
+    (203.3, "crowd-cheer-0.ogg", 0, 2.2, .15, .45, -32),
+    (214.8, "crowd-cheer-0.ogg", 2.5, 1.9, .16, .4, -33),
+    (284.8, "sand-steps-1.mp3", 12, 4, .25, .9, -34),
+    (301.7, "donkey-0.mp3", 4.95, 1.3, .05, .3, -33),
+    (366, "rumble-0.mp3", 29.9, 6.5, .35, 2, -28),
+    (366, SURF, 13.4, 7, .32, 1.9, -26),
+    (398.2, SURF, 4.6, 6.8, .4, 2, -31),
+    (444.6, POUR, 2.7, 1.65, .06, .32, -26),
+    (455.6, POUR, 3.1, 1.9, .1, .6, -31),
+    (476.55, "swish.wav", 0, .3, .01, .03, -30),
+    (476.7, "tense-mutiny-1.mp3", .94, .88, .02, .36, -30),
+    (500.4, POUR, 2.8, 2.25, .12, .8, -32),
+]
+
+
+def ff(*args, data=None):
+    run = subprocess.run([str(FF), "-hide_banner", "-nostats", "-y", *map(str, args)],
+                         input=data, capture_output=True)
+    if run.returncode:
+        raise RuntimeError(run.stderr.decode(errors="replace")[-900:])
+    return run
+
+
+def decode(path, skip=0, duration=None):
+    limit = ["-t", duration] if duration else []
+    raw = ff("-ss", skip, "-i", path, *limit, "-vn", "-ac", CHANNELS,
+             "-ar", RATE, "-f", "wav", "-").stdout
+    with wave.open(io.BytesIO(raw)) as stream:
+        return np.frombuffer(stream.readframes(stream.getnframes()), "<i2").reshape(-1, CHANNELS).astype("f") / PCM_SCALE
+
+
+def pcm(x):
+    return np.clip(x * PCM_SCALE, -PCM_SCALE, PCM_SCALE-1).astype("<i2").tobytes()
+
+
+def measure(src):
+    # Remotion's FFmpeg includes loudnorm's EBU R128 meter but no ebur128 filter.
+    data = None
+    args = ["-i", src]
+    if isinstance(src, np.ndarray):
+        if len(src) < RATE:
+            src = np.tile(src, (1 + RATE // len(src), 1))
+        data = pcm(src)
+        args = ["-f", "s16le", "-ar", RATE, "-ac", CHANNELS, "-i", "-"]
+    log = ff(*args, "-vn", "-af", "loudnorm=print_format=json", "-f", "null", "-", data=data).stderr
+    stats = json.loads(log[log.rindex(b'{'):log.rindex(b'}')+1])
+    return tuple(float(stats[k]) for k in ("input_i", "input_tp"))
+
+
+def gain(db):
+    return 10 ** (db / 20)
+
+
+def at(sec):
+    return round(sec * RATE)
+
+
+def start(beat):
+    return round(VOICE[f"b{beat}"]["start"] * FPS) / FPS
+
+
+def place(bus, path, when, skip, length, attack, release, level):
+    dest = bus[at(when):at(when+length)]
+    x = decode(path, skip, length)[:len(dest)]
+    if len(dest)-len(x) > RATE/FPS:
+        raise ValueError(f"Short clip {path}")
+    loud, peak = measure(x)
+    if not np.isfinite(loud):
+        raise ValueError(f"Silent clip {path}")
+    x *= gain(level-loud)
+    for edge, duration in ((x, attack), (x[::-1], release)):
+        n = min(len(x), at(duration))
+        edge[:n] *= np.sin(np.linspace(0, np.pi/2, n))[:, None] ** 2
+    dest[:len(x)] += x
+
+
+def main():
+    end = round(VOICE["fin"]["start"] * FPS) / FPS
+    voice = decode(RAW)[:at(end)]
+    if len(voice) != at(end):
+        raise ValueError("Check v2 duration")
+    gate = np.zeros(len(voice), dtype="f")
+    previous, last = 0, 1
+    for key, row in VOICE.items():
+        if not row["sec"]:
+            continue
+        left = at(start(int(key[1:])))
+        right = left + at(row["sec"])
+        clip = voice[left:right]
+        level = measure(clip)[0]
+        new = gain(np.clip(EVEN*(VOICE_LEVEL-level), -MAX_GAIN, MAX_GAIN))
+        voice[previous:left] *= np.linspace(last, new, left-previous)[:, None]
+        clip *= new
+        gate[left:right] = 1
+        previous, last = right, new
+    print("Voice levelled", flush=True)
+    beds = np.zeros_like(voice)
+    for i, (beat, name, offset, lift) in enumerate(MUSIC):
+        final = i == len(MUSIC)-1
+        left = start(beat)
+        right = end if final else start(MUSIC[i+1][0])+CROSS
+        place(beds, ASSETS/"music"/name, left, offset, right-left,
+              CROSS if i else .3, FINAL_FADE if final else CROSS, BED+DUCK+lift)
+    beds *= gain(-DUCK*uniform_filter1d(gate, at(2*GATE_EDGE)))[:, None]
+    for sec in PROBES:
+        section = slice(at(sec), at(sec+WINDOW))
+        vo, bed = (measure(x[section])[0] for x in (voice, beds))
+        print(sec, vo, bed, "gap", round(vo-bed, 2), flush=True)
+    for when, name, *params in HITS:
+        folder = WORK/"public/sfx" if name.endswith(".wav") else ASSETS/"sfx"
+        place(beds, folder/name, when, *params)
+    voice += beds
+    del beds, gate
+    # Leave headroom for the measurement PCM conversion, then normalize.
+    voice *= .95 / np.max(np.abs(voice))
+    voice *= gain(TARGET-measure(voice)[0])
+    peak = maximum_filter1d(np.max(abs(voice), axis=1), at(RELEASE+2*LOOKAHEAD))
+    reduction = np.minimum(1, gain(CEILING-AAC_MARGIN)/np.maximum(peak, 1e-8))
+    voice *= uniform_filter1d(reduction, at(RELEASE))[:, None]
+    finish(voice)
+
+
+def finish(voice):
+    # Correct the broad limiter's loudness loss with a short true-peak guard.
+    oversample, block, pad = 4, at(10), at(.1)
+    guard, margin = at(.006), .35
+    measured = measure(voice)[0]
+    voice *= gain(TARGET-measured)
+    envelope = np.empty(len(voice), dtype="f")
+    for first in range(0, len(voice), block):
+        left = max(first-pad, 0)
+        right = min(first+block, len(voice))
+        hi = resample_poly(voice[left:right+pad], oversample, 1, axis=0)
+        peaks = abs(hi).reshape(-1, oversample*CHANNELS).max(axis=1)
+        envelope[first:right] = peaks[first-left:right-left]
+    peak = maximum_filter1d(envelope, 2*guard)
+    reduction = np.minimum(1, gain(CEILING-margin)/np.maximum(peak, 1e-8))
+    voice *= uniform_filter1d(reduction, guard)[:, None]
+    ff("-f", "s16le", "-ar", RATE, "-ac", CHANNELS, "-i", "-", MASTER, data=pcm(voice))
+    print("master", measure(MASTER), flush=True)
+    ff("-i", RAW, "-i", MASTER, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+       "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", OUT)
+    loud, peak = measure(OUT)
+    print("AAC", loud, peak)
+    if abs(loud-TARGET) > .2 or peak > CEILING:
+        raise ValueError("Mastering gate failed")
+
+
+if __name__ == "__main__":
+    if "--finish-first-pass" in sys.argv:
+        finish(decode(MASTER))
+    else:
+        main()

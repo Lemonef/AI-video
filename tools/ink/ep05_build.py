@@ -23,7 +23,7 @@ PHOTO_CROP = {
     'makran-basin': (0.10, 0.40, 0.90, 1.00),  # Drop empty sky.
     'makran-dawn': (0.06, 0.00, 0.94, 0.72),  # Drop three modern huts.
     'greek-bowl': (0.13, 0.08, 0.92, 0.88),  # Trim neighbouring vessels.
-    'beas-bank': (0.00, 0.20, 0.85, 1.00),  # Drop power pylons top right (photo agent 12-21).
+    'beas-bank': (0.00, 0.20, 0.75, 1.00),  # Drop power pylons top right (0.85 still showed one, Claude 12-21).
     'beas-bend': (0.00, 0.00, 1.00, 0.88),  # Drop the burned-in camera date stamp.
     'alexander-herm': (0.28, 0.03, 0.82, 0.42),  # Head only; the herm base carries an inscription (no photo of text).
 }
