@@ -1,4 +1,4 @@
 # Plan check: ep05-s03-relay-helmet
-brief-sha256: 8b0248fb8bd654aa90b123a8f0e7316dcebf28ca0321a9c214ecf313705e5ebb
+brief-sha256: 25729c5d006c5cd55e46cedd7f85943e48fa0a095ccd7e4530bc28a3e061fe77
 
 VERDICT: PENDING

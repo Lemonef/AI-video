@@ -1,4 +1,4 @@
 # Plan check: ep05-s04-thanks-helmet
-brief-sha256: 6fe4291170af9618ec922cfd4fe0c048e50a2565b60f183999a134d00a8bc8b9
+brief-sha256: 1cddda794e60d1036cc1a7db6e0ceb3517e0808c44e5687885f063bf8114c3c3
 
 VERDICT: PENDING
