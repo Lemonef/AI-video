@@ -52,7 +52,8 @@ export const Picture: React.FC<{shot: Shot; frames: number}> = ({shot, frames}) 
   return (
     <AbsoluteFill style={{background: paper, overflow: 'hidden'}}>
       <AbsoluteFill style={{transformOrigin: '0 0', transform}}>
-        {scene ? <Img src={staticFile(path)} style={{width: 1920, height: 1080}}/> :
+        {scene ? <Img src={staticFile(path)} style={{width: 1920, height: 1080,
+          filter: name === 's27-divide' ? 'sepia(.48) saturate(.78)' : undefined}}/> :
           <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
             <Img src={staticFile(path)} style={{maxWidth: 1740, maxHeight: 960, padding: 22, background: 'white',
               border: `7px solid ${INK}`, boxShadow: '0 16px 0 rgba(29,26,24,.22)', transform: 'rotate(-1deg)'}}/>

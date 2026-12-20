@@ -179,7 +179,7 @@ b67|E|white|Double the scout track back to the waiting shields.|new
 b67|S|s25-beach|wide 6 Crop the water in the gravel hollow, keeping faces out.|same
 b68|P|makran-exit|Western Makran coastal plain opening beyond the last ridge.|source
 b68|E|cream|Let the file dissolve before a total can form.|new
-b69|P|arrian-profile|Second view of the identified Arrian bust, side light on the profile.|source
+b69|E|cream|Plain stickman Arrian with scroll: the helmet he picks.|new
 b69|S|s07-bowl|close 2 Full frame on the bronze contour.|same
 b70|S|s03-relay|wide 2 Far ridges in the haze above the pass at right.|same
 b70|S|s04-thanks|medium 3 Crop out all landmarks around the exchange.|same
@@ -200,7 +200,7 @@ b80|S|s11-stride|medium 2 Cracked lips beneath the diadem.|same
 b81|S|s12-bank|wide 7 River line framed like the watchers.|same
 b81|S|s13-king|close 1 His eyes above the blurred ford.|same
 b81|S|s11-stride|medium 2 Your next step beside his.|same
-b82|P|arrian-detail|Identified Arrian bust, frontal detail on the attribution.|source
+b82|E|white|Plain stickman Arrian with scroll: his three-part verdict.|new
 b82|S|s06-file|wide 8 Red cloak above the weary column.|same
 b82|S|s04-thanks|medium 3 His hands around the level rim.|same
 b82|S|s15-council|wide 6 Pan from his open palm to the silent officers.|same

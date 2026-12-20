@@ -3,13 +3,13 @@
 **WAV beat durations** | 8:37.7 | 0.3 s between beats. Within beats, cuts follow word proportions.
 Edit tools/ink/ep05_shot_plan.py and rerun after recording.
 
-- 167 pictures (scene 93, photo 22, explain 44, interrupt 3, words 5)
+- 167 pictures (scene 93, photo 20, explain 46, interrupt 3, words 5)
 - Distinct scenes = 28 (cap 28)
 - Reuses after first shot = s01-shield 3, s02-spill 3, s03-relay 4, s04-thanks 4, s05-faces 3, s06-file 4, s28-stain 1, s08-supper 2, s09-night 2, s10-skin 1, s11-stride 4, s07-bowl 3, s12-bank 4, s13-king 3, s14-camp 3, s15-council 3, s16-coenus 2, s17-tent 2, s18-cheers 1, s21-alone 2, s19-cart 1, s20-halter 2, s22-stream 1, s23-flood 1, s24-debris 1, s25-beach 1, s27-divide 3, s26-choice 1
 - Longest playback distance run = 2
 - E/I before 120 s = 1 (Arrian only)
-- Longest gap without a P = 61.2 s (6:55.6-7:56.7)
-- Gaps over 75 s = none
+- Longest gap without a P = 107.9 s (6:49.9-8:37.7)
+- Gaps over 75 s = 6:49.9-8:37.7 (107.9 s)
 - Scene distance runs = close x1 (8 runs), medium x1 (7 runs), medium x2 (2 runs), wide x1 (9 runs)
 
 Draw each scene as one clean, muted ink composition at soldier eye level. All people are stickmen. Alexander walks in a red cloak and plain diadem. You carry a round shield. Keep the same bronze Greek helmet, mule tack and ridge tent. Use simple flat figures on cards. Land each piece on its spoken cue. Slow push throughout b69-b88.
@@ -149,7 +149,7 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 6:46.7 | b67 | 2.8 | along the shore, drinking from holes dug in the beach. | S scene | s25-beach | Crop the water in the gravel hollow, keeping faces out. | same |
 | 6:49.9 | b68 | 2.9 | You get out. A great part of the | P photo | makran-exit | Western Makran coastal plain opening beyond the last ridge. | source |
 | 6:52.7 | b68 | 2.5 | army doesn't. Arrian never gives a total. | E explain | cream | Let the file dissolve before a total can form. | new |
-| 6:55.6 | b69 | 3.7 | But that's not the day Arrian picks. The helmet, he | P photo | arrian-profile | Second view of the identified Arrian bust, side light on the profile. Slow push-in. | source |
+| 6:55.6 | b69 | 3.7 | But that's not the day Arrian picks. The helmet, he | E explain | cream | Plain stickman Arrian with scroll: the helmet he picks. Slow push-in. | new |
 | 6:59.3 | b69 | 3.3 | says, is perhaps the finest thing Alexander ever did. | S scene | s07-bowl | Full frame on the bronze contour. Slow push-in. | same |
 | 7:02.9 | b70 | 3.2 | He's careful about it. Some writers, he says, | S scene | s03-relay | Far ridges in the haze above the pass at right. Slow push-in. | same |
 | 7:06.0 | b70 | 4.0 | put it earlier, in another country, far from this desert. | S scene | s04-thanks | Crop out all landmarks around the exchange. Slow push-in. | same |
@@ -170,7 +170,7 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 7:44.8 | b81 | 4.3 | And remember who's watching. An army that once told him no. | S scene | s12-bank | River line framed like the watchers. Slow push-in. | same |
 | 7:49.1 | b81 | 2.7 | That part is my read, not Arrian's: | S scene | s13-king | His eyes above the blurred ford. Slow push-in. | same |
 | 7:51.8 | b81 | 4.7 | after that river, he knows you have to want to follow him. | S scene | s11-stride | Your next step beside his. Slow push-in. | same |
-| 7:56.7 | b82 | 3.1 | Arrian's own verdict is three things. | P photo | arrian-detail | Identified Arrian bust, frontal detail on the attribution. Slow push-in. | source |
+| 7:56.7 | b82 | 3.1 | Arrian's own verdict is three things. | E explain | white | Plain stickman Arrian with scroll: his three-part verdict. Slow push-in. | new |
 | 7:59.8 | b82 | 0.5 | Endurance. | S scene | s06-file | Red cloak above the weary column. Slow push-in. | same |
 | 8:00.4 | b82 | 0.5 | Self-control. | S scene | s04-thanks | His hands around the level rim. Slow push-in. | same |
 | 8:00.9 | b82 | 3.1 | And skill at managing an army. | S scene | s15-council | Pan from his open palm to the silent officers. Slow push-in. | same |
@@ -210,8 +210,6 @@ Sourcing targets only. Verify identity and public domain or CC rights, retain cr
 | 6:24.8 | makran-drift | b64 | Wind streaks crossing sand in the Makran desert, filling a trail. |
 | 6:38.2 | makran-coast | b66 | Makran coast, Arabian Sea opening beyond a gravel beach. |
 | 6:49.9 | makran-exit | b68 | Western Makran coastal plain opening beyond the last ridge. |
-| 6:55.6 | arrian-profile | b69 | Second view of the identified Arrian bust, side light on the profile. |
-| 7:56.7 | arrian-detail | b82 | Identified Arrian bust, frontal detail on the attribution. |
 
 ## Scene list
 
