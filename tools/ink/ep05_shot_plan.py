@@ -66,7 +66,7 @@ b10|S|s08-supper|medium 3 Snap crop to your sideways glance at the live mule.|sa
 b11|S|s09-night|wide 7 Pan along moonlit shields, upper two thirds only (sleeper stays out of crop).|new
 b11|S|s10-skin|close 1 Push toward the flattened seams.|new
 b11|P|makran-dawn|Makran foothills at sunrise, light catching the upper folds.|source
-b11|S|s06-file|wide 8 Track the front rank under the rising sun.|same
+b11|S|s06-file|wide 8 Track the front rank under the climbing sun.|same
 b12|S|s11-stride|medium 2 Pull back from cloak to both walkers.|new
 b12|S|s11-stride|medium 2 Crop matching sandal furrows.|same
 b13|S|s07-bowl|close 2 Push toward the unreachable water.|new
@@ -188,7 +188,7 @@ b71|S|s10-skin|close 1 Dry mouth beneath the limp spout.|same
 b72|S|s03-relay|wide 2 Slow push toward the two runners.|same
 b73|S|s07-bowl|close 2 Tight on the paired cheek guards.|same
 b74|S|s07-bowl|close 2 Extreme detail of reflected sun in water.|same
-b75|S|s04-thanks|medium 3 Interlocking fingers at the handoff.|same
+b75|S|s04-thanks|medium 3 Hands side by side on the rim at the handoff.|same
 b76|S|s04-thanks|medium 3 His lowered forehead beneath the diadem.|same
 b77|S|s02-spill|close 1 Full vertical from rim to splash.|same
 b78|S|s05-faces|close 3 Centre the neighbour lifting his chin.|same

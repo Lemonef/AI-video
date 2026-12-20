@@ -36,7 +36,7 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 0:53.2 | b11 | 2.7 | The sun kills too, so you walk at | S scene | s09-night | Pan along moonlit shields, upper two thirds only (sleeper stays out of crop). | new |
 | 0:56.0 | b11 | 3.1 | night. But the water is far apart. So some | S scene | s10-skin | Push toward the flattened seams. | new |
 | 0:59.0 | b11 | 3.1 | mornings the sun comes up and you're still walking, | P photo | makran-dawn | Makran foothills at sunrise, light catching the upper folds. | source |
-| 1:02.1 | b11 | 2.7 | because you can't stop until you reach water. | S scene | s06-file | Track the front rank under the rising sun. | same |
+| 1:02.1 | b11 | 2.7 | because you can't stop until you reach water. | S scene | s06-file | Track the front rank under the climbing sun. | same |
 | 1:05.1 | b12 | 3.6 | And the king? There's no horse. He's walking. | S scene | s11-stride | Pull back from cloak to both walkers. | new |
 | 1:08.8 | b12 | 4.1 | Same sand as you. Just as thirsty as you. | S scene | s11-stride | Crop matching sandal furrows. | same |
 | 1:13.1 | b13 | 4.2 | He could have had that drink. You couldn't. So now, when you | S scene | s07-bowl | Push toward the unreachable water. | new |
@@ -158,7 +158,7 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 7:16.6 | b72 | 1.9 | A few men, running. | S scene | s03-relay | Slow push toward the two runners. Slow push-in. | same |
 | 7:18.7 | b73 | 0.8 | A helmet. | S scene | s07-bowl | Tight on the paired cheek guards. Slow push-in. | same |
 | 7:19.8 | b74 | 1.1 | A little water. | S scene | s07-bowl | Extreme detail of reflected sun in water. Slow push-in. | same |
-| 7:21.2 | b75 | 1.3 | He takes it. | S scene | s04-thanks | Interlocking fingers at the handoff. Slow push-in. | same |
+| 7:21.2 | b75 | 1.3 | He takes it. | S scene | s04-thanks | Hands side by side on the rim at the handoff. Slow push-in. | same |
 | 7:22.8 | b76 | 1.4 | He thanks them. | S scene | s04-thanks | His lowered forehead beneath the diadem. Slow push-in. | same |
 | 7:24.6 | b77 | 1.4 | He pours it out. | S scene | s02-spill | Full vertical from rim to splash. Slow push-in. | same |
 | 7:26.2 | b78 | 2.2 | And you feel better. | S scene | s05-faces | Centre the neighbour lifting his chin. Slow push-in. | same |
