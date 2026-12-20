@@ -3,14 +3,14 @@
 **WAV beat durations** | 8:37.7 | 0.3 s between beats. Within beats, cuts follow word proportions.
 Edit tools/ink/ep05_shot_plan.py and rerun after recording.
 
-- 167 pictures (scene 92, photo 23, explain 44, interrupt 3, words 5)
+- 167 pictures (scene 93, photo 23, explain 43, interrupt 3, words 5)
 - Distinct scenes = 28 (cap 28)
-- Reuses after first shot = s01-shield 3, s02-spill 3, s03-relay 4, s04-thanks 4, s05-faces 3, s06-file 4, s28-stain 1, s08-supper 2, s09-night 2, s10-skin 1, s11-stride 4, s07-bowl 3, s12-bank 4, s13-king 3, s14-camp 3, s15-council 2, s16-coenus 2, s17-tent 2, s18-cheers 1, s21-alone 2, s19-cart 1, s20-halter 2, s22-stream 1, s23-flood 1, s24-debris 1, s25-beach 1, s27-divide 3, s26-choice 1
+- Reuses after first shot = s01-shield 3, s02-spill 3, s03-relay 4, s04-thanks 4, s05-faces 3, s06-file 4, s28-stain 1, s08-supper 2, s09-night 2, s10-skin 1, s11-stride 4, s07-bowl 3, s12-bank 4, s13-king 3, s14-camp 3, s15-council 3, s16-coenus 2, s17-tent 2, s18-cheers 1, s21-alone 2, s19-cart 1, s20-halter 2, s22-stream 1, s23-flood 1, s24-debris 1, s25-beach 1, s27-divide 3, s26-choice 1
 - Longest playback distance run = 2
 - E/I before 120 s = 0
 - Longest gap without a P = 61.2 s (6:55.6-7:56.7)
 - Gaps over 75 s = none
-- Scene distance runs = close x1 (8 runs), medium x1 (8 runs), medium x2 (1 runs), wide x1 (8 runs), wide x2 (1 runs)
+- Scene distance runs = close x1 (8 runs), medium x1 (7 runs), medium x2 (2 runs), wide x1 (9 runs)
 
 Draw each scene as one clean, muted ink composition at soldier eye level. All people are stickmen. Alexander walks in a red cloak and plain diadem. You carry a round shield. Keep the same bronze Greek helmet, mule tack and ridge tent. Use simple flat figures on cards. Land each piece on its spoken cue. Slow push throughout b69-b88.
 
@@ -142,11 +142,11 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 6:27.3 | b64 | 2.2 | and the guides admit it. They're lost. | E explain | sand | Erase the last dotted trail beneath two stationary guide marks. | new |
 | 6:29.7 | b65 | 2.3 | So Alexander picks a direction. Left. He | E explain | white | Turn a red arrow left from the lost column. | new |
 | 6:32.0 | b65 | 4.2 | rides ahead with a few men. Their horses give out in the heat. | E explain | sand | Drop successive tack marks along the scouting trail. | new |
-| 6:36.3 | b65 | 1.6 | He keeps going with five. | S scene | s25-beach | Crop the six silhouettes against the cliffs. | new |
+| 6:36.3 | b65 | 1.6 | He keeps going with five. | S scene | s11-stride | Track the two pairs of sandals pressing ahead. | same |
 | 6:38.2 | b66 | 2.9 | And he finds the sea. He digs into the gravel | P photo | makran-coast | Makran coast, Arabian Sea opening beyond a gravel beach. | source |
-| 6:41.0 | b66 | 2.6 | on the beach, and there's fresh water under it. | S scene | s25-beach | Tilt from gravel to reflected sky in the seep. | same |
+| 6:41.0 | b66 | 2.6 | on the beach, and there's fresh water under it. | S scene | s25-beach | Tilt down to fresh water welling up between his scraping fingers. | new |
 | 6:43.9 | b67 | 2.8 | He comes back for the rest of you. Seven days | E explain | white | Double the scout track back to the waiting shields. | new |
-| 6:46.7 | b67 | 2.8 | along the shore, drinking from holes dug in the beach. | E explain | sea-blue | Seven day marks follow the shore from hollow to hollow. | new |
+| 6:46.7 | b67 | 2.8 | along the shore, drinking from holes dug in the beach. | S scene | s25-beach | Crop the water in the gravel hollow, keeping faces out. | same |
 | 6:49.9 | b68 | 2.9 | You get out. A great part of the | P photo | makran-exit | Western Makran coastal plain opening beyond the last ridge. | source |
 | 6:52.7 | b68 | 2.5 | army doesn't. Arrian never gives a total. | E explain | cream | Let the file dissolve before a total can form. | new |
 | 6:55.6 | b69 | 3.7 | But that's not the day Arrian picks. The helmet, he | P photo | arrian-profile | Second view of the identified Arrian bust, side light on the profile. Slow push-in. | source |
@@ -157,13 +157,13 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 7:12.7 | b71 | 3.6 | The sun's already up. You haven't reached water. You can't stop. | S scene | s10-skin | Dry mouth beneath the limp spout. Slow push-in. | same |
 | 7:16.6 | b72 | 1.9 | A few men, running. | S scene | s03-relay | Slow push toward the two runners. Slow push-in. | same |
 | 7:18.7 | b73 | 0.8 | A helmet. | S scene | s07-bowl | Tight on the paired cheek guards. Slow push-in. | same |
-| 7:19.8 | b74 | 1.1 | A little water. | S scene | s07-bowl | Extreme detail of reflected sun in water. Slow push-in. | same |
+| 7:19.8 | b74 | 1.1 | A little water. | S scene | s07-bowl | Extreme detail of white glint on the water. Slow push-in. | same |
 | 7:21.2 | b75 | 1.3 | He takes it. | S scene | s04-thanks | Hands side by side on the rim at the handoff. Slow push-in. | same |
 | 7:22.8 | b76 | 1.4 | He thanks them. | S scene | s04-thanks | His lowered forehead beneath the diadem. Slow push-in. | same |
 | 7:24.6 | b77 | 1.4 | He pours it out. | S scene | s02-spill | Full vertical from rim to splash. Slow push-in. | same |
 | 7:26.2 | b78 | 2.2 | And you feel better. | S scene | s05-faces | Centre the neighbour lifting his chin. Slow push-in. | same |
-| 7:28.7 | b79 | 3.5 | If he drinks, nothing changes for you. All you see | S scene | s27-divide | Tight imagined rim just shy of his lips. Slow push-in. | new |
-| 7:32.2 | b79 | 3.1 | is a king with water, and an army without. | S scene | s27-divide | Reveal the gap to the seven thirsty men. Slow push-in. | same |
+| 7:28.7 | b79 | 3.5 | If he drinks, nothing changes for you. All you see | S scene | s27-divide | Imagined (grade cue). Tight crop to suggest the rim just shy of his lips. Slow push-in. | new |
+| 7:32.2 | b79 | 3.1 | is a king with water, and an army without. | S scene | s27-divide | Imagined (grade cue). Reveal the gap to the seven thirsty men. Slow push-in. | same |
 | 7:35.6 | b80 | 3.1 | But he pours it. And every man watching | S scene | s02-spill | Wrists turning the helmet outward. Slow push-in. | same |
 | 7:38.7 | b80 | 2.7 | gets it, without a word. He's as | S scene | s05-faces | Three gazes converging off frame. Slow push-in. | same |
 | 7:41.4 | b80 | 3.1 | thirsty as you. And he's staying that way. | S scene | s11-stride | Cracked lips beneath the diadem. Slow push-in. | same |
@@ -173,14 +173,14 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 7:56.7 | b82 | 3.1 | Arrian's own verdict is three things. | P photo | arrian-detail | Identified Arrian bust, frontal detail on the attribution. Slow push-in. | source |
 | 7:59.8 | b82 | 0.5 | Endurance. | S scene | s06-file | Red cloak above the weary column. Slow push-in. | same |
 | 8:00.4 | b82 | 0.5 | Self-control. | S scene | s04-thanks | His hands around the level rim. Slow push-in. | same |
-| 8:00.9 | b82 | 3.1 | And skill at managing an army. | S scene | s11-stride | Matched walking rhythm from shoulder to knee. Slow push-in. | same |
+| 8:00.9 | b82 | 3.1 | And skill at managing an army. | S scene | s15-council | Pan from his open palm to the silent officers. Slow push-in. | same |
 | 8:04.3 | b83 | 3.0 | This is the man who watched you eat the mules | S scene | s20-halter | His eye framed inside the leather loop. Slow push-in. | same |
 | 8:07.3 | b83 | 3.0 | and said nothing. He knows what you need to see. | S scene | s05-faces | Isolate the farthest witness. Slow push-in. | same |
-| 8:10.6 | b84 | 3.8 | And it still cost him a drink he badly wanted. | S scene | s27-divide | Imagined glint between mouth and water. Slow push-in. | same |
+| 8:10.6 | b84 | 3.8 | And it still cost him a drink he badly wanted. | S scene | s27-divide | Imagined (grade cue). Glint between mouth and water. Slow push-in. | same |
 | 8:14.8 | b85 | 2.3 | So here you are again. Sun up. | S scene | s03-relay | The two runners, split rock at left. Slow push-in. | same |
 | 8:17.1 | b85 | 3.3 | Throat full of sand. And a king holding a helmet | S scene | s01-shield | Opening swallow framed tighter. Slow push-in. | same |
 | 8:20.4 | b85 | 3.0 | of water, tipping it out in front of you. | S scene | s28-stain | Black pebble at the instant of impact. Slow push-in. | same |
-| 8:23.7 | b86 | 5.5 | He could have drunk it. I don't think anyone would have blamed him. | S scene | s27-divide | Imagined profile facing the silent rank. Slow push-in. | same |
+| 8:23.7 | b86 | 5.5 | He could have drunk it. I don't think anyone would have blamed him. | S scene | s27-divide | Imagined (grade cue). Profile facing the silent rank. Slow push-in. | same |
 | 8:29.5 | b87 | 4.4 | So be honest. If they'd run that helmet to you instead. | S scene | s26-choice | Full shoulder view with bowl extended toward you. Slow push-in. | new |
 | 8:34.2 | b88 | 3.5 | Would you have drunk it? | S scene | s26-choice | Fill the frame with your thumbs and the untouched water. Hold. Slow push-in. | same |
 
@@ -243,6 +243,6 @@ Sourcing targets only. Verify identity and public domain or CC rights, retain cr
 | s22-stream | wide | 2 | b56 | You fill a skin by the tent while a companion sets a peg below a ridge. |
 | s23-flood | medium | 2 | b60 | You flee uphill with another man as black water tears through tent ropes. |
 | s24-debris | close | 0 | b62 | Torn rope, full skin and two sizes of sandal in flattened reeds. |
-| s25-beach | wide | 6 | b65 | Alexander and five scouts on foot beside a beach seep, cliffs behind. |
-| s27-divide | wide | 8 | b79 | Imagined drink. Alexander holds the rim near his lips opposite seven dry faces. |
+| s25-beach | wide | 6 | b66 | Alexander crouches on beach gravel. Fresh water wells up where he scrapes as five scouts watch. |
+| s27-divide | medium | 8 | b79 | Inland desert. Alexander holds the helmet at chest height below his lips opposite seven dry faces. |
 | s26-choice | medium | 1 | b87 | Over your shoulder, the full helmet rests in your hands above your shield. |

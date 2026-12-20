@@ -80,8 +80,8 @@ PLACE = {
     "s23-flood": INLAND,
     "s24-debris": INLAND,
     "s25-beach": BEACH,
-    "s26-choice": BEACH,
-    "s27-divide": BEACH,
+    "s26-choice": INLAND,
+    "s27-divide": INLAND,
 }
 CARRIED = ("Upside-down open-face Greek helmet of dull bronze, held open side up with water, never worn. "
            "Rounded crown at the bottom, a U-shaped notch dipping from the front rim with a brow ridge as its "
@@ -124,7 +124,7 @@ LIGHT = {
 SHOT = {
     "s07-bowl": "CLOSE looking down between two runners, only four gloves around the centred helmet at 60% height.",
     "s11-stride": "MEDIUM broadside, exactly two full walkers at 80% height, Alexander left and you right.",
-    "s12-bank": "WIDE from the ford, exactly seven men facing us at a slight angle, you nearest left at 42% height, six receding right.",
+    "s12-bank": "WIDE from the landward side looking toward the ford, exactly seven men facing us at a slight angle, you nearest left at 42% height, six receding right.",
     "s13-king": "CLOSE, Alexander alone, head at 52% height on left, pointing arm below his jaw reaching right.",
     "s14-camp": "MEDIUM, three seated men, you at 65% height left, two neighbours right by the river.",
     "s15-council": "WIDE through parted tent flaps, Alexander standing left at 46% height, exactly five seated officers across the right.",
@@ -137,9 +137,9 @@ SHOT = {
     "s22-stream": "WIDE, exactly two men, you kneeling left at 35% height, companion right beside a low tent.",
     "s23-flood": "MEDIUM, exactly two men running uphill right, you leading at 74% height, companion behind at 60%.",
     "s24-debris": "CLOSE straight down, zero people, paired sandals left and a trapped skin right.",
-    "s25-beach": "WIDE, exactly six on foot, Alexander and five scouts at 25% height across upper left against pale cliffs.",
+    "s25-beach": "WIDE, exactly six on foot, Alexander crouched at 40% height in the left foreground, five scouts watching behind him against pale cliffs.",
     "s26-choice": "MEDIUM over your left shoulder, you alone, olive shoulder left and helmet centred at 42% height above your shield.",
-    "s27-divide": "WIDE, exactly eight men, Alexander in right-facing profile left at 48% height, you and six others in a shallow rank right.",
+    "s27-divide": "MEDIUM, exactly eight men. Alexander in right-facing profile fills the left half, head 40% of frame height, helmet 30% directly below. You and six others form a smaller rank at right.",
     "s01-shield": "MEDIUM at soldier eye level, exactly one soldier left of centre, head to knees filling 72% of frame height, eyes up and right toward Alexander off frame. Lower legs and sandals outside frame.",
     "s03-relay": "WIDE at soldier eye level, small figures in a big landscape; the land fills most of the frame. Exactly two runners side by side in full stride moving right, just right of centre, shoulders almost touching; nearer man 28% of frame height watching the path, partner half a step behind at 25% looking down at the helmet between them.",
     "s02-spill": "CLOSE, camera at standing soldier eye height, tilted down. Exactly one figure, Alexander just right of centre, framed from the lower cuirass at his waist to his sandals at 65% of frame height, sandals just above the lower fifth. Head, mouth and shoulders outside frame above the top edge.",
@@ -159,7 +159,7 @@ SCENES = {
     "s12-bank": ("soldier", "his army told him no. Not one step further.",
         "You plant both sandals clear of your grounded shield. Six more bronze rims bar the crossing behind you. All eyes on the king off left. Leave a continuous strip of fields above the river bend. A spear butt and wicker creel frame your feet."),
     "s13-king": ("alexander", "And he gave in.",
-        "His arm still points across the river but his eyes search the rank off left. Keep fingertip inside frame, jaw clenched and eyes above the soft ford. Bronze cloak pin and stitched sword belt catch the light."),
+        "His arm still points across the river but his eyes look off RIGHT toward the rank. Keep fingertip inside frame, jaw clenched and eyes above the soft ford. Bronze cloak pin and stitched sword belt catch the light."),
     "s14-camp": ("soldier", "You've walked all the way to India.",
         "You watch your awl draw thread through a frayed strap above your grounded shield. A soot-black pot leads right to neighbours murmuring face to face. Space three tied packs along the bottom."),
     "s15-council": ("alexander", "his speech, and asks if anyone disagrees.",
@@ -167,7 +167,7 @@ SCENES = {
     "s16-coenus": ("body", "Then one older officer. Coenus.",
         "Isolate the lowered eyes and tight grip on a bronze cup below the standing man's face. Grey-haired Coenus looks steadily off left toward the king, lips just parting. A wool mantle hangs over a folding stool. No applause."),
     "s17-tent": ("soldier", "He won't see even his closest officers.",
-        "Three bowed heads face the embers between a clay pot and bronze ladle. Leave the lane clear to the officer staring at a thick pale knot beside his face on the red-trimmed royal flap. Tent sealed."),
+        "Your shield lies flat on the ground beside you. Three bowed heads face the embers between a clay pot and bronze ladle. Leave the lane clear to the officer staring at a thick pale knot beside his face on the red-trimmed royal flap. Tent sealed."),
     "s18-cheers": ("soldier", "The whole camp shouts. Most of you are crying.",
         "Two men hug with one arm each, wet cheeks apart, free palms raised toward the red-trimmed flap. You shout through tears in the same direction. A dropped wool cap and tipped clay cup lie below."),
     "s19-cart": ("body", "So you smash the wagons.",
@@ -182,12 +182,12 @@ SCENES = {
         "Black water snaps the tent ropes low left beside a ripped peg and overturned wicker pannier. Both look uphill. Silhouette your shield and right-hand spear separately against the slope, tip inside frame."),
     "s24-debris": ("empty", "You camped there for the water.",
         "An adult sandal and a tiny child's sandal lie side by side in flattened wet reeds. Torn rope leads to a bulging stoppered waterskin wedged under a bent tent pole. No bodies or blood."),
-    "s25-beach": ("alexander", "He keeps going with five.",
-        "Five scouts watch Alexander crouch to scrape shingle. Keep all six silhouettes together above a dry gravel shelf. Isolate the sea at far right and the sky-reflecting freshwater seep below the shelf for the later tilt. A leather flask and spear shaft border the gravel."),
+    "s25-beach": ("alexander", "He digs into the gravel on the beach, and there's fresh water under it.",
+        "Alexander scrapes beach gravel with one hand. Fresh water wells up between his fingers in the very hollow he digs. Keep the wet gravel and glint clear of his knees. A leather flask and spear shaft border the gravel."),
     "s26-choice": ("soldier", "Would you have drunk it?",
         "You look down at the water just placed in both gloves. Keep both thumbs apart on the near rim around an unbroken reflection. Your shield hangs from your left forearm, bronze edge and braided grip below the crown. No sip or spill."),
     "s27-divide": ("both", "is a king with water, and an army without.",
-        "Imagined choice. Alexander raises the level helmet just short of cracked lips, eyes on the water. Preserve a bright gap above the rim and a broad empty gap to seven dry faces watching him. A flattened skin and cracked clay cup lie at their feet. No contact or spill."),
+        "Alexander holds the full helmet level in both gloves at chest height, eyes down. Leave clear daylight between cracked lips and rim. Align a white glint on the water beneath his mouth. Seven dry faces watch across an empty gap. No drinking, tipping or spill."),
     "s01-shield": ("soldier", "You're one of Alexander's soldiers. You're dying of thirst.",
         "Moments after the pour, at the same spot. The viewer-soldier sags over the shield, shoulders slumped, cracked lips, "
         "swallowing hard, eyes up and right toward Alexander off frame. "
@@ -416,8 +416,8 @@ def write_scene(key, who, vo, action, masters):
         if who in ("soldier", "both"):
             refs.append(("VIEWER-SOLDIER IDENTITY", masters["soldier"]))
             costume = COSTUME["soldier"]
-            if key in ("s14-camp", "s22-stream"):
-                costume = costume.replace("on the left arm", "on the ground" if key == "s14-camp" else "on the back")
+            if key in ("s12-bank", "s14-camp", "s17-tent", "s22-stream"):
+                costume = costume.replace("on the left arm", "on the ground" if key != "s22-stream" else "on the back")
             if key == "s22-stream":
                 costume = costume.replace("flat brown leather waterskin on a cross-body strap at the right hip", "brown leather waterskin in both gloves")
             people += " " + costume
@@ -427,8 +427,6 @@ def write_scene(key, who, vo, action, masters):
         refs.append(("HELMET SHAPE ONLY", f"{INK}/crops/s04-helmet.png"))
         action += " " + CARRIED
     goal = f'{SHOT[key]} Ep05 VO: "{vo}"'
-    if key == "s25-beach":
-        goal += " b65 crop only the six against cliffs, excluding sea and seep. Reveal beach and water at b66."
     prompt = f"""COMPOSITION: {SHOT[key]}
 {CLEAN_LOOK}{PLACE[key]} {LIGHT[key]}. Keep the sun disc outside the frame, even in reflections.
 {people}

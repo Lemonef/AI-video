@@ -38,9 +38,9 @@ COMPOSITIONS = {
     "s22-stream": "You fill a skin by the tent while a companion sets a peg below a ridge.",
     "s23-flood": "You flee uphill with another man as black water tears through tent ropes.",
     "s24-debris": "Torn rope, full skin and two sizes of sandal in flattened reeds.",
-    "s25-beach": "Alexander and five scouts on foot beside a beach seep, cliffs behind.",
+    "s25-beach": "Alexander crouches on beach gravel. Fresh water wells up where he scrapes as five scouts watch.",
     "s26-choice": "Over your shoulder, the full helmet rests in your hands above your shield.",
-    "s27-divide": "Imagined drink. Alexander holds the rim near his lips opposite seven dry faces.",
+    "s27-divide": "Inland desert. Alexander holds the helmet at chest height below his lips opposite seven dry faces.",
 }
 
 # Beat | kind | background or file | picture | state
@@ -172,11 +172,11 @@ b64|P|makran-drift|Wind streaks crossing sand in the Makran desert, filling a tr
 b64|E|sand|Erase the last dotted trail beneath two stationary guide marks.|new
 b65|E|white|Turn a red arrow left from the lost column.|new
 b65|E|sand|Drop successive tack marks along the scouting trail.|new
-b65|S|s25-beach|wide 6 Crop the six silhouettes against the cliffs.|new
+b65|S|s11-stride|medium 2 Track the two pairs of sandals pressing ahead.|same
 b66|P|makran-coast|Makran coast, Arabian Sea opening beyond a gravel beach.|source
-b66|S|s25-beach|wide 6 Tilt from gravel to reflected sky in the seep.|same
+b66|S|s25-beach|wide 6 Tilt down to fresh water welling up between his scraping fingers.|new
 b67|E|white|Double the scout track back to the waiting shields.|new
-b67|E|sea-blue|Seven day marks follow the shore from hollow to hollow.|new
+b67|S|s25-beach|wide 6 Crop the water in the gravel hollow, keeping faces out.|same
 b68|P|makran-exit|Western Makran coastal plain opening beyond the last ridge.|source
 b68|E|cream|Let the file dissolve before a total can form.|new
 b69|P|arrian-profile|Second view of the identified Arrian bust, side light on the profile.|source
@@ -187,13 +187,13 @@ b70|S|s01-shield|medium 1 Your knuckles at the shield edge.|same
 b71|S|s10-skin|close 1 Dry mouth beneath the limp spout.|same
 b72|S|s03-relay|wide 2 Slow push toward the two runners.|same
 b73|S|s07-bowl|close 2 Tight on the paired cheek guards.|same
-b74|S|s07-bowl|close 2 Extreme detail of reflected sun in water.|same
+b74|S|s07-bowl|close 2 Extreme detail of white glint on the water.|same
 b75|S|s04-thanks|medium 3 Hands side by side on the rim at the handoff.|same
 b76|S|s04-thanks|medium 3 His lowered forehead beneath the diadem.|same
 b77|S|s02-spill|close 1 Full vertical from rim to splash.|same
 b78|S|s05-faces|close 3 Centre the neighbour lifting his chin.|same
-b79|S|s27-divide|wide 8 Tight imagined rim just shy of his lips.|new
-b79|S|s27-divide|wide 8 Reveal the gap to the seven thirsty men.|same
+b79|S|s27-divide|medium 8 Imagined (grade cue). Tight crop to suggest the rim just shy of his lips.|new
+b79|S|s27-divide|medium 8 Imagined (grade cue). Reveal the gap to the seven thirsty men.|same
 b80|S|s02-spill|close 1 Wrists turning the helmet outward.|same
 b80|S|s05-faces|close 3 Three gazes converging off frame.|same
 b80|S|s11-stride|medium 2 Cracked lips beneath the diadem.|same
@@ -203,16 +203,16 @@ b81|S|s11-stride|medium 2 Your next step beside his.|same
 b82|P|arrian-detail|Identified Arrian bust, frontal detail on the attribution.|source
 b82|S|s06-file|wide 8 Red cloak above the weary column.|same
 b82|S|s04-thanks|medium 3 His hands around the level rim.|same
-b82|S|s11-stride|medium 2 Matched walking rhythm from shoulder to knee.|same
+b82|S|s15-council|wide 6 Pan from his open palm to the silent officers.|same
 b83|S|s20-halter|close 1 His eye framed inside the leather loop.|same
 b83|S|s05-faces|close 3 Isolate the farthest witness.|same
-b84|S|s27-divide|wide 8 Imagined glint between mouth and water.|same
+b84|S|s27-divide|medium 8 Imagined (grade cue). Glint between mouth and water.|same
 b85|S|s03-relay|wide 2 The two runners, split rock at left.|same
 b85|S|s01-shield|medium 1 Opening swallow framed tighter.|same
 b85|S|s28-stain|close 0 Black pebble at the instant of impact.|same
-b86|S|s27-divide|wide 8 Imagined profile facing the silent rank.|same
+b86|S|s27-divide|medium 8 Imagined (grade cue). Profile facing the silent rank.|same
 b87|S|s26-choice|medium 1 Full shoulder view with bowl extended toward you.|new
-b88|S|s26-choice|medium 1 Fill the frame with your thumbs and the untouched water. Hold.|same
+b88|S|s26-choice|close 1 Fill the frame with your thumbs and the untouched water. Hold.|same
 """
 
 # First word of each new picture (1-based) where the delivery sets the cut.

@@ -1,4 +1,4 @@
 # Plan check: ep05-s25-beach
-brief-sha256: c4487a1bc30823db3050c7d637741da81f6304169a1e0d84e8356a08a199915d
+brief-sha256: 2c5a91fcff1ec40fc64845881f58e2bf665cda15bf9cdaac423c8b31b5050736
 
 VERDICT: PENDING
