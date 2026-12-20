@@ -33,7 +33,7 @@ Draw each scene as one clean, muted ink composition at soldier eye level. All pe
 | 0:40.2 | b9 | 4.5 | Out here, the mules keep dying "of the heat". And | S scene | s08-supper | Pan from mule to spare halter. | new |
 | 0:44.6 | b9 | 4.5 | every time one does, there's meat for dinner. Nobody asks. | P photo | greek-bowl | Classical Greek black-glaze bowl, museum object. Push into the empty interior. | source |
 | 0:49.4 | b10 | 3.5 | Funny how the heat only kills the ones you can eat. | S scene | s08-supper | Snap crop to your sideways glance at the live mule. | same |
-| 0:53.2 | b11 | 2.7 | The sun kills too, so you walk at | S scene | s09-night | Pan along moonlit shields. | new |
+| 0:53.2 | b11 | 2.7 | The sun kills too, so you walk at | S scene | s09-night | Pan along moonlit shields, upper two thirds only (sleeper stays out of crop). | new |
 | 0:56.0 | b11 | 3.1 | night. But the water is far apart. So some | S scene | s10-skin | Push toward the flattened seams. | new |
 | 0:59.0 | b11 | 3.1 | mornings the sun comes up and you're still walking, | P photo | makran-dawn | Makran foothills at sunrise, light catching the upper folds. | source |
 | 1:02.1 | b11 | 2.7 | because you can't stop until you reach water. | S scene | s06-file | Track the front rank under the rising sun. | same |

@@ -63,7 +63,7 @@ b8|P|makran-basin|Gedrosia today. Makran desert basin framed by bare ridges.|sou
 b9|S|s08-supper|medium 3 Pan from mule to spare halter.|new
 b9|P|greek-bowl|Classical Greek black-glaze bowl, museum object. Push into the empty interior.|source
 b10|S|s08-supper|medium 3 Snap crop to your sideways glance at the live mule.|same
-b11|S|s09-night|wide 7 Pan along moonlit shields.|new
+b11|S|s09-night|wide 7 Pan along moonlit shields, upper two thirds only (sleeper stays out of crop).|new
 b11|S|s10-skin|close 1 Push toward the flattened seams.|new
 b11|P|makran-dawn|Makran foothills at sunrise, light catching the upper folds.|source
 b11|S|s06-file|wide 8 Track the front rank under the rising sun.|same

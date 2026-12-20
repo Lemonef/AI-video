@@ -61,28 +61,32 @@ LOOK = ("Hand-inked storybook scene, wide 16:9. Thick crisp charcoal outlines, m
         "One connected set fills every edge with depth from near to far. Gedrosian desert, Makran coast, "
         "325 BC. ")
 SAMPLES = ("s01-shield", "s03-relay", "s02-spill")
+SPILL = f"{INK}/scenes/s02-spill.png"
+# Arrian 6.26. The samples and these cuts (first use of s06) span about 30 seconds.
+# Preserve approved sample wording. Only a camera reversal can change the lit side.
+POUR_LIGHT = "Harsh white HIGH morning sun from upper left"
 LIGHT = {
     "s01-shield": "Harsh white morning sun from upper left",
     "s02-spill": "Harsh white morning sun from upper left",
     "s03-relay": "Harsh white morning sun from upper left",
-    "s04-thanks": "White morning sun from high right",
-    "s05-faces": "Low morning sun from the right catching the shield rims",
-    "s06-file": "Rising sun low behind the left ridge casting long shadows across the file",
-    "s28-stain": "Harsh white morning sun from upper left",
+    "s04-thanks": POUR_LIGHT,
+    "s05-faces": POUR_LIGHT + " and in front of the men, catching all three shield rims",
+    "s06-file": POUR_LIGHT,
+    "s28-stain": POUR_LIGHT,
     "s08-supper": "Late sun low on the right casting long shadows across camp",
     "s09-night": "Night. Cool moonlight from high left, silver edges on bronze, blue-grey sand and dark ridges under stars.",
-    "s10-skin": "Hard morning sun from high on the left grazing the leather seams",
+    "s10-skin": "First light of dawn. Soft low light grazes the leather seams. Pale sky grades from cool blue above to warm straw at the horizon. The sun is not yet harsh. Pale ochre sand and bare brown ridges in dawn haze.",
 }
 SHOT = {
     "s01-shield": "MEDIUM at soldier eye level, exactly one soldier left of centre, head to knees filling 72% of frame height, eyes up and right toward Alexander off frame. Lower legs and sandals outside frame.",
     "s03-relay": "WIDE at soldier eye level, small figures in a big landscape; the land fills most of the frame. Exactly two runners side by side in full stride moving right, just right of centre, shoulders almost touching; nearer man 28% of frame height watching the path, partner half a step behind at 25% looking down at the helmet between them.",
     "s02-spill": "CLOSE, camera at standing soldier eye height, tilted down. Exactly one figure, Alexander just right of centre, framed from the lower cuirass at his waist to his sandals at 65% of frame height, sandals just above the lower fifth. Head, mouth and shoulders outside frame above the top edge.",
-    "s04-thanks": "MEDIUM at eye level, exactly three men waist up. Two runners left, Alexander right at 75% of frame height. Centre the level helmet just below his bowed forehead. Keep the exchange against plain sky.",
-    "s05-faces": "CLOSE at eye level, exactly three faces above shield rims, stepping back from left to right. Heads fill 48%, 39% and 32% of frame height. Leave clear air around each face and beyond the farthest.",
-    "s06-file": "WIDE looking up the file, exactly eight men. Seven raised shields sweep from lower left toward Alexander on the right third. Nearest man 38% of frame height, leader 25%. Leave the front rank and red cloak clear against the ridge.",
-    "s28-stain": "CLOSE looking down, no people. Only the pouring helmet lip enters at top centre. Centre the flat black pebble and leave a broad ring of clean sand around the impact.",
+    "s04-thanks": "MEDIUM at eye level, exactly three men waist up. Two runners left, Alexander right at 75% of frame height. Centre the level helmet at Alexander's CHEST height. His head bows over it, mouth well above the rim with a wide gap. Keep ridges low and the exchange against plain sky. No ground visible.",
+    "s05-faces": "CLOSE at eye level, exactly three faces stepping back from left to right, each above its own shield rim, three rims in all. Heads fill 48%, 39% and 32% of frame height. Leave clear gaps between heads and space beyond the farthest so each head can be cropped alone.",
+    "s06-file": "WIDE looking up the file, exactly eight men. Seven raised shields sweep from lower left toward Alexander on the right third. Nearest man 38% of frame height, leader 25%. Alexander is on slightly higher ground so his red cloak stands clear above the front rank against the ridge.",
+    "s28-stain": "CLOSE looking straight down at the ground. No people, horizon, ridges or sky. Only a short segment of the pouring helmet lip enters at top centre. Centre the flat black pebble and leave a broad ring of clean sand around the impact.",
     "s08-supper": "MEDIUM at seated eye level, exactly three men and one live mule. Mule left, viewer-soldier centre at 65% of frame height, two companions behind. Keep the bowl and empty halter together on the lower right third.",
-    "s09-night": "WIDE from a low rise, exactly seven men. Six march away from mid-left to upper right between ridges, nearest 28% of frame height. Directly below the file leave the whole sleeper clear in the lower third.",
+    "s09-night": "WIDE from a low rise, exactly seven men. Six march away from mid-left to upper right between ridges, nearest 28% of frame height. Keep the whole sleeper in the lower third with a clear strip of sand separating him from the rear marcher.",
     "s10-skin": "CLOSE in profile, exactly one soldier. Head fills 45% of frame height. Stack the entire flattened skin, limp spout and open mouth down the centre with room above the seams and below the chin.",
 }
 SCENES = {
@@ -102,32 +106,33 @@ SCENES = {
         "on the sand in front of his sandals, in the lower fifth of the frame. Show the whole drop and the first small dark splash. A heel print and layered shale "
         "at the edge of the wash give depth. No puddle. " + HELMET),
     "s04-thanks": ("alexander", "He took it. He thanked them. And he",
-        "The bareheaded runners in sand and faded blue-grey tunics watch Alexander nod thanks. Each still supports "
-        "one side as both his gloves close around the rim, fingers interlocking with theirs. Water level, no spill. "
-        "Keep the white band and lowered brow distinct. A coiled pack rope and wooden tent peg edge the near corner. " + HELMET),
+        "The bareheaded runners in sand and faded blue-grey tunics carry no shields or waterskins. They watch Alexander nod thanks. "
+        "Each supports one side of the rim with Alexander's glove beside his own, hands side by side, fingers never interlocking. "
+        "Water level, no spill. The helmet stays at his chest, never near his mouth. Keep the white band and lowered brow distinct. " + HELMET),
     "s05-faces": ("soldier", "They look better. Stronger.",
-        "Three bareheaded neighbours in dusty sand, grey and olive tunics straighten together. Bright eyes nearest, "
+        "Three bareheaded neighbours in sand, grey and faded blue tunics straighten together. Bright eyes nearest, "
         "middle chin lifting, far man's brows easing. All three look up at the same point off right. "
-        "A knotted leather sling and a bronze shield rim cross the near edge below their mouths."),
+        "A knotted leather sling crosses the nearest bronze shield rim below the first man's mouth."),
     "s06-file": ("alexander", "up, as if every man had just had a drink.",
-        "Alexander strides right on foot, lips cracked, eyes ahead. His red cloak lifts above the weary front rank. "
-        "Seven bareheaded infantrymen in faded tunics look after him, lifting round bronze-rimmed wooden shields "
-        "to shoulder height as they step out. A broken spear shaft and cracked clay water jar flank the near tracks."),
+        "Seven tired bareheaded infantrymen in faded tunics lift round bronze-rimmed wooden shields to shoulder height "
+        "as they step out after Alexander. Their eyes follow him as he strides right on foot, eyes ahead. "
+        "A broken spear shaft and cracked clay water jar flank the near tracks."),
     "s28-stain": ("alexander", "From watching water hit the sand.",
         "One thin thread from the tipped rim hits the pebble. A few sharp droplets jump as a small uneven patch "
-        "of pale sand turns dark beneath it. No puddle. A snapped sandal thong and clay jar sherd sit at the near corners. " + HELMET),
+        "of pale sand turns dark beneath it. No puddle. A snapped sandal thong and clay jar sherd sit at the near corners."),
     "s08-supper": ("soldier", 'Out here, the mules keep dying "of the heat". And',
         "You sit facing a shallow clay bowl of cooked meat but cut your eyes left to the mule twitching one long ear. "
-        "Its own halter is buckled. A spare leather halter lies open beside the bowl on a reed mat, nose loop empty. "
+        "Your shield lies flat on the ground beside your right hip, off your arm and clear of your sideways glance. "
+        "The live mule wears a buckled dark halter. The pale leather halter of a mule already eaten lies open beside the bowl on a reed mat, nose loop empty. "
         "Two bareheaded men in grey tunics study the cooking embers behind you. No gore."),
     "s09-night": ("soldier", "The sun kills too, so you walk at",
-        "You bring up the rear, eyes on five bareheaded men in dusty tunics ahead. Separate the six moonlit shield "
-        "rims along the bend. One other soldier sleeps curled in the sand, cheek on his arm. "
+        "You bring up the rear, eyes on five bareheaded men in dusty tunics ahead. Six shields total, one per marcher. "
+        "Separate the six moonlit rims along the bend. A soldier with no shield sleeps curled in the sand, cheek on his arm. "
         "A loose sandal and a rolled wool cloak lie beside him in the foreground."),
     "s10-skin": ("soldier", "night. But the water is far apart. So some",
         "Still walking, you tip your head back and squeeze your one brown waterskin between both gloves. "
         "Pinched stitched seams meet above the spout. Eyes on the gap above cracked lips. No drop. "
-        "Shield slung on your back, its bronze rim and the slack leather carrying strap frame the near shoulder."),
+        "A taut leather strap over the near shoulder carries the weight of the shield on your back. Its bronze rim frames the shoulder."),
 }
 
 
@@ -146,10 +151,16 @@ def write(key, out, context, goal, refs, prompt, review, *, scene=False):
     batch = ("\nAfter all three samples exist, Claude displays them together beside the approved ep04 style "
              "images and checks camera distance, pose, prop placement within the frame and colour before bulk "
              "approval. Do not save a contact sheet." if key in SAMPLES else "")
-    if key in ("sheet-alexander", "s02-spill", "s03-relay", "s04-thanks", "s28-stain"):
+    if key == "s28-stain":
+        prerequisite = prerequisite.replace("master sheet PNG", "approved s02 PNG")
+    if key in ("sheet-alexander", "s02-spill", "s03-relay"):
         context.append(HELMET_REF)
         refs += f"\n- {HELMET_LABEL}: {HELMET_REF}"
         review += " A helmet shaped like the thumbnail's poured helmet passes; small cheek guards are fine."
+    elif key == "s04-thanks":
+        context.append(SPILL)
+        refs += f"\n- HELMET SHAPE ONLY (deep rounded dome and rolled rim, ignore pouring pose): {SPILL}"
+        review += " Match the approved s02 helmet. Small cheek guards are fine."
     if scene:
         review += (" Figure heights are targets. Within 10 percentage points of each target passes. "
                    "Redo only for larger scale deviations. Framing rules (e.g. the helmet fully in frame) win over the height band; in s03 the nearer man must be taller than his partner. Reject rougher texture only if it shows hatching, "
@@ -240,7 +251,8 @@ Bottom row of twelve head and neck studies: calm, thirsty, exhausted, startled, 
         role = ("BODY STYLE ONLY (stickman build and line weight; these are NOT the same man)"
                 if key in ("s03-relay", "s05-faces") else "CHARACTER IDENTITY")
         if key == "s28-stain":
-            role = "POUR CONTINUITY ONLY (Alexander stays outside the crop)"
+            identity = SPILL
+            role = "POUR CONTINUITY ONLY (match pebble, sand, splash and lip curvature of the same deep rounded helmet; show only the rim segment)"
         context = [identity, *STYLE]
         if key in ("s04-thanks", "s06-file"):
             context.append(masters["soldier"])
@@ -267,14 +279,20 @@ Bottom row of twelve head and neck studies: calm, thirsty, exhausted, startled, 
                       + " Keep Alexander's blond hair beneath the diadem. No helmet worn. Other men hairless.")
         elif key in ("s08-supper", "s09-night", "s10-skin"):
             costume = COSTUME[who]
-            if key == "s10-skin":
+            if key == "s08-supper":
+                costume = costume.replace("on the left arm", "on the ground beside him")
+            elif key == "s10-skin":
                 costume = costume.replace(" at the right hip", "").replace("on the left arm", "on the back")
             people += " " + costume
         light = LIGHT[key]
-        if key != "s09-night":
+        if key == "s28-stain":
+            light += ", pale ochre sand fills the frame."
+        elif key not in ("s09-night", "s10-skin"):
             light += ", pale ochre sand, bare brown ridges softened by heat haze."
-            if key not in SAMPLES:
-                light += " Keep the sun disc outside the frame."
+        if key in ("s04-thanks", "s05-faces", "s06-file"):
+            light += " No sunburst or glow behind ridges."
+        if key not in SAMPLES and key != "s09-night":
+            light += " Keep the sun disc outside the frame."
         prompt = f"""COMPOSITION: {SHOT[key]}
 {LOOK}{light}
 {people}
