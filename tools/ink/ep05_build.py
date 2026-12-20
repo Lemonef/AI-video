@@ -14,7 +14,8 @@ END_HOLD = 1.7
 OUTRO = 7
 PHOTOS_USED = {'makran-basin', 'makran-dawn', 'greek-bowl',
                'alexander-portrait', 'alexander-victory', 'beas-bank',
-               'makran-track', 'beas-bend', 'alexander-herm'}
+               'makran-track', 'beas-bend', 'alexander-herm', 'alexander-profile',
+               'indus-downstream', 'makran-escarpment', 'makran-sand'}
 # Fractional source bounds picked by eye on a gridded view.
 PHOTO_CROP = {
     'makran-basin': (0.10, 0.40, 0.90, 1.00),  # Drop empty sky.

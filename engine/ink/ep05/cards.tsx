@@ -7,12 +7,13 @@ import {beatAt} from './kit';
 const useBeat = (beat: Parameters<typeof beatAt>[0], cut: number) =>
   useCurrentFrame() + t(cut) - beatAt(beat);
 const line = {stroke: INK, strokeWidth: 12, strokeLinejoin: 'round', strokeLinecap: 'round'} as const;
-const Shield = ({fade = 0}: {fade?: number}) => <g {...line}>
+export const Shield = ({fade = 0}: {fade?: number}) => <g {...line}>
   <circle r="139" fill="white" stroke="#c5bcae"/>
   <g opacity={1-fade}>
     <circle r="139" fill="#dca54f"/>
     <circle r="111" fill={RED} strokeWidth="7"/>
-    <path d="M-66 55 L0 -72 66 55" stroke={PAPER} strokeWidth="24" fill="none"/>
+    {Array.from({length:8}, (_,i) => <path key={i} transform={`rotate(${45*i})`}
+      d="M-14 -17L0 -99L14 -17Z" fill={PAPER} stroke="none"/>)}
     <circle r="24" fill={YELLOW} strokeWidth="7"/>
   </g>
 </g>;
@@ -160,7 +161,7 @@ const Persia = () => {
     {fold<1 && f>=t(.72) && <At x={960} y={560} s={slam(f,t(.72),1.3)*(1-fold)}>
       <Marker size={264} color={PAPER} line={19}>PERSIA</Marker>
     </At>}
-    {f>=land-6 && <Svg><g transform={`translate(960 ${y}) scale(2.55)`} {...line} strokeWidth="6">
+    {f>=land-6 && <Svg><g transform={`translate(960 ${y}) scale(${2.55+4.65*ramp(f,land+6,land+17)})`} {...line} strokeWidth="6">
       <path d="M-131 62H131M-103 62L-27 -61H36L105 62Z" fill="#ae4a2d"/>
       <path d="M-103 62L-27 -61L42 62Z" fill={PAPER}/>
       <path d="M-27 -56V62M-36 24L-18 35M-18 24L-36 35" fill="none"/>
