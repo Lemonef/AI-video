@@ -1,0 +1,4 @@
+# Plan check: ep05-s20-halter-fix
+brief-sha256: 4806566ff63330dd1557e4e582b6a7895db117748492d04d3b7c1077ba2ba818
+
+VERDICT: PENDING
