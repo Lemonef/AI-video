@@ -29,7 +29,7 @@ b15||beas-bank||.5 .5 1.1
 b15|his|s13-king|.5 .5 1|.42 .42 1.12
 b16||desert-meets-sea||.5 .5 1.1
 b17||Seesaw
-b18||s13-king|.3 .32 1.7|.32 .3 1.85
+b18||s43-they-see|.5 .42 1.2|.5 .4 1.35
 b18|no|NO
 b19||beas-bend||.5 .5 1.1
 b19||EightYears
@@ -51,7 +51,7 @@ b28||Fork
 b28||GuiltTrip
 b29||s17-tent|.78 .5 1.7|.8 .5 1.9
 b30||PersiaTent
-b31||s17-tent|.4 .6 1.35|.5 .5 1
+b31||s14-camp|.75 .45 1.45|.74 .43 1.6
 b32||Staring
 b33||ThreeDays
 b33||Omen
@@ -85,8 +85,8 @@ b49||s21-alone|.36 .45 1.4|.5 .5 1
 b50||s09-night|.5 .5 1|.5 .55 1.12
 b50|so|s36-sleepers|.4 .55 1.1|.3 .68 1.5
 b51||Dots
-b52||s21-alone|.5 .5 1|.42 .48 1.1
-b52|a|s37-lost|.5 .5 1|.62 .55 1.3
+b52||s37-lost|.5 .5 1|.55 .52 1.12
+b52|a|s37-lost|.62 .56 1.45|.64 .58 1.7
 b52|arian|dune-sea||.5 .5 1.1
 b53||s38-gulp|.5 .5 1|.5 .46 1.1
 b53||CampShort
@@ -99,8 +99,8 @@ b58||Silence
 b59||StreamRiver
 b60||s23-flood|.2 .56 1.6|.22 .56 1.5
 b61||s23-flood|.6 .45 1.3|.66 .42 1.4
-b62||s24-debris|.5 .5 1|.5 .5 1.08
-b62|so|makran-wadi||.5 .5 1.1
+b62||makran-wadi||.5 .5 1.1
+b62|so|s24-debris|.5 .5 1|.5 .5 1.08
 b62|and|s24-debris|.4 .66 1.35|.36 .74 1.85
 b63||s24-debris|.7 .48 1.5|.7 .48 1.65
 b64||nushki-wind||.5 .5 1.1
@@ -111,8 +111,7 @@ b65|he#2|s41-six|.5 .5 1|.62 .58 1.25
 b66||makran-coast||.5 .5 1.1
 b66|he#2|s25-beach|.5 .5 1|.42 .52 1.1
 b66||FreshWater
-b67||s25-beach|.4 .35 1.4|.42 .4 1.2
-b67|seven|s42-shore|.35 .5 1.2|.6 .55 1.05
+b67||s42-shore|.5 .5 1|.56 .52 1.12
 b68||s44-out|.5 .5 1|.5 .4 1.15
 b68||NoTotal
 b69||ArrianPicks
@@ -129,8 +128,7 @@ b77||s45-pour-front|.5 .5 1|.52 .5 1.08
 b78||s05-faces|.42 .42 1.15|.4 .4 1.25
 b79||s27-divide|.5 .5 1|.42 .45 1.12
 b79||Gap
-b80||s45-pour-front|.5 .42 1.2|.5 .5 1
-b80|and|s43-they-see|.5 .45 1.12|.5 .5 1
+b80||s43-they-see|.5 .45 1.15|.5 .5 1
 b80|he's|s30-kingwalk|.5 .5 1.15|.5 .45 1.4
 b81||s12-bank|.35 .45 1.25|.5 .5 1
 b81||MyRead

@@ -275,7 +275,7 @@ def main():
 def finish(voice):
     # Correct the broad limiter's loudness loss with a short true-peak guard.
     oversample, block, pad = 4, at(10), at(.1)
-    guard, margin = at(.006), .35
+    guard, margin = at(.006), .9   # AAC overshoots up to .75 dB
     measured = measure(voice)[0]
     voice *= gain(TARGET-measured)
     envelope = np.empty(len(voice), dtype="f")

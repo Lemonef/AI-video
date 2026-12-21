@@ -13,6 +13,14 @@ export const MAX_PHOTO_ZOOM = 1.12;
 export const EXEMPT = [0, 1.66, 295.3, 369.8, 439.8] as const;
 
 export const beatAt = (beat: keyof typeof voice) => t(voice[beat].start);
+// A photo from another place than the story says so on screen; places from assets/ink/photos/CREDITS.md.
+const PHOTO_PLACE: Record<string, string> = {
+  'beas-bank': 'BEAS RIVER, INDIA',
+  'indus-downstream': 'INDUS RIVER, SKARDU',
+  'dune-slope': 'MARANJAB DESERT, IRAN',
+  'dune-sea': 'MARANJAB DESERT, IRAN',
+  'nushki-wind': 'NUSHKI DESERT, PAKISTAN',
+};
 type View = [x: number, y: number, zoom: number];
 export type Shot = [seconds: number, file: string, start: View, end?: View];
 const paper = '#f7efdc';
@@ -69,6 +77,11 @@ export const Picture: React.FC<{shot: Shot; frames: number}> = ({shot, frames}) 
               border: `7px solid ${INK}`, boxShadow: '0 16px 0 rgba(29,26,24,.22)', transform: 'rotate(-1deg)'}}/>
           </AbsoluteFill>}
       </AbsoluteFill>
+      {!scene && PHOTO_PLACE[name] && <At x={960} y={985}>
+        <div style={{background: 'white', padding: '6px 26px', border: `5px solid ${INK}`, whiteSpace: 'nowrap'}}>
+          <Hand size={52}>{PHOTO_PLACE[name]}</Hand>
+        </div>
+      </At>}
     </AbsoluteFill>
   );
 };

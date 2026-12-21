@@ -3,7 +3,7 @@ import type {Shot} from './kit';
 // Cut v3, written by tools/ink/ep05_shots_v3.py; edit its table, not this file.
 export const MINUTE4: Shot[] = [
   [179.34, 'PersiaTent', [0.5, 0.5, 1]],   // b30
-  [185.58, 's17-tent', [0.4, 0.6, 1.35], [0.5, 0.5, 1]],   // b31
+  [185.58, 's14-camp', [0.75, 0.45, 1.45], [0.74, 0.43, 1.6]],   // b31
   [188.51, 'Staring', [0.5, 0.5, 1]],   // b32
   [194.00, 'ThreeDays', [0.5, 0.5, 1]],   // b33
   [195.72, 'Omen', [0.5, 0.5, 1]],   // b33
