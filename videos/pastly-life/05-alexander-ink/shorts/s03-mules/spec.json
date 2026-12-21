@@ -1,0 +1,67 @@
+{
+ "_doc": "ep05 Short, cut from the finished v5 video. Read by tools/ink/make_short.py -> engine/ink/parts/shorts/.",
+ "id": "ep05-s03",
+ "fps": 30,
+ "video": "videos/pastly-life/05-alexander-ink/final/05-v5.mp4",
+ "voice": "engine/ink/ep05/voice.json",
+ "script": "videos/pastly-life/05-alexander-ink/assets/vo/beats.json",
+ "words": "videos/pastly-life/05-alexander-ink/assets/vo/words.json",
+ "beats": [
+  "b9",
+  "b10",
+  "b45",
+  "b46",
+  "b47",
+  "b48",
+  "b49"
+ ],
+ "hook": [
+  {
+   "text": "THE MULES DIED"
+  },
+  {
+   "text": "\"OF THE HEAT\"",
+   "color": "orange"
+  },
+  {
+   "text": "SURE."
+  }
+ ],
+ "end_card": {
+  "seconds": 2.5,
+  "sound_from": "end",
+  "lines": [
+   {
+    "text": "SO WHO"
+   },
+   {
+    "text": "GOT OUT?",
+    "color": "orange"
+   },
+   {
+    "text": "FULL STORY BELOW"
+   }
+  ]
+ },
+ "captions": {
+  "max_words": 3,
+  "hold_gap_frames": 10
+ },
+ "thumb": {
+  "out": "thumb_s03_mules.jpg",
+  "scene": "videos/pastly-life/05-alexander-ink/shorts/s03-mules/scene.png",
+  "focus_x": 0.5,
+  "lines": [
+   [
+    "WHO ATE",
+    "white",
+    0.36
+   ],
+   [
+    "THE MULES?",
+    "yellow",
+    0.36
+   ]
+  ]
+ }
+}

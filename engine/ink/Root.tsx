@@ -1,5 +1,5 @@
 import {Ep05Samples, EP05_SAMPLES_FRAMES} from './ep05/v3/samples';
-import {InkShortEp04S01, INK_SHORT_EP04_S01_FRAMES, InkShortEp04S02, INK_SHORT_EP04_S02_FRAMES, InkShortEp04S03, INK_SHORT_EP04_S03_FRAMES, InkShortEp01S01, INK_SHORT_EP01_S01_FRAMES, InkShortEp01S02, INK_SHORT_EP01_S02_FRAMES, InkShortEp02S01, INK_SHORT_EP02_S01_FRAMES, InkShortEp02S02, INK_SHORT_EP02_S02_FRAMES, InkShortEp02S03, INK_SHORT_EP02_S03_FRAMES, InkShortEp03S01, INK_SHORT_EP03_S01_FRAMES, InkShortEp03S02, INK_SHORT_EP03_S02_FRAMES, InkShortEp03S03, INK_SHORT_EP03_S03_FRAMES} from './compositions/InkShort';
+import {InkShortFile, calcInkShortFile, INK_SHORT_FILE_DEFAULT, InkShortEp04S01, INK_SHORT_EP04_S01_FRAMES, InkShortEp04S02, INK_SHORT_EP04_S02_FRAMES, InkShortEp04S03, INK_SHORT_EP04_S03_FRAMES, InkShortEp01S01, INK_SHORT_EP01_S01_FRAMES, InkShortEp01S02, INK_SHORT_EP01_S02_FRAMES, InkShortEp02S01, INK_SHORT_EP02_S01_FRAMES, InkShortEp02S02, INK_SHORT_EP02_S02_FRAMES, InkShortEp02S03, INK_SHORT_EP02_S03_FRAMES, InkShortEp03S01, INK_SHORT_EP03_S01_FRAMES, InkShortEp03S02, INK_SHORT_EP03_S02_FRAMES, InkShortEp03S03, INK_SHORT_EP03_S03_FRAMES} from './compositions/InkShort';
 import {Composition} from 'remotion';
 import {CardLibrary, CARD_LIBRARY_FRAMES} from './compositions/CardLibrary';
 import {CardLibrary2, CARD_LIBRARY2_FRAMES} from './compositions/CardLibrary2';
@@ -18,6 +18,7 @@ import {InkDirected, INKDIRECTED_FRAMES, calcInkDirected, DIRECTED_DEFAULT} from
 import {Ink60, INK60_FRAMES, INK15_FRAMES} from './ink/ep1';
 export const Root = () => (
   <>
+    <Composition id="InkShortFile" component={InkShortFile} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={INK_SHORT_FILE_DEFAULT} calculateMetadata={calcInkShortFile}/>
     <Composition id="InkShortEp01S01" component={InkShortEp01S01} width={1080} height={1920} fps={30} durationInFrames={INK_SHORT_EP01_S01_FRAMES}/>
     <Composition id="InkShortEp01S02" component={InkShortEp01S02} width={1080} height={1920} fps={30} durationInFrames={INK_SHORT_EP01_S02_FRAMES}/>
     <Composition id="InkShortEp02S01" component={InkShortEp02S01} width={1080} height={1920} fps={30} durationInFrames={INK_SHORT_EP02_S01_FRAMES}/>

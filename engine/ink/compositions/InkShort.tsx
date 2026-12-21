@@ -143,3 +143,8 @@ export const INK_SHORT_EP04_S02_FRAMES = ep04s02.totalFrames;
 export const InkShortEp04S02: React.FC = () => <InkShort data={ep04s02}/>;
 export const INK_SHORT_EP04_S03_FRAMES = ep04s03.totalFrames;
 export const InkShortEp04S03: React.FC = () => <InkShort data={ep04s03}/>;
+
+/** Any Short cut from a finished video (ep05 on): `--props` = a file {data: <parts/shorts/*.json>}. No new export per Short. */
+export const InkShortFile: React.FC<{data: ShortData}> = ({data}) => <InkShort data={data}/>;
+export const calcInkShortFile = ({props}: {props: {data: ShortData}}) => ({durationInFrames: props.data.totalFrames, fps: props.data.fps});
+export const INK_SHORT_FILE_DEFAULT = {data: ep04s01 as ShortData};

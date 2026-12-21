@@ -1,0 +1,70 @@
+{
+ "_doc": "ep05 Short, cut from the finished v5 video. Read by tools/ink/make_short.py -> engine/ink/parts/shorts/.",
+ "id": "ep05-s01",
+ "fps": 30,
+ "video": "videos/pastly-life/05-alexander-ink/final/05-v5.mp4",
+ "voice": "engine/ink/ep05/voice.json",
+ "script": "videos/pastly-life/05-alexander-ink/assets/vo/beats.json",
+ "words": "videos/pastly-life/05-alexander-ink/assets/vo/words.json",
+ "beats": [
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b6",
+  "b7",
+  "b79",
+  "b80",
+  "b87",
+  "b88"
+ ],
+ "hook": [
+  {
+   "text": "ALEXANDER POURED"
+  },
+  {
+   "text": "THE WATER AWAY"
+  },
+  {
+   "text": "WHY?",
+   "color": "orange"
+  }
+ ],
+ "end_card": {
+  "seconds": 2.5,
+  "sound_from": "end",
+  "lines": [
+   {
+    "text": "WOULD YOU"
+   },
+   {
+    "text": "DRINK IT?",
+    "color": "orange"
+   },
+   {
+    "text": "FULL STORY BELOW"
+   }
+  ]
+ },
+ "captions": {
+  "max_words": 3,
+  "hold_gap_frames": 10
+ },
+ "thumb": {
+  "out": "thumb_s01_pour.jpg",
+  "scene": "videos/pastly-life/05-alexander-ink/shorts/s01-pour/scene.png",
+  "focus_x": 0.32,
+  "lines": [
+   [
+    "WHY POUR",
+    "white",
+    0.36
+   ],
+   [
+    "IT OUT?!",
+    "yellow",
+    0.4
+   ]
+  ]
+ }
+}
