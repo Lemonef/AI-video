@@ -58,7 +58,6 @@ export const ArrianPicks: React.FC = () => {
       </g>)}
     </Svg>
     {/* The right recess is flat shadow, behind the dusty helmet only. */}
-    {f < HELMET && <Svg><path d="M1675 280 H1920 V619 H1675Z" fill="#183c40" opacity={0.42}/></Svg>}
     <Person n="arrian_point" x={300} foot={1040} h={780} r={nod * 2.5 + bow * 4} s={1 - nod * 0.018 - bow * 0.065}/>
     <Sticker n="helmet_dry" x={hx} foot={hf} h={hh} r={-7 * Math.sin(lift * Math.PI) + pulse(f, PERHAPS, 17) * 3}/>
     <Svg>
