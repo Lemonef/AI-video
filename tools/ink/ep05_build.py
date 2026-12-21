@@ -14,10 +14,10 @@ END_HOLD = 1.7
 OUTRO = 7
 PHOTOS_USED = {'makran-basin', 'makran-dawn', 'greek-bowl',
                'alexander-portrait', 'alexander-victory', 'beas-bank',
-               'makran-track', 'beas-bend', 'alexander-herm', 'alexander-profile',
-               'indus-downstream', 'makran-escarpment', 'makran-sand',
-               'makran-dunes', 'makran-pool', 'makran-ridge', 'makran-wadi',
-               'makran-drift', 'makran-coast', 'makran-exit'}
+               'desert-meets-sea', 'beas-bend', 'alexander-herm', 'alexander-profile',
+               'indus-downstream', 'makran-escarpment', 'dune-slope',
+               'dune-sea', 'makran-pool', 'makran-ridge', 'makran-wadi',
+               'nushki-wind', 'makran-coast', 'makran-exit'}
 # Fractional source bounds picked by eye on a gridded view.
 PHOTO_CROP = {
     'makran-basin': (0.10, 0.40, 0.90, 1.00),  # Drop empty sky.
@@ -25,7 +25,8 @@ PHOTO_CROP = {
     'greek-bowl': (0.13, 0.08, 0.92, 0.88),  # Trim neighbouring vessels.
     'beas-bank': (0.00, 0.20, 0.75, 1.00),  # Drop power pylons top right (0.85 still showed one, Claude 12-21).
     'beas-bend': (0.00, 0.00, 1.00, 0.88),  # Drop the burned-in camera date stamp.
-    'alexander-herm': (0.28, 0.03, 0.82, 0.42),  # Head only; the herm base carries an inscription (no photo of text).
+    'nushki-wind': (0.00, 0.00, 1.00, 0.93),  # Drop the photographer's burned-in signature (credited instead).
+    'alexander-herm': (0.10, 0.00, 0.96, 0.46),  # Whole head and shoulders (Zen 12-21: the tight crop hid it); the herm base carries an inscription (no photo of text).
 }
 
 

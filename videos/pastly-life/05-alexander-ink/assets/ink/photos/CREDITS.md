@@ -24,3 +24,9 @@ SA = https://creativecommons.org/licenses/by-sa/4.0/ (3.0 for makran-exit). Deri
 - makran-coast.jpg (orig 5472x3600): "Kund Malir Beach, Balochistan.jpg" by Furqanlw, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kund_Malir_Beach,_Balochistan.jpg
 - makran-exit.jpg (3264x2448): "Hungol Landscape.JPG" by Bilal Mirza, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Hungol_Landscape.JPG . Hingol area plain; coast not visible.
 - makran-track.jpg (orig 6000x4000): "Road snaking through Hangol.jpg" by Col Mian Zahid, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Road_snaking_through_Hangol.jpg . Modern asphalt road (Makran Coastal Highway, Hingol), no vehicles.
+
+## Batch 3 (picked 2026-12-21 for cut v3). Replaces makran-sand / makran-dunes / makran-drift (one purple photo used 3 times) and makran-track (modern road).
+- nushki-wind.jpg (3840x2560): "Desert, Nushki District, Pakistan.jpg" by Sherbaz jamaldini, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Desert,_Nushki_District,_Pakistan.jpg . Inland Balochistan, not the Makran coast; signature cropped out, credit kept here.
+- dune-sea.jpg (3840x2560): "A sand dune in the Maranjab Desert of Iran- Photographer Mostafa Meraji 12.jpg" by Mostafameraji, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:A_sand_dune_in_the_Maranjab_Desert_of_Iran-_Photographer_Mostafa_Meraji_12.jpg . Central Iran, stand-in dunes.
+- dune-slope.jpg (3840x2560): "A sand dune in the Maranjab Desert, located in the middle of the Kavir National Park IRAN 01.jpg" by Mostafameraji, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:A_sand_dune_in_the_Maranjab_Desert,_located_in_the_middle_of_the_Kavir_National_Park_IRAN_01.jpg . Central Iran, stand-in dunes.
+- desert-meets-sea.jpg (2048x1371): "Kund Malir Hangol Pakistan (121067443).jpeg" by Fahim Akhter, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Kund_Malir_Hangol_Pakistan_(121067443).jpeg . Makran coast.
