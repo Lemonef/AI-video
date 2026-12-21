@@ -3,7 +3,7 @@
 Written by `tools/ink/ep05_shot_plan_v3.py`; edit the script, not this file. Times are rough (share of letters); the build cuts on real word times.
 Scene crops stay at or below 2.0x with every named head inside the frame. Photos are shown whole. A drawing is used at most 2 times.
 
-**147 pictures:** scene 73 (50% of pictures, 46% of time), photo 17 (12% of pictures, 9% of time), explain 33 (22% of pictures, 30% of time), interrupt 18 (12% of pictures, 12% of time), words 6 (4% of pictures, 3% of time). New drawings: 18.
+**147 pictures:** scene 73 (50% of pictures, 45% of time), photo 17 (12% of pictures, 9% of time), explain 35 (24% of pictures, 32% of time), interrupt 16 (11% of pictures, 11% of time), words 6 (4% of pictures, 3% of time). New drawings: 18.
 
 | at | sec | beat | from the words | kind | picture | what is seen |
 |---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@ Scene crops stay at or below 2.0x with every named head inside the frame. Photos
 | 2:17.8 | 3.2 | b23 | Silence | scene | s16-coenus | officers look at the floor |
 | 2:21.0 | 2.0 | b24 | A long one | interrupt | crickets | completely empty white card; one cricket hops across it and stops |
 | 2:23.0 | 3.8 | b25 | Then one older | scene | s16-coenus | Coenus stands up, whole figure, face clear |
-| 2:26.9 | 6.2 | b26 | He says what | explain | many-few | a crowd of card soldiers fills the frame edge to edge; row after row fades until five are left |
+| 2:26.9 | 6.2 | b26 | He says what | explain | many-few | a crowd of card soldiers fills the frame edge to edge; a wave takes them until five are left |
 | 2:33.0 | 5.8 | b26 | The men want | scene | s32-home (new) | the family at the door |
 | 2:38.8 | 3.1 | b27 | The officers clap | explain | clap-cry | two officers side by side: one claps, the clap shakes a tear off the other |
 | 2:41.9 | 2.7 | b28 | Alexander is furious | photo | alexander-herm | the marble head, whole head and shoulders |
@@ -74,7 +74,7 @@ Scene crops stay at or below 2.0x with every named head inside the frame. Photos
 | 4:03.2 | 3.0 | b39 | through a desert | explain | three-ways | same map, no cut: the coast line gets a pin, "YOU" |
 | 4:06.2 | 6.9 | b40 | Why this road | scene | s34-locals (new) | the locals warn him |
 | 4:13.2 | 7.2 | b40 | once came out | explain | queen-cyrus | the desert as a wide sand band: a queen comes out with twenty tiny people, then Cyrus with seven; both armies were big going in |
-| 4:20.3 | 5.8 | b41 | You hear that | interrupt | two-brains | split screen, same seven people: the soldier sees seven gravestones, Alexander sees a trophy |
+| 4:20.3 | 5.8 | b41 | You hear that | interrupt | two-brains | split screen, same seven people: the soldier sees a field of graves with seven survivors, Alexander sees seven winners |
 | 4:26.1 | 3.4 | b42 | That's one reason | explain | beat-them | podium: queen third, Cyrus second, first step empty, Alexander climbs towards it |
 | 4:29.5 | 4.1 | b42 | The other is | explain | feed-ships | coast from the side: army on land passes grain sacks to the ships that sail beside it |
 | 4:33.5 | 5.2 | b43 | That's Nearchus's | explain | one-witness | a witness stand with one man, Nearchus; every other chair in the room is empty |
@@ -98,15 +98,15 @@ Scene crops stay at or below 2.0x with every named head inside the frame. Photos
 | 5:34.8 | 4.5 | b52 | Arrian says they | photo | dune-sea | real dunes like waves |
 | 5:39.3 | 5.3 | b53 | And when you | scene | s38-gulp (new) | men throw themselves at the water |
 | 5:44.6 | 4.8 | b53 | So Alexander | explain | camp-short | the pool on the right, a rope line, the camp set far to the left; the soldier strains on a leash towards the water |
-| 5:49.4 | 4.3 | b54 | Out here, even | interrupt | drop-warning | one friendly blue drop turns round: warning-sign face |
+| 5:49.4 | 4.3 | b54 | Out here, even | interrupt | drop-warning | one clean blue drop falls, turns black and lands as a skull |
 | 5:53.7 | 1.7 | b55 | And it does | words | black | black, only sound |
 | 5:55.4 | 3.9 | b56 | One night | scene | s22-stream | camp by the small stream |
 | 5:59.3 | 4.3 | b56 | Far off | scene | s39-storm-far (new) | rain on the far mountains nobody sees |
 | 6:03.6 | 2.4 | b57 | Middle of | explain | moon | small unlit tent under a big moon, one snore line |
 | 6:06.0 | 1.9 | b58 | A roar | words | black | black, the roar |
-| 6:07.8 | 2.0 | b59 | The stream | scene | s23-flood | the water arrives |
-| 6:09.8 | 1.7 | b60 | And it's in | scene | s23-flood | closer, tents go |
-| 6:11.5 | 2.2 | b61 | You grab | interrupt | grab | video-game choice screen, two seconds on the timer: weapons or everything else; the hand grabs weapons |
+| 6:07.8 | 2.0 | b59 | The stream | explain | stream-river | from above, dark blue: the thin stream swells sideways without stopping until it swallows every tent |
+| 6:09.8 | 1.7 | b60 | And it's in | scene | s23-flood | water between the tents, ropes snap |
+| 6:11.5 | 2.2 | b61 | You grab | scene | s23-flood | the two men run uphill with shield and spear |
 | 6:13.7 | 2.5 | b62 | In the morning | scene | s24-debris | the wrecked camp |
 | 6:16.2 | 2.2 | b62 | So are the | photo | makran-wadi | the real dry flood channel |
 | 6:18.3 | 4.2 | b62 | And most of | explain | small-things | white, silent: one child's sandal and a toy horse in a drying puddle |
@@ -114,8 +114,8 @@ Scene crops stay at or below 2.0x with every named head inside the frame. Photos
 | 6:24.8 | 2.4 | b64 | Then the wind | photo | nushki-wind | real wind on real sand |
 | 6:27.2 | 2.5 | b64 | and the guides | scene | s40-guides (new) | the guides give up |
 | 6:29.7 | 2.4 | b65 | So Alexander | interrupt | left | a compass spins like a wheel of fortune and stops on LEFT |
-| 6:32.1 | 4.2 | b65 | He rides | scene | s41-six (new) | six men, broken horses |
-| 6:36.3 | 1.9 | b65 | He keeps | explain | six-left | a row of riders; horses drop out one by one, six walkers go on |
+| 6:32.1 | 4.2 | b65 | He rides | explain | six-left | a row of riders; horses drop out one by one, six walkers go on |
+| 6:36.3 | 1.9 | b65 | He keeps | scene | s41-six (new) | Alexander and five men walk on, the horses stay behind |
 | 6:38.2 | 1.3 | b66 | And he finds | photo | makran-coast | the real beach |
 | 6:39.5 | 2.5 | b66 | He digs | scene | s25-beach | he digs, water comes up |
 | 6:41.9 | 2.0 | b66 | there's fresh | explain | fresh-water | cut through the beach: salt sea on one side, rain water resting under the gravel, his hole reaches it |
@@ -146,7 +146,7 @@ Scene crops stay at or below 2.0x with every named head inside the frame. Photos
 | 7:56.7 | 7.5 | b82 | Arrian's own | explain | verdict | card Arrian places three weights on a table: endurance, self-control, managing an army |
 | 8:04.3 | 4.1 | b83 | This is the man | scene | s08-supper | the supper again, he turns his face away |
 | 8:08.4 | 2.2 | b83 | He knows | scene | s13-king | he looks at his men |
-| 8:10.6 | 4.1 | b84 | And it still | interrupt | temptation | the helmet follows him like an advert that cannot be closed; he pushes it away with a shaking arm |
+| 8:10.6 | 4.1 | b84 | And it still | explain | shadow | card Alexander walks away from the helmet; his shadow on the ground turns round and reaches for it |
 | 8:14.8 | 3.7 | b85 | So here you | scene | s01-shield | the first picture again |
 | 8:18.4 | 5.3 | b85 | And a king | scene | s20-halter | his face from below, low sun |
 | 8:23.7 | 5.8 | b86 | He could have | scene | s27-divide | imagined drink once more, fading |

@@ -7,9 +7,9 @@ Three sample cards for the Pastly ep05 video (1920x1080, 30 fps). The owner reje
 
 # Files
 
-- `engine/ink/ep05/v3/people.tsx` (new): `Person`, a copy of ep04 kit's `Person` that reads `ink/cast_card/<name>.png`, plus any small shared piece the cards need.
-- `engine/ink/ep05/v3/samples.tsx` (new): `ManyFew`, `TwoBrains`, `WhoCarries`, and `Ep05Samples`, which plays them one after another, each with its voice file.
-- `engine/ink/Root.tsx`: register the composition `Ep05Samples`.
+- `engine/ink/ep05/v3/people.tsx` (new): a Person component, a copy of ep04 kit's Person that reads from the ink/cast_card public folder, plus any small shared piece the cards need.
+- `engine/ink/ep05/v3/samples.tsx` (new): the three cards ManyFew, TwoBrains, WhoCarries, and Ep05Samples, which plays them one after another, each with its voice file.
+- `engine/ink/Root.tsx`: register the composition Ep05Samples.
 
 # Art that exists (transparent PNG, use it; never draw a person or an animal in code)
 

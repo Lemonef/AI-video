@@ -80,7 +80,7 @@ b22|So he calls|S|s15-council|full tent, everybody in frame
 b23|Silence|S|s16-coenus|officers look at the floor
 b24|A long one|I|crickets|completely empty white card; one cricket hops across it and stops
 b25|Then one older|S|s16-coenus|Coenus stands up, whole figure, face clear
-b26|He says what|E|many-few|a crowd of card soldiers fills the frame edge to edge; row after row fades until five are left
+b26|He says what|E|many-few|a crowd of card soldiers fills the frame edge to edge; a wave takes them until five are left
 b26|The men want|S|s32-home|the family at the door
 b27|The officers clap|E|clap-cry|two officers side by side: one claps, the clap shakes a tear off the other
 b28|Alexander is furious|P|alexander-herm|the marble head, whole head and shoulders
@@ -104,7 +104,7 @@ b39|On the way|E|three-ways|map: the army splits three ways, elephants inland, s
 b39|through a desert|E|three-ways|same map, no cut: the coast line gets a pin, "YOU"
 b40|Why this road|S|s34-locals|the locals warn him
 b40|once came out|E|queen-cyrus|the desert as a wide sand band: a queen comes out with twenty tiny people, then Cyrus with seven; both armies were big going in
-b41|You hear that|I|two-brains|split screen, same seven people: the soldier sees seven gravestones, Alexander sees a trophy
+b41|You hear that|I|two-brains|split screen, same seven people: the soldier sees a field of graves with seven survivors, Alexander sees seven winners
 b42|That's one reason|E|beat-them|podium: queen third, Cyrus second, first step empty, Alexander climbs towards it
 b42|The other is|E|feed-ships|coast from the side: army on land passes grain sacks to the ships that sail beside it
 b43|That's Nearchus's|E|one-witness|a witness stand with one man, Nearchus; every other chair in the room is empty
@@ -128,15 +128,15 @@ b52|A few follow|S|s37-lost|tiny man among dunes like waves
 b52|Arrian says they|P|dune-sea|real dunes like waves
 b53|And when you|S|s38-gulp|men throw themselves at the water
 b53|So Alexander|E|camp-short|the pool on the right, a rope line, the camp set far to the left; the soldier strains on a leash towards the water
-b54|Out here, even|I|drop-warning|one friendly blue drop turns round: warning-sign face
+b54|Out here, even|I|drop-warning|one clean blue drop falls, turns black and lands as a skull
 b55|And it does|W|black|black, only sound
 b56|One night|S|s22-stream|camp by the small stream
 b56|Far off|S|s39-storm-far|rain on the far mountains nobody sees
 b57|Middle of|E|moon|small unlit tent under a big moon, one snore line
 b58|A roar|W|black|black, the roar
-b59|The stream|S|s23-flood|the water arrives
-b60|And it's in|S|s23-flood|closer, tents go
-b61|You grab|I|grab|video-game choice screen, two seconds on the timer: weapons or everything else; the hand grabs weapons
+b59|The stream|E|stream-river|from above, dark blue: the thin stream swells sideways without stopping until it swallows every tent
+b60|And it's in|S|s23-flood|water between the tents, ropes snap
+b61|You grab|S|s23-flood|the two men run uphill with shield and spear
 b62|In the morning|S|s24-debris|the wrecked camp
 b62|So are the|P|makran-wadi|the real dry flood channel
 b62|And most of|E|small-things|white, silent: one child's sandal and a toy horse in a drying puddle
@@ -144,8 +144,8 @@ b63|You camped|S|s24-debris|the trapped water skin, whole picture
 b64|Then the wind|P|nushki-wind|real wind on real sand
 b64|and the guides|S|s40-guides|the guides give up
 b65|So Alexander|I|left|a compass spins like a wheel of fortune and stops on LEFT
-b65|He rides|S|s41-six|six men, broken horses
-b65|He keeps|E|six-left|a row of riders; horses drop out one by one, six walkers go on
+b65|He rides|E|six-left|a row of riders; horses drop out one by one, six walkers go on
+b65|He keeps|S|s41-six|Alexander and five men walk on, the horses stay behind
 b66|And he finds|P|makran-coast|the real beach
 b66|He digs|S|s25-beach|he digs, water comes up
 b66|there's fresh|E|fresh-water|cut through the beach: salt sea on one side, rain water resting under the gravel, his hole reaches it
@@ -176,7 +176,7 @@ b81|you have to want|S|s06-file|the file follows him
 b82|Arrian's own|E|verdict|card Arrian places three weights on a table: endurance, self-control, managing an army
 b83|This is the man|S|s08-supper|the supper again, he turns his face away
 b83|He knows|S|s13-king|he looks at his men
-b84|And it still|I|temptation|the helmet follows him like an advert that cannot be closed; he pushes it away with a shaking arm
+b84|And it still|E|shadow|card Alexander walks away from the helmet; his shadow on the ground turns round and reaches for it
 b85|So here you|S|s01-shield|the first picture again
 b85|And a king|S|s20-halter|his face from below, low sun
 b86|He could have|S|s27-divide|imagined drink once more, fading
