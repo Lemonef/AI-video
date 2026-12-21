@@ -155,7 +155,7 @@ SCENES = {
     "s07-bowl": ("body", "He could have had that drink. You couldn't.",
         "Two gloves per side cradle the bronze clear of both cheek pieces. Leave sand around the whole contour and a sharp white glint in the still water between the guards. Leather wrist ties and a linen cuff edge the shot."),
     "s11-stride": ("both", "And the king? There's no horse. He's walking.",
-        "Both look ahead and step right in sync, equally cracked lips under lifted chins. Separate the red cloak from your shoulder and keep both leading sandals equally buried in parallel furrows. A rawhide lash and jar neck flank the tracks."),
+        "Both look ahead and step right in sync, equally tired plain mouths under lifted chins. Separate the red cloak from your shoulder and keep both leading sandals equally buried in parallel furrows. A rawhide lash and jar neck flank the tracks."),
     "s12-bank": ("soldier", "his army told him no. Not one step further.",
         "You plant both sandals clear of your grounded shield. Six more bronze rims bar the crossing behind you. All eyes on the king off left. Leave a continuous strip of fields above the river bend. A spear butt and wicker creel frame your feet."),
     "s13-king": ("alexander", "And he gave in.",
@@ -187,9 +187,9 @@ SCENES = {
     "s26-choice": ("soldier", "Would you have drunk it?",
         "You look down at the water just placed in both gloves. Keep both thumbs apart on the near rim around an unbroken reflection. Your shield hangs from your left forearm, bronze edge and braided grip below the crown. No sip or spill."),
     "s27-divide": ("both", "is a king with water, and an army without.",
-        "Alexander holds the full helmet level in both gloves at chest height, eyes down. Leave clear daylight between cracked lips and rim. Align a white glint on the water beneath his mouth. Seven dry faces watch across an empty gap. No drinking, tipping or spill."),
+        "Alexander holds the full helmet level in both gloves at chest height, eyes down. Leave clear daylight between his mouth and the rim. Align a white glint on the water beneath his mouth. Seven dry faces watch across an empty gap. No drinking, tipping or spill."),
     "s01-shield": ("soldier", "You're one of Alexander's soldiers. You're dying of thirst.",
-        "Moments after the pour, at the same spot. The viewer-soldier sags over the shield, shoulders slumped, cracked lips, "
+        "Moments after the pour, at the same spot. The viewer-soldier sags over the shield, shoulders slumped, small worried open mouth, "
         "swallowing hard, eyes up and right toward Alexander off frame. "
         "Sandal prints curve into a dry wash between shelves of fractured rock."),
     "s03-relay": ("soldier", "A few men found a little water in the rocks and ran it to him in a helmet, like treasure.",
@@ -229,7 +229,7 @@ SCENES = {
         "A loose sandal and a rolled wool cloak lie beside him in the foreground."),
     "s10-skin": ("soldier", "night. But the water is far apart. So some",
         "Still walking, you tip your head back and squeeze your one brown waterskin between both gloves. "
-        "Pinched stitched seams meet above the spout. Eyes on the gap above cracked lips. No drop. "
+        "Pinched stitched seams meet above the spout. Eyes on the gap above his open mouth. No drop. "
         "A taut leather strap over the near shoulder carries the weight of the shield on your back. Its bronze rim frames the shoulder."),
 }
 
