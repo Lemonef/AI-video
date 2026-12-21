@@ -24,7 +24,8 @@ MASTER = WORK / "master.wav"
 VOICE = json.loads((ROOT / "engine/ink/ep05/voice.json").read_text())
 RATE, FPS, CHANNELS = 48000, 30, 2
 TARGET, CEILING, AAC_MARGIN = -14, -1.5, 1.0
-VOICE_LEVEL, EVEN, MAX_GAIN = -16, .95, 7
+GLIDE = .4   # seconds a voice level change takes
+VOICE_LEVEL, EVEN, MAX_GAIN = -16, .6, 7   # .95 was for separate takes; one acted take keeps its loud and soft
 BED, DUCK, GATE_EDGE = -33, 5, .25
 CROSS, FINAL_FADE = 1.4, 4
 LOOKAHEAD, RELEASE = .004, .060
@@ -238,19 +239,21 @@ def main():
     if len(voice) != at(end):
         raise ValueError(f"Check {RAW.name} duration")
     gate = np.zeros(len(voice), dtype="f")
-    previous, last = 0, 1
+    # One take: neighbouring lines can touch, so the level glides (GLIDE s) instead of
+    # stepping at a line start, which would be heard as a jump mid-sentence.
+    level_curve = np.ones(len(voice), dtype="f")
+    moves = []
     for key, row in VOICE.items():
         if not row["sec"]:
             continue
         left = at(start(int(key[1:])))
         right = left + at(row["sec"])
-        clip = voice[left:right]
-        level = measure(clip)[0]
-        new = gain(np.clip(EVEN*(VOICE_LEVEL-level), -MAX_GAIN, MAX_GAIN))
-        voice[previous:left] *= np.linspace(last, new, left-previous)[:, None]
-        clip *= new
+        move = float(np.clip(EVEN*(VOICE_LEVEL-measure(voice[left:right])[0]), -MAX_GAIN, MAX_GAIN))
+        moves.append(move)
+        level_curve[left:] = gain(move)   # holds until the next line starts
         gate[left:right] = 1
-        previous, last = right, new
+    voice *= uniform_filter1d(level_curve, at(GLIDE))[:, None]
+    print("line level moves", [round(m, 1) for m in moves])
     print("Voice levelled", flush=True)
     beds = np.zeros_like(voice)
     for i, (beat, name, offset, lift) in enumerate(MUSIC):
@@ -286,18 +289,21 @@ def finish(voice):
     # Correct the broad limiter's loudness loss with a short true-peak guard.
     oversample, block, pad = 4, at(10), at(.1)
     guard, margin = at(.006), .9   # AAC overshoots up to .75 dB
-    measured = measure(voice)[0]
-    voice *= gain(TARGET-measured)
-    envelope = np.empty(len(voice), dtype="f")
-    for first in range(0, len(voice), block):
-        left = max(first-pad, 0)
-        right = min(first+block, len(voice))
-        hi = resample_poly(voice[left:right+pad], oversample, 1, axis=0)
-        peaks = abs(hi).reshape(-1, oversample*CHANNELS).max(axis=1)
-        envelope[first:right] = peaks[first-left:right-left]
-    peak = maximum_filter1d(envelope, 2*guard)
-    reduction = np.minimum(1, gain(CEILING-margin)/np.maximum(peak, 1e-8))
-    voice *= uniform_filter1d(reduction, guard)[:, None]
+    for _ in range(3):   # the guard costs loudness, so level again until it holds
+        measured = measure(voice)[0]
+        voice *= gain(TARGET-measured)
+        envelope = np.empty(len(voice), dtype="f")
+        for first in range(0, len(voice), block):
+            left = max(first-pad, 0)
+            right = min(first+block, len(voice))
+            hi = resample_poly(voice[left:right+pad], oversample, 1, axis=0)
+            peaks = abs(hi).reshape(-1, oversample*CHANNELS).max(axis=1)
+            envelope[first:right] = peaks[first-left:right-left]
+        peak = maximum_filter1d(envelope, 2*guard)
+        reduction = np.minimum(1, gain(CEILING-margin)/np.maximum(peak, 1e-8))
+        voice *= uniform_filter1d(reduction, guard)[:, None]
+        if abs(measure(voice)[0]-TARGET) < .1:
+            break
     ff("-f", "s16le", "-ar", RATE, "-ac", CHANNELS, "-i", "-", MASTER, data=pcm(voice))
     print("master", measure(MASTER), flush=True)
     ff("-i", RAW, "-i", MASTER, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
