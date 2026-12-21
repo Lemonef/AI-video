@@ -1,0 +1,4 @@
+# Plan check: ep05-s37-lost
+brief-sha256: 0ae5b3c6316af0a40f2cb04ea4901770dd062a852ccd65744d4a41c11657c73c
+
+VERDICT: PENDING

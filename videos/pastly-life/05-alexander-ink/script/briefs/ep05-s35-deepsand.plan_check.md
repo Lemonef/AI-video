@@ -1,0 +1,4 @@
+# Plan check: ep05-s35-deepsand
+brief-sha256: 36259b0256b3d255a9efb536d06839f8ba2e7387d72380381cf789d187d8c4bb
+
+VERDICT: PENDING

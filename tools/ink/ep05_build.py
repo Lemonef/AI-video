@@ -18,6 +18,7 @@ PHOTOS_USED = {'makran-basin', 'makran-dawn', 'greek-bowl',
                'indus-downstream', 'makran-escarpment', 'dune-slope',
                'dune-sea', 'makran-pool', 'makran-ridge', 'makran-wadi',
                'nushki-wind', 'makran-coast', 'makran-exit'}
+EP04_STICKERS = ['kid_stick', 'scroll', 'cooking_pot', 'sun', 'stopwatch', 'magnifier', 'coin_bag']   # reused drawings
 # Fractional source bounds picked by eye on a gridded view.
 PHOTO_CROP = {
     'makran-basin': (0.10, 0.40, 0.90, 1.00),  # Drop empty sky.
@@ -66,8 +67,11 @@ def main():
             im.crop(box).save(photos / photo.name, quality=95)
     stickers = PUBLIC / 'ink/stickers'
     stickers.mkdir(exist_ok=True)
-    for asset in ('kid_stick.png', 'scroll.png'):
-        shutil.copy2(EP.parents[1] / '04-pompeii-ink/assets/ink/stickers' / asset, stickers)
+    for asset in EP04_STICKERS:
+        shutil.copy2(EP.parents[1] / f'04-pompeii-ink/assets/ink/stickers/{asset}.png', stickers)
+    for folder in ('stickers', 'cast_card'):   # cut by tools/ink/cut_ep05.py
+        if (EP / 'ink' / folder).exists():
+            shutil.copytree(EP / 'ink' / folder, PUBLIC / 'ink' / folder, dirs_exist_ok=True)
     shutil.copytree(SFX, PUBLIC / 'sfx', dirs_exist_ok=True)
     print(len(ids), 'beats,', voice['fin']['start'], 's, end screen from', voice['end']['start'])
 
