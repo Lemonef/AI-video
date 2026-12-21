@@ -41,6 +41,7 @@ MUSIC = [
 # Picture-clock spans where the music bed drops away: (start, end, dB): NO, the crickets, the two black screens.
 DIPS = [(108.0, 110.2, -8), (141.0, 143.0, -14), (353.7, 355.3, -14), (365.9, 367.6, -14)]
 DIP_EDGE = .15
+NEW_CLOCK = ASSETS / "vo/one-take/carry.json"   # DIPS and HITS below are on the clock of cut v3; ep05_voice_take.py carries them over
 POUR, SURF = "water-pour-0.ogg", "sea-waves-1.mp3"
 # Picture clock, file, source offset, length, attack, release, LUFS
 HITS = [
@@ -154,6 +155,14 @@ HITS = [
 ]
 
 
+def carry_sounds():
+    """Cues land on the same words in the new voice; long ambience follows its picture, short hits keep their length."""
+    old, new = zip(*json.loads(NEW_CLOCK.read_text()))
+    now = lambda sec: round(float(np.interp(sec, old, new)), 3)
+    DIPS[:] = [(now(a), now(b), db) for a, b, db in DIPS]
+    HITS[:] = [(now(h[0]), *h[1:3], h[3] if h[3] < 1 else min(h[3], max(1, now(h[0] + h[3]) - now(h[0]))), *h[4:]) for h in HITS]
+
+
 def ff(*args, data=None):
     run = subprocess.run([str(FF), "-hide_banner", "-nostats", "-y", *map(str, args)],
                          input=data, capture_output=True)
@@ -216,6 +225,7 @@ def place(bus, path, when, skip, length, attack, release, level):
 
 
 def main():
+    carry_sounds()
     end = round(VOICE["fin"]["start"] * FPS) / FPS
     if "--until" in sys.argv:   # mix only the opening: --until <seconds>, the length of --raw
         end = min(end, round(float(_arg("--until", end)) * FPS) / FPS)

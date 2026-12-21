@@ -16,7 +16,7 @@ export const Crickets: React.FC = () => {
   const foot = GROUND - 180 * arc;
   const squash = [0.24, 0.24, 0.12][age - AIR] ?? 0;
   const gaze = ramp(f, ONE + 5, ONE + 19, 0, 1, Easing.inOut(Easing.cubic));
-  const twitch = [0, -10, -18, -6, 5, 2][f - (ONE + 22)] ?? 0;
+  const twitch = [0, -10, -18, -6, 5, 2][Math.round(f) - (ONE + 22)] ?? 0;
 
   return <AbsoluteFill style={{background: '#fff', overflow: 'hidden'}}>
     <Svg>

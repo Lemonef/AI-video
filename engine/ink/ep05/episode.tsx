@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Audio, Freeze, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {t} from '../compositions/BuildCardProof';
 import {beatAt, Picture, type Shot} from './kit';
 import {MINUTE1} from './minute1';
@@ -17,6 +17,7 @@ import {MINUTE9} from './minute9';
 import {crossing} from './crossing';
 import {interrupts} from './interrupts';
 import {v3cards} from './v3';
+import {cardFrame} from './warp';
 import voice from './voice.json';
 
 export const minuteFrames = beatAt('b11') + t(voice.b11.sec);
@@ -33,6 +34,10 @@ export const frames3 = end - split;
 const last = MINUTE1[MINUTE1.length - 1];
 const second: Shot[] = [[minuteFrames / 30, last[1], last[3] ?? last[2]], ...MINUTE2];
 
+// Runs a card on its own clock, so its moments land on the same words in the new voice.
+const OnWords: React.FC<{name: string; children: React.ReactNode}> = ({name, children}) =>
+  <Freeze frame={cardFrame(name, useCurrentFrame())}>{children}</Freeze>;
+
 const Part: React.FC<{shots: Shot[]; start: number; stop: number}> = ({shots, start, stop}) => (
   <AbsoluteFill>
     {shots.map((shot, i) => {
@@ -40,7 +45,7 @@ const Part: React.FC<{shots: Shot[]; start: number; stop: number}> = ({shots, st
       const frames = (shots[i+1] ? t(shots[i+1][0]) : stop) - from;
       const Card = v3cards[shot[1]] ?? cards[shot[1]] ?? journey[shot[1]] ?? desert[shot[1]] ?? crossing[shot[1]] ?? interrupts[shot[1]];
       return <Sequence key={from} from={from-start} durationInFrames={frames}>
-        {Card ? <Card/> : <Picture shot={shot} frames={frames}/>}
+        {Card ? <OnWords name={shot[1]}><Card/></OnWords> : <Picture shot={shot} frames={frames}/>}
       </Sequence>;
     })}
     {(Object.keys(voice) as (keyof typeof voice)[]).filter(b => voice[b].sec > 0 && beatAt(b) + t(voice[b].sec) > start && beatAt(b) < stop)
