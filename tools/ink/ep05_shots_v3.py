@@ -97,11 +97,11 @@ b56|far|s39-storm-far|.5 .5 1|.35 .28 1.75
 b57||Moon
 b58||Silence
 b59||StreamRiver
-b60||s23-flood|.25 .6 1.5|.3 .58 1.35
+b60||s23-flood|.2 .56 1.6|.22 .56 1.5
 b61||s23-flood|.6 .45 1.3|.66 .42 1.4
 b62||s24-debris|.5 .5 1|.5 .5 1.08
 b62|so|makran-wadi||.5 .5 1.1
-b62||SmallThings
+b62|and|s24-debris|.4 .66 1.35|.36 .74 1.85
 b63||s24-debris|.7 .48 1.5|.7 .48 1.65
 b64||nushki-wind||.5 .5 1.1
 b64|and|s40-guides|.5 .5 1|.55 .5 1.2
@@ -109,7 +109,7 @@ b65||LeftWheel
 b65||SixLeft
 b65|he#2|s41-six|.5 .5 1|.62 .58 1.25
 b66||makran-coast||.5 .5 1.1
-b66|he#2|s25-beach|.5 .5 1|.35 .6 1.3
+b66|he#2|s25-beach|.5 .5 1|.42 .52 1.1
 b66||FreshWater
 b67||s25-beach|.4 .35 1.4|.42 .4 1.2
 b67|seven|s42-shore|.35 .5 1.2|.6 .55 1.05
