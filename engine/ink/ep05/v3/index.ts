@@ -4,16 +4,22 @@ import {BeatThem} from './BeatThem';
 import {CampShort} from './CampShort';
 import {ClapCry} from './ClapCry';
 import {Crickets} from './Crickets';
+import {Detour} from './Detour';
 import {DontMove} from './DontMove';
+import {Dots} from './Dots';
 import {EightYears} from './EightYears';
 import {Elephants} from './Elephants';
 import {EmptyFull} from './EmptyFull';
 import {FarWater} from './FarWater';
+import {FeedShips} from './FeedShips';
 import {Fork} from './Fork';
 import {Gps} from './Gps';
 import {GuiltTrip} from './GuiltTrip';
 import {HeatChart} from './HeatChart';
+import {Ignore} from './Ignore';
+import {MudSnow} from './MudSnow';
 import {Omen} from './Omen';
+import {OneWitness} from './OneWitness';
 import {PersiaTent} from './PersiaTent';
 import {QueenCyrus} from './QueenCyrus';
 import {SameSame} from './SameSame';
@@ -27,4 +33,4 @@ import {Treasure} from './Treasure';
 import {ManyFew, TwoBrains, WhoCarries} from './samples';
 
 // Cut v3 cards by shot name; they win over the old cards of cut v2. Written by tools/ink/ep05_pull_builds.py.
-export const v3cards: Record<string, React.FC> = {ArrianWrites, BeatThem, CampShort, ClapCry, Crickets, DontMove, EightYears, Elephants, EmptyFull, FarWater, Fork, Gps, GuiltTrip, HeatChart, Omen, PersiaTent, QueenCyrus, SameSame, Scoreboard, Seesaw, SideEye, Staring, ThreeDays, ThreeWays, Treasure, ManyFew, TwoBrains, WhoCarries};
+export const v3cards: Record<string, React.FC> = {ArrianWrites, BeatThem, CampShort, ClapCry, Crickets, Detour, DontMove, Dots, EightYears, Elephants, EmptyFull, FarWater, FeedShips, Fork, Gps, GuiltTrip, HeatChart, Ignore, MudSnow, Omen, OneWitness, PersiaTent, QueenCyrus, SameSame, Scoreboard, Seesaw, SideEye, Staring, ThreeDays, ThreeWays, Treasure, ManyFew, TwoBrains, WhoCarries};

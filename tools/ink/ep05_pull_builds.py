@@ -32,7 +32,10 @@ def main():
         files = git("show", "--name-only", "--format=", branch).decode().split()
         wanted = [f for f in files if f.startswith("engine/ink/ep05/v3/") or "/assets/ink/scenes/" in f]
         for name in wanted:
-            (ROOT / name).write_bytes(git("show", f"{branch}:{name}"))
+            data = git("show", f"{branch}:{name}")
+            (ROOT / name).write_bytes(data)
+            if "/scenes/" in name:   # the render reads its own copy
+                (ROOT / ".build/ep05/public/ink/scenes" / pathlib.PurePath(name).name).write_bytes(data)
         done[job] = branch
         print("pulled", job, *[pathlib.PurePath(f).name for f in wanted])
     PULLED.write_text(json.dumps(done, indent=1))

@@ -47,8 +47,8 @@ export const BeatThem: React.FC = () => {
       foot={arc([1000, 550, 280, 245, 290, 560])}
       h={arc([480, 480, 240, 210, 280, 480])}/>}
     {f >= BEAT && <Person n="alex_proud" x={1150} foot={560} h={bounce}/>}
-    <Person n="cyrus" x={716} foot={690} h={400} r={-3 - 10 * lean}/>
-    <Person n="queen" x={1584} foot={780} h={400} r={3 + 10 * lean}/>
+    <Person n="queen" x={716} foot={690} h={400} r={-3 - 10 * lean}/>
+    <Person n="cyrus" x={1584} foot={780} h={400} r={3 + 10 * lean}/>
     {sign > 0 && <svg width="1920" height="1080" style={{position: 'absolute'}}>
       <g transform={`translate(248 1024) scale(${sign})`} stroke={INK} strokeWidth="8" strokeLinejoin="round">
         <path d="M-15 0L-19 -230H17L15 0Z" fill="#b87339"/>

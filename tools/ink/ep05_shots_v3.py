@@ -72,23 +72,23 @@ b42||BeatThem
 b42||FeedShips
 b43||OneWitness
 b44||makran-escarpment||.5 .5 1.1
-b44|what|s11-stride|.5 .5 1|.66 .42 1.4
+b44|what|s11-stride|.5 .5 1|.54 .46 1.12
 b45||dune-slope||.5 .5 1.1
 b45||MudSnow
 b45|the#2|s35-deepsand|.5 .5 1|.4 .55 1.2
 b45||Detour
-b46||s19-cart|.3 .55 1.2|.24 .6 1.5
+b46||s19-cart|.4 .5 1.1|.28 .42 1.35
 b47||WhoCarries
 b48||s20-halter|.5 .5 1|.4 .4 1.25
 b48||Ignore
 b49||s21-alone|.36 .45 1.4|.5 .5 1
-b50||s09-night|.55 .4 1.3|.4 .45 1.1
+b50||s09-night|.5 .5 1|.5 .55 1.12
 b50|so|s36-sleepers|.4 .55 1.1|.3 .68 1.5
 b51||Dots
 b52||s21-alone|.5 .5 1|.42 .48 1.1
 b52|a|s37-lost|.5 .5 1|.62 .55 1.3
 b52|arian|dune-sea||.5 .5 1.1
-b53||s38-gulp|.5 .5 1|.5 .55 1.2
+b53||s38-gulp|.5 .5 1|.5 .46 1.1
 b53||CampShort
 b54||DropWarning
 b55||Silence
