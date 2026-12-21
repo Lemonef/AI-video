@@ -1,6 +1,6 @@
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
-import {At, Draw, INK, PAPER, Pic, RED, Svg, YELLOW, pop, t} from '../compositions/BuildCardProof';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {At, Draw, INK, Marker, PAPER, Pic, RED, Svg, YELLOW, pop, t} from '../compositions/BuildCardProof';
 import {Board, Label, list, move, pen, sand, sea, wood} from './journey';
 import {Shield} from './cards';
 
@@ -137,10 +137,13 @@ const Source=()=>{
     <Label x={671} y={821} text="HELMET" size={156} s={pop(f,71)}/>
   </Board>;
 };
-const EndScreen=()=> <Board bg={navy}>
-  <Svg><g transform="translate(485 369) scale(1.58)"><Shield/></g></Svg>
-  <Label x={485} y={795} text="Pastly Life" color={PAPER} size={132}/>
-</Board>;
+// Dim picture, EMPTY centre for YouTube's playlist element, one short line (skills/pastly-explainer stage 07).
+const EndScreen=()=> <AbsoluteFill style={{background: '#1b1420', overflow: 'hidden'}}>
+  <Img src={staticFile('ink/photos/dune-sea.jpg')} style={{width: 1920, height: 1080, objectFit: 'cover'}}/>
+  <AbsoluteFill style={{background: '#1b1420', opacity: .52}}/>
+  <At x={1690} y={890}><Pic n="helmet_empty" h={250}/></At>
+  <At x={800} y={985}><Marker size={92} color="#fff" line={16}>THANKS FOR WATCHING!</Marker></At>
+</AbsoluteFill>;
 
 export const crossing:Record<string,React.FC>={March,Tracks,Brim,Camp,Drop,Silence,Moon,River,
   Tether,Lost,Tack,ReturnTrack,Total,Source,EndScreen};

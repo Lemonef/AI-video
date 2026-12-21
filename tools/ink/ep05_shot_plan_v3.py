@@ -183,7 +183,7 @@ b86|He could have|S|s27-divide|imagined drink once more, fading
 b87|So be honest|S|s26-choice|the helmet comes to you
 b87|If they'd|S|s46-your-hands|your own two hands take the helmet, everybody watches you
 b88|Would you|S|s46-your-hands|your hands and the still water, long hold
-end||W|end screen|dim s28-stain, empty centre, one short line at the top
+end||W|end screen|dim dune-sea photo, empty centre, empty helmet in the corner, one short line at the bottom
 """
 NEW['s45-pour-front'] = 'front view, medium: Alexander looks straight ahead over the viewer while both arms tip the helmet beside him, the water falls in one clear stream, the army stands behind him'
 NEW['s46-your-hands'] = 'first-person view down your own two arms: your hands hold the full helmet, still water, a ring of thirsty soldiers and Alexander all look at you'

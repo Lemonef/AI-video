@@ -7,6 +7,8 @@ import voice from './voice.json';
 export const MAX_PUSH = 1.3;
 // Preserve detail during movement while allowing tight stills.
 export const MAX_ZOOM = 2.2;
+// Photos are shown whole; only a gentle push is allowed (Zen 2026-12-21: "can't even see").
+export const MAX_PHOTO_ZOOM = 1.12;
 // Preserve the opening pair, spokes, flood and water glint accents.
 export const EXEMPT = [0, 1.66, 295.3, 369.8, 439.8] as const;
 
@@ -50,9 +52,10 @@ export const Picture: React.FC<{shot: Shot; frames: number}> = ({shot, frames}) 
   if (!scene && !getStaticFiles().some(file => file.name === path)) {
     return <AbsoluteFill style={{background: dark}}/>;
   }
-  const [x, y, z] = start.map((v, i) => interpolate(f, [0, frames - 1], [v, end[i]], {
+  const [x, y, rawZoom] = start.map((v, i) => interpolate(f, [0, frames - 1], [v, end[i]], {
     easing: Easing.inOut(Easing.quad), extrapolateRight: 'clamp',
   }));
+  const z = scene ? rawZoom : Math.min(rawZoom, MAX_PHOTO_ZOOM);
   const edge = 0.5 / z;
   const clamp = (v: number) => Math.min(1 - edge, Math.max(edge, v));
   const transform = `translate(${960 - clamp(x)*1920*z}px, ${540 - clamp(y)*1080*z}px) scale(${z})`;

@@ -153,7 +153,7 @@ Scene crops stay at or below 2.0x with every named head inside the frame. Photos
 | 8:29.5 | 1.1 | b87 | So be honest | scene | s26-choice | the helmet comes to you |
 | 8:30.6 | 3.6 | b87 | If they'd | scene | s46-your-hands (new) | your own two hands take the helmet, everybody watches you |
 | 8:34.2 | 5.5 | b88 | Would you | scene | s46-your-hands (new) | your hands and the still water, long hold |
-| 8:39.7 | 7.0 | end |  | words | end screen | dim s28-stain, empty centre, one short line at the top |
+| 8:39.7 | 7.0 | end |  | words | end screen | dim dune-sea photo, empty centre, empty helmet in the corner, one short line at the bottom |
 
 ## New scene drawings
 
