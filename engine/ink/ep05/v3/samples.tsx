@@ -11,9 +11,9 @@ const Ground = ({y, x = -30, end = 1950}: {y: number; x?: number; end?: number})
 
 export const ManyFew: React.FC = () => {
   const f = useCurrentFrame() + MANY_START;
-  const left = t(5.32), zoom = ramp(f, left, left + 15, 1, 1.16);
+  const left = t(5.32), zoom = ramp(f, left, left + 15, 1, 1.28);
   return <AbsoluteFill style={{background: '#fff', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `translateY(${-100 * (zoom - 1)}px) scale(${zoom})`, transformOrigin: '50% 70%'}}>
+    <AbsoluteFill style={{transform: `translateY(${430 * (zoom - 1)}px) scale(${zoom})`, transformOrigin: '50% 70%'}}>
       {f >= t(5.10) + 7 && <Ground y={760}/>}
       <Svg>{Array.from({length: 25}, (_, i) => {
         const row = Math.floor(i / 9), x = 205 + i % 9 * 186 + row * 63;
@@ -55,10 +55,10 @@ export const TwoBrains: React.FC = () => {
   return <AbsoluteFill style={{background: f >= done ? '#8199a8' : '#9bb4c5', overflow: 'hidden'}}>
     <div style={{position: 'absolute', inset: 0}}>
       {/* after the split his cloud, words and body are re-placed one by one, so all stay big inside the left 36% */}
-      <div style={{position: 'absolute', inset: 0, transform: `translate(${-312 * pushed}px, ${20 * pushed}px) scale(${1 - 0.48 * pushed})`, transformOrigin: 'top left'}}><Cloud>{f >= t(1.84) && <>
+      <div style={{position: 'absolute', inset: 0, transform: `translate(${-312 * pushed}px, ${20 * pushed}px) scale(${1 - 0.48 * pushed})`, transformOrigin: 'top left'}}><Cloud>{f >= t(0.3) && <>
         <svg width="1330" height="700" style={{position: 'absolute'}}>{Array.from({length: 36}, (_, i) => {
           const row = Math.floor(i / 9), x = 153 + i % 9 * 118 + row % 2 * 30, y = 155 + row * 75;
-          return <g key={i} stroke={INK} strokeWidth={3}>
+          return f < t(0.3) + i * 1.3 ? null : <g key={i} stroke={INK} strokeWidth={3}>
             <path d={`M${x} ${y + 92} V${y + 28} a28 28 0 0 1 56 0 V${y + 92} Z`} fill="#c4c9cc"/>
             <path d={`M${x + 28} ${y + 22} m-14 8 h28 m-22 16 h16`}/>
           </g>;

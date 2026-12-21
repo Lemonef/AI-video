@@ -38,8 +38,8 @@ MUSIC = [
     (56, "dark1.mp3", 60, 1), (63, "cine-h.mp3", 29, 0),
     (70, "hope.mp3", 25, 1),
 ]
-# Picture-clock spans where the music bed drops away: (start, end, dB). The v4 silence card at 2:21.0-2:23.0.
-DIPS = [(141.0, 143.0, -14)]
+# Picture-clock spans where the music bed drops away: (start, end, dB): NO, the crickets, the two black screens.
+DIPS = [(108.0, 110.2, -8), (141.0, 143.0, -14), (353.7, 355.3, -14), (365.9, 367.6, -14)]
 DIP_EDGE = .15
 POUR, SURF = "water-pour-0.ogg", "sea-waves-1.mp3"
 # Picture clock, file, source offset, length, attack, release, LUFS
@@ -61,19 +61,79 @@ HITS = [
     # FarWater: ripped apart, then the sun jumps up
     (57.5, "swish.wav", 0, .3, .01, .03, -30),
     (60.05, "pop.wav", 0, .16, 0, .02, -29),
-    (173.9, "ash-wind-1.mp3", 3, 1.6, .13, .7, -35),
-    (203.3, "crowd-cheer-0.ogg", 0, 2.2, .15, .45, -32),
-    (214.8, "crowd-cheer-0.ogg", 2.5, 1.9, .16, .4, -33),
-    (284.8, "sand-steps-1.mp3", 12, 4, .25, .9, -34),
-    (301.7, "donkey-0.mp3", 4.95, 1.3, .05, .3, -33),
+    # SameSame, Seesaw (the see-saw tips), the word cards
+    (71.23, "pop.wav", 0, .16, 0, .02, -29),
+    (101.9, "slam_thud.wav", 0, .45, 0, .07, -34),
+    (102.42, "slam_thud.wav", 0, .45, 0, .07, -34),
+    (102.84, "slam_thud.wav", 0, .45, 0, .07, -33),
+    (104.05, "slam_thud.wav", 0, .45, 0, .07, -26),
+    (108.09, "slam_thud.wav", 0, .45, 0, .07, -25),
+    (115.66, "slam_thud.wav", 0, .45, 0, .07, -31),
+    # Elephants pile in
+    (122.14, "slam_thud.wav", 0, .45, 0, .07, -29),
+    (122.5, "slam_thud.wav", 0, .45, 0, .07, -29),
+    (123.1, "slam_thud.wav", 0, .45, 0, .07, -28),
+    (130.95, "slam_thud.wav", 0, .45, 0, .07, -26),
+    # Crickets, ManyFew, slow applause
+    (141.0, "night-insects-0.ogg", 3, 2.0, .1, .3, -27),
+    (152.19, "slam_thud.wav", 0, .45, 0, .07, -28),
+    (159.7, "crowd-cheer-1.ogg", 1.2, 2.1, .05, .4, -31),
+    # Fork: shields drop; GuiltTrip: spears
+    (169.05, "slam_thud.wav", 0, .45, 0, .07, -32),
+    (172.45, "whoosh.wav", 0, .45, .01, .08, -29),
+    (172.62, "slam_thud.wav", 0, .45, 0, .07, -28),
+    (173.95, "ash-wind-1.mp3", 3, 5.2, .3, .8, -36),
+    # PersiaTent folds, Staring, ThreeDays
+    (181.2, "swish.wav", 0, .3, .01, .03, -32),
+    (182.1, "swish.wav", 0, .3, .01, .03, -32),
+    (182.9, "swish.wav", 0, .3, .01, .03, -32),
+    (189.63, "slam_thud.wav", 0, .45, 0, .07, -29),
+    (191.61, "tick.wav", 0, .1, 0, .02, -31),
+    (194.24, "tick.wav", 0, .1, 0, .02, -30),
+    (194.6, "tick.wav", 0, .1, 0, .02, -30),
+    (195.1, "tick.wav", 0, .1, 0, .02, -30),
+    (199.8, "crowd-cheer-0.ogg", 0, 2.2, .15, .45, -32),
+    (203.4, "crowd-cheer-0.ogg", 2.5, 1.9, .16, .4, -33),
+    # DontMove, Scoreboard, Gps
+    (210.83, "pop.wav", 0, .16, 0, .02, -31),
+    (211.11, "pop.wav", 0, .16, 0, .02, -31),
+    (211.5, "pop.wav", 0, .16, 0, .02, -31),
+    (218.9, "pop.wav", 0, .16, 0, .02, -30),
+    (219.4, "pop.wav", 0, .16, 0, .02, -30),
+    (219.9, "pop.wav", 0, .16, 0, .02, -30),
+    (220.88, "slam_thud.wav", 0, .45, 0, .07, -27),
+    (225.2, "whoosh.wav", 0, .45, .01, .08, -29),
+    (225.78, "slam_thud.wav", 0, .45, 0, .07, -28),
+    (227.95, "sea-waves-1.mp3", 2, 4.4, .4, .9, -36),
+    (236.68, "pop.wav", 0, .16, 0, .02, -32),
+    (239.45, "pop.wav", 0, .16, 0, .02, -32),
+    (240.84, "pop.wav", 0, .16, 0, .02, -32),
+    (243.38, "slam_thud.wav", 0, .45, 0, .07, -30),
+    # TwoBrains
+    (262.15, "slam_thud.wav", 0, .45, 0, .07, -29),
+    (264.51, "slam_thud.wav", 0, .45, 0, .07, -28),
+    (281.75, "sand-steps-1.mp3", 12, 2.9, .25, .5, -34),
+    (289.0, "sand-steps-1.mp3", 30, 1.45, .1, .3, -34),
+    # wagons smashed, the mules
+    (296.02, "slam_thud.wav", 0, .45, 0, .07, -27),
+    (300.43, "slam_thud.wav", 0, .45, 0, .07, -27),
+    (301.05, "donkey-0.mp3", 4.95, 1.3, .05, .3, -33),
+    (316.75, "night-insects-0.ogg", 8, 6.6, .4, .8, -37),
+    (335.25, "ash-wind-1.mp3", 2, 3.9, .4, .9, -36),
+    (355.45, "night-insects-0.ogg", 16, 3.5, .4, .6, -37),
+    (359.1, "rumble-0.mp3", 20, 4.2, .6, .8, -35),
     (366, "rumble-0.mp3", 29.9, 6.5, .35, 2, -28),
-    (366, SURF, 13.4, 7, .32, 1.9, -26),
-    (398.2, SURF, 4.6, 6.8, .4, 2, -31),
-    (444.6, POUR, 2.7, 1.65, .06, .32, -26),
-    (455.6, POUR, 3.1, 1.9, .1, .6, -31),
-    (476.55, "swish.wav", 0, .3, .01, .03, -30),
-    (476.7, "tense-mutiny-1.mp3", .94, .88, .02, .36, -30),
-    (500.4, POUR, 2.8, 2.25, .12, .8, -32),
+    (366, "sea-waves-1.mp3", 13.4, 7, .32, 1.9, -26),
+    (386.9, "ash-wind-1.mp3", 2, 2.7, .3, .6, -36),
+    (396.55, "horses-0.ogg", 9, 2.4, .2, .7, -33),
+    (398.2, "sea-waves-1.mp3", 4.6, 3.7, .4, .8, -32),
+    (403.95, "sea-waves-1.mp3", 11, 5.8, .5, 1.2, -32),
+    # the helmet comes, and is poured out
+    (438.75, "sand-steps-1.mp3", 44, 2.4, .15, .4, -34),
+    (444.6, "water-pour-0.ogg", 2.7, 1.65, .06, .32, -26),
+    (455.65, "water-pour-0.ogg", 3.1, 1.75, .1, .5, -30),
+    (461.4, "sand-steps-1.mp3", 12, 3.2, .3, .7, -35),
+    (499.4, "water-pour-0.ogg", 2.8, 4.2, .2, .9, -31),
 ]
 
 
