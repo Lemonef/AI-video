@@ -44,11 +44,23 @@ DIP_EDGE = .15
 POUR, SURF = "water-pour-0.ogg", "sea-waves-1.mp3"
 # Picture clock, file, source offset, length, attack, release, LUFS
 HITS = [
-    (3.6, POUR, 2.65, 2.8, .06, .6, -27),
+    (3.95, POUR, 2.65, 3.3, .06, .6, -27),
     (8.4, "slam_thud.wav", 0, .45, 0, .07, -25),
-    (17.2, POUR, 3, 1.7, .08, .45, -32),
-    (40.7, "donkey-0.mp3", 1.15, 1.5, .06, .28, -30),
-    (49.4, "pop.wav", 0, .16, 0, .02, -31),
+    # Treasure: lid flies open, then the "+1 WATER" pick-up
+    (12.95, "whoosh.wav", 0, 0.45, .01, .08, -30),
+    (13.72, "pop.wav", 0, .16, 0, .02, -29),
+    (16.6, POUR, 3, 2.4, .08, .45, -31),
+    # EmptyFull: helmet lands, battery fills
+    (35.1, "slam_thud.wav", 0, .45, 0, .07, -29),
+    (36.54, "whoosh.wav", 0, 0.45, .01, .08, -29),
+    # HeatChart: first and last mule land; SideEye: second lamp, the mule wakes up
+    (45.0, "slam_thud.wav", 0, .45, 0, .07, -31),
+    (46.3, "slam_thud.wav", 0, .45, 0, .07, -31),
+    (50.6, "slam_thud.wav", 0, .45, 0, .07, -31),
+    (51.75, "donkey-0.mp3", 1.15, 1.35, .06, .28, -29),
+    # FarWater: ripped apart, then the sun jumps up
+    (57.5, "swish.wav", 0, .3, .01, .03, -30),
+    (60.05, "pop.wav", 0, .16, 0, .02, -29),
     (173.9, "ash-wind-1.mp3", 3, 1.6, .13, .7, -35),
     (203.3, "crowd-cheer-0.ogg", 0, 2.2, .15, .45, -32),
     (214.8, "crowd-cheer-0.ogg", 2.5, 1.9, .16, .4, -33),
@@ -128,6 +140,13 @@ def place(bus, path, when, skip, length, attack, release, level):
 
 def main():
     end = round(VOICE["fin"]["start"] * FPS) / FPS
+    if "--until" in sys.argv:   # mix only the opening: --until <seconds>, the length of --raw
+        end = min(end, round(float(_arg("--until", end)) * FPS) / FPS)
+        for key in [k for k, row in VOICE.items() if row["start"] >= end]:
+            del VOICE[key]
+        MUSIC[:] = [m for m in MUSIC if f"b{m[0]}" in VOICE]
+        DIPS[:] = [d for d in DIPS if d[1] <= end]
+        HITS[:] = [h for h in HITS if h[0] + h[3] <= end]
     voice = decode(RAW)[:at(end)]
     if len(voice) != at(end):
         raise ValueError(f"Check {RAW.name} duration")
@@ -158,7 +177,7 @@ def main():
         shape = np.zeros(len(beds), dtype="f")
         shape[at(left):at(right)] = 1
         beds *= gain(db*uniform_filter1d(shape, at(2*DIP_EDGE)))[:, None]
-    for sec in PROBES:
+    for sec in [p for p in PROBES if p + WINDOW <= end]:
         section = slice(at(sec), at(sec+WINDOW))
         vo, bed = (measure(x[section])[0] for x in (voice, beds))
         print(sec, vo, bed, "gap", round(vo-bed, 2), flush=True)

@@ -16,6 +16,7 @@ import {MINUTE8} from './minute8';
 import {MINUTE9} from './minute9';
 import {crossing} from './crossing';
 import {interrupts} from './interrupts';
+import {v3cards} from './v3';
 import voice from './voice.json';
 
 export const minuteFrames = beatAt('b11') + t(voice.b11.sec);
@@ -37,7 +38,7 @@ const Part: React.FC<{shots: Shot[]; start: number; stop: number}> = ({shots, st
     {shots.map((shot, i) => {
       const from = t(shot[0]);
       const frames = (shots[i+1] ? t(shots[i+1][0]) : stop) - from;
-      const Card = cards[shot[1]] ?? journey[shot[1]] ?? desert[shot[1]] ?? crossing[shot[1]] ?? interrupts[shot[1]];
+      const Card = v3cards[shot[1]] ?? cards[shot[1]] ?? journey[shot[1]] ?? desert[shot[1]] ?? crossing[shot[1]] ?? interrupts[shot[1]];
       return <Sequence key={from} from={from-start} durationInFrames={frames}>
         {Card ? <Card/> : <Picture shot={shot} frames={frames}/>}
       </Sequence>;
