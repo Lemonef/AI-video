@@ -3,6 +3,13 @@ import {AbsoluteFill, Easing, getStaticFiles, Img, interpolate, staticFile, useC
 import {At, Hand, INK, Marker, Pic, pop, RED, slam, t, YELLOW} from '../compositions/BuildCardProof';
 import voice from './voice.json';
 
+// Keep pushes and pulls subtle between cuts.
+export const MAX_PUSH = 1.3;
+// Preserve detail during movement while allowing tight stills.
+export const MAX_ZOOM = 2.2;
+// Preserve the opening pair, spokes, flood and water glint accents.
+export const EXEMPT = [0, 1.66, 295.3, 369.8, 439.8] as const;
+
 export const beatAt = (beat: keyof typeof voice) => t(voice[beat].start);
 type View = [x: number, y: number, zoom: number];
 export type Shot = [seconds: number, file: string, start: View, end?: View];

@@ -75,7 +75,7 @@ const Boats=()=>{
     <g transform={`translate(${580+p*844} ${537+p*206}) scale(1.76)`}><Ship f={f}/></g>
   </g></Svg></Board>;
 };
-const Elephant=()=> <g {...pen} fill="#a3acb5">
+export const Elephant=()=> <g {...pen} fill="#a3acb5">
   <path d="M-144 99V-8Q-170 -131 0 -110Q163 -126 150 4V99H86L76 40H-60L-80 99Z"/>
   <path d="M-55 -66Q-130 -174 -206 -76L-222 63Q-236 91 -262 53Q-271 154 -184 102L-153 12Q-78 25 -55 -66Z"/>
   <ellipse cx="-79" cy="-59" rx="56" ry="78"/><circle cx="-171" cy="-44" r="7" fill={INK}/>

@@ -98,14 +98,6 @@ const Lost=()=>{
   </Svg><Label x={652} y={310} size={190} text="GUIDES"/>
     <Label x={1140} y={745} size={330} text="LOST" color={RED} s={pop(f,41)}/></Board>;
 };
-const Left=()=>{
-  const f=useCurrentFrame();
-  return <Board><Svg>
-    {list(4).map(i=><g key={i} transform={`translate(1540 ${178+i*239}) scale(.7)`}><Shield/></g>)}
-    <path transform={`translate(856 540) scale(.89) rotate(${90*(1-move(f,1.05,1.91))})`} fill={RED} {...{stroke:INK,strokeWidth:18}}
-      d="M-526 0L-46 -372V-143H456V143H-46V372Z"/>
-  </Svg></Board>;
-};
 const Tack=()=>{
   const f=useCurrentFrame();
   return <Board bg={sand}><Svg>
@@ -145,22 +137,11 @@ const Source=()=>{
     <Label x={671} y={821} text="HELMET" size={156} s={pop(f,71)}/>
   </Board>;
 };
-const Verdict=()=>{
-  const f=useCurrentFrame();
-  return <Board><Scribe x={385} y={560} h={758}/>
-    <Label x={1215} y={205} text="ARRIAN’S" size={194} s={pop(f,11)}/>
-    <Label x={1215} y={448} text="VERDICT" size={197} color={RED} s={pop(f,33)}/>
-    <Svg>{list(3).map(i=><g key={i} transform={`translate(${871+i*342} 788) scale(${pop(f,50+i*3)})`}>
-      <circle fill={YELLOW} r="133" {...{stroke:INK,strokeWidth:15}}/>
-      {list(i+1).map(j=><path key={j} transform={`translate(${(j-i/2)*53} 0)`} d="M-9 59L9 -59" {...pen} strokeWidth="26"/>)}
-    </g>)}</Svg>
-  </Board>;
-};
 const EndScreen=()=> <Board bg={navy}>
   <Svg><g transform="translate(485 369) scale(1.58)"><Shield/></g></Svg>
   <Label x={485} y={795} text="Pastly Life" color={PAPER} size={132}/>
 </Board>;
 
 export const crossing:Record<string,React.FC>={March,Tracks,Brim,Camp,Drop,Silence,Moon,River,
-  Tether,Lost,Left,Tack,ReturnTrack,Total,Source,Verdict,EndScreen};
+  Tether,Lost,Tack,ReturnTrack,Total,Source,EndScreen};
 

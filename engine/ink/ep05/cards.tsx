@@ -76,8 +76,8 @@ const Applause = () => {
       <path d="M-61 151Q0 113 61 151" fill="none"/>
       <path transform={`translate(124 24) scale(${pop(f,t(2.34))})`} d="M0 0Q-91 128 0 132Q91 128 0 0Z" fill="#5cbcdc"/>
       {[-1,1].map(side=><g key={side} transform={`scale(${side} 1) translate(${gap+7} 0)`}>
-        <path fill="#f3bf89" d="M120 600V260Q0 191 0 40V-313A40 40 0 0 1 80 -313V-114V-390A40 40 0 0 1 160 -390V-114V-350A40 40 0 0 1 240 -350V-114V-265A40 40 0 0 1 320 -265V32L383 -61Q445 -127 465 -49L346 189L276 256V600"/>
-        <path fill={RED} d="M83 600V320H312V600"/>
+        <path d="M306 600L250 294L83 43" fill="none" strokeWidth="31"/>
+        <circle cx="83" cy="43" r="84" fill={INK}/>
         {f>=t(.9)&&f<t(1.22)&&<path stroke={RED} strokeWidth="25" d="M350 -355L460 -464M402 -267L570 -317"/>}
       </g>)}
     </g>
