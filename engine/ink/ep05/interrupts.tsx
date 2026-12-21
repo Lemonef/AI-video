@@ -36,10 +36,29 @@ const Helmet=()=> <g {...pen}>
   <circle cx="75" cy="96" r="23" fill={wood}/>
   <path d="M-167 -103Q-130 -158 -85 -161" stroke={PAPER} strokeWidth="25"/>
 </g>;
-const Mule=()=> <path d="M-249 70Q-229 -5 -246 -37Q-271 25 -300 45Q-267 -13 -268 -51Q-259 -103 -184 -86L35 -80L111 -168L111 -266Q150 -247 144 -186L177 -260Q197 -204 171 -163L247 -74Q264 -30 200 -36L136 -62L95 55L161 132H72L22 50Q-66 91 -134 47L-107 134H-179L-199 57L-230 134H-285Z"/>;
-const Sole=()=> <g {...pen}>
-  <path fill={wood} d="M-244 -18Q-122 -43 41 -17T252 -33L238 19Q93 53 -43 25L-237 33Z"/>
-  <path d="M-140 -31Q-120 -129 -34 -25M11 -15L84 -80L158 -10M-191 -14L-171 13M188 4L201 23"/>
+const Mule=()=> <g fill={INK}>
+  <path d="M-232 -62Q-270 -78 -300 -42Q-314 -26 -310 -4L-296 -2Q-298 -24 -284 -38Q-262 -58 -238 -42Z"/>
+  <path d="M-308 -12Q-328 6 -320 32Q-314 52 -298 60Q-304 38 -294 22Q-288 6 -298 -12Z"/>
+  <path d="M-236 -22Q-252 -52 -228 -78Q-196 -104 -132 -98L-14 -102Q26 -100 62 -84L92 -70Q104 -30 92 14Q78 48 36 56Q-16 66 -70 58Q-130 66 -182 54Q-224 44 -236 8Z"/>
+  <path d="M28 -98Q52 -140 86 -186L150 -202L152 -150L126 -112L126 -58Q96 -40 62 -52Z"/>
+  <path d="M94 -212L58 -236L72 -202L38 -218L52 -184L16 -196L30 -160L-4 -170L10 -136L-22 -140L-6 -104L-20 -88L34 -92Q64 -134 94 -184Z"/>
+  <path d="M92 -196Q108 -238 164 -232Q200 -226 224 -196Q244 -172 274 -160Q304 -150 302 -112Q298 -70 258 -56Q226 -46 194 -58L142 -64Q104 -76 88 -112L82 -158Z"/>
+  <path d="M110 -176Q160 -192 190 -150Q200 -112 166 -82Q130 -72 104 -100Z"/>
+  <path d="M112 -198Q106 -258 130 -310Q140 -324 152 -306Q168 -256 162 -210Z"/>
+  <path d="M170 -212Q168 -256 184 -300Q196 -316 208 -296Q226 -250 214 -204Z"/>
+  <path d="M78 30L110 26L174 118Q186 134 162 134L138 134Q130 130 124 116Z"/>
+  <path d="M28 38L62 36L102 116Q110 134 86 134L64 134Q56 130 52 116Z"/>
+  <path d="M-150 36L-112 40L-100 116Q-98 134 -120 134L-142 134Q-152 130 -152 116Z"/>
+  <path d="M-214 24L-180 32L-162 112Q-158 134 -182 134L-206 134Q-218 130 -220 114Z"/>
+</g>;
+const Sole=({broken=false}:{broken?:boolean})=> <g {...pen}>
+  <path fill={wood} d="M-231 0Q-231 -34 -198 -40Q-162 -45 -144 -28Q-110 -16 -76 -22Q-26 -34 28 -64Q92 -88 154 -83Q208 -80 231 -38Q245 0 231 38Q210 78 156 82Q90 88 38 64Q-12 46 -58 32Q-102 22 -146 30Q-188 42 -220 28Q-238 12 -231 0Z"/>
+  <g strokeWidth="15">
+    <path d="M186 -78Q202 2 180 80"/>
+    <path d="M38 -68Q95 -2 168 78"/>
+    {broken?<><path d="M160 -82Q132 -48 112 -28"/><path d="M60 56Q88 84 68 98Q50 106 42 86"/></>:<path d="M160 -82Q105 0 36 62"/>}
+    <path d="M-150 -30Q-118 -4 -76 22"/>
+  </g>
 </g>;
 
 // The small figures share the same pose coordinates, including the isolated head.
@@ -128,7 +147,7 @@ const Sandals=()=>{
   const f=useCurrentFrame(), c=cues.Sandals;
   return <Board bg={PAPER}><Svg>
     {[c.walked,c.all,c.way,c.more,c.last].map((at,i)=><g key={at}
-      transform={`translate(${960+(i%2?49:-49)} ${936-139*i-1160*(1-arrive(f,at,i>2?3:6))}) scale(${i%2?1.46:-1.46} 1.17) rotate(${i%2?3:-3})`}><Sole/></g>)}
+      transform={`translate(${960+(i%2?49:-49)} ${936-139*i-1160*(1-arrive(f,at,i>2?3:6))}) scale(${i%2?1.46:-1.46} 1.17) rotate(${i%2?3:-3})`}><Sole broken={i===1||i===3}/></g>)}
   </Svg>{f>=c.india&&<Label text="INDIA" x={960} y={149} size={210} color={RED}/>}</Board>;
 };
 const Overflow=()=>{
@@ -159,8 +178,10 @@ const Quiz=()=>{
 };
 const Unchecked=()=>{
   const f=useCurrentFrame();
-  return <Board bg="black"><At x={960} y={540}><div style={{font:'54px monospace',whiteSpace:'pre',color:'white'}}>
-    {Object.entries(cues.Unchecked).map(([word,at],i)=><span key={word} style={{opacity:+(f>=at)}}>{i?' ':''}{word.toUpperCase()}</span>)}
+  return <Board bg="black"><At x={960} y={540}><div style={{font:'190px/1.05 monospace',whiteSpace:'pre',color:'white',textAlign:'center'}}>
+    {Object.entries(cues.Unchecked).map(([word,at],i)=><React.Fragment key={word}>
+      {i===2?'\n':i?' ':''}<span style={{opacity:+(f>=at)}}>{word.toUpperCase()}</span>
+    </React.Fragment>)}
   </div></At></Board>;
 };
 const Receipt=()=>{
@@ -229,11 +250,22 @@ const Halter=()=>{
   const f=useCurrentFrame();
   return <Board><Svg><g transform="translate(733 529)" {...pen}>
     <path opacity={1-arrive(f,cues.Halter.mules,10)} stroke="#83796d" d="M-274 574L-311 -143L-447 -427Q-292 -411 -183 -237L-122 -469Q-37 -416 -33 -228Q116 -216 139 -69L419 216Q503 381 334 408L-32 283L-89 568M57 -47h16"/>
-    {['M-287 -157L115 136L-174 360L-287 -157','M115 136L266 44L443 242L249 403L115 136','M115 136Q-47 474 -435 486'].map(d=><g key={d}>
+    <path fill={wood} d="M-152 -426H136Q160 -426 160 -408Q160 -390 136 -390H-152Z"/>
+    {[
+      'M-214 -96C-242 -210 -148 -322 -52 -414Q0 -452 52 -414C148 -322 242 -210 214 -96',
+      'M-218 -70Q-282 60 -240 178',
+      'M218 -70Q282 60 240 178',
+      'M0 62C150 62 250 120 250 215C250 310 150 368 0 368C-150 368 -250 310 -250 215C-250 120 -150 62 0 62Z',
+    ].map(d=><g key={d}>
       <path d={d} strokeWidth="63"/><path d={d} strokeWidth="38" stroke={wood}/>
     </g>)}
-    <circle cx="115" cy="136" r="58" fill={brass}/><circle cx="115" cy="136" r="24" fill="white"/>
-    <rect x="-128" y="-66" width="81" height="89" transform="rotate(36 -88 -21)" fill={brass}/>
+    <path d="M0 400C18 444 -18 482 4 520" strokeWidth="34"/><path d="M0 400C18 444 -18 482 4 520" strokeWidth="17" stroke={wood}/>
+    <circle cx="-214" cy="-96" r="54" fill={brass}/><circle cx="-214" cy="-96" r="22" fill="white"/>
+    <circle cx="214" cy="-96" r="54" fill={brass}/><circle cx="214" cy="-96" r="22" fill="white"/>
+    <circle cx="-240" cy="178" r="30" fill={brass}/><circle cx="-240" cy="178" r="8" fill="white"/>
+    <circle cx="240" cy="178" r="30" fill={brass}/><circle cx="240" cy="178" r="8" fill="white"/>
+    <circle cx="0" cy="368" r="40" fill={brass}/><circle cx="0" cy="368" r="14" fill="white"/>
+    <rect x="-196" y="-26" width="64" height="70" transform="rotate(-24 -164 9)" fill={brass}/>
   </g><g transform="translate(1734 1006) scale(1.42)"><King head look={-1}/></g></Svg></Board>;
 };
 const Cost=()=>{
