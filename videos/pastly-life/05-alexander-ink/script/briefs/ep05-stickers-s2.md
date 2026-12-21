@@ -1,0 +1,17 @@
+---json
+{"id": "ep05-stickers-s2", "type": "creative", "risk": "high", "repo": "D:/AI-video", "builders": ["codex"], "gates": ["python -I tools/ink/check_art.py videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/ep05-stickers-s2.json"], "protected": ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "package-lock.json", "tsconfig.json", "videos/pastly-life/04-pompeii-ink/**", "videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/**", "videos/pastly-life/05-alexander-ink/assets/ink/scenes/**", "videos/pastly-life/05-alexander-ink/script/**", "videos/pastly-life/05-alexander-ink/assets/thumbs_art/**"], "context_files": ["videos/pastly-life/04-pompeii-ink/assets/ink/sheets/stickers_s2.png", "videos/pastly-life/04-pompeii-ink/assets/ink/sheets/card_baker_a.png"], "plan_check": "videos/pastly-life/05-alexander-ink/script/briefs/ep05-stickers-s2.plan_check.md"}
+---
+# Goal
+ONE sheet of 8 drawings for the ep05 cards, as clean and simple as the first reference image.
+
+# Files
+Work only inside the repo (D:/AI-video). Create ONLY this file (exact name): `videos/pastly-life/05-alexander-ink/assets/ink/sheets/stickers_s2.png`
+
+# Steps
+Use your built-in image generation tool at the LARGEST size it can output (16:9, never below 1672x941). Send the PROMPT below VERBATIM with the context images: image 1 = videos/pastly-life/04-pompeii-ink/assets/ink/sheets/stickers_s2.png; image 2 = videos/pastly-life/04-pompeii-ink/assets/ink/sheets/card_baker_a.png. Image 1 sets the drawing style. A scene master or helmet picture only shows costume colours or the prop shape: never copy its gloves, shading or detail. Generate ONE image, SAVE it as PNG at the exact path, LOOK at it next to image 1. Redo (up to 2 more times) if: the count is not exactly 8; drawings touch; a figure has gloves, fingers, shoes, teeth or shading; any text appears. Size numbers are plus or minus 10 points. If no try is perfect, save the closest one and list its flaws.
+
+PROMPT:
+One 16:9 sheet of exactly 8 separate hand-drawn objects for a 2D explainer cartoon about Alexander the Great, a clean 4x2 grid, each object BIG in its own cell with wide white space, nothing touching or overlapping. Style of the first reference image: thick clean black ink outline, flat muted colours, chunky simple shapes, few lines, readable when small, no gradients, no gloss. No people. No blood. PURE FLAT WHITE background, no floor line, no frame, no shadows. Absolutely NO text, letters, numbers or logos. The objects, left to right, top row first: (1) an ancient two-wheeled wooden supply wagon with solid wheels, side view; (2) the same wooden wagon smashed into planks with one broken wheel lying on top; (3) a simple empty carrying stretcher: two long wooden poles with cream cloth between them; (4) one round dark wooden shield with a broad bronze rim, front view; (5) an ancient Greek warship with one square cream sail and a row of oars, side view facing right; (6) a pile of three full cloth grain sacks, one open with grain showing; (7) a wooden signpost with two blank arrow boards, one pointing left and one pointing right; (8) a small square stone altar with a fire on top and one thin line of dark smoke. Do not write the numbers.
+
+# Done when
+The file exists and `python -I tools/ink/check_art.py videos/pastly-life/05-alexander-ink/assets/ink/art_manifests/ep05-stickers-s2.json` prints OK. Report what each cell shows and any weak cell.
