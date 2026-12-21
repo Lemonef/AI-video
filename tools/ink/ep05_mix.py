@@ -26,7 +26,8 @@ RATE, FPS, CHANNELS = 48000, 30, 2
 TARGET, CEILING, AAC_MARGIN = -14, -1.5, 1.0
 GLIDE = .4   # seconds a voice level change takes
 VOICE_LEVEL, EVEN, MAX_GAIN = -16, .6, 7   # .95 was for separate takes; one acted take keeps its loud and soft
-BED, DUCK, GATE_EDGE = -33, 5, .25
+# Zen 12-21 "background music too loud": was -33 under speech and 5 dB louder in every pause.
+BED, DUCK, GATE_EDGE = -39, 2, .25
 CROSS, FINAL_FADE = 1.4, 4
 LOOKAHEAD, RELEASE = .004, .060
 PCM_SCALE = 32768
@@ -271,6 +272,12 @@ def main():
         section = slice(at(sec), at(sec+WINDOW))
         vo, bed = (measure(x[section])[0] for x in (voice, beds))
         print(sec, vo, bed, "gap", round(vo-bed, 2), flush=True)
+    gaps = {}
+    for key, row in VOICE.items():
+        if row["sec"] >= 1:
+            section = slice(at(row["start"]), at(row["start"]+row["sec"]))
+            gaps[key] = measure(voice[section])[0]-measure(beds[section])[0]
+    print("music under voice, closest lines", sorted((round(g, 1), k) for k, g in gaps.items())[:6], flush=True)
     for when, name, *params in HITS:
         folder = WORK/"public/sfx" if name.endswith(".wav") else ASSETS/"sfx"
         place(beds, folder/name, when, *params)
