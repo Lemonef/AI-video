@@ -7,6 +7,8 @@ import pathlib
 import sys
 
 import ep05_cards_m2_m3
+import ep05_cards_m4_m5
+import ep05_cards_m6_m9
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 EP = "videos/pastly-life/05-alexander-ink"
@@ -66,12 +68,14 @@ No text."""),
 }
 
 CARDS.update(ep05_cards_m2_m3.CARDS)
+CARDS.update(ep05_cards_m4_m5.CARDS)
+CARDS.update(ep05_cards_m6_m9.CARDS)
 
 RULES = """# Rules
 
 - Whole frame used, 1920x1080, 30 fps. The main thing is at least a third of the frame high. Things may be cut by the edge only where the design says so. No element covers a face or a word.
 - Never draw a person or an animal in code: use the PNG cutouts. Props that are not in the list are drawn in SVG as flat fills with a thick dark `INK` outline, no gradients, no glow, no grey boxes.
-- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom.
+- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom; the last pose may hold up to 2 s with small life in it.
 - Feet stand on the drawn ground. Heads, hands and words stay inside the frame.
 - Each step lands on its spoken word: use the word times below through named constants and `t()`.
 - `useCurrentFrame()` is 0 at the start of the card. Do not add audio. Do not add a composition.
@@ -93,7 +97,7 @@ def cut(name):
     first = index(first) if first else 0
     start = base + (words[first][1] - LEAD if first else 0)
     if end:
-        last = index(end)
+        last = index(end, first + 1)   # the first one after the card starts
         stop = base + words[last][1] - LEAD
     else:
         stop, last = VOICE[f"b{int(beat[1:]) + 1}"]["start"], len(words)
@@ -129,7 +133,7 @@ One card for the Pastly ep05 video: {name} ({kind}), {sec:.2f} s = {round(sec * 
 
 # Art
 
-Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, officer_clap, officer_cry, arrian_write), props in ink/stickers ({', '.join(stickers) or 'none needed'}). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
+Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers ({', '.join(stickers) or 'none needed'}). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. The sun sticker comes from the ep04 folder and is served from ink/stickers too. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
 
 {RULES}
 
