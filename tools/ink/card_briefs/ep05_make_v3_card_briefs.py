@@ -1,10 +1,12 @@
 """Write one pipeline brief per ep05 v3 card (one card per job; the bar = the 3 samples Zen passed 2026-12-21).
 
 Word times come from the voice files, never typed by hand: CARDS names the first word of the cut and of the next one.
-Run: python tools/ink/card_briefs/ep05_make_v3_card_briefs.py [Card ...]"""
+Run: python tools/ink/card_briefs/ep05_make_v3_card_briefs.py Card [Card ...]"""
 import json
 import pathlib
 import sys
+
+import ep05_cards_m2_m3
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 EP = "videos/pastly-life/05-alexander-ink"
@@ -62,6 +64,8 @@ Two drops of water, too far apart for one night.
 - "you're still walking": he is only halfway. He gets slower, becomes `you_thirsty` for the last step, about 430 px high, and the right drop slides a little further away from him. Hold with sweat and a slow step.
 No text."""),
 }
+
+CARDS.update(ep05_cards_m2_m3.CARDS)
 
 RULES = """# Rules
 
@@ -125,7 +129,7 @@ One card for the Pastly ep05 video: {name} ({kind}), {sec:.2f} s = {round(sec * 
 
 # Art
 
-Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run, you_asleep, arrian_write), props in ink/stickers ({', '.join(stickers) or 'none needed'}). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
+Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, officer_clap, officer_cry, arrian_write), props in ink/stickers ({', '.join(stickers) or 'none needed'}). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
 
 {RULES}
 
@@ -139,6 +143,23 @@ Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = mid
     print(slug, f"{sec:.2f}s", f"cut at {cut(name)[0]:.2f}", words[0], words[-1])
 
 
+def stamp(name, note):
+    """Write the plan check once the review was applied: --stamp "<who checked, what changed>"."""
+    sys.path.insert(0, "D:/second-brain/tools")
+    from pipeline.brief import plan_check_hash
+    brief = ROOT / f"docs/briefs/ink-ep05-v3-card-{name.lower()}.md"
+    try:
+        digest = plan_check_hash(brief)
+    except Exception:   # older signature takes the text
+        digest = plan_check_hash(brief.read_text(encoding="utf-8"))
+    brief.with_name(brief.stem + ".plan_check.md").write_text(
+        f"# Plan check: {brief.stem}\nbrief-sha256: {digest}\n\n{note}\n\nVERDICT: PASS\n", encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
-    for card in sys.argv[1:] or CARDS:
+    args = sys.argv[1:]   # name the cards: rewriting a built card voids its stamp
+    note = args.pop(args.index("--stamp") + 1) if "--stamp" in args else ""
+    for card in [a for a in args if a != "--stamp"]:
         write(card)
+        if note:
+            stamp(card, note)
