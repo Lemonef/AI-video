@@ -15,21 +15,21 @@ out (0.48) here (0.62) even (1.88) the (2.00) water (2.20) can (2.54) kill (3.42
 
 # Design
 The one thing you want is the thing that kills you.
-- Flat white background. Frame 0: one huge clean flat blue water drop (SVG, dark outline, white highlight), 640 px high, hangs in the middle (x 960, top at y 120) and wobbles; under it from the bottom edge `you_thirsty`, 520 px high, x 960, foot at y 1130, looks up at it with a little hop.
-- "even the water": the drop bulges and shines (three thick flat shine strokes), slides 30 px down towards him.
+- Flat white background. Frame 0: one huge clean flat blue water drop (SVG, dark outline, white highlight), 640 px high, hangs in the middle (x 960, top at y 120) and wobbles; left of it `you_thirsty`, 520 px high, x 480, foot at y 1040, leans towards it with a little hop; the drop is at most 600 px wide and never covers him.
+- "even the water": the drop bulges and shines (three thick flat shine strokes), slides 40 px towards him.
 - "can kill": the drop snaps to black in one frame, the background snaps to flat warning yellow with thick black diagonal stripes along the top and the bottom edge; two round eye holes and a row of teeth appear in the drop: it is now a cartoon skull in the shape of a drop. Shake.
-- "you": the soldier jumps back to x 420, now `you_side_eye`. Hold: the skull drop sways.
+- "you": the soldier jumps back to x 260, now `you_side_eye`. Hold: the skull drop sways.
 No text.
 
 # Art
 
-Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (none needed). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
+Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (none needed). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. The sun sticker comes from the ep04 folder and is served from ink/stickers too. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
 
 # Rules
 
 - Whole frame used, 1920x1080, 30 fps. The main thing is at least a third of the frame high. Things may be cut by the edge only where the design says so. No element covers a face or a word.
 - Never draw a person or an animal in code: use the PNG cutouts. Props that are not in the list are drawn in SVG as flat fills with a thick dark `INK` outline, no gradients, no glow, no grey boxes.
-- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom.
+- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom; the last pose may hold up to 2 s with small life in it.
 - Feet stand on the drawn ground. Heads, hands and words stay inside the frame.
 - Each step lands on its spoken word: use the word times below through named constants and `t()`.
 - `useCurrentFrame()` is 0 at the start of the card. Do not add audio. Do not add a composition.

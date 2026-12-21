@@ -16,20 +16,20 @@ but (0.02) that's (0.18) not (0.50) the (0.70) day (0.86) arian (1.08) picks (1.
 # Design
 Out of a whole life of victories, he picks a helmet of spilled water.
 - Flat dark teal wall (#2f5d62). One long wooden shelf (SVG, dark outline) runs from x 620 to the right edge at y 620. On it as museum trophies, each about 300 px high, with a small blank brass plate: a gold crown (SVG), `elephant`, a flat stone city tower (SVG), `greek_ship`, and at the far right, half in the shadow and dusty, `helmet_dry`, 210 px high. Left: `arrian_point`, 780 px high, x 300, foot at y 1040. All there from frame 0.
-- "not the day": his pointing direction, shown by a flat yellow spotlight circle, jumps from trophy to trophy along the shelf, one per word, and each one gets a short head shake (the trophy wobbles left and right).
-- "the helmet": the spotlight lands on the helmet; dust pops off; it jumps off the shelf and grows to 520 px high in the middle front (x 1180, foot at y 1020), covering no trophy plate text (there is none).
+- "not the day": his pointing direction, shown by a flat yellow spotlight circle, jumps along the shelf: "not" the crown, "the" the elephant, "day" the tower, "picks" the ship, and each one gets a short head shake (the trophy wobbles left and right).
+- "the helmet": the spotlight lands on the helmet; dust pops off; it jumps off the shelf and grows to 520 px high in the middle front (x 1180, foot at y 1020), "he says": Arrian nods.
 - "the finest thing": a big flat gold medal ribbon (SVG) drops over the helmet with a bounce; the trophies behind lean back. Three thick shine strokes. "ever did": small bow of Arrian (squash). Hold.
 No text.
 
 # Art
 
-Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (helmet_dry, elephant, greek_ship). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
+Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (helmet_dry, elephant, greek_ship). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. The sun sticker comes from the ep04 folder and is served from ink/stickers too. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
 
 # Rules
 
 - Whole frame used, 1920x1080, 30 fps. The main thing is at least a third of the frame high. Things may be cut by the edge only where the design says so. No element covers a face or a word.
 - Never draw a person or an animal in code: use the PNG cutouts. Props that are not in the list are drawn in SVG as flat fills with a thick dark `INK` outline, no gradients, no glow, no grey boxes.
-- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom.
+- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom; the last pose may hold up to 2 s with small life in it.
 - Feet stand on the drawn ground. Heads, hands and words stay inside the frame.
 - Each step lands on its spoken word: use the word times below through named constants and `t()`.
 - `useCurrentFrame()` is 0 at the start of the card. Do not add audio. Do not add a composition.

@@ -15,21 +15,21 @@ a (0.08) great (0.12) part (0.38) of (0.58) the (0.68) army (0.86) doesn't (1.06
 
 # Design
 Most of the picture is missing, and the number stays blank.
-- White background, ground line at y 700. Frame 0: a tight row of fourteen `you_stand`, 330 px high, fills the ground line from x 90 to x 1830.
-- "a great part": from the right to the left man after man turns into a dotted outline (Ghost), one every 2 frames, until only four are left, spread out (positions 2, 5, 9, 13); these four become `you_thirsty`.
+- White background, ground line at y 700. Frame 0: a tight row of fourteen `you_stand`, 360 px high, fills the ground line from x 90 to x 1830.
+- "a great part": from the right to the left man after man turns into a dotted outline (Ghost), one every 2 frames, until only four are left, spread out (positions 2, 5, 9, 13); on "doesn't" these four become `you_thirsty`.
 - "Arrian never": below the line a big paper bill slides up from the bottom edge (SVG, cream, dark outline, 1300 x 270 px, x 960, top at y 780) with "TOTAL DEAD:" in Marker about 130 px and an empty box beside it. From the left edge `arrian_write` leans in, 420 px high, x 170, foot at y 1060, in front of the paper's edge.
 - "gives a total": the pen hand's ink line starts in the box, makes one short wiggle, stops, and is crossed out. The box stays empty and blinks once. Hold.
 Text: "TOTAL DEAD:".
 
 # Art
 
-Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (none needed). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
+Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (none needed). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. The sun sticker comes from the ep04 folder and is served from ink/stickers too. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
 
 # Rules
 
 - Whole frame used, 1920x1080, 30 fps. The main thing is at least a third of the frame high. Things may be cut by the edge only where the design says so. No element covers a face or a word.
 - Never draw a person or an animal in code: use the PNG cutouts. Props that are not in the list are drawn in SVG as flat fills with a thick dark `INK` outline, no gradients, no glow, no grey boxes.
-- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom.
+- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom; the last pose may hold up to 2 s with small life in it.
 - Feet stand on the drawn ground. Heads, hands and words stay inside the frame.
 - Each step lands on its spoken word: use the word times below through named constants and `t()`.
 - `useCurrentFrame()` is 0 at the start of the card. Do not add audio. Do not add a composition.

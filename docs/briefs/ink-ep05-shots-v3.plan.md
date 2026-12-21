@@ -114,8 +114,8 @@ Scene crops stay at or below 2.0x with every named head inside the frame. Photos
 | 6:24.8 | 2.4 | b64 | Then the wind | photo | nushki-wind | real wind on real sand |
 | 6:27.2 | 2.5 | b64 | and the guides | scene | s40-guides (new) | the guides give up |
 | 6:29.7 | 2.4 | b65 | So Alexander | interrupt | left | a compass spins like a wheel of fortune and stops on LEFT |
-| 6:32.1 | 4.2 | b65 | He rides | explain | six-left | a row of riders; horses drop out one by one, six walkers go on |
-| 6:36.3 | 1.9 | b65 | He keeps | scene | s41-six (new) | Alexander and five men walk on, the horses stay behind |
+| 6:32.1 | 4.2 | b65 | He rides | explain | six-left | a row of riders; horses drop out one by one, six ride on |
+| 6:36.3 | 1.9 | b65 | He keeps | scene | s41-six (new) | Alexander and five men ride on, three horses stay behind |
 | 6:38.2 | 1.3 | b66 | And he finds | photo | makran-coast | the real beach |
 | 6:39.5 | 2.5 | b66 | He digs | scene | s25-beach | he digs, water comes up |
 | 6:41.9 | 2.0 | b66 | there's fresh | explain | fresh-water | cut through the beach: salt sea on one side, rain water resting under the gravel, his hole reaches it |
@@ -169,7 +169,7 @@ Scene crops stay at or below 2.0x with every named head inside the frame. Photos
 - `s38-gulp` (1x): close, from the water side: thirsty men throw themselves down at a pool and drink with their faces in it, one man further back holds another away
 - `s39-storm-far` (1x): night, deep view: small camp with fires by a thin stream in front, far black mountains with rain and one lightning flash behind
 - `s40-guides` (1x): windy day: two local guides stand where the track disappears under blown sand, both with open hands, the line waits behind
-- `s41-six` (1x): Alexander and five men walk on over a hot plain, three exhausted horses lie or stand with hanging heads behind them
+- `s41-six` (1x): Alexander and five men ride on over a hot plain, three exhausted horses lie or stand with hanging heads behind them
 - `s42-shore` (1x): long beach: the army kneels in a row at holes dug in the gravel, drinking fresh water, sea on one side
 - `s43-they-see` (2x): front view of a rank of thirsty soldiers shoulder to shoulder, all looking at the same point beside the viewer, backs straightening
 - `s44-out` (1x): a thin broken line of survivors walks down out of the last bare ridge towards green fields, many gaps in the line

@@ -15,21 +15,21 @@ all (0.08) you (0.22) see (0.38) is (0.68) a (0.90) king (1.04) with (1.24) wate
 
 # Design
 A king with water on one side, an army without on the other, and glass between them.
-- Background: left 40% flat cool blue (#a7d3e6), right 60% flat hot sand (#efc46a), ground line at y 970. Between them at x 770 a thick glass wall (SVG: pale flat band 70 px wide, dark outline, two white shine strokes) from top to bottom. Frame 0: `alex_stand`, 720 px high, x 380, foot at y 970, and on the right five `you_thirsty`, 440 to 520 px high in two rows, x between 980 and 1800, looking at him.
-- "a king with water": `helmet_full`, 330 px high, drops into the picture beside him (x 610, foot at y 970) with a splash; he becomes `alex_ignore`.
+- Background: left 40% flat cool blue (#a7d3e6), right 60% flat hot sand (#efc46a), ground line at y 970. Between them at x 770 a thick glass wall (SVG: pale flat band 70 px wide, dark outline, two white shine strokes) from top to bottom. Frame 0: `alex_stand`, 720 px high, x 250, foot at y 970, and on the right five `you_thirsty`, 440 to 520 px high in two rows, x between 980 and 1800, looking at him.
+- "a king with water": `helmet_full`, 330 px high, drops into the picture beside him (x 570, foot at y 970, 309 px wide, clear of him and of the glass) with a splash; he becomes `alex_ignore`.
 - "an army without": the men press up to the glass one after another: the first one's face squashes against it (scaleX 0.85), a flat breath spot appears on the glass. Behind them an empty `waterskin`, 200 px high, falls down.
 - After "without": the glass gets one thin crack line. Hold.
 No text.
 
 # Art
 
-Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (none needed). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
+Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (none needed). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. The sun sticker comes from the ep04 folder and is served from ink/stickers too. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
 
 # Rules
 
 - Whole frame used, 1920x1080, 30 fps. The main thing is at least a third of the frame high. Things may be cut by the edge only where the design says so. No element covers a face or a word.
 - Never draw a person or an animal in code: use the PNG cutouts. Props that are not in the list are drawn in SVG as flat fills with a thick dark `INK` outline, no gradients, no glow, no grey boxes.
-- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom.
+- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom; the last pose may hold up to 2 s with small life in it.
 - Feet stand on the drawn ground. Heads, hands and words stay inside the frame.
 - Each step lands on its spoken word: use the word times below through named constants and `t()`.
 - `useCurrentFrame()` is 0 at the start of the card. Do not add audio. Do not add a composition.

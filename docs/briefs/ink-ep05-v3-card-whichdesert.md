@@ -16,20 +16,21 @@ he's (0.24) careful (0.42) about (0.88) it (1.20) some (1.98) writers (2.14) he 
 # Design
 Even Arrian is not sure where it happened, and he says so.
 - Flat light olive background (#c9cf9a). Two big paper maps (SVG, cream, dark outline, folds), 640 x 520 px each: left one centred x 760, y 380, right one centred x 1520, y 380. Each shows only a flat landscape sign: left tall grey mountains, right yellow dunes with a sun. Below them `arrian_write`, 560 px high, x 250, foot at y 1040, and a table line at y 960. Frame 0: `helmet_dry`, 230 px high, sits on the right map; a red pin stands beside it.
-- "some writers": three hands-free speech bubbles (SVG, small, with scribble lines) pop up over the left map. "put it earlier": the helmet hops in a big arc from the right map to the left map; a red "?" lands on it.
+- "careful": Arrian stops writing and lifts his head (small squash).
+- "some writers": three speech bubbles (SVG, small, with scribble lines) pop up over the left map. "put it earlier": the helmet hops in a big arc from the right map to the left map; a red "?" lands on it.
 - "in another country": it hops back halfway and hangs between the two maps, turning.
 - "far from this desert": both maps tilt away from each other. Arrian becomes `arrian_point`, small shrug bounce. The helmet stays in the air between them with the "?". Hold.
 Text: only "?".
 
 # Art
 
-Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (helmet_dry). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
+Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (helmet_dry). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. The sun sticker comes from the ep04 folder and is served from ink/stickers too. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
 
 # Rules
 
 - Whole frame used, 1920x1080, 30 fps. The main thing is at least a third of the frame high. Things may be cut by the edge only where the design says so. No element covers a face or a word.
 - Never draw a person or an animal in code: use the PNG cutouts. Props that are not in the list are drawn in SVG as flat fills with a thick dark `INK` outline, no gradients, no glow, no grey boxes.
-- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom.
+- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom; the last pose may hold up to 2 s with small life in it.
 - Feet stand on the drawn ground. Heads, hands and words stay inside the frame.
 - Each step lands on its spoken word: use the word times below through named constants and `t()`.
 - `useCurrentFrame()` is 0 at the start of the card. Do not add audio. Do not add a composition.

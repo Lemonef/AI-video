@@ -3,7 +3,7 @@
 CARDS = {
     "CampShort": ("b53", "so", None, "explain, side view", ["tent_shut"], """
 He makes camp far away from the water, on purpose.
-- Side view: flat pale sky, sand ground with a dark top line at y 900. At the far right a flat blue pool in the ground with dark outline (x 1560 to 1900, surface at y 900) with a big blue drop sign (SVG, 180 px) bobbing over it. Frame 0: `you_run`, 460 px high, x 900, foot at y 900, already running to the right towards the pool, tongue-out speed strokes behind him.
+- Side view: flat pale sky, sand ground with a dark top line at y 900. At the far right a flat blue pool in the ground with dark outline (x 1500 to 1840, surface at y 900) with a big blue drop sign (SVG, 180 px) bobbing over it. Frame 0: `you_run`, 460 px high, x 900, foot at y 900, already running to the right towards the pool, tongue-out speed strokes behind him.
 - "Alexander starts": `alex_point`, flipped so he points left, 620 px high, steps in between him and the pool (x 1330); the runner brakes hard, dust strokes, and becomes `you_thirsty`.
 - "making camp": `tent_shut`, 480 px high, slams down at the far left (x 250), then two flat simple tents (SVG, sand-white, dark outline) beside it.
 - "well short of the water": a thick dashed distance arrow draws itself from the tents to the pool along y 990 and stretches; the pool slides 60 px further away.
@@ -11,14 +11,14 @@ He makes camp far away from the water, on purpose.
 No text."""),
     "DropWarning": ("b54", None, None, "interrupt, warning", [], """
 The one thing you want is the thing that kills you.
-- Flat white background. Frame 0: one huge clean flat blue water drop (SVG, dark outline, white highlight), 640 px high, hangs in the middle (x 960, top at y 120) and wobbles; under it from the bottom edge `you_thirsty`, 520 px high, x 960, foot at y 1130, looks up at it with a little hop.
-- "even the water": the drop bulges and shines (three thick flat shine strokes), slides 30 px down towards him.
+- Flat white background. Frame 0: one huge clean flat blue water drop (SVG, dark outline, white highlight), 640 px high, hangs in the middle (x 960, top at y 120) and wobbles; left of it `you_thirsty`, 520 px high, x 480, foot at y 1040, leans towards it with a little hop; the drop is at most 600 px wide and never covers him.
+- "even the water": the drop bulges and shines (three thick flat shine strokes), slides 40 px towards him.
 - "can kill": the drop snaps to black in one frame, the background snaps to flat warning yellow with thick black diagonal stripes along the top and the bottom edge; two round eye holes and a row of teeth appear in the drop: it is now a cartoon skull in the shape of a drop. Shake.
-- "you": the soldier jumps back to x 420, now `you_side_eye`. Hold: the skull drop sways.
+- "you": the soldier jumps back to x 260, now `you_side_eye`. Hold: the skull drop sways.
 No text."""),
     "Moon": ("b57", None, None, "explain, night", [], """
 A quiet night. Too quiet.
-- Flat deep navy background with about 25 small flat stars. A huge flat pale moon (SVG circle with three flat craters, dark outline), 620 px, centre x 1350, y 380. A dark flat hill line at the bottom, top at y 800. Frame 0: `you_asleep`, 300 px high (lying), x 620, foot at y 850, beside one small flat tent (SVG, 380 px wide, x 250, foot at y 850); his body breathes (slow squash). A thin flat stream (blue band with dark outline, 46 px high) runs along y 920 across the whole frame.
+- Flat deep navy background with about 25 small flat stars. A huge flat pale moon (SVG circle with three flat craters, dark outline), 620 px, centre x 1350, y 380. A dark flat hill line at the bottom, top at y 800. Frame 0: `you_asleep`, 300 px high (lying, 645 px wide), x 830, foot at y 850, beside one small flat tent (SVG, 380 px wide, x 250, foot at y 850); his body breathes (slow squash). A thin flat stream (blue band with dark outline, 46 px high) runs along y 920 across the whole frame.
 - "middle": a snore bubble (SVG circle outline) grows at his mouth and shrinks again. "night": it pops.
 - After "night": the water band gets thicker by 24 px, very quietly, and one small pebble starts to shake. Hold.
 No text."""),
@@ -26,7 +26,7 @@ No text."""),
 The small stream becomes a river in one second.
 - Map view from above, flat dark sand (#7d6748). Twelve small flat tents from above (SVG: cream squares with a cross fold line, dark outline, each about 130 px) stand in three rows. A thin flat blue stream, 50 px wide with a dark outline and white foam strokes, runs from the top left to the bottom right between them, already swelling at frame 0.
 - "stream": it is 200 px wide, the first two tents spin and are carried off to the bottom right.
-- "is a river": it swells in two hard jumps, each with a shake, to about 700 px; five more tents, two flat shields and one flat cart from above are swept along, turning.
+- "is a river": it swells in two hard jumps, each with a shake, to about 700 px; eight more tents, two flat shields and one flat cart from above are swept along, turning.
 - Hold: the water touches the left and the right edge, only two tents are left at the very corners, one starts to turn.
 No text."""),
     "SmallThings": ("b62", "most", None, "explain, silent", [], """
@@ -42,11 +42,11 @@ The guides are lost, so the king spins a wheel.
 - "left": it stops with the needle pointing left, "LEFT!" slams in at the top in Marker, about 230 px, yellow with thick dark outline, x 1180, y 130, shake, flat confetti. `you_side_eye`, 480 px high, rises from the bottom right corner (x 1760, foot at y 1060). Hold.
 Text: "LEFT!"."""),
     "SixLeft": ("b65", "he", "keeps", "explain, white", [], """
-A few riders start, and the heat takes the horses one by one.
-- White background, a flat huge sun (SVG, yellow, dark outline, straight ray blocks), 420 px, top right corner, partly cut. Ground line at y 940. Seven men ride to the right in a row: every horse is a flat simple hobby-horse shape: a stick horse (SVG, brown head with mane and a stick, dark outline) between the legs of the man; drawing these stick horses is allowed. In front `alex_walk`, 520 px high, x 1500; behind him six `you_walk`, 400 px high, between x 180 and x 1220. All there from frame 0, bouncing like riders.
+A few riders start, the heat takes horse after horse, six ride on.
+- White background, a flat huge sun (SVG, yellow, dark outline, straight ray blocks), 420 px, top right corner, partly cut. Ground line at y 940. Ten men ride to the right in two loose rows (the back row 60 px higher): every horse is a flat simple hobby-horse shape: a stick horse (SVG, brown head with mane and a stick, dark outline) between the legs of the man; drawing these stick horses is allowed. In front `alex_walk`, 480 px high, x 1600; behind him nine `you_walk`, 360 px high, between x 130 and x 1330. All there from frame 0, bouncing like riders.
 - "with a few men": they gallop, dust strokes.
-- "their horses give out": from the back to the front, one every 5 frames, each stick horse goes limp (its head drops, x-shaped eye), falls over and stays behind on the ground; the man goes on walking on foot. The last man at the back sits down (`you_refuse`) and slides out to the left.
-- "in the heat": Alexander's own horse falls last; he does not look back. Exactly Alexander and five men are left. Hold.
+- "their horses give out": one every 6 frames, the four stick horses at the back go limp (head drops, x-shaped eye) and fall over; their riders become `you_refuse` sitting beside them, and all four slide back and out to the left as the others ride on.
+- "in the heat": exactly Alexander and five men are left, still riding (Arrian: he rode on with five); they close up and keep galloping. He does not look back. Hold.
 No text."""),
     "FreshWater": ("b66", "there's", None, "explain, cut through the ground", [], """
 Why there is fresh water under a beach.
@@ -57,22 +57,23 @@ Why there is fresh water under a beach.
 Text: "FRESH" and "SALT"."""),
     "NoTotal": ("b68", "a", None, "explain, white", [], """
 Most of the picture is missing, and the number stays blank.
-- White background, ground line at y 700. Frame 0: a tight row of fourteen `you_stand`, 330 px high, fills the ground line from x 90 to x 1830.
-- "a great part": from the right to the left man after man turns into a dotted outline (Ghost), one every 2 frames, until only four are left, spread out (positions 2, 5, 9, 13); these four become `you_thirsty`.
+- White background, ground line at y 700. Frame 0: a tight row of fourteen `you_stand`, 360 px high, fills the ground line from x 90 to x 1830.
+- "a great part": from the right to the left man after man turns into a dotted outline (Ghost), one every 2 frames, until only four are left, spread out (positions 2, 5, 9, 13); on "doesn't" these four become `you_thirsty`.
 - "Arrian never": below the line a big paper bill slides up from the bottom edge (SVG, cream, dark outline, 1300 x 270 px, x 960, top at y 780) with "TOTAL DEAD:" in Marker about 130 px and an empty box beside it. From the left edge `arrian_write` leans in, 420 px high, x 170, foot at y 1060, in front of the paper's edge.
 - "gives a total": the pen hand's ink line starts in the box, makes one short wiggle, stops, and is crossed out. The box stays empty and blinks once. Hold.
 Text: "TOTAL DEAD:"."""),
     "ArrianPicks": ("b69", None, None, "explain, shelf", ["helmet_dry", "elephant", "greek_ship"], """
 Out of a whole life of victories, he picks a helmet of spilled water.
 - Flat dark teal wall (#2f5d62). One long wooden shelf (SVG, dark outline) runs from x 620 to the right edge at y 620. On it as museum trophies, each about 300 px high, with a small blank brass plate: a gold crown (SVG), `elephant`, a flat stone city tower (SVG), `greek_ship`, and at the far right, half in the shadow and dusty, `helmet_dry`, 210 px high. Left: `arrian_point`, 780 px high, x 300, foot at y 1040. All there from frame 0.
-- "not the day": his pointing direction, shown by a flat yellow spotlight circle, jumps from trophy to trophy along the shelf, one per word, and each one gets a short head shake (the trophy wobbles left and right).
-- "the helmet": the spotlight lands on the helmet; dust pops off; it jumps off the shelf and grows to 520 px high in the middle front (x 1180, foot at y 1020), covering no trophy plate text (there is none).
+- "not the day": his pointing direction, shown by a flat yellow spotlight circle, jumps along the shelf: "not" the crown, "the" the elephant, "day" the tower, "picks" the ship, and each one gets a short head shake (the trophy wobbles left and right).
+- "the helmet": the spotlight lands on the helmet; dust pops off; it jumps off the shelf and grows to 520 px high in the middle front (x 1180, foot at y 1020), "he says": Arrian nods.
 - "the finest thing": a big flat gold medal ribbon (SVG) drops over the helmet with a bounce; the trophies behind lean back. Three thick shine strokes. "ever did": small bow of Arrian (squash). Hold.
 No text."""),
     "WhichDesert": ("b70", None, "so", "explain, two maps", ["helmet_dry"], """
 Even Arrian is not sure where it happened, and he says so.
 - Flat light olive background (#c9cf9a). Two big paper maps (SVG, cream, dark outline, folds), 640 x 520 px each: left one centred x 760, y 380, right one centred x 1520, y 380. Each shows only a flat landscape sign: left tall grey mountains, right yellow dunes with a sun. Below them `arrian_write`, 560 px high, x 250, foot at y 1040, and a table line at y 960. Frame 0: `helmet_dry`, 230 px high, sits on the right map; a red pin stands beside it.
-- "some writers": three hands-free speech bubbles (SVG, small, with scribble lines) pop up over the left map. "put it earlier": the helmet hops in a big arc from the right map to the left map; a red "?" lands on it.
+- "careful": Arrian stops writing and lifts his head (small squash).
+- "some writers": three speech bubbles (SVG, small, with scribble lines) pop up over the left map. "put it earlier": the helmet hops in a big arc from the right map to the left map; a red "?" lands on it.
 - "in another country": it hops back halfway and hangs between the two maps, turning.
 - "far from this desert": both maps tilt away from each other. Arrian becomes `arrian_point`, small shrug bounce. The helmet stays in the air between them with the "?". Hold.
 Text: only "?"."""),
@@ -84,8 +85,8 @@ The film winds back to the start.
 No text."""),
     "Gap": ("b79", "all", None, "explain, split", [], """
 A king with water on one side, an army without on the other, and glass between them.
-- Background: left 40% flat cool blue (#a7d3e6), right 60% flat hot sand (#efc46a), ground line at y 970. Between them at x 770 a thick glass wall (SVG: pale flat band 70 px wide, dark outline, two white shine strokes) from top to bottom. Frame 0: `alex_stand`, 720 px high, x 380, foot at y 970, and on the right five `you_thirsty`, 440 to 520 px high in two rows, x between 980 and 1800, looking at him.
-- "a king with water": `helmet_full`, 330 px high, drops into the picture beside him (x 610, foot at y 970) with a splash; he becomes `alex_ignore`.
+- Background: left 40% flat cool blue (#a7d3e6), right 60% flat hot sand (#efc46a), ground line at y 970. Between them at x 770 a thick glass wall (SVG: pale flat band 70 px wide, dark outline, two white shine strokes) from top to bottom. Frame 0: `alex_stand`, 720 px high, x 250, foot at y 970, and on the right five `you_thirsty`, 440 to 520 px high in two rows, x between 980 and 1800, looking at him.
+- "a king with water": `helmet_full`, 330 px high, drops into the picture beside him (x 570, foot at y 970, 309 px wide, clear of him and of the glass) with a splash; he becomes `alex_ignore`.
 - "an army without": the men press up to the glass one after another: the first one's face squashes against it (scaleX 0.85), a flat breath spot appears on the glass. Behind them an empty `waterskin`, 200 px high, falls down.
 - After "without": the glass gets one thin crack line. Hold.
 No text."""),
@@ -98,16 +99,17 @@ Text: "ARRIAN" and "MY READ"."""),
     "Verdict": ("b82", None, None, "explain, gym", [], """
 Three weights Alexander can lift, and the last one is a whole army.
 - Flat orange background (#f0a04b), a flat darker floor from y 900. Frame 0: `alex_stand`, 560 px high, x 960, foot at y 940, in the middle; `arrian_point`, 520 px high, x 250, foot at y 940, as the judge at the left with a small raised flag (SVG). On the floor at the right lies the first barbell (SVG, flat dark plates, 700 px wide).
+- "verdict": the judge flicks the flag.
 - "endurance": the barbell jumps up over his head (he becomes `alex_proud`), its plates labelled "ENDURANCE" on a board hanging from the bar, Marker about 100 px.
 - "self-control": a second, bigger barbell drops on top of the first: board "SELF-CONTROL". He squashes a little and holds.
-- "managing an army": the third one is a long plank with nine `you_stand`, 200 px high, standing on it like on a stage; it lands on top; board "AN ARMY". Everything sways left and right and stays up. Heads of the men stay below y 30 from the top.
+- "skill at managing an army": from "skill" on the third one flies in from the right, landing on "army": a long plank with nine `you_stand`, 200 px high, standing on it like on a stage; it ends on top; board "AN ARMY". Everything sways left and right and stays up. Heads of the men stay below y 30 from the top.
 - Hold: the judge's flag goes up.
 Text: the three boards, each on one line, not covering a face. Alexander's head stays visible under the first bar."""),
-    "Shadow": ("b84", None, None, "explain, quiet", ["helmet_full"], """
-He walks away from the water, his shadow does not want to.
-- Flat pale yellow background, flat sand floor from y 760 with a dark line. A low sun: long shadows. Frame 0: `helmet_full`, 330 px high, x 420, foot at y 840; `alex_walk`, 640 px high, x 900, foot at y 860, walks to the right, away from it. His shadow (the same cutout as a flat dark brown shape: brightness 0, about 55% opacity, stretched and laid flat to the left on the floor, scaleY about -0.35 with a skew) is joined to his feet.
+    "Shadow": ("b84", None, None, "explain, quiet", ["helmet_dry"], """
+He walks away from the emptied helmet, his shadow does not want to.
+- Flat pale yellow background, flat sand floor from y 760 with a dark line. A low sun: long shadows. Frame 0: `helmet_dry`, 330 px high, x 420, foot at y 1010; `alex_walk`, 640 px high, x 900, foot at y 860, walks to the right, away from it. His shadow (the same cutout as a flat dark brown shape: brightness 0, about 55% opacity, stretched and laid flat to the left on the floor, scaleY about -0.30 with a skew, inside the frame) is joined to his feet.
 - "still cost him": he gets slower, his steps heavier, moves to x 1250. The shadow gets longer and does not leave the helmet.
 - "a drink": the shadow turns round on its own (it switches to the flipped `alex_point` silhouette) and stretches its arm to the helmet.
-- "badly wanted": the shadow's hand nearly touches the helmet, trembling; one flat drop jumps in the helmet. He himself becomes `alex_stand`, back straight, looking ahead. Hold.
+- "badly wanted": the shadow's hand nearly touches the helmet, trembling. He himself becomes `alex_stand`, back straight, looking ahead. Hold.
 No text."""),
 }

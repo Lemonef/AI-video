@@ -15,7 +15,7 @@ so (0.08) much (0.32) so (0.58) fast (0.74) that (1.24) it (1.76) kills (1.86) t
 
 # Design
 He makes camp far away from the water, on purpose.
-- Side view: flat pale sky, sand ground with a dark top line at y 900. At the far right a flat blue pool in the ground with dark outline (x 1560 to 1900, surface at y 900) with a big blue drop sign (SVG, 180 px) bobbing over it. Frame 0: `you_run`, 460 px high, x 900, foot at y 900, already running to the right towards the pool, tongue-out speed strokes behind him.
+- Side view: flat pale sky, sand ground with a dark top line at y 900. At the far right a flat blue pool in the ground with dark outline (x 1500 to 1840, surface at y 900) with a big blue drop sign (SVG, 180 px) bobbing over it. Frame 0: `you_run`, 460 px high, x 900, foot at y 900, already running to the right towards the pool, tongue-out speed strokes behind him.
 - "Alexander starts": `alex_point`, flipped so he points left, 620 px high, steps in between him and the pool (x 1330); the runner brakes hard, dust strokes, and becomes `you_thirsty`.
 - "making camp": `tent_shut`, 480 px high, slams down at the far left (x 250), then two flat simple tents (SVG, sand-white, dark outline) beside it.
 - "well short of the water": a thick dashed distance arrow draws itself from the tents to the pool along y 990 and stretches; the pool slides 60 px further away.
@@ -24,13 +24,13 @@ No text.
 
 # Art
 
-Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (tent_shut). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
+Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (tent_shut). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. The sun sticker comes from the ep04 folder and is served from ink/stickers too. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
 
 # Rules
 
 - Whole frame used, 1920x1080, 30 fps. The main thing is at least a third of the frame high. Things may be cut by the edge only where the design says so. No element covers a face or a word.
 - Never draw a person or an animal in code: use the PNG cutouts. Props that are not in the list are drawn in SVG as flat fills with a thick dark `INK` outline, no gradients, no glow, no grey boxes.
-- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom.
+- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom; the last pose may hold up to 2 s with small life in it.
 - Feet stand on the drawn ground. Heads, hands and words stay inside the frame.
 - Each step lands on its spoken word: use the word times below through named constants and `t()`.
 - `useCurrentFrame()` is 0 at the start of the card. Do not add audio. Do not add a composition.

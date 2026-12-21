@@ -15,20 +15,20 @@ middle (0.92) of (1.12) the (1.32) night (1.48)
 
 # Design
 A quiet night. Too quiet.
-- Flat deep navy background with about 25 small flat stars. A huge flat pale moon (SVG circle with three flat craters, dark outline), 620 px, centre x 1350, y 380. A dark flat hill line at the bottom, top at y 800. Frame 0: `you_asleep`, 300 px high (lying), x 620, foot at y 850, beside one small flat tent (SVG, 380 px wide, x 250, foot at y 850); his body breathes (slow squash). A thin flat stream (blue band with dark outline, 46 px high) runs along y 920 across the whole frame.
+- Flat deep navy background with about 25 small flat stars. A huge flat pale moon (SVG circle with three flat craters, dark outline), 620 px, centre x 1350, y 380. A dark flat hill line at the bottom, top at y 800. Frame 0: `you_asleep`, 300 px high (lying, 645 px wide), x 830, foot at y 850, beside one small flat tent (SVG, 380 px wide, x 250, foot at y 850); his body breathes (slow squash). A thin flat stream (blue band with dark outline, 46 px high) runs along y 920 across the whole frame.
 - "middle": a snore bubble (SVG circle outline) grows at his mouth and shrinks again. "night": it pops.
 - After "night": the water band gets thicker by 24 px, very quietly, and one small pebble starts to shake. Hold.
 No text.
 
 # Art
 
-Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (none needed). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
+Person, Sticker and Ghost in people.tsx place the cutouts by their feet (x = middle, foot = y of the feet, h = height). People are in ink/cast_card (you_stand, you_thirsty, you_walk faces right, you_side_eye, you_shrug, you_run faces right, you_asleep, alex_stand, alex_walk faces right, alex_point points right, alex_proud, alex_sulk standing with hanging head, alex_ignore looking up and away, you_refuse sitting with folded arms, queen, cyrus, nearchus, officer_clap, officer_cry, arrian_write, arrian_point points right), props in ink/stickers (none needed). At run time people are served from ink/cast_card (Person) and only the props from ink/stickers (Sticker); mixing them up breaks the render. The sun sticker comes from the ep04 folder and is served from ink/stickers too. Helpers At, Marker, Hand, Svg, Draw, pop, soft, slam, ramp, shake, t come from BuildCardProof.
 
 # Rules
 
 - Whole frame used, 1920x1080, 30 fps. The main thing is at least a third of the frame high. Things may be cut by the edge only where the design says so. No element covers a face or a word.
 - Never draw a person or an animal in code: use the PNG cutouts. Props that are not in the list are drawn in SVG as flat fills with a thick dark `INK` outline, no gradients, no glow, no grey boxes.
-- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom.
+- The first frame is already full: no empty opening, no blank half of the frame. Something acts at least every 1.5 s, by a clear action, never only a slow zoom; the last pose may hold up to 2 s with small life in it.
 - Feet stand on the drawn ground. Heads, hands and words stay inside the frame.
 - Each step lands on its spoken word: use the word times below through named constants and `t()`.
 - `useCurrentFrame()` is 0 at the start of the card. Do not add audio. Do not add a composition.

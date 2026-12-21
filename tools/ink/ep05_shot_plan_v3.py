@@ -30,7 +30,7 @@ NEW = {   # new drawings: file -> camera and content
     's38-gulp': 'close, from the water side: thirsty men throw themselves down at a pool and drink with their faces in it, one man further back holds another away',
     's39-storm-far': 'night, deep view: small camp with fires by a thin stream in front, far black mountains with rain and one lightning flash behind',
     's40-guides': 'windy day: two local guides stand where the track disappears under blown sand, both with open hands, the line waits behind',
-    's41-six': 'Alexander and five men walk on over a hot plain, three exhausted horses lie or stand with hanging heads behind them',
+    's41-six': 'Alexander and five men ride on over a hot plain, three exhausted horses lie or stand with hanging heads behind them',
     's42-shore': 'long beach: the army kneels in a row at holes dug in the gravel, drinking fresh water, sea on one side',
     's43-they-see': 'front view of a rank of thirsty soldiers shoulder to shoulder, all looking at the same point beside the viewer, backs straightening',
     's44-out': 'a thin broken line of survivors walks down out of the last bare ridge towards green fields, many gaps in the line',
@@ -144,8 +144,8 @@ b63|You camped|S|s24-debris|the trapped water skin, whole picture
 b64|Then the wind|P|nushki-wind|real wind on real sand
 b64|and the guides|S|s40-guides|the guides give up
 b65|So Alexander|I|left|a compass spins like a wheel of fortune and stops on LEFT
-b65|He rides|E|six-left|a row of riders; horses drop out one by one, six walkers go on
-b65|He keeps|S|s41-six|Alexander and five men walk on, the horses stay behind
+b65|He rides|E|six-left|a row of riders; horses drop out one by one, six ride on
+b65|He keeps|S|s41-six|Alexander and five men ride on, three horses stay behind
 b66|And he finds|P|makran-coast|the real beach
 b66|He digs|S|s25-beach|he digs, water comes up
 b66|there's fresh|E|fresh-water|cut through the beach: salt sea on one side, rain water resting under the gravel, his hole reaches it
