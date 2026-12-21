@@ -16,7 +16,10 @@ from ep05_music_fetch import ROOT, EP, ASSETS
 FF = shutil.which("ffmpeg") or ROOT / "node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe"
 WORK = ROOT / ".build/ep05"
 PREVIEW = EP / "draft/previews"
-RAW, OUT = (PREVIEW / f"ep05_full_v{v}.mp4" for v in (2, 3))
+def _arg(flag, default):
+    return sys.argv[sys.argv.index(flag)+1] if flag in sys.argv else default
+# --raw / --out pick the picture cut and the mixed file (defaults: the v2 -> v3 pass).
+RAW, OUT = (PREVIEW / _arg(flag, f"ep05_full_v{v}.mp4") for flag, v in (("--raw", 2), ("--out", 3)))
 MASTER = WORK / "master.wav"
 VOICE = json.loads((ROOT / "engine/ink/ep05/voice.json").read_text())
 RATE, FPS, CHANNELS = 48000, 30, 2
@@ -35,6 +38,9 @@ MUSIC = [
     (56, "dark1.mp3", 60, 1), (63, "cine-h.mp3", 29, 0),
     (70, "hope.mp3", 25, 1),
 ]
+# Picture-clock spans where the music bed drops away: (start, end, dB). The v4 silence card at 2:21.0-2:23.0.
+DIPS = [(141.0, 143.0, -14)]
+DIP_EDGE = .15
 POUR, SURF = "water-pour-0.ogg", "sea-waves-1.mp3"
 # Picture clock, file, source offset, length, attack, release, LUFS
 HITS = [
@@ -124,7 +130,7 @@ def main():
     end = round(VOICE["fin"]["start"] * FPS) / FPS
     voice = decode(RAW)[:at(end)]
     if len(voice) != at(end):
-        raise ValueError("Check v2 duration")
+        raise ValueError(f"Check {RAW.name} duration")
     gate = np.zeros(len(voice), dtype="f")
     previous, last = 0, 1
     for key, row in VOICE.items():
@@ -148,6 +154,10 @@ def main():
         place(beds, ASSETS/"music"/name, left, offset, right-left,
               CROSS if i else .3, FINAL_FADE if final else CROSS, BED+DUCK+lift)
     beds *= gain(-DUCK*uniform_filter1d(gate, at(2*GATE_EDGE)))[:, None]
+    for left, right, db in DIPS:
+        shape = np.zeros(len(beds), dtype="f")
+        shape[at(left):at(right)] = 1
+        beds *= gain(db*uniform_filter1d(shape, at(2*DIP_EDGE)))[:, None]
     for sec in PROBES:
         section = slice(at(sec), at(sec+WINDOW))
         vo, bed = (measure(x[section])[0] for x in (voice, beds))
