@@ -21,20 +21,26 @@ export const Cough: React.FC<{x: number; y: number; progress: number}> = ({x,y,p
   </g>;
 
 export const Muster: React.FC<{appear: number; disappear: number}> = ({appear,disappear}) =>
-  <g transform="translate(940 105)">
-    <path {...edge} fill={ink.white} opacity={appear}
-      d="M18 164Q-28 114 27 76Q27 12 122 22Q192-13 281 14Q358-9 447 14Q547-11 603 17Q722 1 767 47Q864 50 852 119Q881 187 799 205Q726 238 640 213Q545 236 463 216Q361 238 277 218Q170 241 115 217Q39 234 18 164Z"/>
-    <path fill={ink.whiteShade} opacity={appear} d="M18 164Q79 215 194 200Q471 217 703 199Q823 198 852 145Q849 190 799 205Q726 238 640 213Q545 236 463 216Q361 238 277 218Q170 241 115 217Q39 234 18 164Z"/>
-    <circle {...edge} cx="-15" cy="230" r="17" fill={ink.white} opacity={appear}/>
-    <circle {...edge} cx="-56" cy="254" r="9" fill={ink.white} opacity={appear}/>
+  <g opacity={appear}>
+    <g transform="translate(807 64) scale(1.23 2)">
+      <path {...edge} fill={ink.white}
+        d="M18 164Q-28 114 27 76Q27 12 122 22Q192-13 281 14Q358-9 447 14Q547-11 603 17Q722 1 767 47Q864 50 852 119Q881 187 799 205Q726 238 640 213Q545 236 463 216Q361 238 277 218Q170 241 115 217Q39 234 18 164Z"/>
+      <path fill={ink.whiteShade} d="M18 164Q79 215 194 200Q471 217 703 199Q823 198 852 145Q849 190 799 205Q726 238 640 213Q545 236 463 216Q361 238 277 218Q170 241 115 217Q39 234 18 164Z"/>
+    </g>
+    <circle {...edge} cx="805" cy="511" r="17" fill={ink.white}/>
+    <circle {...edge} cx="766" cy="543" r="9" fill={ink.white}/>
     {Array.from({length: 15}, (_, index) => {
       const survivor = index === 1 || index === 6 || index === 12;
-      return <g key={index} transform={`translate(${61+52*index} 143)`}
-        opacity={appear * (survivor ? 1 : 1-disappear ** (1+index%4*.55))}
-        {...edge} strokeWidth={3}>
-        <circle cy="-48" r="13" fill={ink.white}/>
-        <path fill={ink.green} d="M-8-31H8L12-6H-12Z"/>
+      const loss = survivor ? 0 : disappear ** (1+index%4*.55);
+      const fill = 1-Math.min(1,loss*2.6);
+      const row = index < 8 ? 0 : 1;
+      return <g key={index} transform={`translate(${918+(index%8)*121+row*39} ${270+row*159}) scale(2)`}
+        opacity={1-loss} stroke={ink.outline} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+        <circle cy="-48" r="13" fill={ink.white} fillOpacity={fill}/>
+        <path fill={ink.green} fillOpacity={fill} d="M-8-31H8L12-6H-12Z"/>
+        <path fill={ink.greenShade} stroke="none" opacity={fill} d="M-7-30H-3L-5-7H-11Z"/>
         <path fill="none" d="M-8-29L-15-16-19-10M8-29L15-17 19-13M-5-6L-7 4-10 13M5-6L7 4 10 13"/>
+        <path fill="none" d="M-4-49h1m7 0h1"/>
       </g>;
     })}
   </g>;
@@ -48,21 +54,34 @@ export const Drawing: React.FC = () => <g>
 </g>;
 
 export const Umbrella: React.FC<{open: number}> = ({open}) => <g>
-  <path {...edge} fill="none" d="M0 8Q-12 9-13 0Q-14-7-7-8L0-8 0-111"/>
-  <g transform={`translate(0 -106) scale(${.13+.87*open} ${1-.57*open})`}>
-    <path {...edge} fill={ink.green} d="M-81 10Q-53-52 0-54Q55-50 81 10Q53-8 27 10Q0-8-27 10Q-55-8-81 10Z"/>
-    <path fill={ink.greenShade} d="M0-51Q23-33 27 7Q54-8 78 7Q53-46 0-51Z"/>
+  <path {...edge} fill="none" d={`M0 8Q-12 9-13 0Q-14-7-7-8L0-8V${-30-117*open}H${101*open}`}/>
+  <g transform={`translate(${101*open} ${-30-117*open}) scale(${.08+.92*open} ${.18+.16*open})`}>
+    <path {...edge} fill={ink.green} d="M-89 10Q-58-52 0-54Q59-50 89 10Q59-8 29 10Q0-8-29 10Q-59-8-89 10Z"/>
+    <path fill={ink.greenShade} d="M0-51Q25-33 29 7Q59-8 86 7Q58-46 0-51Z"/>
   </g>
 </g>;
 
-export const Fountains: React.FC<{burst: number; pulse: number}> = ({burst,pulse}) =>
-  <g transform={`scale(${burst})`} opacity={Math.min(1,burst*2)}>
-    {[-1,1].map(side => <g key={side} transform={`translate(${side*34} 0) scale(${side*1.12} 1)`}>
+const Splash: React.FC<{x: number; y: number; spread: number}> = ({x,y,spread}) =>
+  <g transform={`translate(${x} ${y}) scale(${spread})`}>
+    <path {...edge} fill={ink.skyShade} d="M-62 0Q-45-10-24-5Q-53-22-43-30Q-29-27-15-12Q-20-36-5-43Q6-34 8-13Q28-39 39-28Q44-20 25-7Q60-15 65-2Q74 10 33 13Q-36 17-61 8Q-73 5-62 0Z"/>
+    <path fill={ink.sky} d="M-54 3Q-16-1 7 4Q40 1 57 4Q31 11 0 9Q-34 12-54 3Z"/>
+  </g>;
+
+export const Fountains: React.FC<{burst: number; bounce: number; pulse: number}> = ({burst,bounce,pulse}) =>
+  <g opacity={Math.min(1,burst*2)}>
+    <path {...edge} fill={ink.skyShade}
+      d={`M816 407C680 ${237+pulse} 559 412 655 990L632 997C521 441 626 ${207+pulse} 816 398Z`}/>
+    <path fill={ink.sky}
+      d={`M801 395C643 ${244+pulse} 555 467 639 963C546 499 622 ${254+pulse} 801 395Z`}/>
+    <Splash x={645} y={998} spread={Math.min(1,burst*.91+pulse*.008)}/>
+    <path {...edge} fill={ink.skyShade}
+      d={`M1059 386C1113 ${259+pulse} 1180 ${187+pulse} 1252 ${190+(1-bounce)*14}L1258 ${203+(1-bounce)*14}C1188 ${209+pulse} 1124 ${300+pulse} 1059 398Z`}/>
+    <path fill={ink.sky}
+      d={`M1080 359Q1176 ${183+pulse} 1248 ${194+(1-bounce)*14}Q1176 ${200+pulse} 1080 359Z`}/>
+    {bounce > 0 && <g opacity={bounce}>
       <path {...edge} fill={ink.skyShade}
-        d={`M0 0Q28-35 62-38Q112-42 149 ${36+pulse}Q103-12 66-19Q28-20 0 5Z`}/>
-      <path fill={ink.sky} d="M8-3Q30-31 61-34Q100-35 129 3Q92-25 64-25Q32-23 8-3Z"/>
-      {[0,1,2].map(index => <path key={index} {...edge} fill={ink.skyShade}
-        transform={`translate(${91+27*index} ${32+index*28+pulse}) rotate(-25)`}
-        d="M0-13Q17 5 6 10Q-9 14-8 4Q-7-4 0-13Z"/>)}
-    </g>)}
+        d={`M1253 200C1114 ${139+pulse} 1128 482 1163 989L1144 994C1086 490 1115 ${130+pulse} 1248 183Z`}/>
+      <Splash x={1154} y={997} spread={bounce*(.92+pulse*.006)}/>
+      <path {...edge} fill={ink.skyShade} d="M1237 171Q1217 139 1227 131Q1240 134 1237 171ZM1261 175Q1270 143 1283 150Q1291 162 1261 175Z"/>
+    </g>}
   </g>;
