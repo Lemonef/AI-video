@@ -16,7 +16,7 @@ export const Office: React.FC<{frame?: number}> = () => null;
 export const Desk: React.FC<{x: number; y: number; scale?: number}> = () => null;
 /** Prison entrance in bare stone, evening light, barred door in the middle, floor from y 780. */
 export const Prison: React.FC<{frame?: number}> = () => null;
-/** Roman dining room for a party: three couches, wall painting, floor from y 740. */
+/** Roman dining room for a party: wall painting, floor from y 740. */
 export const DiningRoom: React.FC<{frame?: number}> = () => null;
 /** Couch for a reclining or sitting guest, anchored at the floor centre, about 430 px wide, seat at y = -91*scale. */
 export const Couch: React.FC<{x: number; y: number; scale?: number; facing?: 1 | -1}> = () => null;
