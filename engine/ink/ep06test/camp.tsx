@@ -19,7 +19,14 @@ const Tent: React.FC<{x: number; y: number; scale: number; striped?: boolean}> =
     <path fill="none" d="M13-95H172M94-170L191-71L249-24"/>
   </g>;
 
-export const Camp: React.FC<{portrait?: boolean}> = ({portrait}) => <g>
+const farShore = 'M0 420Q313 404 474 427Q692 460 935 418Q1148 392 1328 410L1920 388';
+const nearShore = 'M0 570Q232 536 421 508Q636 474 831 486Q1100 520 1284 505Q1531 463 1920 485';
+const waves = [
+  [90,458,73], [267,497,96], [508,459,65], [788,468,83],
+  [1005,444,72], [1262,466,85], [1616,426,103],
+];
+
+export const Camp: React.FC<{portrait?: boolean; frame?: number}> = ({portrait,frame}) => <g>
   <rect width="1920" height="1080" fill={ink.sky}/>
   <path fill={ink.skyShade} d="M0 290Q280 269 616 310T1320 304T1920 270V1080H0Z"/>
   <g transform={portrait ? 'translate(0 405)' : undefined}>
@@ -27,10 +34,28 @@ export const Camp: React.FC<{portrait?: boolean}> = ({portrait}) => <g>
     <path fill={ink.bankShade} d="M0 408Q229 380 450 404Q734 437 946 392Q1135 363 1294 399T1920 365V510H0Z"/>
     <Elephant x={104} y={385} scale={.69}/><Elephant x={160} y={383} scale={.81}/>
     <Elephant x={213} y={392} scale={.51}/>
-    <path fill={ink.river} d="M0 420Q313 404 474 427Q692 460 935 418Q1148 392 1328 410L1920 388V668H0Z"/>
-    <path fill={ink.riverShade} d="M0 447Q201 439 343 449Q190 455 0 458ZM31 499Q258 480 458 501Q241 494 31 510Z"/>
-    <path fill={ink.hill} d="M0 570Q232 515 421 468Q628 401 831 425Q1100 446 1284 425Q1531 365 1920 421V724H0Z"/>
-    <path fill={ink.hillShade} d="M0 582Q290 540 449 494Q666 444 795 458Q567 479 470 531Q276 595 0 616Z"/>
+    <path fill={ink.riverShade} d={farShore+'V668H0Z'}/>
+    <path fill={ink.river} d="M0 429Q315 413 474 436Q692 469 935 427Q1148 401 1328 419L1920 397V668H0Z"/>
+    <path fill={ink.hill} d={nearShore+'V724H0Z'}/>
+    <g fill="none" stroke={ink.ground} strokeLinecap="round">
+      <path strokeWidth="5" d={farShore}/>
+      <path strokeWidth="7" d={nearShore}/>
+      {waves.map(([x,y,width],index) => <path key={x} strokeWidth="4"
+        transform={`translate(${x+(frame === undefined ? 0 : 13*Math.sin(frame/43+index))} ${y})`}
+        d={`M0 0q${width*.5} -5 ${width} 0`}/>)}
+    </g>
+    <path fill={ink.hillShade} d="M0 586Q215 548 436 522Q307 556 0 606Z"/>
+    <g fill="none" stroke={ink.bankShade} strokeWidth="4" strokeLinecap="round">
+      <path d="M179 546q-2-14-10-21m13 21q1-20 7-28m-3 27q5-11 13-14"/>
+      <path d="M653 490q-4-14-11-20m15 20q0-17 5-24m-2 24q5-9 13-13"/>
+      <path d="M1561 479q-2-15-10-20m14 20q0-19 6-26m-2 26q5-11 13-14"/>
+    </g>
+    <g transform="translate(1360 480) rotate(-5)" stroke={ink.outline} strokeWidth="3" strokeLinejoin="round">
+      <path fill={ink.wood} d="M-61-12Q0 3 61-12L47 6Q0 22-46 7Z"/>
+      <path fill={ink.woodShade} d="M-61-12Q0-22 61-12Q0 4-61-12Z"/>
+      <path stroke={ink.wood} strokeWidth="5" d="M-18-13L21-14"/>
+      <path fill={ink.wood} d="M-23 14L17-21L24-26L29-20L21-15L-19 17Z"/>
+    </g>
     <path fill={ink.ground} d="M0 608Q218 583 424 599Q633 620 878 577Q1386 509 1920 553V1080H0Z"/>
     <path fill={ink.groundShade} d="M0 785Q245 737 366 758Q227 784 0 845ZM1447 899Q1628 858 1920 871V904Q1640 883 1447 899Z"/>
     <Tent x={65} y={portrait ? 642 : 678} scale={.87} striped/>
