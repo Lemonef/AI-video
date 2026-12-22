@@ -52,6 +52,10 @@ for a, b in (('c04', 'c07'), ('i01', 'i11')):
 m.fx('crickets', crickets, start('f05'), SEA, cue('f05', 'door')-start('f05'), fin=.6, fout=.05)
 m.fx('forum birds', y('june-songbirds'), start('k04')+4, SEA, end('k06')-start('k04')-4, fin=1, fout=.8)
 
+END_SCREEN = 170/30     # seconds after the last word; same number as the end screen in shots/k.tsx, change together
+TAIL = 13.0             # silent tail in voice/cast.json, change together
+m.fx('end screen: only the sea', sea, end('k09')+END_SCREEN, SEA+4, TAIL-END_SCREEN, skip=60, fin=1, fout=1.5)
+
 # ---------- one lead sound per moment
 crowd, laugh, knee = big(y('crowd-talking')), y('male-laugh'), y('man-laugh-and-knee-slap')
 yell, coins, creak = big(y('crowd-yelling-series')), y('coins-shuffling'), y('wood-creak-on-old-ship-series')
