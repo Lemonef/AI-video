@@ -1,253 +1,222 @@
 ﻿import React from 'react';
 import {random} from 'remotion';
-import {Crate, Helmet, Puppet, Shadow, blendPose, edge, ink, poses, walkPose} from '../../puppet';
-import type {Point, Pose} from '../../puppet';
+import {Crate, Crowd, Helmet, Puppet, Shadow, blendPose, edge, ink, poses, walkPose, type Pose} from '../../puppet';
 import {Camp} from '../camp';
-import {cue, ease, lineById, snap, speechMouth} from '../timing';
+import {atFrame, cue, ease, lineById, snap, speechMouth} from '../timing';
 import type {Shot, Shots} from './types';
 
-const gesture = (from: Pose, windup: Pose, to: Pose, frame: number, hit: number, length = 12) =>
-  blendPose(blendPose(from,windup,ease(frame,hit-5,hit)),to,snap(frame,hit,length));
+const gesture = (from: Pose, to: Pose, f: number, hit: number, length=10) =>
+  blendPose(blendPose(from,poses.windup,.35*ease(f,hit-5,hit)),to,snap(f,hit,length));
 
-const wristAngle = (pose: Pose) => {
-  const [,elbow,wrist] = pose.rightArm;
-  return Math.atan2(wrist[1]-elbow[1],wrist[0]-elbow[0])*180/Math.PI;
-};
+const skyward: Pose = {...poses.proud, tilt:-10, rightArm:[[35,-208],[87,-246],[106,-334]]};
+const clasp: Pose = {...poses.idle, leftArmInFront:true,
+  leftArm:[[-35,-208],[-60,-162],[-4,-218]], rightArm:[[35,-208],[60,-162],[7,-218]]};
 
-const Paddle: React.FC<{angle: number}> = ({angle}) =>
-  <g transform={`rotate(${angle})`}>
-    <path {...edge} fill={ink.wood} d="M-4 4V-43H4V4Z"/>
-    <rect {...edge} x="-33" y="-95" width="66" height="57" rx="10" fill={ink.red}/>
-    <path fill={ink.redShade} d="M-30-86Q-30-91-24-92H-19V-41H-24Q-30-42-30-48Z"/>
-    <path {...edge} fill={ink.white} d="M-19-80H-10V-61H-19ZM-10-79H13Q20-79 18-73L15-66Q14-63 9-63H3L5-53Q5-47 0-48L-9-61Z"/>
-  </g>;
-
-const Altar: React.FC<{frame: number; origin: number}> = ({frame,origin}) => {
-  const drift = Math.sin((frame-origin)/10)*15;
-  return <g transform="translate(580 983)">
-    <Shadow rx={145} ry={17}/>
-    <path {...edge} fill={ink.stone} d="M-89-112H89L79-9H-79Z"/>
-    <path fill={ink.stoneShade} d="M-86-109H-52L-45-12H-75Z"/>
-    <path {...edge} fill={ink.stone} d="M-115-114L-99-143H99L115-114L108-100H-109Z"/>
-    <path fill={ink.stoneShade} d="M-112-113H111L106-103H-107Z"/>
-    <path {...edge} fill={ink.bronze} d="M-49-159H49Q40-134 0-134Q-39-134-49-159Z"/>
-    <ellipse {...edge} cx="0" cy="-159" rx="49" ry="10" fill={ink.bronzeShade}/>
-    <path fill={ink.whiteShade} d={`M0-160Q-18-184 2-207Q${24+drift} -235 ${drift-16} -261Q${39+drift} -239 12-207Q-8-183 5-160Z`}/>
-  </g>;
-};
-
-const peer: Pose = {
-  ...poses.headDown, tilt: 23,
-  rightArm: [[35,-208],[66,-165],[59,-116]],
-};
-const verdict: Pose = {
-  ...poses.idle, tilt: -9, rightArm: [[35,-208],[76,-195],[99,-235]],
-};
-const despair: Pose = {
-  ...poses.headDown, tilt: 18, leftArmInFront: true,
-  leftArm: [[-35,-208],[-83,-268],[-36,-334]],
-};
-
-const Omen: Shot = ({timing,frame,start,end}) => {
-  const checks = cue(timing,'n6','checks');
-  const know = cue(timing,'n6','know');
-  const signs = cue(timing,'n6','signs');
-  const are = cue(timing,'n6','are');
-  const bad = cue(timing,'n6','bad');
-  const caught = snap(frame,bad,8);
-  const sadAt = Math.min(bad+4,end-9);
-  const sad = snap(frame,sadAt,11);
-  const inspect = gesture(poses.idle,poses.ready,peer,frame,checks);
-  const priest = gesture(inspect,poses.windup,verdict,frame,signs,10);
-  const raised = frame >= signs+4;
-  return <>
-    <Camp portrait/>
-    <Puppet costume="king" x={1265} y={1425} scale={3.27} seed="king" frame={frame}
-      pose={gesture(poses.proud,poses.windup,despair,frame,sadAt,11)}
-      face={sad > .47 ? 'sad' : frame >= bad ? 'shock' : frame >= are ? 'joy' : 'hopeful'}
-      gaze={frame >= bad ? [0,.35*sad] : [-1,.43]}
-      tilt={7*caught}
-      bodyOffset={[8*Math.sin((frame-start)/15)+9*snap(frame,are,9),15*sad]}/>
-    <Puppet costume="priest" x={417} y={1129} scale={2.18} seed="priest" frame={frame}
-      pose={priest} face={raised ? 'sad' : 'question'}
-      gaze={raised ? [1,0] : [1,1]}
-      bodyOffset={[31*snap(frame,checks,12)-22*snap(frame,signs,10),
-        19*snap(frame,checks,12)+5*Math.sin((frame-know)/9)-23*snap(frame,signs,10)]}
-      rightHand={<Paddle angle={180*(1-snap(frame,signs,10))-wristAngle(priest)}/>}/>
-    <Altar frame={frame} origin={start}/>
-  </>;
-};
-
-const skyward: Pose = {
-  ...poses.ready, tilt: -15, rightArm: [[35,-208],[87,-246],[106,-334]],
-};
-const bothUp: Pose = {
-  ...skyward, leftArm: [[-35,-208],[-84,-245],[-103,-331]],
-};
-const wagBase: Pose = {
-  ...poses.ready, tilt: 8, rightArm: [[35,-208],[96,-178],[111,-235]],
-};
-const pointHand = <path fill={ink.outline} d="M3-4H20Q25-4 25-1Q25 2 20 2H3Z"/>;
-
-const Backs: React.FC<{frame: number; origin: number}> = ({frame,origin}) =>
-  <g>{Array.from({length: 9}, (_,i) => {
-    const seed = `audience:${i}`;
-    const y = 1027 + random(seed)*32;
-    const turn = (4+i%3)*Math.sin((frame-origin)/15+i);
-    return <g key={seed} transform={`translate(${108+i*213} ${y}) rotate(${turn})`}>
-      <path {...edge} fill={ink.greenShade} d="M-67 75Q-61 37 0 36Q61 37 67 75Z"/>
-      <circle {...edge} r="57" fill={ink.white}/>
-      <path fill={ink.whiteShade} d="M-55-11Q-36 59 29 47A54 54 0 0 1-55-11Z"/>
-      {i%3 === 0 && <Helmet/>}
-      {i%3 === 1 && <path {...edge} fill={ink.redShade} d="M-56-13Q0-24 56-13L57-1Q0-12-57-1Z"/>}
-    </g>;
-  })}</g>;
-
-const Address: Shot = ({timing,frame,start,end}) => {
-  const line = lineById(timing,'a7');
-  const godWord = line.words.some(({w}) => /^guards\b/i.test(w)) ? 'guards' : 'gods';
-  const first = cue(timing,'a7',godWord);
-  const not = cue(timing,'a7','not');
-  const you = cue(timing,'a7','you');
-  const again = cue(timing,'a7',godWord,1);
-  const peekAt = again + Math.max(6,Math.floor((end-again)*.52));
-  const peek = ease(frame,peekAt,Math.min(peekAt+7,end-1));
-  const wag = 17*Math.sin((frame-not)/2.2)*(1-ease(frame,you,you+8));
-  const wagPose: Pose = {...wagBase, rightArm: [[35,-208],[96,-178],[111+wag,-235]]};
-  const single = gesture(poses.ready,poses.windup,skyward,frame,first);
-  const scold = gesture(single,poses.windup,wagPose,frame,not,9);
-  const pose = gesture(scold,poses.windup,bothUp,frame,again,10);
-  const tilt = 11*peek;
-  const lift = 3*Math.sin((frame-start)/15);
-  return <>
-    <Camp/>
-    <Crate x={960} y={950}/>
-    <Puppet costume="king" x={960} y={863} scale={1.72} seed="king" frame={frame}
-      pose={pose} face={frame >= not && frame < again ? 'eager' : 'smug'}
-      gaze={frame >= again ? [.4*peek,-1+2*peek] : [.2,frame >= not ? .8 : -.9]}
-      point={frame >= first+3} leftHand={frame >= again+3 ? pointHand : undefined}
-      bodyOffset={[0,lift]} tilt={tilt} cloak={7*Math.sin((frame-start)/8)}
-      mouth={speechMouth(line,frame,end)}/>
-    {peek > 0 && <g transform={`translate(960 863) scale(1.72) translate(3 ${lift-286}) rotate(${pose.tilt+tilt}) translate(${-4+3.6*peek} ${-7+14*peek})`}>
-      <ellipse rx={7} cy="-1" ry={7*peek} fill={ink.white}/>
-      <path {...edge} fill="none" d={`M-5 1Q0 ${1+2*peek} 5 1`}/>
-    </g>}
-    <Backs frame={frame} origin={start}/>
-  </>;
-};
-
-const stiff: Pose = {
-  ...poses.idle, tilt: 2, leftArm: [[-35,-208],[-85,-208],[-91,-249]],
-  rightArm: [[35,-208],[85,-208],[91,-249]],
-};
-const carried: Pose = {
-  ...poses.shrug, tilt: 11,
-  leftLeg: [[-20,-91],[-64,-64],[-113,-64]],
-  rightLeg: [[22,-91],[67,-53],[113,-58]],
-};
-const support: Pose = {
-  ...poses.cheer, tilt: -10,
-  leftArm: [[-35,-208],[-93,-276],[-87,-359]],
-  rightArm: [[35,-208],[94,-276],[94,-359]],
-};
-
-const AirHelmet: React.FC<{x: number; y: number; angle: number; scale: number}> =
-  ({x,y,angle,scale}) => <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
-    <Helmet/>
-  </g>;
-
-const soldierSeed = 'front';
-const blinkCycle = 92 + Math.floor(random(soldierSeed+':interval')*83);
-const blinkOpen = blinkCycle - Math.floor(random(soldierSeed+':offset')*blinkCycle);
-const blinkFrame = (frame: number, blink: number) =>
-  blinkOpen + (frame >= blink && frame < blink+3 ? frame-blink : 8);
-
-const cheerStep = (frame: number, hit: number, cycle: number, back: boolean) => {
-  const phase = Math.max(0,frame-hit)%cycle/cycle;
-  return {
-    jump: Math.sin(Math.PI*phase)*(back ? 51 : 81),
-    crouch: -10*Math.sin(Math.PI*ease(frame,hit-6,hit)),
-    pose: gesture(poses.ready,poses.windup,poses.cheer,frame,hit,9),
-  };
-};
-
-const Finale: Shot = ({timing,frame,start,end}) => {
-  const wild = cue(timing,'n7','wild');
-  const beat = cue(timing,'n7','beat');
-  const cut = cue(timing,'n7','you',1);
-  const clear = cue(timing,'n7',"don't",1);
-
-  if (frame >= cut) {
-    const roll = ease(frame,cut,clear);
-    const bounce = Math.sin(Math.PI*roll)*34;
-    const blink = clear + Math.min(7,Math.floor((end-clear)/3));
+const Address: Shot = ({timing,frame:f,end}) => {
+  const first = cue(timing,'a9','gods');
+  const close = cue(timing,'a9','gods',1);
+  const say = cue(timing,'a9','say');
+  if (f >= say) {
+    const bite = f >= (say+end)/2;
+    const inhale = snap(f,bite ? Math.floor((say+end)/2) : say,9);
+    const x = bite ? 1110 : 795;
+    const y = 1740-30*inhale;
     return <>
       <Camp portrait/>
-      {frame < clear && Array.from({length: 5}, (_,i) => {
-        const size = .51 + i*.065;
-        const progress = (frame-cut)/(clear-cut);
-        const phase = progress*12;
-        const stride = 2350/(2*size*12);
-        const run = walkPose(phase,stride);
-        return <Puppet key={i} x={-220+2350*progress + i*155} y={687+i*29}
-          scale={size} frame={frame} seed={`runner:${i}`} pose={run.pose}
-          bodyOffset={run.bodyOffset} face="joy" extras={i%2 ? ['crest'] : []}/>;
-      })}
-      <Shadow x={1430+240*roll} y={963} rx={45} ry={9}/>
-      <AirHelmet x={1430+240*roll} y={938-bounce} angle={-205+565*roll} scale={.82}/>
-      <Puppet x={965} y={1136} scale={2.02} seed={soldierSeed} frame={blinkFrame(frame,blink)}
-        pose="folded" face="tired" gaze={[0,0]}/>
+      {!bite && [-1,1].map(side => <circle key={side} {...edge} fill={ink.white}
+        cx={x+12+side*184} cy={y-1072} r={55+48*inhale}/>)}
+      <Puppet x={x} y={y} scale={4} frame={f} seed={bite?'bite':'puff'}
+        extras={bite?['bandage']:[]} face={bite?'sad':'shock'} mouth={bite?'narrow':'small'}
+        gaze={[bite?.85:-.85,-.55]} pose={bite ? {...poses.idle,
+          rightArm:[[35,-208],[98,-193],[74-16*inhale,-256]]} : 'idle'}
+        rightHand={bite && <circle r="11" fill={ink.outline}/>}/>
     </>;
   }
-
-  const showKing = frame >= beat;
-  const sidestep = Math.sin((frame-wild)/3.2)*ease(frame,wild-4,wild+6);
-  const carryBob = 9*Math.sin((frame-beat)/3);
+  const near = f >= close;
+  const lift = snap(f,first,11);
   return <>
-    <Camp/>
-    {Array.from({length: 13}, (_,i) => {
-      const seed = `celebration:${i}`;
-      const back = i%2 === 0;
-      const x = 132+i*137;
-      const y = back ? 783 : 930;
-      const size = back ? .61 : .91;
-      const toss = i === 3 ? 0 : i === 9 ? 1 : -1;
-      const release = wild+5+toss*8;
-      const hit = toss < 0 ? wild-5+Math.floor(random(seed)*14) : release-8;
-      const cycle = 23+Math.floor(random(seed+':cycle')*11);
-      const {jump,crouch,pose} = cheerStep(frame,hit,cycle,back);
-      const launched = toss >= 0 && frame >= release;
-      const takeoff = cheerStep(release,hit,cycle,back);
-      const [wristX,wristY] = takeoff.pose.rightArm[2];
-      const t = ease(frame,release,release+33+toss*5);
-      const tossX = x+wristX*size;
-      const tossY = y-takeoff.jump+(wristY+takeoff.crouch)*size;
-      if (showKing && x > 620 && x < 1310) return null;
-      return <g key={seed}>
-        <Shadow x={x} y={y} rx={68*size} ry={11*size}/>
-        <Puppet x={x} y={y-jump} scale={size} seed={seed} frame={frame}
-          pose={pose} bodyOffset={[0,crouch]} face={frame >= hit ? 'joy' : 'hopeful'}
-          gaze={[x<960 ? .55 : -.55,-.7]} hideShadow
-          rightHand={toss >= 0 && !launched ?
-            <g transform={`rotate(${-wristAngle(pose)}) scale(.63)`}><Helmet/></g> : undefined}/>
-        {launched && <AirHelmet x={tossX+(toss ? 170 : -170)*t}
-          y={tossY+(y-tossY)*t-390*4*t*(1-t)}
-          angle={(toss ? 1 : -1)*360*t} scale={.63*size}/>}
-      </g>;
-    })}
-    <Puppet costume="elder" x={428} y={999} scale={1.1} seed="coenus" frame={frame}
-      pose={blendPose(poses.ready,stiff,snap(frame,wild,11))}
-      tilt={9*sidestep} bodyOffset={[12*sidestep,-10*Math.abs(sidestep)]} face="joy"/>
-    {showKing && <>
-      <Puppet x={846} y={907} scale={1.02} seed="carrier:left" frame={frame} pose={support}
-        face="joy" gaze={[.8,-1]} bodyOffset={[0,carryBob]}/>
-      <Puppet x={1074} y={907} scale={1.02} seed="carrier:right" frame={frame} pose={support}
-        face="joy" gaze={[-.8,-1]} bodyOffset={[0,carryBob]}/>
-      <Puppet costume="king" x={960} y={645+carryBob} scale={1.22} seed="king" frame={frame}
-        pose={blendPose(carried,poses.shrug,.12+.1*Math.sin((frame-beat)/4))}
-        face="shock" gaze={[Math.sin((frame-beat)/7),.9]} hideShadow/>
+    <Camp portrait={near} frame={f}/>
+    {!near && <>
+      <Crate x={405} y={925}/>
+      <Crowd x={1310} y={885} frame={f} gaze={[-1,-.7]}/>
+      {[810,1020,1230,1440,1650,1820].map((x,i)=>
+        <Puppet key={x} x={x} y={1020} scale={.84} frame={f} seed={'watch'+i}
+          pose="folded" gaze={[-1,-.8]} extras={i%2?['bandage']:[]}/>)}
     </>}
+    <Puppet costume="king" seed="king" x={near?815:405} y={near?1245:838}
+      scale={near?2.74:1.61} frame={f} pose={gesture(poses.proud,skyward,f,first,11)}
+      face="angry" gaze={[.7,near?.55:.3-lift]} point={f>=first+3}
+      cloak={7*Math.sin(f/9)} mouth={speechMouth(lineById(timing,'a9'),f,end)}/>
   </>;
 };
 
-export const shots: Shots = {n6: Omen, a7: Address, n7: Finale};
+const Decision: Shot = ({timing,frame:f,end}) => {
+  const please = lineById(timing,'s6');
+  const turn = atFrame(please.end);
+  if (f < turn) {
+    const rise = snap(f,cue(timing,'s6','please'),10);
+    return <>
+      <Camp portrait/>
+      <style>{'.plea [data-part="head"] ellipse[rx="5"] {rx:8px;ry:10px}'}</style>
+      <g className="plea">
+        <Puppet x={1020} y={1610} scale={3.78} frame={0} seed="young" face="hopeful"
+          pose={clasp} gaze={[-.65,-.82]} tilt={-5*rise} bodyOffset={[0,-6*rise]}
+          mouth={speechMouth(please,f,end)}/>
+      </g>
+    </>;
+  }
+  const home = cue(timing,'a10','home');
+  const scan = ease(f,turn,turn+14);
+  const soften = ease(f,turn+13,turn+30);
+  const grin = snap(f,home,8);
+  return <>
+    <Camp portrait/>
+    <Puppet costume="king" seed="king" x={880} y={1545} scale={3.65} frame={f}
+      pose="idle" gaze={[.94-1.5*scan+1.1*soften,.55-.36*grin]}
+      face={f>=home?'joy':soften>.65?'hopeful':soften>.15?'sad':'angry'}
+      tilt={-5+12*soften-12*grin} bodyOffset={[0,5*soften+4*ease(f,home-4,home)-12*grin]}
+      mouth={speechMouth(lineById(timing,'a10'),f,end)}/>
+  </>;
+};
+
+// A portable case without a ground shadow, with the origin on its handle.
+const Bag = () => <g>
+  <path {...edge} fill="none" d="M-19 32V0H19V32"/>
+  <rect {...edge} x="-49" y="25" width="98" height="92" rx="15" fill={ink.yellow}/>
+  <path fill={ink.yellowShade} d="M-46 40V101Q-46 114-31 114H34Q44 114 46 103H-25Q-36 103-36 94V29Q-46 31-46 40Z"/>
+  <path {...edge} fill="none" d="M-18 46V92M14 46V92"/>
+</g>;
+
+const carried: Pose = {...poses.shrug, tilt:11,
+  leftLeg:[[-20,-91],[-64,-64],[-113,-64]], rightLeg:[[22,-91],[67,-53],[113,-58]]};
+const Parade: React.FC<{t:number; duration:number}> = ({t,duration}) => {
+  const x = 742+436*t/duration;
+  const step = walkPose(t/18,436*9/duration/1.23);
+  const bob = step.bodyOffset[1];
+  const wave = Math.sin(t/3);
+  return <>
+    {[-1,1].map(side=><Puppet key={side} x={x+side*117} y={1030} scale={1.23}
+      frame={t} seed={'lift'+side} face="joy" bodyOffset={[0,bob]}
+      pose={{...step.pose,leftArm:[[-35,-208],[-87,-279],[-79,-365]],
+        rightArm:[[35,-208],[87,-279],[79,-365]]}}/>)}
+    <Puppet x={x} y={668+1.23*bob} scale={1.36} hideShadow frame={t} seed="coenus"
+      costume="elder" face="joy" tilt={6*wave} cloak={8*wave}
+      pose={{...carried,rightArm:[[35,-208],[101,-254],[104+31*wave,-331]]}}/>
+  </>;
+};
+
+const Festival: Shot = ({frame:f,timing}) => {
+  const cut = atFrame(lineById(timing,'a10').end);
+  const t = f-cut-10;
+  const own = cue(timing,'n8','own');
+  const stop = cue(timing,'n8','standing');
+  const restart = atFrame(lineById(timing,'n8').end);
+  const parade = f>=own && f<stop;
+  if (f>=stop && f<restart) {
+    const cycle = 92+Math.floor(random('front:interval')*83);
+    const blink = cycle-Math.floor(random('front:offset')*cycle);
+    return <>
+      <Camp/>
+      <Crowd x={1180} y={858} frame={0}/>
+      <Puppet x={680} y={937} scale={1.17} frame={blink+(f-stop>=10 && f-stop<13?f-stop-10:8)} seed="front" pose="folded"/>
+      <Puppet costume="king" x={370} y={927} scale={1.22} frame={0} seed="king" pose="proud" face="proud"/>
+    </>;
+  }
+  const age = f>=restart?f-restart:t;
+  const active = age>=0;
+  const clock = active?age:0;
+  return <>
+    <Camp frame={clock}/>
+    {[235,1650,...(parade?[]:[940])].map((x,i)=>
+      <Crowd key={x} x={x} y={770} scale={.56} columns={i===2?12:7} rows={5}
+        seed={'party'+i} frame={clock} face={active?'joy':'shock'}
+        pose={active?'cheer':'idle'} bounce={active?1:0}/>)}
+    {parade && <Parade t={f-own} duration={stop-own}/>}
+    {[115,246,469,1451,1674,1805,...(parade?[]:[720,960,1200])].map((x,i)=>{
+      const hug = i===0 || i===1 || i===4 || i===5;
+      const side = i===1 || i===5 || i===3 ? -1:1;
+      const phase = clock%(hug?25:22+i);
+      const jump = (hug?68:93)*Math.sin(Math.PI*phase/(hug?25:22+i));
+      const high = snap(clock,0,9);
+      const pose = blendPose(poses.idle,hug?{...poses.cheer,
+        rightArm:[[35,-208],[88,-188],[151,-198]]}:poses.cheer,high);
+      const toss = !hug && i!==7;
+      const bag = i===3 || i===6;
+      const angle = Math.atan2(pose.rightArm[2][1]-pose.rightArm[1][1],
+        pose.rightArm[2][0]-pose.rightArm[1][0])*180/Math.PI;
+      const item = bag?<Bag/>:<Helmet/>;
+      const flight = (clock+34)%42;
+      const airborne = clock>=8;
+      const u = flight/42;
+      return <g key={x} transform={`translate(${x} 1010) scale(${side} 1)`}>
+        <Shadow rx={70} ry={11}/>
+        <Puppet x={0} y={-jump} seed={'joy'+i} frame={clock} hideShadow pose={pose}
+          face={active?'joy':'shock'} tears={active && (i===1 || i===4)?1:0}
+          tilt={hug?16*high:6*Math.sin(clock/5)} extras={hug && side===1?['scarf']:[]}
+          rightHand={toss && !airborne && <g transform={`rotate(${-angle}) scale(.72)`}>{item}</g>}/>
+        {toss && airborne && <g transform={`translate(107 ${-285-jump-405*4*u*(1-u)}) rotate(${360*u}) scale(.72)`}>{item}</g>}
+      </g>;
+    })}
+  </>;
+};
+
+const Home: Shot = props => props.frame<atFrame(lineById(props.timing,'a10').end)
+  ? <Decision {...props}/> : <Festival {...props}/>;
+
+const Directions: Shot = ({timing,frame:f,end}) => {
+  const through = cue(timing,'a11','through');
+  const asking = f<atFrame(lineById(timing,'a11').start);
+  const lean = snap(f,cue(timing,'s7','which'),12);
+  const turn = snap(f,cue(timing,'s7','home'),9);
+  return <>
+    <Camp frame={f}/>
+    {[222,951,1710].map(x=><Crowd key={x} x={x} y={776} columns={5} rows={2}
+      frame={f} scale={.48} face="joy" pose="cheer" bounce={.55}/>)}
+    <Puppet costume="king" seed="king" x={640} y={1010} scale={2.36} frame={f}
+      pose={gesture(poses.proud,poses.point,f,through)} point={f>=through+2}
+      face={turn>.6?'joy':'hopeful'} gaze={[1,.35]} tilt={6*turn}
+      mouth={speechMouth(lineById(timing,'a11'),f,end)}/>
+    <Puppet seed="front" x={1320} y={1010} scale={2.08} frame={f}
+      pose={{...poses.idle,rightArm:[[35,-208],[90,-168],[111,-122]]}}
+      face={asking?'eager':'joy'} gaze={[-1,-.5]} tilt={-12*lean} bodyOffset={[-24*lean,4*lean]}
+      rightHand={<g transform="rotate(-65.46)"><Bag/></g>}
+      mouth={speechMouth(lineById(timing,'s7'),f,end)}/>
+  </>;
+};
+
+const Desert: Shot = props => {
+  const {timing,frame:f,end} = props;
+  if (f>=end-8) return <rect width="1920" height="1080" fill="black"/>;
+  if (f<cue(timing,'a11','the')) return <Directions {...props}/>;
+  const hit = cue(timing,'a11','desert');
+  const down = snap(f,hit,13)-.06*ease(f,hit-4,hit)*(1-ease(f,hit,hit+4));
+  const drop = atFrame(lineById(timing,'a11').end)+12;
+  const fall = ease(f,drop,drop+9)-.045*Math.sin(Math.PI*ease(f,drop+9,drop+14));
+  return <>
+    <rect width="1920" height="1080" fill={ink.sky}/>
+    <circle cx="1280" cy="228" r="139" fill={ink.white}/>
+    <path {...edge} fill={ink.ground} d="M-10 491Q190 412 546 483Q800 528 1120 467Q1470 420 1930 494V1090H-10Z"/>
+    <path fill={ink.groundShade} d="M0 492Q221 458 629 558Q315 511 0 566ZM1920 506Q1570 469 1070 612Q1500 552 1920 576Z"/>
+    <g transform="translate(963 699)">
+      <Shadow rx={96} ry={12}/>
+      <path {...edge} fill={ink.whiteShade} d="M-40-51Q-104-42-119-107Q-74-66-31-83H31Q74-66 119-107Q104-42 40-51Z"/>
+      <path {...edge} fill={ink.white} d="M-52-68Q0-123 52-68L44-39L21-30L13 0H-13L-21-30L-44-39Z"/>
+      <path fill={ink.outline} d="M-39-62Q-14-62-19-40Q-40-41-39-62ZM39-62Q14-62 19-40Q40-41 39-62ZM-6-8L0-24L6-8Z"/>
+    </g>
+    {[114,409,705,1130,1425,1720].map((x,i)=>{
+      const tip = i===2?fall:0;
+      return <g key={x} transform={`translate(${x} 1022)`}>
+        <Puppet x={0} y={0} seed={'back'+i} frame={0} pose={blendPose(poses.cheer,poses.idle,down)}/>
+        <g transform="translate(3 -286)">
+          <circle {...edge} r="57" fill={ink.white}/>
+          <path fill={ink.whiteShade} d="M-55-11Q-36 59 29 47A54 54 0 0 1-55-11Z"/>
+          {i%2===0 && <Helmet/>}
+        </g>
+        <Shadow x={113+58*tip} rx={56+11*tip} ry={9}/>
+        <g transform={`translate(162 0) rotate(${90*tip}) translate(-49 -117)`}><Bag/></g>
+      </g>;
+    })}
+  </>;
+};
+
+export const shots: Shots = {a9:Address,s6:Decision,a10:Home,n8:Festival,s7:Directions,a11:Desert};
