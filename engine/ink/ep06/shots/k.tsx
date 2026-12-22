@@ -9,6 +9,8 @@ import type {Shot, Shots} from './types';
 const flourish = {...poses.spread, openRightHand:true, openLeftHand:true}; // b07
 const beat = (f:number, at:number) => snap(f,at,13)-.12*ease(f,at-6,at)*(1-ease(f,at,at+4));
 const camera = (x:number,y:number,s:number) => `translate(960 540) scale(${s}) translate(${-x} ${-y})`;
+const cardFont = 'Ink Free, Segoe Print, Comic Sans MS, cursive';
+const closePresent:Pose={...poses.present,rightArm:[[35,-208],[81,-172],[133,-152]]};
 
 const Supper: Shot = ({frame:f,timing,end}) => {
   const guess = cue(timing,'k01','guess');
@@ -16,12 +18,13 @@ const Supper: Shot = ({frame:f,timing,end}) => {
   const fifty = cue(timing,'k02','fifty');
   const poem = cue(timing,'k02','poem');
   const speaking = f>=cue(timing,'k02','and');
+  const caesarClose = f>=guess && !speaking;
   const turn = beat(f,guess);
   const open = beat(f,fifty)*(1-ease(f,poem-10,poem));
   const applause = f>=poem;
   const listeners = f>=cue(timing,'k01','pirates') && f<story;
   const view = applause && f>poem+9 ? camera(1525,478,3.05) : speaking ? camera(960,535,1.08) :
-    f>=guess ? camera(960,326,2.72) : listeners ? camera(440,494,2.95) :
+    caesarClose ? camera(960,326,2.72) : listeners ? camera(440,494,2.95) :
     f>=story ? camera(960,480,1.14) : '';
   return <g transform={view}>
     <DiningRoom/>
@@ -44,7 +47,7 @@ const Supper: Shot = ({frame:f,timing,end}) => {
       </g>;
     })}
     <Caesar x={960} y={875} scale={1.83} frame={f} fromBehind={f<guess+3}
-      pose={speaking?blendPose(poses.proud,flourish,open):blendPose(poses.idle,poses.present,beat(f,story))}
+      pose={speaking?blendPose(poses.proud,flourish,open):blendPose(poses.idle,caesarClose?closePresent:poses.present,beat(f,story))}
       lean={-5*Math.sin(f/17)+8*Math.sin(Math.PI*turn)} tilt={-7*turn+5*open}
       face={speaking?'proud':'joy'} gaze={[.7*Math.sin(f/18),0]}
       mouth={speechMouth(lineById(timing,'k02'),f,end)}/>
@@ -54,7 +57,7 @@ const Supper: Shot = ({frame:f,timing,end}) => {
 const Strike: React.FC<{t:number;x:number}> = ({t,x}) => {
   const stroke=ease(t,0,9);
   return <g transform={`translate(${x} 547)`}>
-    <path d={`M-277 170l${554*stroke} ${-340*stroke}`} stroke={ink.red} strokeWidth={22} strokeLinecap="round"/>
+    {stroke>0 && <path d={`M-277 170l${554*stroke} ${-340*stroke}`} stroke={ink.red} strokeWidth={22} strokeLinecap="round"/>}
     {t>=-6 && t<16 && <g transform={`translate(${554*stroke-277} ${170-340*stroke-720*(1-ease(t,-6,0)+ease(t,9,16))})`}>
       <path d="M110 -138L430 -810" stroke={ink.outline} strokeWidth={35}/>
       <path {...edge} fill={ink.wood} d="M0 0L17-51L224-307L250-286L42-26Z"/>
@@ -167,16 +170,29 @@ const Echo:Shot=({timing,frame:f,end})=>{
   </>;
 };
 
-const Watch:React.FC<{f:number;look?:number;mouth?:React.ComponentProps<typeof Seer>['mouth']}> =
-  ({f,look=0,mouth})=><Seer x={630} y={914} scale={1.1} frame={f} motion={0} closedEye="left"
-    gaze={[.95-.78*look,-.45-.55*look]} tilt={-5} mouth={mouth}
+const Watch:React.FC<{f:number;look?:number;doorTurn?:number;mouth?:React.ComponentProps<typeof Seer>['mouth']}> =
+  ({f,look=0,doorTurn,mouth})=><Seer x={630} y={914} scale={1.1} frame={f} motion={0} closedEye="left"
+    gaze={doorTurn===undefined?[.95-.78*look,-.45-.55*look]:[-.25+1.2*doorTurn,-.15-.3*doorTurn]}
+    tilt={-5+10*(doorTurn??0)} mouth={mouth}
     pose={{...poses.idle,leftArm:[[-35,-208],[-71,-147],[-103,-192]]}}
     leftHand={staff(0,true)}/>;
 
-const Ambush:Shot=({frame:f,timing,start})=>{
+const Ambush:Shot=({frame:f,timing,start,end})=>{
   const date=cue(timing,'k07','fifteenth'), wait=cue(timing,'k07','senators');
   const knives=cue(timing,'k07','knives'), outside=cue(timing,'k07','outside');
-  if(f>=outside) return <><SenateDoor/><Watch f={f}/></>;
+  if(f>=outside){
+    const stands=cue(timing,'k07','stands');
+    const push=ease(f,outside,end-1);
+    const leaf=Math.max(0,Math.min(1,(f-stands)/Math.max(1,end-1-stands)));
+    return <g transform={camera(960-136*push,540+64*push,1+.25*push)}>
+      <SenateDoor/>
+      <Watch f={f} doorTurn={beat(f,cue(timing,'k07','fortune'))}/>
+      {leaf>0 && leaf<1 && <g transform={`translate(${1960-2000*leaf} ${842+33*leaf+17*Math.sin(leaf*6*Math.PI)}) rotate(${-20+28*Math.sin(leaf*8*Math.PI)})`}>
+        <path {...edge} strokeWidth={2.5} fill={ink.bronze} d="M-15 1Q-3-14 16-5Q8 10-9 5L-15 1Z"/>
+        <path fill={ink.woodShade} d="M-17 4L13-4Q3 4-17 5Z"/>
+      </g>}
+    </g>;
+  }
   const draw=beat(f,knives);
   return <g transform={f<wait?camera(960,450,1.2+.09*ease(f,start,wait)):f<knives?'':camera(960,647,1.25)}>
     <SenateInside/>
@@ -212,13 +228,33 @@ const Arrival:Shot=({frame:f,start,end,timing})=>{
   </g>;
 };
 
+const Scarf:React.FC<{x:number;y:number;s:number}>=({x,y,s})=>
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path {...edge} fill={ink.blueShade} d="M36 0L85 16L64-3L86-13L35-14Z"/>
+    <path {...edge} fill={ink.blue} d="M-53 2Q-41-51 22-33L52-4Q-4 11-53 2Z"/>
+    <path fill={ink.blueShade} d="M-43 0Q-1-3 24-27L46-6Q0 6-43 0"/>
+  </g>;
+
 const Ides:Shot=({frame:f,timing,end})=>{
   const line=lineById(timing,'k09');
   const t=f-atFrame(line.end);
+  if(t>=170) return <>
+    <g transform="translate(0 -92) scale(1.085)">
+      <BeachClose frame={f} time="evening"/>
+    </g>
+    <BossChair x={202} y={930} scale={1.18}/>
+    <ellipse cx="466" cy="956" rx="78" ry="10" fill={ink.shadow}/>
+    <Scarf x={449} y={950} s={1.22}/>
+    <rect width="1920" height="1080" fill={ink.nightShade} opacity={.45}/>
+    <text x="960" y="150" dominantBaseline="middle" textAnchor="middle"
+      fontFamily={cardFont} fontSize="76" fill={ink.white} opacity={ease(t,170,182)}>
+      Would you have believed him?
+    </text>
+  </>;
   if(t>=50) return <>
     <rect width="1920" height="1080" fill={ink.outline}/>
     {t>=75 && <text x="960" y="540" dominantBaseline="middle" textAnchor="middle"
-      fontFamily="Ink Free, Segoe Print, Comic Sans MS, cursive" fontSize="48" fill={ink.white}>
+      fontFamily={cardFont} fontSize="96" fill={ink.white}>
       He was stabbed 23 times.
     </text>}
   </>;
