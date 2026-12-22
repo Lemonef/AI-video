@@ -5,8 +5,8 @@
 The first 12 s of a comedy cartoon are built and the owner likes them ("good bro good"). Prepare the shared parts, so that five other builders can improve the opening and make the remaining shots at the same time without touching each other's files.
 
 # Files
-- EDIT `engine/ink/puppet/{person,face,props,index,tokens}.ts(x)`, `engine/ink/ep06test/{root,scenes,timing}.ts(x)`
-- NEW `engine/ink/ep06test/shots/{types.ts,opening.tsx,river.tsx,mutiny.tsx,tent.tsx,ending.tsx}`
+- EDIT `engine/ink/puppet/person.tsx`, `engine/ink/puppet/face.tsx`, `engine/ink/puppet/props.tsx`, `engine/ink/puppet/index.ts`, `engine/ink/puppet/tokens.ts`, `engine/ink/ep06test/root.tsx`, `engine/ink/ep06test/scenes.tsx`, `engine/ink/ep06test/timing.ts`
+- NEW `engine/ink/ep06test/shots/types.ts`, `engine/ink/ep06test/shots/opening.tsx`, `engine/ink/ep06test/shots/river.tsx`, `engine/ink/ep06test/shots/mutiny.tsx`, `engine/ink/ep06test/shots/tent.tsx`, `engine/ink/ep06test/shots/ending.tsx`
 
 # Step 1: hands
 Hands look detached on thin arms. Draw wrist and hand as one shape that continues the arm line, slightly smaller, same black. Leave the other opening shots as they are: another builder improves them after you.
