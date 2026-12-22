@@ -6,6 +6,9 @@ export const ink = {
   yellow: '#f5c21b', yellowShade: '#c99414', hair: '#f2cf7d', hairShade: '#d6a85c',
   wood: '#8f6238', woodShade: '#634326', bronze: '#c08a3e', bronzeShade: '#93642e',
   river: '#b08d5a', riverShade: '#997747', bank: '#8fae5d', bankShade: '#6a8647',
+  blueGrey: '#788b9c', blueGreyShade: '#566979',
+  nightSky: '#293955', nightShade: '#202b43',
+  stone: '#a5a39d', stoneShade: '#777874',
   shadow: '#9c764a',
 } as const;
 
