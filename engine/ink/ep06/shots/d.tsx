@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {blendPose, edge, ink, poses, Shadow, walkPose, type Pose} from '../../puppet';
 import {Boss, Caesar, Kid, Pirate} from '../cast';
 import {Beach, BeachClose, BossChair, Hold, RowBoat, Seat} from '../island';
@@ -83,16 +83,20 @@ const ten:Shot=({frame:f,timing:t,end,start})=>{
   const reach:Pose={...step.pose,leftArm:[[-35,-208],[-109,-234],[(472-x)/1.96,-287+29*tap]]};
   return <>
     <Beach frame={f}/>
-    {[Boss,Kid,Pirate,Pirate].map((Person,i)=>{
-      const cx=[472,1010,1350,1635][i], s=i===0?1.52:i===1?.91:1.08;
-      const h=91+10*press;
-      const extra=35*([.45,-.08,0,.34][i]); const push:Pose={...poses.idle,tilt:-55,leftArm:[[-35,-208],[2,-234],[h+extra,-223]],
+    {[Pirate,Pirate,Pirate,Pirate,Boss,Kid,Pirate,Pirate].map((Person,index)=>{
+      const rear=index<4, i=index%4;
+      const variant=rear ? i+2 : i-2;
+      const cx=rear ? [150,1025,1335,1645][i] : [472,1010,1350,1635][i];
+      const s=rear ? .76 : i===0?1.52:i===1?.91:1.08;
+      const flat=rear && i===2;
+      const h=flat ? 65 : 91+10*(rear ? wave((f-order)*.43+i) : press);
+      const extra=35*([.45,-.08,0,.34][i]); const push:Pose={...poses.idle,tilt:flat?-12:-55,leftArm:[[-35,-208],[2,-234],[h+extra,-223]],
         rightArm:[[35,-208],[61,-171],[h-extra,-175]],
         leftLeg:[[-20,-91],[22,-45],[h,0]],rightLeg:[[22,-91],[49,-48],[h,0]]};
-      return <g key={i} transform={`translate(${cx-140*down*s} 940) scale(${s})`}>
+      return <g key={index} transform={`translate(${cx-140*down*s} ${rear?682:940}) scale(${s})`}>
         <Shadow x={145*down} rx={70+100*down} ry={11}/>
         <g transform={`translate(0 ${-down*h}) rotate(${90*down})`}>
-          <Person variant={i-2} x={0} y={0} frame={f} hideShadow scale={i===1?1/.78:1}
+          <Person variant={Person===Pirate ? variant : undefined} x={0} y={0} frame={f} hideShadow scale={Person===Kid?1/.78:1} closedEye={flat && down ? "both":undefined}
             pose={blendPose(poses.ready,push,down)} face={down?'tired':'shock'} tilt={tap*10}
             bodyOffset={[0,9*tap]}/>
         </g>
@@ -263,22 +267,26 @@ const breakfast=(serve:boolean):Shot=>({timing:t,frame:f,end,start})=>{
   const ask=serve?1:snap(f,cue(t,id,'bring'),13);
   const sink=serve?snap(f,cue(t,id,'likes')-5,17):0;
   const sigh=serve?wave(Math.PI*ease(f,start,soft)):0;
-  const reveal=ease(f,soft-3,soft+8);
-  const place=ease(f,soft+8,soft+17);
-  const withdraw=ease(f,soft+17,soft+27);
+  const likes=serve?cue(t,id,'likes'):end+50;
+  const eggs=serve?cue(t,id,'eggs'):end+60;
+  const reveal=ease(f,likes,eggs-5);
+  const place=ease(f,eggs-5,eggs);
+  const withdraw=ease(f,eggs,soft+3);
+  const look=snap(f,soft,11);
   const bossX=1030, floor=953, size=2.12;
   const childX=1520, childSize=1.68;
   // Mirror the tray centre along with Kid, including Puppet's shoulder adjustment.
   const hand=109, height=-135-25*ask;
   const trayX=childX-childSize*(hand+35*(.92-1)+17);
-  const trayY=floor+childSize*(height-5);
+  const trayY=floor+childSize*(height-23-5);
   const target=(trayX-bossX)/size;
   const level=(trayY-floor)/size;
-  const reach=(target-14)*reveal+14*place-75*withdraw;
-  const lift=-143-34*reveal+(level+177)*place+30*withdraw;
+  const reach=(target-26)*reveal+4*place-65*withdraw;
+  const shift=serve?-32*(1-sink)-5*sigh:0;
+  const lift=-143-36*reveal+(level+179-shift)*place+34*withdraw;
   // Invert Boss's width adjustment. His far arm starts behind the shirt.
   const wrist=reach<35*1.45?reach/1.45:reach-35*.45;
-  const pose:Pose={...blendPose(poses.idle,poses.sit,sink),leftArmInFront:reach>81,
+  const pose:Pose={...blendPose(poses.idle,poses.sit,sink),leftArmInFront:reach>65,
     leftArm:[[-35,-208],[-48-.22*wrist,lift],[-wrist,lift]]};
   return <g transform={serve?'':'translate(-1030 -242) scale(1.54)'}>
     <Beach frame={f}/>
@@ -291,14 +299,14 @@ const breakfast=(serve:boolean):Shot=>({timing:t,frame:f,end,start})=>{
     <Seat kind="crate" x={bossX} y={floor} scale={size}/>
     <Kid x={childX} y={floor} scale={childSize/.78} facing={-1} frame={f}
       pose={{...poses.ready,rightArm:[[35,-208],[58,height],[hand,height]]}}
-      rightHand={<Hold item="tray"/>} face={place?'joy':'eager'}
-      gaze={[1,place-.55]} tilt={-9*ask+4*wave(f/6)}
+      rightHand={<g transform="translate(0 -23)"><Hold item="tray"/></g>} face="eager"
+      gaze={[1,1.45*look-.55]} tilt={-9*ask+4*wave(f/6)+17*look}
       mouth={serve?'closed':mouth}/>
     <Boss x={bossX} y={floor} scale={size} facing={-1} frame={f}
       pose={pose} face={serve?'tired':'sad'} mouth={serve?mouth:'closed'}
-      gaze={[-1+1.5*sigh,.5+place*.45]} tilt={-13*sigh+6*wave(f/10)}
-      bodyOffset={[0,serve?-32*(1-sink)-5*sigh:0]}
-      leftHand={serve&&place<1?<g transform={`rotate(${wrist>48+.22*wrist?180:0})`}><Eggs/></g>:undefined}/>
+      gaze={[-1+1.5*sigh,.5+look*.45]} tilt={-13*sigh+6*wave(f/10)-13*look}
+      bodyOffset={[0,shift]}
+      leftHand={serve&&place<1?<g transform={`rotate(${wrist>48+.22*wrist?180:0}) translate(${-22*reveal} 0)`}><Eggs/></g>:undefined}/>
     {place===1&&<g transform={`translate(${trayX} ${trayY}) scale(${size})`}><Eggs/></g>}
   </g>;
 };

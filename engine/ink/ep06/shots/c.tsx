@@ -126,9 +126,16 @@ const Nightfall: Shot = ({timing,frame,end}) => {
   const then = cue(timing,'c04','then');
   if (frame < bloodthirsty) return <>
     <Night frame={frame}/>
-    {[0,3,5].map((i) => {
+    {/* Outline the combined silhouette, including the hat and hair. */}
+    <defs><filter id="moon-rim" x="-10%" y="-10%" width="120%" height="120%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="rim"/>
+      <feFlood floodColor={ink.silverShade}/>
+      <feComposite in2="rim" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter></defs>
+    {[0,6,5].map((i,index) => {
       const Actor = crew[i];
-      return <g key={i} transform={`translate(${400+i*220} 792) skewX(${(i-2)*8}) scale(1.3 .82)`}>
+      return <g key={i} filter="url(#moon-rim)" transform={`translate(${343+index*611} 792) skewX(${(index-1)*9}) scale(1.3 .82)`}>
         <Actor x={0} y={0} scale={1.86} frame={frame} silhouette={ink.nightShade}
           motion={3} pose={i===0 ? poses.hipHands : poses.folded}/>
       </g>;
@@ -207,6 +214,17 @@ const Nightfall: Shot = ({timing,frame,end}) => {
 
 const Quiet: Shot = ({timing,frame,end}) => {
   const quiet = cue(timing,'c05','quiet');
+  const could = cue(timing,'c05','could');
+  if (frame>=could && frame<quiet) {
+    const pause: Pose = {...poses.idle,rightArm:[[35,-208],[93,-149],[93,-206]]};
+    return <>
+      <Night close frame={frame}/>
+      {[Boss,variants[4],variants[0]].map((Actor,i) =>
+        <Actor key={i} x={270+i*620} y={1260} scale={2.94} frame={could} pose={pause}
+          gaze={[.96,-.14]} face="shock" mouth="small"
+          rightHand={i===1 ? knife(8) : <g transform="rotate(180)">{cup}</g>}/>)}
+    </>;
+  }
   const sink = nudge(frame,quiet,17);
   const wring = Math.sin(frame/4)*(1-.75*sink);
   const pose: Pose = {...clutch, leftArm: [[-35,-208],[-61,-174],[-6+4*wring,-169+4*wring]],
@@ -287,57 +305,78 @@ const Shush: Shot = ({timing,frame,end}) => {
   </>;
 };
 
-const tiptoe = (phase: number): Pose => {
-  const step = walkPose(phase,-53).pose;
-  return {...step, lean: -9, tilt: 7,
-    leftArm: [[-35,-208],[-62,-167],[-79,-135]], rightArm: [[35,-208],[60,-181],[81,-159]]};
+// The Puppet draws flat soles beyond the ankle. Clip just those ends and
+// connect each lifted heel to a toe directly below the planted foot.
+const Sneak = ({Actor,index,x,y,scale,phase,frame,halt}: {
+  Actor: Actor; index: number; x: number; y: number; scale: number;
+  phase: number; frame: number; halt: boolean;
+}) => {
+  const kid = Actor===Kid;
+  const walk = walkPose(phase+index*.12,-32);
+  const leg = ([hip,knee,foot]: Pose['leftLeg']): Pose['leftLeg'] =>
+    [hip,[knee[0]-13,knee[1]-7],[foot[0],foot[1]*1.85-12]];
+  const pose: Pose = {...walk.pose, lean:-9, tilt:7,
+    leftLeg:leg(walk.pose.leftLeg),rightLeg:leg(walk.pose.rightLeg),
+    leftArm:[[-35,-208],[-66,-177],[-89,-156]],rightArm:[[35,-208],[64,-179],[86,-155]]};
+  const feet = [pose.leftLeg[2],pose.rightLeg[2]];
+  const clip = 'c08-sole-'+index;
+  const shoes = <g transform={`rotate(${kid ? -47 : -138})`}><Shoes/></g>;
+  return <g transform={`translate(${x+phase*walk.groundSpeed*scale} ${y}) scale(${scale})`}>
+    <ellipse rx={68} ry={11} fill={ink.shadow}/>
+    <clipPath id={clip}>
+      <path d={`M-220-480H220V${feet[1][1]}H0V${feet[0][1]}H-220Z`}/>
+    </clipPath>
+    <g clipPath={`url(#${clip})`}>
+      <Actor x={0} y={0} scale={kid ? 1/.78 : 1} frame={frame} hideShadow pose={pose}
+        bodyOffset={walk.bodyOffset} face={halt?'shock':'question'} gaze={halt?[-.5,.81]:[-.93,.12]}
+        leftHand={kid?undefined:shoes} rightHand={kid?shoes:undefined} overlay={firelight(frame)}/>
+    </g>
+    {feet.map(([ax,ay],i)=><path key={i} {...edge} fill="none" d={`M${ax} ${ay-1}l-6 13h-6`}/>)}
+  </g>;
 };
-const arrest: Pose = {...poses.stomp, lean: -10,
-  leftLeg: [[-20,-91],[-69,-70],[-67,-50]], rightLeg: [[22,-91],[22,-45],[16,0]],
-  leftArm: [[-35,-208],[-72,-165],[-99,-147]], rightArm: [[35,-208],[67,-183],[84,-162]]};
-const softPlant: Pose = {...arrest,leftLeg: [[-20,-91],[-62,-43],[-68,0]], tilt: -3};
 
 const OldBooks: Shot = ({timing,frame,end}) => {
   const sent = cue(timing,'c08','sent');
   const pirates = cue(timing,'c08','pirates');
   const shut = cue(timing,'c08','shut');
-  if (frame<shut) {
-    const t = ease(frame,sent,pirates);
-    const toes = nudge(frame,pirates,9);
+  if (frame<pirates) {
+    const sleep = cue(timing,'c08','sleep');
+    const tell = cue(timing,'c08','tell');
+    const pull = nudge(frame,sleep,14);
+    const phase = ease(frame,sent,tell)*1.5;
+    const walk = walkPose(phase,65);
+    const scale = 1.2;
+    const turn = nudge(frame,tell,11);
     return <OldPage>
-      <path {...edge} stroke={ink.tentShade} fill={ink.marble} d="M436 491Q555 342 767 394Q1033 434 1198 389Q1417 343 1514 493L1543 746Q1276 819 1103 785Q801 748 430 785Z"/>
-      <g transform="translate(472 725) scale(1.04)">
+      <path {...edge} stroke={ink.tentShade} fill={ink.marble} d="M177 370Q360 163 832 247Q1100 298 1380 219Q1623 182 1742 382L1747 865Q1445 919 1028 885Q579 866 173 878Z"/>
+      <g transform="translate(221 814) scale(1.64)">
         <Bed/>
         <g transform="translate(233 -113) rotate(-90) scale(.69)">
           <Caesar x={0} y={0} frame={frame} closedEye="both" face="smug" detail="bust" motion={1.4}/>
         </g>
-        <path {...edge} d="M58-108Q124-130 256-101L251-57H54Q72-76 58-108Z" fill={ink.blue}/>
+        <path {...edge} d={`M${74-26*pull} ${-104-21*pull}Q124 ${-130-25*pull} 256-101L251-57H54Q72-76 ${74-26*pull} ${-104-21*pull}Z`} fill={ink.blue}/>
         <path d="M60-71L252-77L251-57H54Z" fill={ink.blueShade}/>
+        <circle cx={85-26*pull} cy={-107-20*pull} r={6} fill={ink.outline}/>
       </g>
-      <Doctor x={mix(839,1040,t)} y={746} scale={.78} frame={frame} gaze={[.9,0]}
-        pose={blendPose(walkPose(t*1.5,75).pose,poses.present,ease(t,.8,1))}/>
-      {crew.map((Actor,i) => <Actor key={i} x={1158+i%4*105+Math.floor(i/4)*37} y={632+Math.floor(i/4)*123}
-        scale={.54} frame={frame} facing={-1} pose={blendPose(poses.idle,tiptoe(.3+i*.13),toes)}
-        bodyOffset={[0,-8*toes]} gaze={[.7,0]} face={toes>.4 ? 'question' : 'calm'}/>)}
+      <Doctor x={730+phase*walk.groundSpeed*scale} y={840} scale={scale} frame={frame}
+        bodyOffset={walk.bodyOffset} gaze={[.9,0]} tilt={-8*turn}
+        pose={phase===0 ? poses.idle : blendPose(walk.pose,poses.present,ease(frame,tell,pirates))}/>
+      {crew.map((Actor,i) => <Actor key={i} x={1102+i%4*161+Math.floor(i/4)*67} y={605+Math.floor(i/4)*243}
+        scale={.86} frame={frame} facing={turn>.35 ? -1 : 1} motion={1.6}
+        tilt={-7+18*turn} gaze={[.3+.65*turn,0]} face={turn>.4 ? 'question' : 'calm'}/>)}
     </OldPage>;
   }
-  const elapsed = frame-shut;
-  const span = end-shut;
-  const phase = elapsed/Math.max(1,span);
-  const lift = nudge(frame,shut+Math.floor(span*.2),9);
-  const halt = nudge(frame,shut+Math.floor(span*.45),8);
-  const plant = ease(frame,shut+Math.floor(span*.52),end-5);
-  const walk = tiptoe(phase*1.45+.3);
+  const phase = (frame-pirates)*1.45/Math.max(1,end-pirates);
+  // At .75 the left knee is at its apex and the right toe is planted.
+  const kidPhase = .25+.5*Math.min(1,(frame-pirates)/Math.max(1,shut-pirates));
   return <>
     <Night frame={frame}/>
     <Campfire x={250} y={914} scale={.8} frame={frame}/>
     {crew.filter(Actor=>Actor!==Kid).map((Actor,i) =>
-      <Actor key={i} x={236+i*213-63*phase} y={891+i*11} scale={1.17+i*.055}
-        frame={frame} pose={tiptoe(phase*1.45+i*.14)} face="question" gaze={[-.93,.12]}
-        leftHand={<Shoes/>} overlay={firelight(frame)}/>)}
-    <Kid x={1790-63*phase} y={1011} scale={2.15} frame={frame} pose={blendPose(blendPose(walk,arrest,lift),softPlant,plant)}
-      face={halt>.6 && plant<.8 ? 'shock' : 'question'} gaze={[mix(-.9,-.38,halt),.81*halt]}
-      tilt={8*halt-7*plant} rightHand={<Shoes/>} overlay={firelight(frame)}/>
+      <Sneak key={i} Actor={Actor} index={i+1} x={221+i*207} y={891+i*11} scale={1.09+i*.017}
+        frame={frame} phase={phase} halt={false}/>)}
+    <Sneak Actor={Kid} index={0} x={1772} y={1011} scale={1.6}
+      frame={Math.min(frame,shut)} phase={kidPhase} halt={frame>=shut}/>
   </>;
 };
 

@@ -63,45 +63,59 @@ const Ransom: Shot = p => {
 };
 
 const Pan = ({x,y,children}: React.PropsWithChildren<{x: number; y: number}>) =>
-  <g transform={`translate(${x} ${y})`}>
+  <g transform={`translate(${x} ${y}) scale(1.25)`}>
     <path {...edge} fill="none" d="M0-151L-226 0M0-151L226 0"/>
     {children}
     <path {...edge} fill={ink.wood} d="M-233 0H233L208 47H-208Z"/>
     <path fill={ink.woodShade} d="M-218 24H220L208 47H-208Z"/>
   </g>;
 
-const Scale = ({frame, tip, extra = 0, lift = 0, broken = 0}: {
-  frame: number; tip: number; extra?: number; lift?: number; broken?: number;
+const Scale = ({frame, tip, filling, extra: secondLoad, lift = 0, broken = 0}: {
+  frame: number; tip: number; filling: number; extra?: number; lift?: number; broken?: number;
 }) => {
-  const spread = 493;
-  const left = 539+tip*171+broken*133;
-  const right = 539-tip*171;
+  const spread = 421;
+  const left = 610+tip*132+broken*123;
+  const right = 610-tip*132;
+  const kick = Math.sin(frame*.45)*Math.min(1,tip*2);
+  const legs: Pose = {...seated,
+    leftLeg: [[-20,-91],[-68,-80],[-98-29*kick,-41-39*kick]],
+    rightLeg: [[22,-91],[68,-79],[98-29*kick,-41+39*kick]]};
+  const load = filling;
+  const extra = secondLoad ?? 0;
   return <>
     <rect width={1920} height={1080} fill={ink.sky}/>
+    {[[-48,188],[1650,692],[718,118]].map(([x,y]) =>
+      <path key={x} {...edge} strokeWidth={2.5} fill={ink.white}
+        transform={`translate(${x} ${y})`} d="M0 0Q8-48 73-46C92-128 220-115 232-53Q311-61 326 0Z"/>)}
     <ellipse cx={960} cy={957} rx={256} ry={24} fill={ink.shadow}/>
-    <path {...edge} fill={ink.wood} d="M729 948L789 889H911L931 364H989L1009 889H1131L1191 948Z"/>
-    <path fill={ink.woodShade} d="M960 369H989L1009 889H1131L1191 948H960Z"/>
-    <path {...edge} fill={ink.wood} d={`M${960-spread} ${left-161}L${960-48*broken} 373l10 23L${960-spread} ${left-139}Z`}/>
-    <path {...edge} fill={ink.wood} d={`M${960+25*broken} 375L${960+spread} ${right-161}v22L${960+17*broken} 398Z`}/>
-    <circle {...edge} cx={960} cy={387} r={26} fill={ink.bronze}/>
+    <path {...edge} fill={ink.wood} d="M729 948L789 889H911L931 401H989L1009 889H1131L1191 948Z"/>
+    <path fill={ink.woodShade} d="M960 406H989L1009 889H1131L1191 948H960Z"/>
+    <path {...edge} fill={ink.wood} d={`M${960-spread} ${left-201}L${960-48*broken} 410l10 23L${960-spread} ${left-174}Z`}/>
+    <path {...edge} fill={ink.wood} d={`M${960+25*broken} 412L${960+spread} ${right-201}v27L${960+17*broken} 435Z`}/>
+    <circle {...edge} cx={960} cy={424} r={26} fill={ink.bronze}/>
     <Pan x={960-spread} y={left}>
-      <Silver x={0} y={0} scale={.64+.66*tip+.1*extra}/>
-      {extra > 0 && <Silver x={0} y={-47*extra} scale={1.18*extra}/>}
+      <Silver x={0} y={0} scale={.64+.66*load+.1*extra}/>
+      {Array.from({length: 21},(_,i) => {
+        const progress = (i<7 ? load : extra)*2-(i<7 ? i/7 : (i-7)/14);
+        if (progress<=0) return null;
+        const fall = Math.min(1,progress);
+        const row = Math.floor(i/7);
+        const hop = i===0 ? Math.max(0,(secondLoad ?? load)-.52)/.48 : 0;
+        const x = (i%7-3)*(37-6*row)-170*hop;
+        const y = (56-left)/1.25*(1-fall*fall)-(80+22*row)*fall*fall
+          -120*Math.sin(Math.PI*hop)+400*hop**4;
+        return <g key={i} transform={`translate(${x} ${y}) rotate(${-70+310*(1-fall)+230*hop+random('ransom-x'+i)*18}) scale(1.35) translate(-14 0)`}>
+          <Hold item="coin"/>
+        </g>;
+      })}
     </Pan>
     <Pan x={960+spread} y={right}>
-      {lift < 1 && <Seat kind="barrel" x={0} y={0} scale={.7*(1-lift)}/>}
+      <Seat kind="barrel" x={0} y={0} scale={.7}/>
     </Pan>
-    <Caesar x={1453+lift*195} y={right-28*Math.max(0,tip-.75)*(1-lift)-lift*84} scale={.71}
-      frame={frame} pose={seated} overlay={<RopeWrap frame={frame}/>} hideShadow
+    {/* The silver throws him up twice (new load, then the beam breaking); he always lands back on the barrel. */}
+    <Caesar x={960+spread} y={right-105*Math.sin(Math.PI*lift)-80*Math.sin(Math.PI*Math.min(1,broken))} scale={.89}
+      frame={frame} pose={legs} overlay={<RopeWrap frame={frame}/>} hideShadow
       face={tip > .3 ? 'shock' : 'smug'} facing={-1} tilt={12*tip} motion={1}/>
-    {extra > 0 && Array.from({length: 16},(_,i) => {
-      const progress = extra*1.14-i*.038;
-      if (progress <= 0 || progress >= 1) return null;
-      const x = 226+random('ransom-x'+i)*481;
-      return <g key={i} transform={`translate(${x} ${65+progress**2*(left-68)}) rotate(${i*49+progress*280}) scale(1.4)`}>
-        <Hold item="coin"/>
-      </g>;
-    })}
   </>;
 };
 
@@ -109,7 +123,7 @@ const Imagination: Shot = ({frame,timing}) => {
   const half = cue(timing,'b02','half');
   const forOne = cue(timing,'b02','for');
   const laughs = cue(timing,'b02','laughs');
-  if (frame >= half && frame < forOne) return <Scale frame={frame} tip={snap(frame,half,17)}/>;
+  if (frame >= half && frame < forOne) return <Scale frame={frame} tip={snap(frame,half,17)} filling={ease(frame,half,forOne-4)}/>;
   if (frame >= forOne && frame < laughs) return <>
     <DayDeck frame={frame}/>
     {[0,3,4].map((variant,i) => <Pirate key={variant} variant={variant} x={365+i*594} y={1540}
@@ -238,34 +252,67 @@ const Promotion: Shot = ({frame,timing}) => {
   const talks = cue(timing,'b09','talks');
   if (frame < raised) {
     const more = cue(timing,'b09','more');
-    return <Scale frame={frame} tip={.89} lift={ease(frame,cue(timing,'b09','talents'),more)}
+    return <Scale frame={frame} tip={.89} filling={1} lift={ease(frame,cue(timing,'b09','talents'),more)}
       extra={ease(frame,more,cue(timing,'b09','silver'))}
       broken={snap(frame,cue(timing,'b09','ton'),15)}/>;
   }
   if (frame < julius) {
-    const cross = ease(frame,raised,cue(timing,'b09','own'));
-    const write = ease(frame,cue(timing,'b09','own'),cue(timing,'b09','ransom')+7);
-    const wristX = cross < 1 ? 105+cross*33 : 138+write*26;
-    const wristY = cross < 1 ? -215-cross*15 : -227+6*Math.sin(write*Math.PI*6);
-    const draw: Pose = {...poses.proud, rightArm:[[35,-208],[85,-184],[wristX,wristY]],rightArmOverHead:true};
+    const own = cue(timing,'b09','own');
+    const ransom = cue(timing,'b09','ransom');
+    const cross = ease(frame,raised,own-2);
+    const write = ease(frame,own,ransom);
+    const release = ease(frame,ransom-1,cue(timing,'b09','his',1));
+    const tipX = cross<1 ? -25+52*cross : 27+4*ease(frame,own-2,own)+46*write-66*release;
+    const tipY = cross<1 ? 11-23*cross : -12+22*write+7*Math.sin(write*Math.PI*4)+53*release;
+    // Work backwards from the tip along the forearm, including the sleeve width.
+    const x = (1330+3.9*tipX-800)/3.7;
+    const y = (535+3.9*tipY-1345)/3.7;
+    const angle = Math.atan2(y+146,x-96);
+    const draw: Pose = {...poses.proud, rightArm:[[35,-208],[99.85,-146],
+      [x+3.85-25*Math.cos(angle),y-25*Math.sin(angle)]],rightArmOverHead:true};
     return <>
       <DayDeck frame={frame}/>
-      <PriceTag x={1266} y={535} scale={2.3} crossed={cross} second={write}/>
+      <g transform="translate(1330 535) scale(3.9)">
+        <PriceTag x={0} y={0} crossed={cross}/>
+        <clipPath id="b09-writing"><rect x={30} y={-23} width={47*write} height={41}/></clipPath>
+        <g clipPath="url(#b09-writing)"><PriceTag x={0} y={0} second={1}/></g>
+      </g>
       <Caesar x={800} y={1345} scale={3.7} frame={frame} hideShadow pose={draw}
         face="smug" gaze={[.95,.55]} tilt={10+3*look(frame)} rightHand={
           <path {...edge} fill={ink.blackHair} d="M-2-6H18L25 0L18 6H-2Z"/>}/>
     </>;
   }
+  const famous = cue(timing,'b09','famous');
+  if (frame>=famous && frame<talks) {
+    const shrug = snap(frame,famous+2,13)*(1-ease(frame,cue(timing,'b09','yet'),talks));
+    const scratch = snap(frame,famous,14);
+    const palmsUp: Pose = {...poses.spread,openLeftHand:true,openRightHand:true,
+      leftArm:[[-35,-208],[-65,-177],[-85,-215]],
+      rightArm:[[35,-208],[65,-177],[85,-215]]};
+    const hand: Pose = {...poses.idle,rightArmOverHead:true,
+      rightArm:[[35,-208],[111,-261],[62+6*Math.sin(frame*.8),-336]]};
+    return <>
+      <DayDeck frame={frame}/>
+      <Pirate variant={0} x={330} y={1205} scale={2.9} frame={frame} face="calm" gaze={[.8,0]}
+        pose={blendPose(poses.idle,palmsUp,shrug)} bodyOffset={[0,-16*shrug]} tilt={-9*shrug}/>
+      <Kid x={926} y={1230} scale={3.65} frame={frame} face="calm" gaze={[-.7,-.2]}
+        pose={{...blendPose(poses.idle,hand,scratch),rightArmOverHead:true}} tilt={6*scratch}/>
+      <Pirate variant={4} x={1570} y={1210} scale={2.9} frame={frame} face="calm"
+        gaze={[-shrug,0]} tilt={7*shrug}/>
+    </>;
+  }
   if (frame < talks) {
     const age = cue(timing,'b09','twenty-five');
     const turn = snap(frame,cue(timing,'b09','caesar'),17);
+    const glance = snap(frame,cue(timing,'b09','about'),12);
+    const nod = snap(frame,age,12)-snap(frame,cue(timing,'b09','not'),10);
     return <>
       <DayDeck frame={frame}/>
-      <Caesar x={696} y={1880} scale={4.75} frame={frame} detail="bust"
-        facing={turn > .53 ? -1 : 1} gaze={[.67-.5*turn,-.1]} face="smug"
-        tilt={-13*turn+2*look(frame)} motion={1.8}/>
+      <Caesar x={696} y={1880+44*nod} scale={4.75} frame={frame} detail="bust"
+        facing={turn > .53 ? -1 : 1} gaze={[.67-.5*turn-.96*glance,-.1+.68*nod]} face="smug"
+        tilt={-13*turn+11*nod+2*look(frame)} motion={1.8}/>
       <Tag x={1110} y={499} text="JULIUS CAESAR" pop={snap(frame,julius,11)*1.18}/>
-      {frame >= age && <Tag x={1405} y={692} text="25" pop={snap(frame,age,12)*.69}/>}
+      {frame >= age && <Tag x={1110} y={693} text="25" pop={snap(frame,age,12)*1.18}/>}
     </>;
   }
   const raise = snap(frame,talks,11);
