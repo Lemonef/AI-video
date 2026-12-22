@@ -1,15 +1,19 @@
 """Record each speaker in one Gemini take, cut it into lines on word times, join the lines in script order.
-usage: record.py take <speaker> <voice>   |   record.py mix <out> N=<voice> A=<voice> S=<voice> C=<voice>"""
-import base64, difflib, io, json, pathlib, re, subprocess, sys, time, urllib.error, urllib.request, uuid, wave
+usage: record.py take <speaker> <voice>   |   record.py cut <speaker> <voice> (same recording, new cuts)   |   record.py mix <out> N=<voice> A=<voice> S=<voice> C=<voice>"""
+import base64, difflib, io, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.request, uuid, wave
 import numpy as np
-D = pathlib.Path(__file__).resolve().parent; RAW = D/'raw'; RAW.mkdir(exist_ok=True)
-S = json.loads((D/'script.json').read_text(encoding='utf8'))
+D = pathlib.Path(__file__).resolve().parent; SET = os.environ.get('SCRIPT', '')   # '' = script.json, '_v2' = script_v2.json
+RAW = D/f'raw{SET}'; RAW.mkdir(exist_ok=True)
+S = json.loads((D/f'script{SET}.json').read_text(encoding='utf8'))
 SEC = pathlib.Path.home()/'.secrets'; RATE = 24000
 SAY = {'Coenus': 'Seenus'}                       # spoken the usual English way
+HEARD = {'sinus': 'coenus', 'seenus': 'coenus'}  # how the listener spells it
 BASE = {'N': 'energetic young storyteller talking to a friend, ', 'A': 'theatrical overconfident young king, comedy cartoon acting, ',
         'S': 'deadpan worn-out soldier, comedy, ', 'C': 'older gravelly veteran, '}
-GAP = {'s1': .35, 's3': .4, 'n3': .7, 'c1': .45, 'a6': .5, 's4': .55, 'n6': .5}   # comic beats; other lines follow at .2 s
-norm = lambda t: re.sub(r"[^a-z' ]", ' ', t.lower().replace('’', "'")).split()
+TAIL = 2.3 if SET else .8                        # silence after the last word
+GAP = {'s1': .35, 's3': .4, 'n3': .7, 'c1': .7, 'a6': .9, 's4': .55, 'n6': .5,
+       't1': .7, 'q1': .6, 'h1': .9, 'w1': .35, 'b1': .7, 'a5': 1.3, 'd1': .7, 'd2': .6, 'a8': 1.0, 's5': .5, 'd3': .8, 'a9': 1.6, 's6': .7, 'a10': 1.6, 'n8': 1.0, 's7': .7, 'a11': .5}   # comic beats; other lines follow at .2 s
+norm = lambda t: [HEARD.get(w, w) for w in re.sub(r"[^a-z' ]", ' ', t.lower().replace('’', "'")).split()]
 
 def post(url, body, head, tries=4):
     for k in range(tries):
@@ -50,7 +54,12 @@ def take(who, voice):
     if not a: raise SystemExit('no audio '+str(d)[:300])
     raw = base64.b64decode(a); p = RAW/f'{who}_{voice}.wav'
     p.write_bytes(raw) if raw[:4] == b'RIFF' else save(p, np.frombuffer(raw, np.int16).astype(np.float32)/32768)
-    W = words(p); (RAW/f'{who}_{voice}.json').write_text(json.dumps(W))
+    (RAW/f'{who}_{voice}.json').write_text(json.dumps(words(p))); cut(who, voice)
+
+def cut(who, voice):
+    lines = [l for l in S if l[1] == who]; p = RAW/f'{who}_{voice}.wav'; W = json.loads((RAW/f'{who}_{voice}.json').read_text())
+    for a, b in zip(W, W[1:]): b['start'] = max(b['start'], a['end'])   # the listener sometimes starts a word inside the one before
+    (RAW/f'{who}_{voice}.json').write_text(json.dumps(W))
     want = [(w, i) for i, l in enumerate(lines) for w in norm(l[2])]; got = [(norm(w['word']) or [''])[0] for w in W]
     m = {}
     for blk in difflib.SequenceMatcher(None, [w for w, _ in want], got, autojunk=False).get_matching_blocks():
@@ -79,12 +88,12 @@ def mix(out, cast):
         n = f'{who}_{cast[who]}'; s, e = json.loads((RAW/f'{n}.cuts.json').read_text())[i]; a = load(RAW/f'{n}.wav')[int(s*RATE):int(e*RATE)].copy()
         a *= .13/level(a); f = int(.008*RATE); a[:f] *= np.linspace(0, 1, f); a[-f:] *= np.linspace(1, 0, f)
         gap = 0 if k == 0 else GAP.get(i, .2); parts.append(np.zeros(int(gap*RATE))); t += gap
-        ws = [{'w': w['word'].strip(), 't': round(t+w['start']-s, 3), 'e': round(t+w['end']-s, 3)} for w in json.loads((RAW/f'{n}.json').read_text()) if s-.05 <= (w['start']+w['end'])/2 <= e+.05]
+        ws = [{'w': 'Coenus' if norm(w['word']) == ['coenus'] else w['word'].strip(), 't': round(t+w['start']-s, 3), 'e': round(t+w['end']-s, 3)} for w in json.loads((RAW/f'{n}.json').read_text()) if w["start"] < e-.02 and w["end"] > s+.1]
         tl.append({'id': i, 'who': who, 'text': text, 'start': round(t, 3), 'end': round(t+len(a)/RATE, 3), 'words': ws}); parts.append(a); t += len(a)/RATE
-    parts.append(np.zeros(int(.8*RATE))); save(D/f'{out}.wav', np.concatenate(parts)*.9)
-    (D/f'{out}.json').write_text(json.dumps({'cast': cast, 'seconds': round(t+.8, 3), 'lines': tl}, indent=1), encoding='utf8')
+    parts.append(np.zeros(int(TAIL*RATE))); save(D/f'{out}.wav', np.concatenate(parts)*.9)
+    (D/f'{out}.json').write_text(json.dumps({'cast': cast, 'seconds': round(t+TAIL, 3), 'lines': tl}, indent=1), encoding='utf8')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(D/f'{out}.wav'), '-af', 'alimiter=limit=0.9,loudnorm=I=-15:TP=-1.5', '-b:a', '160k', str(D/f'{out}.mp3')], check=True)
-    print(out, f'{t+.8:.1f}s')
+    print(out, f'{t+TAIL:.1f}s')
 
-if sys.argv[1] == 'take': take(*sys.argv[2:])
+if sys.argv[1] in ('take', 'cut'): globals()[sys.argv[1]](*sys.argv[2:])
 else: mix(sys.argv[2], dict(a.split('=') for a in sys.argv[3:]))

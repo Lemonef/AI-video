@@ -5,11 +5,12 @@ import {Camp} from './camp';
 import {shots as opening} from './shots/opening';
 import {shots as river} from './shots/river';
 import {shots as mutiny} from './shots/mutiny';
+import {shots as dread} from './shots/dread';
 import {shots as tent} from './shots/tent';
 import {shots as ending} from './shots/ending';
 import {atFrame, type Take} from './timing';
 
-const shots = {...opening, ...river, ...mutiny, ...tent, ...ending};
+const shots = {...opening, ...river, ...mutiny, ...dread, ...tent, ...ending};
 export type SceneProps = {take: string; timing?: Take};
 
 export const Scenes: React.FC<SceneProps> = ({take, timing}) => {

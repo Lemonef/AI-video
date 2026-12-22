@@ -45,7 +45,7 @@ const Cast: React.FC = () => {
 
 export const Root: React.FC = () => <>
   <Composition id="Ep06Test" component={Scenes} width={1920} height={1080} fps={fps}
-    defaultProps={{take:'v1_puck'}} durationInFrames={1} calculateMetadata={calculateMetadata}/>
+    defaultProps={{take:'v4_story'}} durationInFrames={1} calculateMetadata={calculateMetadata}/>
   <Composition id="Ep06Cast" component={Cast} width={1200} height={580} fps={fps}
     durationInFrames={1}/>
 </>;
