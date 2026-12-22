@@ -2,7 +2,7 @@ import {Easing, interpolate, random, spring} from 'remotion';
 import type {Mouth} from '../puppet';
 
 export type Word = {w: string; t: number; e: number};
-export type Line = {id: string; who: 'N'|'A'|'S'|'C'; text: string; start: number; end: number; words: Word[]};
+export type Line = {id: string; who: string; text: string; start: number; end: number; words: Word[]};
 export type Take = {seconds: number; lines: Line[]};
 
 export const fps = 30;
