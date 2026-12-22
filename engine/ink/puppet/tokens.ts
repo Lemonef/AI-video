@@ -5,7 +5,7 @@ export const ink = {
   red: '#b5352f', redShade: '#872721', green: '#6f8038', greenShade: '#505e29',
   yellow: '#f5c21b', yellowShade: '#c99414', hair: '#f2cf7d', hairShade: '#d6a85c',
   wood: '#8f6238', woodShade: '#634326', bronze: '#c08a3e', bronzeShade: '#93642e',
-  river: '#b08d5a', riverShade: '#997747', bank: '#8fae5d', bankShade: '#6a8647',
+  river: '#86b3b1', riverShade: '#6f9d9c', bank: '#8fae5d', bankShade: '#6a8647',
   blueGrey: '#788b9c', blueGreyShade: '#566979',
   nightSky: '#293955', nightShade: '#202b43',
   stone: '#a5a39d', stoneShade: '#777874',

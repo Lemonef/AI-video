@@ -37,7 +37,7 @@ export const Camp: React.FC<{portrait?: boolean; frame?: number}> = ({portrait,f
     <path fill={ink.riverShade} d={farShore+'V668H0Z'}/>
     <path fill={ink.river} d="M0 429Q315 413 474 436Q692 469 935 427Q1148 401 1328 419L1920 397V668H0Z"/>
     <path fill={ink.hill} d={nearShore+'V724H0Z'}/>
-    <g fill="none" stroke={ink.ground} strokeLinecap="round">
+    <g fill="none" stroke={ink.whiteShade} strokeLinecap="round">
       <path strokeWidth="5" d={farShore}/>
       <path strokeWidth="7" d={nearShore}/>
       {waves.map(([x,y,width],index) => <path key={x} strokeWidth="4"
@@ -58,17 +58,17 @@ export const Camp: React.FC<{portrait?: boolean; frame?: number}> = ({portrait,f
     </g>
     <path fill={ink.ground} d="M0 608Q218 583 424 599Q633 620 878 577Q1386 509 1920 553V1080H0Z"/>
     <path fill={ink.groundShade} d="M0 785Q245 737 366 758Q227 784 0 845ZM1447 899Q1628 858 1920 871V904Q1640 883 1447 899Z"/>
-    <Tent x={65} y={portrait ? 642 : 678} scale={.87} striped/>
-    <Tent x={345} y={portrait ? 589 : 607} scale={.43}/>
-    <Tent x={1450} y={607} scale={.64} striped/>
-    <Tent x={1725} y={portrait ? 643 : 668} scale={.96}/>
-    <g transform="translate(385 661)" stroke={ink.woodShade} strokeWidth="4" strokeLinejoin="round">
+    <Tent x={65} y={portrait ? 650 : 678} scale={.87} striped/>
+    <Tent x={345} y={650} scale={.43}/>
+    <Tent x={1450} y={650} scale={.64} striped/>
+    <Tent x={1725} y={portrait ? 650 : 668} scale={.96}/>
+    <g transform="translate(385 665)" stroke={ink.woodShade} strokeWidth="4" strokeLinejoin="round">
       <path d="M-36-21L5-111L45-21M-23-63H34" fill="none"/>
       <path d="M-26-32Q-25-11 4-10Q33-10 35-32Z" fill={ink.woodShade}/>
       <ellipse cx="4" cy="-32" rx="31" ry="5" fill={ink.wood}/>
       <path fill={ink.red} stroke="none" d="M-14 5Q-14-3-3-9Q-4 1 4 0Q11-4 10-8Q20-3 17 6Z"/>
     </g>
-    <g transform="translate(1120 555)" stroke={ink.woodShade} strokeWidth="5">
+    <g transform="translate(1120 645)" stroke={ink.woodShade} strokeWidth="5">
       <path d="M0 0V-170" fill="none"/>
       <path fill={ink.red} d="M2-161Q37-171 69-161L60-111Q36-122 2-111Z"/>
       <path fill="none" d="M85 41L125-68M105 43L121-68M145 42L118-68"/>

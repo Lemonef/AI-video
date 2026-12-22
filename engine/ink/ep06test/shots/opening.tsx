@@ -39,7 +39,7 @@ const Narration: Shot = ({timing, frame, start}) => {
     const chin = snap(frame,about,9);
     return <>
       <Camp portrait frame={frame}/>
-      <Puppet costume="king" x={795+(phase-landingPhase)*step.groundSpeed*scale} y={995} scale={scale}
+      <Puppet costume="king" x={795+(phase-landingPhase)*step.groundSpeed*scale} y={1066} scale={scale}
         frame={frame} seed="king" pose={pose} face={look>.5 ? 'smug' : 'proud'}
         gaze={[.65*(1-look),-.22*chin]} tilt={7*look-5*chin}
         bodyOffset={[0,step.bodyOffset[1]+5*(snap(frame,plant,9)-ease(frame,plant+3,plant+12))]}

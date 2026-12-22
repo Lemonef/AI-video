@@ -1,3 +1,4 @@
+import {random} from 'remotion';
 import React from 'react';
 import {edge, ink, Shadow} from '../../puppet';
 
@@ -14,7 +15,7 @@ export const Riverbank: React.FC<{frame: number; horizon: number; shore: number}
       const depth = .12 + .07 * index;
       const x = (index * 463 % 1780) - 100 + 24 * Math.sin(frame/23 + index);
       const y = horizon + (shore-horizon) * depth;
-      return <path key={index} fill={ink.riverShade} transform={`translate(${x} ${y}) scale(${.35+depth} ${.35+depth})`}
+      return <path key={index} fill={ink.whiteShade} transform={`translate(${x} ${y}) scale(${.35+depth} ${.35+depth})`}
         d="M0 4Q185-13 425 1Q245 0 133 12Q65 14 0 4Z"/>;
     })}
     <path fill={ink.groundShade} d={`M0 ${shore}Q395 ${shore-75} 820 ${shore-18}T1500 ${shore-15}Q1720 ${shore-37} 1920 ${shore-66}V1080H0Z`}/>
@@ -23,9 +24,13 @@ export const Riverbank: React.FC<{frame: number; horizon: number; shore: number}
 
 export const Crocodile: React.FC<{frame: number; blink: number}> = ({frame, blink}) =>
   <g transform={`translate(${1220 + 24*Math.sin(frame/39)} 584)`}>
-    <path fill={ink.riverShade} d="M-128 20Q-45 5 130 18Q11 39-128 20Z"/>
-    <path {...edge} fill={ink.green} d="M-87 12Q-75-4-52-6Q-57-41-32-43Q-7-46 0-20Q13-51 35-44Q56-39 54-11Q85-7 99 12Q0 24-87 12Z"/>
-    <path fill={ink.greenShade} d="M-80 12Q-5 7 95 11Q5 21-80 12Z"/>
+    <path fill={ink.riverShade} d="M-250 20Q-45 5 130 18Q11 42-250 20Z"/>
+    <path {...edge} fill={ink.green} d="M-219 12Q-223-28-184-24Q-163-24-153-11L-52-6Q-57-41-32-43Q-7-46 0-20Q13-51 35-44Q56-39 54-11Q85-7 99 12Q0 26-219 12Z"/>
+    <path fill={ink.greenShade} d="M-212 11Q-5 2 91 11Q5 21-212 11Z"/>
+    <ellipse cx="-203" cy="-7" rx="5" ry="6" fill={ink.outline}/>
+    <ellipse cx="-180" cy="-7" rx="6" ry="7" fill={ink.outline}/>
+    <path {...edge} stroke={ink.whiteShade} fill="none"
+      d="M-288 14Q-260 6-226 11M-197 34Q-138 42-88 35M80 30Q119 31 163 19"/>
     {[-29, 28].map((x) => <g key={x} transform={`translate(${x} -23) scale(1 ${1-.9*blink})`}>
       <ellipse {...edge} cx="0" cy="0" rx="13" ry="13" fill={ink.yellow}/>
       <ellipse rx="4" ry="9" cx="-3" fill={ink.outline}/>
@@ -112,8 +117,8 @@ const Warriors: React.FC = () => <>
   </g>
 </>;
 
-const Elephant: React.FC<{x: number; y: number; scale: number; overhang?: boolean; sway?: number}> =
-  ({x,y,scale,overhang,sway=0}) => <g transform={`translate(${x} ${y}) scale(${scale})`}>
+const Elephant: React.FC<{x: number; y: number; scale: number; reverse?: boolean; overhang?: boolean; sway?: number}> =
+  ({x,y,scale,reverse,overhang,sway=0}) => <g transform={`translate(${x} ${y}) scale(${reverse ? -scale : scale} ${scale})`}>
     <path {...edge} fill={ink.blueGrey} d={`M-59 11Q-76-38-45-53Q-11-76 26-49Q51-58 65-36
       Q76-23 71 0Q72 ${overhang ? 64+sway : 30} ${overhang ? 95 : 94} ${overhang ? 58+sway : 16}
       L${overhang ? 99 : 97} ${overhang ? 70+sway : 28}
@@ -130,11 +135,16 @@ export const ChartArt: React.FC<{page: number; herd: number; frame: number}> = (
   if (page === 1) return <Warriors/>;
   if (herd === 1) return <Elephant x={182} y={234} scale={1.83}/>;
   if (herd === 2) return <><Elephant x={132} y={220} scale={1.14}/><Elephant x={272} y={282} scale={1.14}/></>;
-  if (herd === 4) return <>{[137,287].map((y) => [125,290].map((x) =>
-    <Elephant key={`${x}:${y}`} x={x} y={y} scale={1.02}/>))}</>;
+  const positions = herd === 4
+    ? [[90,116],[298,147],[142,292],[330,339]]
+    : [[48,68],[169,88],[272,59],[379,104],[96,159],[209,174],[318,143],
+       [30,225],[148,242],[251,221],[91,312],[217,306],[357,345],[36,390],[162,375],[282,399]];
   return <>
-    {[93,180,269,352].map((y,row) => [68,151,234,317].map((x,column) =>
-      <Elephant key={`${x}:${y}`} x={x+(row%2)*12} y={y} scale={.57+column*.027}/>))}
-    <Elephant x={344} y={280} scale={1.04} overhang sway={6*Math.sin(frame/5)}/>
+    {positions.map(([x,y],i) => {
+      const seed = `herd:${herd}:${i}`;
+      return <Elephant key={seed} x={x+26*(random(seed+'x')-.5)} y={y+34*(random(seed+'y')-.5)}
+        reverse={random(seed+'dir') < .45} scale={(herd === 4 ? .9 : .53)+.29*random(seed+'size')}/>;
+    })}
+    {herd > 4 && <Elephant x={344} y={280} scale={1.04} overhang sway={6*Math.sin(frame/5)}/>}
   </>;
 };
