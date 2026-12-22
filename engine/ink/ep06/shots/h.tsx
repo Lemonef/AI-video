@@ -80,6 +80,19 @@ const Command: Shot = ({frame:f,start,end,timing}) => {
   </>;
 };
 
+const Eggs=()=> <g {...edge}>
+  {[-15,15].map(x=><g key={x} transform={`translate(${x} 0)`}>
+    <path fill={ink.white} d="M-14-12C-14-39 13-47 14-12C14 5-14 5-14-12Z"/>
+    <path stroke="none" fill={ink.whiteShade} d="M-11-9Q4-3 7-29Q20 4-6-3Z"/>
+  </g>)}
+</g>;
+
+const BreakfastTray = () => <g transform="translate(-5 -21)">
+  <Hold item="tray"/>
+  <g transform="translate(-10 -4) scale(.76)"><Eggs/></g>
+  <g transform="translate(25 -14) scale(.61)"><Hold item="bread"/></g>
+</g>;
+
 const Muster: Shot = ({frame:f,timing,start,end}) => {
   const at=(w:string,n=0)=>cue(timing,'h03',w,n);
   const go=at('do'), voice=at('voice'), look=at('look');
@@ -129,7 +142,7 @@ const Muster: Shot = ({frame:f,timing,start,end}) => {
       {i?<Quay/>:<g transform={split?undefined:"translate(-480 0)"}><BeachClose frame={f}/></g>}
       <Actor x={271} y={1000} frame={f} scale={2.33/(i?1:.78)}
         pose={pose} gaze={[1,.6*bow]} face="calm"
-        rightHand={<g transform={`rotate(${-lean})`}><Hold item={i?'scroll':'tray'}/></g>}/>
+        rightHand={<g transform={`rotate(${-lean})`}>{i?<Hold item="scroll"/>:<BreakfastTray/>}</g>}/>
     </svg>;
   })}</>;
 };

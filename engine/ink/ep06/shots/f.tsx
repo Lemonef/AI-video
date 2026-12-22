@@ -1,6 +1,6 @@
 import React, {useId} from 'react';
 import {blendPose, edge, ink, poses, walkPose, type Pose} from '../../puppet';
-import {Caesar, Kid, Officer, PriceTag, Roman, Sulla, Tag, Townsman} from '../cast';
+import {Boss, Caesar, Kid, Officer, PriceTag, Roman, Sulla, Tag, Townsman} from '../cast';
 import {Beach, BeachClose, BossChair, Campfire, Hold} from '../island';
 import {Hall, HideRoom, NightStreet, Throne} from '../rome';
 import {atFrame, cue, cueAfter, ease, lineById, snap, speechMouth} from '../timing';
@@ -24,8 +24,8 @@ const LongShadow: React.FC<{x:number; y:number; size?:number}> = ({x,y,size=1}) 
     d="M-44-5L43-5L-113 119Q-150 128-180 113Z"/>;
 
 const romanRow = [481, 654, 827, 1000];
-const HallRow: React.FC<{frame:number; missing?:boolean; down?:boolean}> = ({frame,missing,down}) =>
-  <>{romanRow.map((x,i) => i===2 && missing ? null : <React.Fragment key={i}>
+const HallRow: React.FC<{frame:number; missing?:boolean; down?:boolean; row?:number[]}> = ({frame,missing,down,row=romanRow}) =>
+  <>{row.map((x,i) => i===2 && missing ? null : <React.Fragment key={i}>
     <LongShadow x={x} y={758} size={.74}/>
     <Roman x={x} y={758} scale={.73} frame={frame} variant={i} senator pose="folded"
       face="calm" gaze={down ? [0,1] : [0,0]} tilt={down ? 10 : 0} hideShadow/>
@@ -49,21 +49,37 @@ const IslandChair: React.FC<{frame:number; push?:number}> = ({frame,push=0}) =>
     <BossChair x={chairX} y={chairY} scale={seatScale} part="front"/>
   </Camera>;
 
-const f01: Shot = ({timing,frame,start,end}) => {
+const f01: Shot = ({timing,frame,end}) => {
+  const funny = cue(timing,'f01','Funny');
+  if (frame < funny) {
+    const army = cue(timing,'f01','army');
+    const laugh = (delay:number) => {
+      const beat = army+delay;
+      return snap(frame,beat,7)-.18*ease(frame,beat-5,beat)-.42*ease(frame,beat+7,funny);
+    };
+    return <>
+      <BeachClose time="night" frame={frame}/>
+      <Boss x={523} y={1190} scale={2.87} frame={frame} face="laugh"
+        tilt={6-17*laugh(0)} bodyOffset={[0,-9*laugh(0)]} pose="hipHands"/>
+      <Kid x={1390} y={1160} scale={3.26} frame={frame} face="laugh" facing={-1}
+        tilt={9-21*laugh(3)} bodyOffset={[0,-13*laugh(3)]} pose="ready"/>
+      <Campfire x={960} y={1090} scale={1.6} frame={frame}/>
+    </>;
+  }
   const seven = cue(timing,'f01','Seven');
   const earlier = cueAfter(timing,'f01','earlier');
   const rome = cue(timing,'f01','Rome');
   const sulla = cue(timing,'f01','Sulla');
   const die = cue(timing,'f01','die');
   const wipe = ease(frame,seven,Math.min(seven+8,rome));
-  const push = ease(frame,start,seven);
+  const push = ease(frame,funny,seven);
   if (frame < rome) return <>
     <BeachClose time="night" frame={frame}/>
     <Campfire x={365} y={1100} scale={1.57} frame={frame}/>
     <Wipe progress={wipe}><rect width="1920" height="1080" fill={ink.crimsonShade}/></Wipe>
     <Caesar x={1010} y={1514-79*wipe+70*push} scale={(3.43+.26*push)*(1-.08*wipe)}
-      frame={frame} detail="bust" look="young" face="calm" gaze={[-.14+.14*wipe,.04]} motion={.6}/>
-    {frame >= seven && frame < earlier && <g transform="translate(112 820) scale(.89)">
+      frame={frame} detail="bust" look="young" face="smug" gaze={[0,0]} motion={.6}/>
+    {frame >= seven && frame < earlier && <g transform="translate(156 868) scale(1.6)">
       <Tag x={0} y={0} text="7 YEARS EARLIER" pop={snap(frame,seven,10)*(1-ease(frame,earlier-6,earlier))}/>
     </g>}
   </>;
@@ -78,7 +94,7 @@ const f01: Shot = ({timing,frame,start,end}) => {
         pointRightHand:frame>=die,
       }} gaze={[.18+.67*ease(frame,sulla,die),.1]} hideShadow/>
     </Camera>
-    {frame>=sulla && <g transform="translate(1184 927) scale(.85)">
+    {frame>=sulla && <g transform="translate(1160 927) scale(1.19)">
       <Tag x={0} y={0} text="SULLA" pop={snap(frame,sulla,11)}/>
     </g>}
     {frame>=blink && frame<blink+2 && <rect width="1920" height="1080" fill={ink.outline}/>}
@@ -118,13 +134,14 @@ const f03: Shot = ({timing,frame,start}) => {
   const waiting = cue(timing,'f03','waiting');
   if (frame>=waiting) return <RefusalClose frame={frame}/>;
   const closer = frame>=medium;
+  const floor = closer ? caesarFloor : {...caesarFloor,x:960};
   return <Camera x={closer ? 1190 : 960} y={closer ? 716 : 540}
     zoom={closer ? 1.77 : 1+.06*ease(frame,start,medium)}>
     <Hall dim/><Throne x={throneX} y={throneY} scale={seatScale}/>
     <Sulla x={throneX} y={throneY} scale={seatScale} frame={frame} pose="sit" gaze={[-.75,.42]} hideShadow/>
-    <HallRow frame={frame} down/>
-    <LongShadow x={caesarFloor.x} y={caesarFloor.y}/>
-    <Caesar {...caesarFloor} frame={frame} look="young" face="calm" gaze={[.23,-.25]} motion={.55} hideShadow/>
+    <HallRow frame={frame} down row={closer ? romanRow : [446,560,674,788]}/>
+    <LongShadow x={floor.x} y={floor.y}/>
+    <Caesar {...floor} frame={frame} look="young" face="calm" gaze={[.23,-.25]} motion={.55} hideShadow/>
   </Camera>;
 };
 
@@ -327,6 +344,16 @@ const f10: Shot = ({timing,frame,start,end}) => {
 const f11: Shot = ({timing,frame,start,end}) => {
   const said = cue(timing,'f11','said');
   const twenty = cue(timing,'f11','twenty');
+  const looked = cue(timing,'f11','looked');
+  const no = cue(timing,'f11','no');
+  if (frame>=looked && frame<no) return <Camera x={1424} y={291} zoom={14.4+1*ease(frame,looked,no)}>
+    <Hall dim/><Throne x={throneX} y={throneY} scale={seatScale}/>
+    <Sulla x={throneX} y={throneY} scale={seatScale} frame={frame} pose="sit" hideShadow
+      gaze={[-.24*ease(frame,cue(timing,'f11','Rome'),said),.06]} motion={.4}/>
+  </Camera>;
+  if (frame>=no && frame<twenty) return <Camera x={1520} y={345} zoom={2.18}>
+    <IslandChair frame={frame} push={ease(frame,said,twenty)}/>
+  </Camera>;
   const wipe = ease(frame,start,start+10);
   if (frame<twenty) return <>
     {wipe<1 && <Camera {...matchCamera} y={throneY-186}>

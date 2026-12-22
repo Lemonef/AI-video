@@ -119,19 +119,23 @@ const WorthIt: Shot = ({timing,frame,end}) => {
 
 const MissHim: Shot = ({timing,frame,end}) => {
   const miss = cue(timing,'g03','miss');
-  const wipe = snap(frame,miss,8)-ease(frame,miss+8,end-1);
-  const rubbing: Pose = {...poses.idle, rightArm:[[35,-208],[48,-223],[-35+18*wipe,-273]],rightArmOverHead:true};
-  const pose = blendPose(poses.idle,rubbing,wipe);
+  const him = cue(timing,'g03','him');
+  const lift = Math.min(1,snap(frame,miss-5,7))-.08*ease(frame,miss-9,miss-5)+.08*ease(frame,miss-5,miss);
+  const wipe = lift-snap(frame,him,10);
+  const pose: Pose = {...poses.idle, rightArmOverHead:true,
+    rightArm:[[35,-208],[76-21*wipe,-165-30*wipe],[65-64*wipe,-179-54*wipe]]};
   const [,elbow,wrist] = pose.rightArm;
-  const angle = Math.atan2(wrist[1]-elbow[1],wrist[0]-elbow[0])*180/Math.PI;
+  // Kid's narrow sleeves shift the elbow and wrist by different amounts near the centre.
+  const angle = Math.atan2(wrist[1]-elbow[1],wrist[0]-elbow[0]+2.8*(1-Math.min(1,Math.abs(wrist[0])/35)))*180/Math.PI;
   return <>
     <BeachClose frame={frame}/>
     <Boss x={504} y={1030} scale={1.56} frame={frame} face="sad" tears={.7} gaze={[.78,.05]} pose={digging} motion={1}/>
     <Kid x={1139} y={1392} scale={4.38} frame={frame} face="sad" tears={.9-.54*wipe}
       hideShadow tilt={6-10*wipe} gaze={[-.42,.13]} pose={pose}
-      rightHand={wipe>.5 && <g transform={`rotate(${-angle})`} {...edge}>
-        <path d="M-64-28Q-66-3-6 3L14 8L16-6Q-41-12-58-35Z" fill={ink.blue}/>
-        <path d="M-64-27Q-44-8 16-4L14 8Q-54 0-64-27Z" fill={ink.blueShade} stroke="none"/>
+      rightHand={<g transform={`rotate(${-angle})`} {...edge} strokeWidth={5/4.38 /* Kid's scale: keeps the line as thin as Kid's own */}>
+        <path d="M-27-30Q-20-44-8-37Q4-47 14-38Q29-40 27-26Q34-14 22-8Q24 4 10 2L0 6L-10 1Q-24 4-22-9Q-33-17-27-30Z" fill={ink.white}/>
+        <path d="M-21-9Q-12-3-3 1L10 2Q24 4 22-8Q12-2 3-4Q-12-6-21-9Z" fill={ink.whiteShade} stroke="none"/>
+        <path d="M-2-4Q-8-20-14-27M2-4Q5-18 13-28M5-3Q14-11 20-14" fill="none"/>
       </g>}
       mouth={speechMouth(lineById(timing,'g03'),frame,end)}/>
     <Silver x={490} y={1039} scale={1.78}/>
@@ -188,7 +192,7 @@ const SafeTrip: Shot = ({timing,frame,start,end}) => {
     <BeachClose frame={frame}/>
     {[2,3,4,5,6,7,0,1].map((index,order) => {
       const Person = crew[index];
-      const x = [215,435,625,1274,1508,1748,940,1260][order];
+      const x = [172,355,523,704,1508,1748,940,1260][order];
       const y = [881,844,881,852,861,929,1017,1046][order];
       const scale = [1.12,.89,.86,.82,.96,1.08,1.91,1.71][order];
       return <Person key={index} x={x} y={y} scale={scale} frame={frame}
@@ -254,7 +258,34 @@ const EscapePlan: Shot = ({timing,frame,start,end}) => {
       gaze={[.82*ease(frame,leave,take),.05]} pose={blendPose(poses.ready,poses.windup,snap(frame,leave,12))}
       tilt={8*snap(frame,leave,12)} bodyOffset={[-9*snap(frame,leave,12),0]}/>
   </>;
-  if (frame < get) return <><BeachClose frame={frame}/><ChestWall frame={frame} openAt={take-12}/></>;
+  if (frame < get) {
+    const silver = cue(timing,'g06','silver');
+    const shove = snap(frame,take+4,12)-.14*ease(frame,take,take+4);
+    const slip = snap(frame,silver,9);
+    const edgeX = 780+44*shove+9*slip;
+    const size = 1.48;
+    // Solve the wrists in torso space so the palms stay on the moving side panel.
+    const lean = 19+7*shove;
+    const radians = lean*Math.PI/180;
+    const reach = 149+12*shove;
+    const wrist = (height:number,offset:number): [number,number] => [
+      reach*Math.cos(radians)-height*Math.sin(radians)+offset,
+      -91-reach*Math.sin(radians)-height*Math.cos(radians),
+    ];
+    const pose: Pose = {...poses.idle, lean, leftArmInFront:true,
+      rightArm:[[35,-208],[83,-214],wrist(87,2.8)],
+      leftArm:[[-35,-208],[51,-147],wrist(41,-2.8)],
+      leftLeg:[[-20,-91],[-61,-48],[-69-44*slip,0]],
+      rightLeg:[[22,-91],[54,-53],[26-35*shove,0]]};
+    return <>
+      <BeachClose frame={frame}/>
+      <Boss x={238} y={869} scale={1.78} frame={frame} face="question" pose="hipHands"
+        gaze={[.9,.28]} tilt={-8*slip}/>
+      <Chest x={edgeX+105*4.55} y={971} scale={4.55}/>
+      <Kid x={edgeX-size*(reach+3)} y={953} scale={size/.78} frame={frame} pose={pose}
+        motion={0} face={slip>.5?'shock':'scared'} gaze={[-1,-.22]} tilt={-lean-9*slip}/>
+    </>;
+  }
   if (frame < go) return <>
     <Beach frame={frame}/>
     <Ship x={1190} y={509} scale={1.03} kind="pirate" frame={frame} time="day" sail={.34}/>
