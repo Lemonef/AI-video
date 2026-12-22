@@ -91,18 +91,31 @@ const Counting: Shot = beat => {
   }
   const counting = cue(timing, 'i01', 'counting');
   if (frame >= counting) {
-    const lift = pulse(frame, counting, story);
+    const fire = cue(timing, 'i01', 'fire');
+    const release = mix(counting, fire, .66);
+    const land = cueAfter(timing, 'i01', 'fire');
+    const lift = gesture(frame, counting + 3, release);
+    const fall = ease(frame, release, land);
+    const reach = lift * (1 - ease(frame, release, fire));
+    const wristY = -143 - 65 * reach;
+    const coinY = frame < release ? 1180 + 2.90 * wristY : mix(577, 756, fall * fall);
+    const look = mix(.20, .92, ease(coinY, 575, 770));
     return <>
       <BeachClose time="night" frame={frame}/>
       <FirePool frame={frame}/>
-      <Rock x={720} y={1022} scale={1.16}/>
-      <Pirate x={720} y={1022} scale={1.16} variant={0} frame={frame} pose={countPose(lift)}
-        face="eager" gaze={[.38,.72]} rightHand={<Hold item="coin"/>} hideShadow/>
-      <Silver x={866} y={999} scale={.91}/>
-      <Rock x={1102} y={959} scale={.95}/>
-      <Pirate x={1102} y={959} scale={.95} variant={1} frame={frame} pose={cupPose(.18)}
-        face="eager" gaze={[-.75,.34]} hideShadow rightHand={<Hold item="cup"/>}/>
-      <Campfire x={1386} y={1010} frame={frame} scale={1.27}/>
+      <Pirate x={1240} y={1172} scale={3.12} variant={1} frame={frame} detail="bust"
+        face="eager" gaze={[-.94,look]} tilt={-4 + 7*fall}/>
+      <Pirate x={618} y={1180} scale={2.90} variant={0} frame={frame} motion={0}
+        pose={{...poses.idle, rightArm: [[35,-208],[76,-153],[109,wristY]], openRightHand: frame >= release}}
+        face="eager" gaze={[.95,look]} tilt={5 - 8*reach} hideShadow
+        rightHand={frame < release ? <Hold item="coin"/> : undefined}/>
+      <Silver x={920} y={962} scale={3.65}/>
+      <Silver x={405} y={1098} scale={3.80}/>
+      <Silver x={1500} y={1090} scale={3.85}/>
+      <Silver x={960} y={1134} scale={3.68}/>
+      {frame >= release && frame < land && <g transform={`translate(${952 + 21*fall} ${coinY}) rotate(${-58+230*fall}) scale(2.90)`}>
+        <Hold item="coin"/>
+      </g>}
     </>;
   }
   return <Camp beat={beat} mode="count" action={ease(frame,start,counting)} zoom={.085*ease(frame,start,counting)}/>;
@@ -190,35 +203,82 @@ const NotNow: Shot = beat => {
   </BossMedium>;
 };
 
-const Fleet: React.FC<{frame: number; timing: Beat['timing']; end?: number}> = ({frame, timing, end}) => {
-  const horizon = 504;
-  const first = cue(timing,'i07','another');
-  const second = cue(timing,'i07','another',1);
-  const after = atFrame(lineById(timing,'i07').end);
-  const reveal = end === undefined ? 0 : ease(frame,after,end-1);
-  const additional = [510,1440,335,1615,174,1766,68,1856,698,1325];
+const horizon = 504;
+const bows = [
+  {x: 750, y: 527, scale: .68, facing: -1},
+  {x: 1170, y: 520, scale: .59, facing: -1},
+  {x: 350, y: 517, scale: .57, facing: -1},
+  {x: 550, y: 503, scale: .51, facing: 1},
+  {x: 1430, y: 505, scale: .54, facing: 1},
+  {x: 1660, y: 514, scale: .58, facing: -1},
+  {x: 120, y: 509, scale: .55, facing: 1},
+  {x: 1860, y: 519, scale: .52, facing: 1},
+] as const;
+
+const Lamp: React.FC<{x: number; y: number; frame: number; hit: number; settle: number}> =
+({x,y,frame,hit,settle}) => {
+  const flare = 1 + .50 * (1 - ease(frame, hit, settle));
   return <>
-    <Sea time="night" frame={frame} horizon={horizon}/>
-    {[[958,1200,792],additional].flat().map((x,i) => {
-      const light = i === 0 || (i === 1 && frame >= first) || (i === 2 && frame >= second) ||
-        (i >= 3 && reveal >= (i-2)/11);
-      if (!light) return null;
-      const hull = ease(reveal,.14+i*.035,.46+i*.035);
-      return <g key={x}>
-        {hull > 0 && <g opacity={hull*.91} style={{filter:'url(#fleet-night)'}}>
-          <Ship x={x} y={horizon+40-7*hull+i%3*9} scale={(i < 3 ? .42 : .28)*(.75+.25*hull)}
-            kind="war" time="night" facing={i%2 ? 1 : -1} frame={frame}/>
-        </g>}
-        <ellipse cx={x} cy={horizon+17+i%3*6} rx={i < 3 ? 4 : 3} ry={3.6} fill={ink.yellow}/>
-        <path d={`M${x-4} ${horizon+27+i%3*6}h8`} stroke={ink.yellowShade} strokeWidth="2"/>
-      </g>;
-    })}
-    <defs><filter id="fleet-night"><feFlood floodColor={ink.nightShade}/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>
+    <g stroke={ink.duskShade} strokeLinecap="round">
+      {[13,19,26,34,43,52].map((width,i) => {
+        const drift = (3+i) * Math.sin(frame / 13 + i*1.65 + x / 310);
+        return <path key={width} d={`M${x+drift-width/2} ${y+20+i*12}h${width}`}
+          strokeWidth={4-i*.46} opacity={.68-i*.103}/>;
+      })}
+    </g>
+    <g transform={`translate(${x} ${y}) scale(${flare})`}>
+      <circle r="35" fill={ink.duskShade} opacity=".23"/>
+      <circle r="13" fill={ink.yellow}/>
+      <circle r="6" fill={ink.tent}/>
+    </g>
   </>;
 };
 
+const Fleet: React.FC<{beat: Beat; single?: boolean}> = ({beat, single}) => {
+  const {frame, timing, end} = beat;
+  const ship = cue(timing,'i05','ship');
+  const first = cue(timing,'i07','another');
+  const second = cue(timing,'i07','another',1);
+  const last = cue(timing,'i07','one',1);
+  const wordEnd = spoken(beat,'i07');
+  const rise = single ? 0 : ease(frame,last,wordEnd);
+  const hits = single ? [ship] : [ship,first,second,...bows.slice(3).map((_,i) => mix(last,wordEnd,i*.13))];
+  return <Push amount={single ? .12*ease(frame,ship,end) : 0} x={750} y={527}>
+    <g className="i-fleet-sea">
+      <style>{`.i-fleet-sea > g > path[stroke="${ink.silverShade}"],
+        .i-fleet-sea > g > path[stroke="${ink.blueGrey}"] { visibility: hidden; }`}</style>
+      <Sea time="night" frame={frame} horizon={horizon}/>
+    </g>
+    <path d="M1430 225Q1468 194 1506 196Q1530 166 1577 172Q1618 167 1652 199Q1690 199 1724 224Q1680 249 1651 248Q1624 283 1566 282Q1527 284 1501 259Q1465 254 1430 225Z"
+      fill={ink.nightShade}/>
+    {rise > 0 && <>
+      <path d="M0 339Q314 314 621 336T1254 334T1920 323V504H0Z"
+        fill={ink.blueGreyShade} opacity={.52*rise}/>
+      <g className="i-warships">
+        <style>{`.i-warships path[fill="${ink.crimsonShade}"] { fill: ${ink.nightSky}; }
+          .i-warships path[fill="${ink.blueGreyShade}"] { fill: ${ink.nightShade}; }
+          .i-warships path[fill="${ink.blueGrey}"] { fill: ${ink.nightSky}; }
+          .i-warships path[fill="${ink.silver}"] { fill: ${ink.blueGreyShade}; }`}</style>
+        {bows.map(({x,y,scale,facing},i) => {
+          const stagger = i < 3 ? i*.07 : .13 + (i-3)*.065;
+          const lift = ease(rise,stagger,stagger+.53);
+          return <g key={x} opacity={lift}>
+            <Ship x={x-facing*390*scale} y={y+75*scale+82*(1-lift)}
+              scale={scale} kind="war" time="night" facing={facing}/>
+          </g>;
+        }).reverse()}
+      </g>
+    </>}
+    {hits.map((hit,i) => {
+      const {x,y} = bows[i];
+      const settle = single ? spoken(beat,'i05') : i === 1 ? cue(timing,'i07','one') : i === 2 ? last : wordEnd;
+      return frame >= hit && <Lamp key={x} x={x} y={y} frame={frame} hit={hit} settle={settle}/>;
+    })}
+  </Push>;
+};
+
 const AShip: Shot = beat => beat.frame >= cue(beat.timing,'i05','ship') ?
-  <Fleet frame={beat.frame} timing={beat.timing}/> : <KidFront beat={beat} id="i05"/>;
+  <Fleet beat={beat} single/> : <KidFront beat={beat} id="i05"/>;
 
 const shadeEyes: Pose = {...poses.sitBack, rightArm: [[35,-208],[106,-234],[46,-306]],
   rightArmOverHead: true, openRightHand: true};
@@ -251,7 +311,7 @@ const Him: Shot = beat => {
   </Push>;
 };
 
-const Another: Shot = ({frame,timing,end}) => <Fleet {...{frame,timing,end}}/>;
+const Another: Shot = beat => <Fleet beat={beat}/>;
 
 const Nobody: Shot = beat => {
   const {frame, timing, start, end} = beat;
@@ -278,66 +338,84 @@ const Nobody: Shot = beat => {
 };
 
 const behind: Pose = {...poses.idle,
-  leftArm: [[-35,-208],[-50,-171],[-21,-145]],
-  rightArm: [[35,-208],[50,-170],[20,-146]]};
+  leftArm: [[-35,-208],[-51,-162],[-21,-126]],
+  rightArm: [[35,-208],[52,-160],[21,-126]]};
 
 const Evening: Shot = beat => {
   const {frame, start, end, timing} = beat;
   const good = cue(timing,'i09','Good');
   const evening = cueAfter(timing,'i09','Good');
   const everybody = cue(timing,'i09','everybody');
-  const approach = ease(frame,good,everybody);
-  const walking = walkPose(approach*1.9,36);
+  const approach = gesture(frame,good+3,everybody);
+  const arrive = ease(frame,good,everybody);
+  const walking = walkPose(arrive*1.25,36);
   const gait = pulse(frame,good,everybody);
-  const guards = ease(frame,evening,spoken(beat,'i09'));
-  return <>
-    <Push amount={.10*ease(frame,start,end)} x={770} y={704}>
-      <Beach time="night" frame={frame} tents/>
-      <rect width="1920" height="1080" fill={ink.nightShade} opacity=".27"/>
-      <FirePool frame={frame} dim/>
-      {[[490,811,-1],[1008,827,1],[350,741,-1],[1179,748,1]].map(([x,y,direction],i) => {
-        const step = ease(guards,i*.12,.67+i*.1);
-        return <g key={i} opacity={.66+.34*step}>
-          <Marine variant={i} x={x-direction*67*(1-step)} y={y-37*(1-step)}
-            scale={i < 2 ? .95 : .73} frame={frame} pose="ready" face="cold"
-            gaze={[-direction*.67,.02]} silhouette={step < .82 ? ink.nightShade : undefined}/>
-        </g>;
-      })}
-      <Caesar x={mix(685,749,approach)} y={mix(646,921,approach)} scale={mix(.48,1.24,approach)}
-        frame={frame} pose={{...behind,
-          leftLeg: blendPose(behind,walking.pose,gait).leftLeg,
-          rightLeg: blendPose(behind,walking.pose,gait).rightLeg}}
-        face="hopeful" gaze={[.33,.05]} bodyOffset={walking.bodyOffset} mouth={mouth(beat,'i09')}
-        silhouette={approach < .17 ? ink.nightShade : undefined}/>
-      <Campfire x={1272} y={1009} frame={frame} scale={.74}/>
-      <Kid x={1585} y={1048} frame={frame} scale={1.23} fromBehind tilt={-8} gaze={[-.8,0]}/>
-    </Push>
-  </>;
+  const guardEnd = spoken(beat,'i09');
+  const caesarLight = ease(frame,good+2,evening);
+  const stride = blendPose(behind,walking.pose,gait);
+  const caesar: React.ComponentProps<typeof Caesar> = {
+    x: mix(872,960,approach), y: mix(898,1005,arrive), scale: mix(2.05,2.30,arrive),
+    frame, pose: {...behind, leftLeg: stride.leftLeg, rightLeg: stride.rightLeg},
+    face: 'hopeful', gaze: [0,.06], bodyOffset: [0,walking.bodyOffset[1]*gait], mouth: mouth(beat,'i09'),
+  };
+  return <Push amount={.10*ease(frame,start,end)} x={960} y={600}>
+    <Beach time="night" frame={frame} tents/>
+    <rect width="1920" height="1080" fill={ink.nightShade} opacity=".34"/>
+    <FirePool frame={frame} dim/>
+    {[[300,775,1.83],[1635,780,1.83],[615,838,1.94],[1300,838,1.94]].map(([x,y,scale],i) => {
+      const side = i%2 ? 1 : -1;
+      const stepStart = mix(everybody,guardEnd,i*.045);
+      const step = ease(frame,stepStart,guardEnd);
+      const walking = walkPose(step,22);
+      const guard: React.ComponentProps<typeof Marine> = {
+        variant: i, x: x+side*46*(1-step), y: y-54*(1-step), scale,
+        frame, pose: blendPose(poses.ready,walking.pose,pulse(frame,stepStart,guardEnd)),
+        face: 'cold', gaze: [-side*.26,.11],
+      };
+      return <g key={i}>
+        {step > 0 && <Marine {...guard}/>}
+        {step < 1 && <g opacity={1-step}><Marine {...guard} silhouette={ink.nightShade}/></g>}
+      </g>;
+    })}
+    <g className="i-caesar-hands">
+      <style>{`.i-caesar-hands [data-part="wrist"] { visibility: hidden; }`}</style>
+      {caesarLight > 0 && <Caesar {...caesar}/>}
+      {caesarLight < 1 && <g opacity={1-caesarLight}><Caesar {...caesar} silhouette={ink.nightShade}/></g>}
+    </g>
+    <Kid x={1860} y={1160} scale={1.62} frame={frame} fromBehind tilt={-10+5*gait} hideShadow/>
+  </Push>;
 };
 
 const palms: Pose = {...poses.shrug, tilt: 1, lean: 10, openLeftHand: true};
 const Joking: Shot = beat => {
   const {frame, timing, start, end} = beat;
   const joke = cue(timing,'i10','joking');
-  const again = cue(timing,'i10','always');
-  const hands = .65*gesture(frame,joke,again)+.35*gesture(frame,again,end);
-  const check = pulse(frame,joke,again);
-  const silence = cue(timing,'i10','You',1);
-  const firstJokeEnd = mix(joke,silence,.63);
-  const forcedLaugh = frame >= firstJokeEnd && frame < mix(firstJokeEnd,silence,.57);
+  const retry = cue(timing,'i10','You',1);
+  const always = cue(timing,'i10','always');
+  const hands = gesture(frame,joke,retry) * (1-.36*ease(frame,retry,always));
+  const check = pulse(frame,joke,retry);
+  const close = frame >= always;
+  const recoil = pulse(frame,always,cue(timing,'i10','joking',1));
   return <>
-    <Beach time="night" frame={frame} tents/>
+    {close ? <BeachClose time="night" frame={frame}/> : <Beach time="night" frame={frame} tents/>}
     <rect width="1920" height="1080" fill={ink.nightShade} opacity=".34"/>
-    <FirePool frame={frame} dim/>
-    <BossChair x={698} y={924} scale={1.20}/>
-    <Boss x={1052} y={957} scale={1.10} frame={frame}
-      face={forcedLaugh ? 'laugh' : frame < joke ? 'hopeful' : 'scared'}
-      pose={blendPose(poses.headDown,palms,hands)} gaze={[.66-1.6*check,-.18]}
-      bodyOffset={[0,-4*pulse(frame,start,joke)-6*pulse(frame,firstJokeEnd,silence)]} mouth={mouth(beat,'i10')}/>
-    <Pirate variant={2} x={1308} y={847} scale={.82} frame={frame} face="scared" gaze={[.91,-.22]}
-      rightHand={<Hold item="cup"/>}/>
-    <Pirate variant={4} x={1478} y={880} scale={.87} frame={frame} face="scared" gaze={[.94,-.23]}/>
-    <Campfire x={451} y={965} frame={frame} scale={.56}/>
+    {!close && <>
+      <FirePool frame={frame} dim/>
+      <BossChair x={68} y={993} scale={2.13}/>
+      <Pirate variant={4} x={1540} y={914} scale={1.68} frame={frame} face="scared"
+        gaze={[-.52-.35*check,-.21]} tilt={3*check}/>
+      <Pirate variant={2} x={1290} y={877} scale={1.61} frame={frame} face="scared"
+        gaze={[-.44-.50*check,-.12]} rightHand={<Hold item="cup"/>}/>
+    </>}
+    <Push amount={close ? .065*ease(frame,always,end) : 0} x={960} y={465}>
+      <Boss x={955} y={close ? 1550 : 1035} scale={close ? 3.76 : 2.19} frame={frame}
+        detail={close ? 'bust' : 'full'} face={close ? 'scared' : 'hopeful'}
+        pose={close ? 'idle' : blendPose(poses.idle,palms,hands)}
+        gaze={close ? [.16,.03+.48*ease(frame,spoken(beat,'i10'),end)] : [.22-.95*check,-.14]}
+        tilt={close ? -5*recoil : -2+4*check}
+        bodyOffset={close ? [4*recoil, -9*recoil] : [0,-4*pulse(frame,start,joke)]}
+        mouth={mouth(beat,'i10')}/>
+    </Push>
   </>;
 };
 
