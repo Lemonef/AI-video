@@ -22,6 +22,7 @@ export const Helmet: React.FC = () =>
     </g>;
 
 const expressions = {
+  eager: {brows: ['M-10-18Q0-30 10-18','M-10-18Q0-30 10-18'], mouth: 'M-19 18Q0 42 19 18'},
   smug: {brows: ['M-9-11Q0-15 9-12','M-10-16Q0-24 9-16'], mouth: 'M-13 25Q3 33 14 20'},
   angry: {brows: ['M-10-20L10-11','M-10-11L10-20'], mouth: 'M-12 29Q0 17 12 29'},
   sad: {brows: ['M-10-10Q0-12 10-19','M-10-19Q0-12 10-10'], mouth: 'M-11 28Q0 18 11 28'},
@@ -64,12 +65,11 @@ export const Head: React.FC<{
       {[-17, 17].map((x, i) => <g key={x} transform={`translate(${x} 0)`}>
         <path {...edge} fill="none" d={expression?.brows[i] ?? (i === 1 && face === 'question'
           ? `M-10 ${-12 - 12 * brow} Q0 ${-15 - 18 * brow} 11 ${-13 - 11 * brow}`
-          : face === 'eager' ? `M-10 ${i ? -12 : -17} L10 ${i ? -17 : -12}`
           : sleepy ? 'M-10 -8 L10 -8' : 'M-8 -14 Q0 -19 8 -16')}/>
         {blink ? <path {...edge} fill="none" d="M-6 1H6"/>
           : face === 'joy' ? <path {...edge} fill="none" d="M-6 1Q0-8 6 1"/>
-          : <ellipse cy={sleepy ? 0 : -1} rx={face === 'shock' ? 7 : 5}
-              ry={face === 'shock' ? 9 : sleepy || face === 'smug' ? 4 : 6} fill={ink.outline}/>}
+          : <ellipse cy={sleepy ? 0 : -1} rx={face === 'shock' ? 7 : face === 'eager' ? 6 : 5}
+              ry={face === 'shock' ? 9 : face === 'eager' ? 7.5 : sleepy || face === 'smug' ? 4 : 6} fill={ink.outline}/>}
         {tears > 0 && <path fill="none" stroke={ink.skyShade} strokeWidth="4"
           strokeLinecap="round" vectorEffect="non-scaling-stroke"
           d={`M0 7 Q${(i ? 1 : -1)*8*tearLength} ${7+10*tearLength} ${(i ? 1 : -1)*4*tearLength} ${7+26*tearLength}`}/>}

@@ -43,7 +43,7 @@ const LittleRiver: Shot = ({timing, frame, end}) => {
 };
 
 const MiniKing: React.FC<{frame: number}> = ({frame}) =>
-  <g transform={`translate(488 1012) skewX(${2*Math.sin(frame/11)}) scale(.74)`}>
+  <g transform={`translate(488 1012) skewX(${2*Math.sin(frame/11)}) scale(1.48)`}>
     <MiniSoldier phase={0} king/>
   </g>;
 
@@ -165,24 +165,31 @@ const SalesPitch: Shot = ({timing,frame,end}) => {
 
 const SuitcaseTake: Shot = ({timing,frame,end}) => {
   const elephants = cue(timing,'s3','elephants');
-  const grab = snap(frame,elephants,10);
-  const lift = clamp(snap(frame,elephants+10,8));
-  const x = 725;
-  const y = 1624;
-  const scale = 3.46;
-  const bagX = 1273;
+  const grab = clamp(snap(frame,elephants,10));
+  const lift = .34 + .66*clamp(snap(frame,elephants+10,8));
+  const x = 792;
+  const y = 1040;
+  const scale = 2.84;
+  const bagX = x+107*scale;
   const bagY = 1018;
-  const bagScale = 1.51;
+  const bagScale = 3.02;
   const touchX = (bagX-x)/scale;
   const touchY = (bagY-bagScale*(117.5+48*lift)-y)/scale;
+  const windup = anticipate(frame,elephants);
+  const handX = 62+(touchX-62)*grab-5*windup;
+  const handY = -122+(touchY+122)*grab+3*windup-7*grab*(1-grab)*4;
+  // Lower intersection of two radius-50 circles around shoulder and grip.
+  const dx = handX-35;
+  const dy = handY+208;
+  const bend = Math.sqrt(2500/(dx*dx+dy*dy)-.25);
   const reach: Pose = {...poses.idle,
-    rightArm: [[35,-208],[112,-162],[touchX,touchY]], tilt: 0};
+    rightArm: [[35,-208],[35+dx/2-dy*bend,-208+dy/2+dx*bend],[handX,handY]], tilt: 0};
 
   return <>
     <Riverbank frame={frame} horizon={779} shore={937}/>
     <Suitcase x={bagX} y={bagY} scale={bagScale} handleLift={lift}/>
-    <Puppet x={x} y={y} scale={scale} frame={frame} seed="front" hideShadow
-      pose={blendPose(poses.idle,reach,lift > 0 ? 1 : Math.min(1.04,grab))}
+    <Puppet x={x} y={y} scale={scale} frame={frame} seed="front"
+      pose={reach}
       tilt={-1.6*Math.sin(frame/19)} face="tired" gaze={[.05,.01]}
       mouth={speechMouth(lineById(timing,'s3'),frame,end)}/>
   </>;
