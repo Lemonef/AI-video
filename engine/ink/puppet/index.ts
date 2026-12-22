@@ -10,7 +10,21 @@
  * Head and Helmet share a head-centered origin (Puppet local 3, -286).
  * gaze is [x,y] in -1..1 (right/down positive). tears is 0..1.
  * frame and seed drive blinking. brow raises the question face's right brow.
- * poses and blendPose provide local joint coordinates. openRightHand opens
+' * Outfit slots take a React node or a function of frame, cloak and fromBehind.
+ * back sits behind the body. body replaces the tunic and front goes above it.
+ * sleeveShape starts at the shoulder with +x along the upper arm. Use null
+ * for a bare arm. Hand details draw over the fist and follow the wrist.
+ * headBack, headTop and headFront share the head origin and tilt. Use
+ * fromBehind in outfit slots to draw rear hair, drape and belts.
+ * smugBrows overrides the two brow paths for the smug face.
+ * eyeScale scales eye dots. closedEye forces the blink stroke on either eye.
+ * silhouette fills the whole figure in one colour and suppresses the face.
+ * overlay sits above the body and arms and below the head.
+ * Outfit width is clamped to .8..1.5. Shoulders and hips scale horizontally.
+ * Elbows follow shoulders and wrists near the center move proportionally less.
+ * lean rotates the upper body around (0,-91). blendPose defaults lean to zero.
+ * openLeftHand opens the left palm. rightArmOverHead raises its drawing layer.
+ * poses and blendPose provide local joint coordinates. openRightHand opens'
  * the right palm and leftArmInFront draws the left arm over the tunic.
  * For sit, place the seat
  * at local y=-91 (e.g. suitcase scale 91/126 relative to the puppet).
@@ -29,8 +43,8 @@
  * ink supplies palette tokens. edge supplies the non-scaling 5 px outline.
  */
 export {Puppet, Crowd, Shadow, poses, blendPose, walkPose} from './person';
-export type {Costume, PuppetProps, Pose, Point, Limb} from './person';
+export type {Costume, PuppetProps, Pose, Point, Limb, Outfit, OutfitContext, OutfitSlot} from './person';
 export {Head, Helmet} from './face';
-export type {Face, Mouth, Extra, Gaze} from './face';
+export type {Face, Mouth, Extra, Gaze, ClosedEye} from './face';
 export {Crate, Suitcase, FlipChart, flipChartPageEdge} from './props';
 export {ink, edge} from './tokens';
