@@ -1,5 +1,5 @@
 ---json
-{"id": "ink-ep06-look-b", "type": "creative", "risk": "high", "repo": "D:/AI-video", "builders": ["codex"], "gates": ["python videos/pastly-life/06-look-test/flat_b.py --check"], "protected": ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "package-lock.json", "tsconfig.json", "conftest.py", "**/conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg", "videos/pastly-life/0[1-5]*/**", "videos/pastly-life/06-look-test/manifests/**"], "context_files": ["videos/pastly-life/05-alexander-ink/assets/ink/sheets/card_alexander.png", "videos/pastly-life/05-alexander-ink/assets/ink/sheets/card_soldier.png"], "plan_check": "docs/briefs/ink-ep06-look-b.plan_check.md"}
+{"id": "ink-ep06-look-b", "type": "creative", "risk": "high", "repo": "D:/AI-video", "builders": ["codex"], "gates": ["python tools/tsc_in_worktree.py"], "protected": ["tools/**", "engine/**", "tests/**", "docs/**", "package.json", "package-lock.json", "tsconfig.json", "conftest.py", "**/conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg", "videos/pastly-life/0[1-5]*/**", "videos/pastly-life/06-look-test/manifests/**"], "context_files": ["videos/pastly-life/05-alexander-ink/assets/ink/sheets/card_alexander.png", "videos/pastly-life/05-alexander-ink/assets/ink/sheets/card_soldier.png"], "plan_check": "docs/briefs/ink-ep06-look-b.plan_check.md"}
 ---
 # Goal
 One test frame for a new, cleaner look of the history channel. The owner judged the old textured storybook scenes as 'AI slop'. The new frame must look designed by a person: flat, bold, few shapes, funny at first glance.
@@ -35,4 +35,4 @@ LOOK (this is what the test is about):
 No text, letters, numbers or logos anywhere, including the chart and suitcase.
 
 # Done when
-The gate exits 0 and only the two listed files are new. Report which renderer was used and what was corrected. Work only inside the repo. Do not commit.
+`python videos/pastly-life/06-look-test/flat_b.py --check` exits 0 (paste its output), the gate passes, and only the two listed files are new. Report which renderer was used and what was corrected. Work only inside the repo. Do not commit.
