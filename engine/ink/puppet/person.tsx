@@ -1,17 +1,27 @@
 import React from 'react';
 import {random} from 'remotion';
-import {Head, type Extra, type Face, type Gaze, type Mouth} from './face';
+import {Head, type ClosedEye, type Extra, type Face, type Gaze, type Mouth} from './face';
 import {edge, ink} from './tokens';
 
 export type Point = readonly [number, number];
 export type Limb = readonly [Point, Point, Point];
 export type Pose = {
-  leftArm: Limb; rightArm: Limb; leftLeg: Limb; rightLeg: Limb; tilt: number; openRightHand?: boolean; leftArmInFront?: boolean;
+  leftArm: Limb; rightArm: Limb; leftLeg: Limb; rightLeg: Limb; tilt: number; openRightHand?: boolean; openLeftHand?: boolean; leftArmInFront?: boolean;
+  lean?: number; rightArmOverHead?: boolean; levelWrists?: boolean; pointRightHand?: boolean;
 };
 const legs = {
   leftLeg: [[-20,-91],[-31,-44],[-37,0]],
   rightLeg: [[22,-91],[34,-46],[42,0]],
 } as const;
+const rotateVector = ([x,y]: Point, degrees: number): Point => {
+  const angle = degrees * Math.PI / 180;
+  return [x * Math.cos(angle) - y * Math.sin(angle), x * Math.sin(angle) + y * Math.cos(angle)];
+};
+const restWrist = (x: number): Point => {
+  const [localX, localY] = rotateVector([x,-49], 12);
+  return [localX, localY - 91];
+};
+
 export const poses = {
   proud: {...legs, leftArm: [[-35,-208],[-80,-162],[-38,-135]],
     rightArm: [[35,-208],[59,-170],[48,-120]], tilt: -12},
@@ -48,6 +58,19 @@ export const poses = {
   sit: {leftLeg: [[-20,-91],[-55,-80],[-68,0]], rightLeg: [[22,-91],[58,-79],[73,0]],
     leftArm: [[-35,-208],[-57,-154],[-33,-112]],
     rightArm: [[35,-208],[61,-154],[36,-110]], tilt: 4, leftArmInFront: true},
+  sitBack: {leftLeg: [[-20,-91],[-54,-78],[-65,0]], rightLeg: [[22,-91],[60,-77],[-35,-35]],
+    leftArm: [[-35,-208],[-65,-158],restWrist(-84)],
+    rightArm: [[35,-208],[70,-158],restWrist(84)], tilt: 7, lean: -12, levelWrists: true, leftArmInFront: true},
+  armsCrossed: {...legs, leftArm: [[-35,-208],[-53,-153],[31,-144]],
+    rightArm: [[35,-208],[54,-152],[-28,-164]], tilt: -3, leftArmInFront: true},
+  handsUp: {...legs, leftArm: [[-35,-208],[-87,-220],[-101,-285]],
+    rightArm: [[35,-208],[89,-220],[103,-285]], tilt: 0, openLeftHand: true, openRightHand: true},
+  whisper: {...legs, leftArm: [[-35,-208],[-49,-161],[-42,-121]],
+    rightArm: [[35,-208],[95,-220],[63,-266]], tilt: 0, lean: 12, openRightHand: true, rightArmOverHead: true},
+  bow: {...legs, leftArm: [[-35,-208],[-57,-160],[-38,-122]],
+    rightArm: [[35,-208],[54,-162],[-20,-145]], tilt: 12, lean: 35},
+  hipHands: {...legs, leftArm: [[-35,-208],[-79,-161],[-42,-128]],
+    rightArm: [[35,-208],[79,-161],[42,-128]], tilt: 0, leftArmInFront: true},
   headDown: {...legs, leftArm: [[-35,-208],[-51,-164],[-44,-116]],
     rightArm: [[35,-208],[50,-163],[43,-115]], tilt: 21},
 } as const satisfies Record<string, Pose>;
@@ -61,7 +84,9 @@ export const blendPose = (a: Pose, b: Pose, t: number): Pose => {
   const styling = t < .5 ? a : b;
   return {leftArm: limb(a.leftArm,b.leftArm), rightArm: limb(a.rightArm,b.rightArm),
     leftLeg: limb(a.leftLeg,b.leftLeg), rightLeg: limb(a.rightLeg,b.rightLeg), tilt: mix(a.tilt,b.tilt),
-    openRightHand: styling.openRightHand, leftArmInFront: styling.leftArmInFront};
+    lean: mix(a.lean ?? 0,b.lean ?? 0), openLeftHand: styling.openLeftHand,
+    openRightHand: styling.openRightHand, leftArmInFront: styling.leftArmInFront,
+    rightArmOverHead: styling.rightArmOverHead, levelWrists: styling.levelWrists, pointRightHand: styling.pointRightHand};
 };
 
 // Phase is in cycles. Stride is the signed distance one step covers.
@@ -94,25 +119,37 @@ const Leg: React.FC<{joints: Limb; side: number; shift: Point}> = ({joints, side
     d={`M${hip[0]+shift[0]} ${hip[1]+shift[1]} L${mid.join(' ')} L${ankle.join(' ')} q0 2 ${side*17} 2`}/></g>;
 };
 
-const Arm: React.FC<{joints: Limb; sleeve: string; point?: boolean; open?: boolean; hand?: React.ReactNode}> =
-  ({joints: [shoulder,elbow,wrist], sleeve, point, open, hand}) => {
+const Arm: React.FC<{joints: Limb; sleeve: string; sleeveShape?: React.ReactNode; point?: boolean; open?: boolean; hand?: React.ReactNode; handDetail?: React.ReactNode}> =
+  ({joints: [shoulder,elbow,wrist], sleeve, sleeveShape, point, open, hand, handDetail}) => {
     const angle = Math.atan2(wrist[1]-elbow[1],wrist[0]-elbow[0]) * 180 / Math.PI;
     const sleeveAngle = Math.atan2(elbow[1]-shoulder[1],elbow[0]-shoulder[0]) * 180 / Math.PI;
     return <g data-part="arm">
       <path {...edge} fill="none" d={`M${shoulder.join(' ')} L${elbow.join(' ')} L${wrist.join(' ')}`}/>
-      <path {...edge} fill={sleeve} transform={`translate(${shoulder.join(' ')}) rotate(${sleeveAngle})`}
-        d="M-4-13Q16-15 32-11L33 10Q14 12-4 13Z"/>
+      <g transform={`translate(${shoulder.join(' ')}) rotate(${sleeveAngle})`}>
+        {sleeveShape === undefined ? <path {...edge} fill={sleeve} d="M-4-13Q16-15 32-11L33 10Q14 12-4 13Z"/> : sleeveShape}
+      </g>
       <g data-part="wrist" transform={`translate(${wrist.join(' ')}) rotate(${angle})`}>
         {hand}
         <path fill={ink.outline} d={point
           ? 'M-8-2Q-2-2 1-5Q5-7 9-4H19Q23-4 23-2Q23 1 19 1H11Q9 9 2 7L-8 2Z'
           : open ? 'M-8-2H-2L5-7Q8-8 9-5L6-3L16-4Q20-3 17 0L12 2Q9 9 1 6L-8 2Z'
           : 'M-8-2H-3Q1-6 6-5Q12-4 11 2Q10 7 5 7Q1 7-3 3L-8 2Z'}/>
+        {handDetail}
       </g>
     </g>;
   };
 
 export type Costume = 'king' | 'soldier' | 'elder' | 'officer' | 'priest';
+
+export type OutfitContext = {frame: number; cloak: number; fromBehind: boolean};
+export type OutfitSlot = React.ReactNode | ((context: OutfitContext) => React.ReactNode);
+
+export type Outfit = {
+  width?: number; eyeScale?: number; smugBrows?: readonly [string, string]; sleeve?: string; sleeveShape?: OutfitSlot;
+  back?: OutfitSlot; body?: OutfitSlot; front?: OutfitSlot;
+  headBack?: OutfitSlot; headTop?: OutfitSlot; headFront?: OutfitSlot;
+  leftHandDetail?: OutfitSlot; rightHandDetail?: OutfitSlot;
+};
 
 export type PuppetProps = {
   x: number; y: number; frame: number; seed: string; scale?: number; facing?: 1 | -1;
@@ -120,34 +157,60 @@ export type PuppetProps = {
   face?: Face; mouth?: Mouth; brow?: number; point?: boolean; gaze?: Gaze; tears?: number; tilt?: number;
   bodyOffset?: Point; motion?: number; cloak?: number; detail?: 'full' | 'bust'; hideShadow?: boolean;
   leftHand?: React.ReactNode; rightHand?: React.ReactNode;
+  outfit?: Outfit; overlay?: OutfitSlot; closedEye?: ClosedEye; fromBehind?: boolean;
+  silhouette?: string; lean?: number;
 };
 export const Puppet: React.FC<PuppetProps> = ({
   x,y,frame,seed,scale=1,facing=1,costume='soldier',extras=[],pose='idle',
-  face='tired',mouth='closed',brow=0,point=false,bodyOffset=[0,0],motion=0,
+  face='tired',mouth='closed',brow=0,point,bodyOffset=[0,0],motion=0,
   cloak=0,detail='full',hideShadow=false,leftHand,rightHand,gaze,tears,tilt=0,
+  outfit,overlay,closedEye,fromBehind=false,silhouette,lean,
 }) => {
-  const king = costume === 'king';
-  const elder = costume === 'elder';
-  const priest = costume === 'priest';
-  const officer = costume === 'officer';
+  const filterId = React.useId();
+  const king = !outfit && costume === 'king';
+  const elder = !outfit && costume === 'elder';
+  const priest = !outfit && costume === 'priest';
+  const officer = !outfit && costume === 'officer';
   const p: Pose = typeof pose === 'string' ? poses[pose] : pose;
   const phase = frame / 16 + random(seed + ':sway') * Math.PI * 2;
   const shift: Point = [bodyOffset[0]+motion*Math.sin(phase/2), bodyOffset[1]+motion*Math.sin(phase)];
-  const sleeve = king || priest ? ink.tent : ink.green;
+  const sleeve = outfit?.sleeve ?? (king || priest ? ink.tent : ink.green);
+  const width = Math.max(.8, Math.min(1.5, outfit?.width ?? 1));
+  const torsoLean = lean ?? p.lean ?? 0;
+  const slot = (value: OutfitSlot) => typeof value === 'function' ? value({frame, cloak, fromBehind}) : value;
+  const hipJoints = ([hip,knee,ankle]: Limb): Limb => [[hip[0]*width,hip[1]],knee,ankle];
+  const armJoints = ([shoulder,elbow,wrist]: Limb): Limb => {
+    const shiftX = shoulder[0] * (width - 1);
+    const wristShift = shiftX * Math.min(1, Math.abs(wrist[0])/35);
+    const [dx,dy] = rotateVector([wristShift,0], p.levelWrists ? -torsoLean : 0);
+    return [[shoulder[0]+shiftX,shoulder[1]], [elbow[0]+shiftX,elbow[1]], [wrist[0]+dx,wrist[1]+dy]];
+  };
+  const left = <Arm joints={armJoints(p.leftArm)} sleeve={sleeve} sleeveShape={slot(outfit?.sleeveShape)}
+    hand={leftHand} handDetail={slot(outfit?.leftHandDetail)} open={p.openLeftHand}/>;
+  const right = <Arm joints={armJoints(p.rightArm)} sleeve={sleeve} sleeveShape={slot(outfit?.sleeveShape)}
+    hand={rightHand} handDetail={slot(outfit?.rightHandDetail)} point={point ?? p.pointRightHand} open={p.openRightHand}/>;
+  const torsoTransform = `translate(${shift.join(' ')}) rotate(${torsoLean} 0 -91)`;
   return <g transform={`translate(${x} ${y}) scale(${scale*facing} ${scale})`}>
-    {detail === 'full' && !hideShadow && <Shadow rx={68} ry={11}/>}
-    {(king || elder) && <g data-part="cloak" transform={`translate(${shift.join(' ')})`}>
+    {detail === 'full' && !hideShadow && !silhouette && <Shadow rx={68} ry={11}/>}
+    {silhouette && <defs><filter id={filterId} x="-30%" y="-30%" width="160%" height="160%">
+      <feFlood floodColor={silhouette}/><feComposite in2="SourceAlpha" operator="in"/>
+    </filter></defs>}
+    <g filter={silhouette ? `url(#${filterId})` : undefined}>
+    {(king || elder) && <g data-part="cloak" transform={torsoTransform}>
       <path {...edge} fill={elder ? ink.blueGrey : ink.red}
         d={`M-27-226Q-65-194 -72-141 Q${-81+cloak/2} -109 ${-103+cloak} -74Q${-69+cloak} -49 ${-38+cloak} -66Q18-51 61-69Q42-128 35-219Z`}/>
       <path fill={elder ? ink.blueGreyShade : ink.redShade} d={`M-25-219Q-51-153 ${-54+cloak} -75Q-15-65 3-74L17-218Z`}/>
     </g>}
+    {outfit?.back != null && <g transform={torsoTransform}><g transform={`scale(${width} 1)`}>
+      {slot(outfit.back)}
+    </g></g>}
     {detail === 'full' && <>
-      <Leg joints={p.leftLeg} side={-1} shift={shift}/><Leg joints={p.rightLeg} side={1} shift={shift}/>
+      <Leg joints={hipJoints(p.leftLeg)} side={-1} shift={shift}/><Leg joints={hipJoints(p.rightLeg)} side={1} shift={shift}/>
     </>}
-    <g transform={`translate(${shift.join(' ')})`}>
-      {detail === 'full' && !p.leftArmInFront && <Arm joints={p.leftArm} sleeve={sleeve} hand={leftHand}/>}
-      <g data-part="tunic">
-        {priest ? <>
+    <g transform={torsoTransform}>
+      {detail === 'full' && !p.leftArmInFront && left}
+      <g data-part="tunic" transform={`scale(${width} 1)`}>
+        {outfit?.body !== undefined ? slot(outfit.body) : priest ? <>
           <path {...edge} fill={ink.tent} d="M-31-229Q3-246 35-225L50-13Q0-2-49-13Z"/>
           <path fill={ink.tentShade} d="M-30-224L-11-233L-22-12L-45-15Z"/>
         </> : <>
@@ -159,16 +222,21 @@ export const Puppet: React.FC<PuppetProps> = ({
           <path d="M-39-100Q5-93 41-101" fill="none" stroke={ink.bronze} strokeWidth="6"/>
           {king && <><path {...edge} fill={ink.red} d="M-40-215Q-37-229-22-236Q0-227 37-224L30-209Q-1-206-40-215Z"/>
           <circle {...edge} cx="-18" cy="-218" r="11" fill={ink.yellow}/></>}
-        </> : <path {...edge} fill={ink.wood} d="M23-230L35-224L-32-109L-44-112Z"/>}
+        </> : <path {...edge} fill={ink.wood} d={fromBehind ? "M-23-230L-35-224L32-109L44-112Z" : "M23-230L35-224L-32-109L-44-112Z"}/>}
         <path {...edge} fill={ink.woodShade} d="M-39-139Q3-132 42-140L44-127Q0-118-41-126Z"/>
-        <rect {...edge} x="5" y="-138" width="15" height="14" rx="3" fill={ink.bronze}/>
+        {!fromBehind && <rect {...edge} x="5" y="-138" width="15" height="14" rx="3" fill={ink.bronze}/>}
         </>}
       </g>
-      {detail === 'full' && p.leftArmInFront && <Arm joints={p.leftArm} sleeve={sleeve} hand={leftHand}/>}
-      {detail === 'full' && <Arm joints={p.rightArm} sleeve={sleeve} point={point} open={p.openRightHand} hand={rightHand}/>}
+      {outfit?.front != null && <g transform={`scale(${width} 1)`}>{slot(outfit.front)}</g>}
+      {detail === 'full' && p.leftArmInFront && left}
+      {detail === 'full' && !p.rightArmOverHead && right}
+      <g transform={`scale(${width} 1)`}>{slot(overlay)}</g>
       <g data-part="head" transform={`translate(3 -286) rotate(${p.tilt + tilt})`}>
-        <Head king={king} greyBeard={elder} helmet={officer} laurel={priest} gaze={gaze} tears={tears} extras={extras} face={face} mouth={mouth} brow={brow} frame={frame} seed={seed}/>
+        <Head headBack={slot(outfit?.headBack)} headTop={slot(outfit?.headTop)} headFront={slot(outfit?.headFront)}
+          eyeScale={outfit?.eyeScale} smugBrows={outfit?.smugBrows} closedEye={closedEye} fromBehind={fromBehind} hideFace={!!silhouette} king={king} greyBeard={elder} helmet={officer} laurel={priest} gaze={gaze} tears={tears} extras={extras} face={face} mouth={mouth} brow={brow} frame={frame} seed={seed}/>
       </g>
+      {detail === 'full' && p.rightArmOverHead && right}
+    </g>
     </g>
   </g>;
 };
