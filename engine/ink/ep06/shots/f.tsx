@@ -79,14 +79,19 @@ const f01: Shot = ({timing,frame,end}) => {
     <Wipe progress={wipe}><rect width="1920" height="1080" fill={ink.crimsonShade}/></Wipe>
     <Caesar x={1010} y={1514-79*wipe+70*push} scale={(3.43+.26*push)*(1-.08*wipe)}
       frame={frame} detail="bust" look="young" face="smug" gaze={[0,0]} motion={.6}/>
-    {frame >= seven && frame < earlier && <g transform="translate(156 868) scale(1.6)">
+    {frame >= seven && frame < earlier && <g transform="translate(118 878) scale(1.42)">
       <Tag x={0} y={0} text="7 YEARS EARLIER" pop={snap(frame,seven,10)*(1-ease(frame,earlier-6,earlier))}/>
     </g>}
   </>;
   const finger = snap(frame,die,9);
+  const when = cue(timing,'f01','When');
+  // His name gets its own closer picture; the wide row comes back for the disappearing senator.
+  const named = frame>=sulla && frame<when;
+  const camera = named ? {x:1345,y:450,zoom:1.68+.09*ease(frame,sulla,when)}
+    : {x:matchCamera.x,y:throneY-186,zoom:matchCamera.zoom*(1+.06*(frame<sulla ? ease(frame,rome,sulla) : ease(frame,when,end)))};
   const blink = die+Math.max(2,Math.round((end-die)*.32));
   return <>
-    <Camera {...matchCamera} y={throneY-186}>
+    <Camera {...camera}>
       <Hall dim/><HallRow frame={frame} missing={frame>=blink+2}/>
       <Throne x={throneX} y={throneY} scale={seatScale}/>
       <Sulla x={throneX} y={throneY} scale={seatScale} frame={frame} facing={-1} pose={{
@@ -94,7 +99,7 @@ const f01: Shot = ({timing,frame,end}) => {
         pointRightHand:frame>=die,
       }} gaze={[.18+.67*ease(frame,sulla,die),.1]} hideShadow/>
     </Camera>
-    {frame>=sulla && <g transform="translate(1160 927) scale(1.19)">
+    {named && <g transform="translate(817 902) scale(1.19)">
       <Tag x={0} y={0} text="SULLA" pop={snap(frame,sulla,11)}/>
     </g>}
     {frame>=blink && frame<blink+2 && <rect width="1920" height="1080" fill={ink.outline}/>}
