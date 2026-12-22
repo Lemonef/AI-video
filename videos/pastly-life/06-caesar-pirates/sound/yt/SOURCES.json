@@ -238,5 +238,29 @@
   "marks": "Play audio track; Add star; Filter by this genre; Filter by this mood; yt-sys-icons:open_in_new; Filter by this artist; YouTube Audio Library License; YouTube Audio Library License; View details; Download",
   "source": "YouTube Audio Library",
   "date": "2026-12-23"
+ },
+ "gaughing-las": {
+  "title": "Gaughing Las",
+  "kind": "music",
+  "row": "Gaughing Las | Cinematic | Dramatic | The Soundlings | 2:28 | Aug 2024 | Download",
+  "marks": "Play audio track; Add star; Filter by this genre; Filter by this mood; yt-sys-icons:open_in_new; Filter by this artist; YouTube Audio Library License; YouTube Audio Library License; View details; Download",
+  "source": "YouTube Audio Library",
+  "date": "2026-12-23"
+ },
+ "sailor-s-song": {
+  "title": "Sailor's Song",
+  "kind": "music",
+  "row": "Sailor's Song | Classical | Bright | Joel Cummins | 1:40 | Nov 2020 | Download",
+  "marks": "Play audio track; Add star; Filter by this genre; Filter by this mood; yt-sys-icons:open_in_new; Filter by this artist; YouTube Audio Library License; YouTube Audio Library License; View details; Download",
+  "source": "YouTube Audio Library",
+  "date": "2026-12-23"
+ },
+ "the-trapezist": {
+  "title": "The Trapezist",
+  "kind": "music",
+  "row": "The Trapezist | Classical | Happy | Quincas Moreira | 2:34 | Nov 2022 | Download",
+  "marks": "Play audio track; Add star; Filter by this genre; Filter by this mood; yt-sys-icons:open_in_new; Filter by this artist; YouTube Audio Library License; YouTube Audio Library License; View details; Download",
+  "source": "YouTube Audio Library",
+  "date": "2026-12-23"
  }
 }
