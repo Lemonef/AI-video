@@ -109,9 +109,6 @@ const Opening: Shot = ({timing, frame, start}) => {
 
 const pass: Pose = {...poses.idle, leftArm:[[-35,-208],[30,-174],[120,-153]],leftArmInFront:true};
 const takeBread: Pose = {...poses.idle,leftArm:[[-35,-208],[-100,-176],[-154,-196]]};
-const squat: Pick<Pose,'leftLeg'|'rightLeg'> = {
-  leftLeg:[[-20,-94],[-75,-54],[-82,0]],rightLeg:[[22,-94],[76,-53],[85,0]],
-};
 
 const Repetition: Shot = ({timing, frame, start, end}) => {
   const tells = cue(timing,'a02','tells');
@@ -136,16 +133,15 @@ const Repetition: Shot = ({timing, frame, start, end}) => {
   const threat = threatPose(gesture);
   const offered = blendPose(poses.idle,pass,exchange);
   const received = blendPose({...poses.idle,leftArm:[[-35,-208],[-58,-160],[-52,-174]]},takeBread,exchange);
-  const dip = training ? 49-13*Math.sin(Math.PI*progress(frame,twice,smile)) : 0;
-  const caesarPose = {...offered,rightArm:threat.rightArm,pointRightHand:threat.pointRightHand,...(training ? squat : {})};
+  const caesarPose = {...offered,rightArm:threat.rightArm,pointRightHand:threat.pointRightHand};
   return <>
     <BeachClose time={night ? 'night' : 'day'} frame={frame}/>
     {night && <Campfire x={1510} y={957} scale={1.19} frame={frame}/>}
     <Caesar x={704} y={1005} scale={2.03} frame={frame} pose={caesarPose} face="hopeful" gaze={[.8,.12]}
-      tilt={-3*Math.sin(gesture*Math.PI)} bodyOffset={[0,dip]} leftHand={!night && !training && frame < passEnd ? level(bread,offered.leftArm) : undefined}/>
-    <Kid x={1189} y={1002} scale={2.03} frame={frame} pose={{...received,...(training ? squat : {})}}
-      face={training ? 'question' : night ? 'laugh' : 'hopeful'} tilt={5*Math.sin(frame/16)} gaze={[-.86,-.35]}
-      bodyOffset={[0,dip+2*Math.sin(frame/9)]} leftHand={!training && !night && frame >= passEnd ? level(bread,received.leftArm) : undefined}/>
+      tilt={-3*Math.sin(gesture*Math.PI)} leftHand={!night && !training && frame < passEnd ? level(bread,offered.leftArm) : undefined}/>
+    <Kid x={1189} y={1002} scale={2.03} frame={frame} pose={training ? 'armsCrossed' : received}
+      face={training ? 'tired' : night ? 'laugh' : 'hopeful'} tilt={5*Math.sin(frame/16)} gaze={[-.86,-.35]}
+      bodyOffset={[0,2*Math.sin(frame/9)]} leftHand={!training && !night && frame >= passEnd ? level(bread,received.leftArm) : undefined}/>
   </>;
 };
 

@@ -137,12 +137,12 @@ const Recital: Shot = ({timing,frame:f,start,end})=>{
   const third=beat(f,word('Dear',2)), tiny=beat(f,word('boat'))*(1-third);
   const sob=beat(f,word('pirates'),18);
   const sea:Pose={...poses.present,leftArm:poses.cheer.leftArm,tilt:-14};
-  const pinch:Pose={...poses.ready,leftLeg:[[-20,-91],[-67,-39],[-41,0]],rightLeg:[[22,-91],[66,-39],[39,0]],rightArm:[[35,-208],[81,-164],[93,-220]],tilt:13};
+  const pinch:Pose={...poses.ready,rightArm:[[35,-208],[81,-164],[93,-220]],tilt:13};
   const tragic:Pose={...poses.point,leftArm:[[-35,-208],[-77,-151],[0,-186]],
     rightArm:[[35,-208],[90,-196],[145,-168]],leftArmInFront:true,tilt:-26};
   const pose=blendPose(blendPose(blendPose(blendPose(poses.proud,sea,beat(f,start)),poses.spread,big),
     blendPose(poses.folded,pinch,tiny),second),tragic,third);
-  const drop=57*tiny-9*sob+4*Math.sin(f/4)*sob;
+  const drop=14*tiny-9*sob+4*Math.sin(f/4)*sob;
   const tear=ease(f,word('pirates'),atFrame(lineById(timing,'e04').end)+5);
   const s=2.12*(1+.1*ease(f,start,end));
   return <>
