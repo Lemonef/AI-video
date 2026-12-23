@@ -15,6 +15,11 @@ function beat({timing,frame,end}:Clock,id:string) {
   return {stop,tail:(frame-stop)/(end-stop),mouth:speechMouth(line,frame,end),
     word:(w:string,n=0)=>cue(timing,id,w,n)};
 }
+// A hand goes towards its target, but an arm never gets longer than a stretched arm.
+const reachTo = ([sx,sy]:[number,number],[x,y]:[number,number]):[number,number] => {
+  const k=Math.min(1,138/Math.hypot(x-sx,y-sy));
+  return [sx+(x-sx)*k,sy+(y-sy)*k];
+};
 const run = (f:number,i=0) => {
   const step=walkPose(f/10+i*.31,112);
   return {...step,pose:{...step.pose,lean:17}};
@@ -184,7 +189,7 @@ const ladder=(x:number,y:number,s:number)=><g transform={`translate(${x} ${y}) s
 const Boarding:Shot=c=>{
   const {frame:f}=c;
   const {word,tail,stop}=beat(c,'m03');
-  const look=act(part(f,word('looked'),word('back',1)));
+  const look=act(part(f,word('You',1),word('back',1)));
   if(f<word('back',1)){
     const step=run(f);
     return <>
@@ -238,11 +243,11 @@ const Boarding:Shot=c=>{
   const bx=523+614*haul,by=1007-359*haul-142*arc(haul);
   const px=1445+907*away;
   const cx=bx*(1-toss)+px*toss+130,cy=by*(1-toss)+623*toss-157-395*arc(toss)+34*arc(part(t,0,.13));
-  const helper=1081+363*haul+922*(1-ease(t,.39,.57));
+  const helper=1081+363*haul+922*(1-act(part(t,.39,.57)));
   const hx=(helper+bx)/2,hy=(by+633)/2-218-115*arc(haul);
   const boss=<Boss x={bx} y={by} scale={1.33} frame={f} face="scared" gaze={[1,-.5]} hideShadow={haul>0}
     pose={t<.14?holdPose({...poses.idle,lean:9},(cx-bx)/1.33,(cy-by)/1.33,-90):
-      blendPose(poses.handsUp,{...poses.handsUp,rightArm:[[35,-208],[99,-253],[(hx-bx)/1.33-16,(hy-by)/1.33]],leftLeg:run(f).pose.leftLeg},act(part(t,.45,.65)))}/>;
+      blendPose(poses.handsUp,{...poses.handsUp,rightArm:[[35,-208],[99,-253],reachTo([35,-208],[(hx-bx)/1.33-16,(hy-by)/1.33])],leftLeg:run(f).pose.leftLeg},act(part(t,.45,.65)))}/>;
   const chair=<Chair x={0} y={0} a={-90}/>;
   const fish=<g transform={`translate(${cx} ${cy}) scale(1.33)`}>{chair}</g>;
   return <>
@@ -251,7 +256,7 @@ const Boarding:Shot=c=>{
     <Pirate x={px} y={623} variant={1} frame={f} scale={1.33} face="scared" gaze={[-1,0]} hideShadow
       pose={t<.37?poses.handsUp:holdPose(away?run(f).pose:poses.idle,(cx-px)/1.33,(cy-623)/1.33,-90,1)}/>
     {t>.39&&<Pirate x={helper} y={633} variant={0} frame={f} scale={1.37} face="scared" gaze={[-1,.5]} hideShadow
-      pose={blendPose(run(f).pose,{...poses.idle,leftArm:[[-35,-208],[-91,-152],[(hx-helper)/1.37,(hy-633)/1.37]]},ease(t,.53,.65))}/>}
+      pose={blendPose(run(f).pose,{...poses.idle,leftArm:[[-35,-208],[-91,-152],reachTo([-35,-208],[(hx-helper)/1.37,(hy-633)/1.37])]},act(part(t,.53,.65)))}/>}
     {haul>.59&&boss}
     {stern}{ladder(1022,558,2.23)}
     {t<=.36&&fish}
