@@ -12,9 +12,10 @@ import {shots as h} from './shots/h';
 import {shots as i} from './shots/i';
 import {shots as j} from './shots/j';
 import {shots as k} from './shots/k';
+import {shots as m} from './shots/m';
 import {atFrame, type Take} from './timing';
 
-const shots = {...a, ...b, ...c, ...d, ...e, ...f, ...g, ...h, ...i, ...j, ...k};
+const shots = {...a, ...b, ...c, ...d, ...e, ...f, ...g, ...h, ...i, ...j, ...k, ...m};
 export type SceneProps = {take: string; timing?: Take};
 
 /** One Shot per line id. A line's picture runs from its start to the next line's start. */
