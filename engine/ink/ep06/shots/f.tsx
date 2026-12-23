@@ -120,8 +120,10 @@ const f02: Shot = ({timing,frame,start,end}) => {
   const gesture: Pose = {...poses.sit, rightArm:[[35,-208],[58+24*point,-155-39*point],
     [38+112*point-11*wind,-114-88*point-14*wind]], pointRightHand:frame>=leave};
   return <>
-    <Hall dim/><LongShadow x={890} y={908} size={1.3}/>
-    <Caesar x={890} y={908} scale={.86} frame={frame} look="young" face="calm" gaze={[.72,-.65]} hideShadow/>
+    <Camera x={890} y={800} screenX={890} screenY={800} zoom={1+.22*ease(frame,wife,end)}>
+      <Hall dim/><LongShadow x={890} y={908} size={1.3}/>
+      <Caesar x={890} y={908} scale={.86} frame={frame} look="young" face="calm" gaze={[.72,-.65]} hideShadow/>
+    </Camera>
     <Sulla x={1852} y={1540} scale={3.7} frame={frame} facing={-1} pose={gesture} silhouette={ink.nightShade}/>
   </>;
 };
