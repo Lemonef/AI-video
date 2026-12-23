@@ -54,35 +54,35 @@ m.fx('forum birds', y('june-songbirds'), start('k04')+4, SEA, end('k06')-start('
 
 END_SCREEN = 170/30     # seconds after the last word; same number as the end screen in shots/k.tsx, change together
 TAIL = 13.0             # silent tail in voice/cast.json, change together
-m.fx('end screen: only the sea', sea, end('k09')+END_SCREEN, SEA+4, TAIL-END_SCREEN, skip=60, fin=1, fout=1.5)
+m.fx('end screen: only the sea', sea, end('k09')+2.2, SEA+4, TAIL-2.2, skip=60, fin=END_SCREEN-2.2, fout=1.5)
 
 # ---------- one lead sound per moment
 crowd, laugh, knee = big(y('crowd-talking')), y('male-laugh'), y('man-laugh-and-knee-slap')
 yell, coins, creak = big(y('crowd-yelling-series')), y('coins-shuffling'), y('wood-creak-on-old-ship-series')
 slam, splash, chain = y('door-slams-fast-four-times'), y('water-splashes-series'), y('chain-jingle')
-m.fx('crew cheers', yell, .05, -9, cue('a01', 'in')-.1, fout=.05)
+m.fx('crew cheers', yell, .05, -15, cue('a01', 'in')-.1, fout=.05)
 m.fx('crew laughs', knee, cue('a04', 'laugh')+.15, -9, 2.2, skip=2.05, fout=.4)
 m.fx('crew laughs', big(laugh), cue('a04', 'laugh')+.2, -12, 1.6, skip=1.3, fout=.4)
 m.fx('ship creaks', creak, start('a06')+.2, -17, end('a06')-start('a06'), fout=.3)
 m.fx('silver', coins, cue('b02', 'silver')-.1, -12, 1.4, skip=1.15, fout=.4)
 m.fx('rope drops', y('broken-plates'), cue('b07', 'fifty')+.35, -15, .7, skip=5.45, fout=.3)
 m.fx('silver rain', coins, cue('b09', 'ransom')-.4, -10, 2.2, skip=3.0, fout=.6)
-m.fx('knives', y('knife-sharpen'), cue('c04', 'sharpen')-.05, -9, fout=.2)
+m.fx('knives', y('knife-sharpen'), cue('c04', 'sharpen')-.05, -12, fout=.2)
 m.fx('party', crowd, cue('c04', 'drink')-.6, -15, cue('c04', 'doctor')-cue('c04', 'drink'), skip=10, fin=.6, fout=.5)
 m.fx('splash', splash, cue('d05', 'games'), -15, 1.2, skip=1.85, fout=.4)
 m.fx('crew laughs at last', knee, start('e08')+.5, -8, end('e08')-start('e08')+.4, skip=4.2, fout=.4)
 m.fx('crew laughs at last', big(laugh), start('e08')+.8, -11, 2, skip=1.3, fout=.4)
-m.fx('door opens', y('creaking-wooden-door'), cue('f05', 'door')-.1, -7, end('f05')-cue('f05', 'door')+.5, skip=3.3, fout=.3)
+m.fx('door opens', y('creaking-wooden-door'), end('f05')-.12, -10, .75, skip=3.3, fout=.3)
 m.fx('bribe', coins, end('f07')-.7, -12, 1, skip=1.15, fout=.3)
 m.fx('ship bell', y('ship-bell'), cue('g01', 'ship')-.1, -13, 2.6, fout=1)
 m.fx('chests', coins, cue('g01', 'money'), -11, 1.8, skip=4.1, fout=.5)
 m.fx('oars', y('light-splashing-of-water'), start('g06'), -17, 4, fin=.4, fout=1)
-m.fx('ships move', creak, cue('h04', 'turns')-.1, -9, end('h04')-cue('h04', 'turns')+.6, fout=.4)
+m.fx('ships move', creak, cue('h04', 'turns')-.1, -17, end('h04')-cue('h04', 'turns')+.6, fout=.4)
 m.fx('war crowd', y('wild-battle-crowd-approach'), cue('h03', 'ships')-.2, -14, 2.2, skip=12, fin=.3, fout=.6)
 m.fx('boat lands', splash, end('i08')-.1, -11, .9, skip=1.85, fout=.3)
 m.fx('chains', chain, cue('j01', 'all')-.3, -12, 1.6, fout=.4)
 m.fx('silver on the desk', coins, end('j02')-.4, -13, 1, skip=1.15, fout=.3)
-m.fx('prison door', slam, end('j06')-.15, -7, 1.1, skip=.45, fout=.5)
+m.fx('prison door', slam, end('j06')+.05, -8, 1.1, skip=.45, fout=.5)
 m.fx('senate door', y('wood-door-creak-open'), cue('k07', 'door')-.2, -10, fout=.3)
 m.fx('last door', slam, end('k09')+.55, -5, 1.6, skip=.45, fout=.9)                          # black, then the end screen
 
