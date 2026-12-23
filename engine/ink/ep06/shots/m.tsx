@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {blendPose, edge, ink, poses, walkPose, type Pose} from '../../puppet';
 import {Boss, Caesar, Kid, Marine, Pirate, type ActorProps} from '../cast';
 import {Beach, BeachClose, BossChair, Deck, Hold, RowBoat, Sea, Ship} from '../island';
@@ -58,24 +58,31 @@ const Fleet:Shot = c=>{
   }
   const hit=part(tail,.55,.7), slide=part(tail,.45,.55);
   const jump=part(tail,.7,1);
+  const landing=(behind:boolean)=>[2,1,0].map(pair=>{
+    const t=part(jump,pair*.22,pair*.22+.56);
+    if(!t||behind!==(t<.26))return null;
+    const rise=act(part(t,0,.19)), air=part(t,.19,.57);
+    const dash=Math.max(0,jump-pair*.22-.57*.56);
+    return [0,1].map(i=>{
+      const x=690+i*143+355*air+1740*dash;
+      const y=785-144*rise-i*22+(240+i*148)*air*air-138*arc(air);
+      return <React.Fragment key={pair*2+i}>
+        {dash>0&&<Dust x={x} y={y} f={f}/>}
+        <Marine variant={(2*pair+i)%4} frame={f} x={x} y={y} scale={.83}
+          pose={blendPose(poses.idle,run(f,i).pose,rise)} hideShadow={!dash} gaze={[1,0]} face="cold"/>
+      </React.Fragment>;
+    });
+  });
   return <>
     <Sea time="night" frame={f}/>
+    {landing(true)}
     <g transform={`rotate(${-7*act(hit)} 910 706)`}>
       <Ship x={-565+924*slide+36*arc(part(hit,0,.42))} y={704} scale={1.55} kind="war" facing={1} time="night" sail={1} lit/>
     </g>
     <path fill={ink.silverShade} d="M0 774Q650 790 909 690Q1210 621 1920 633V1080H0Z"/>
     <Post x={1430} y={625}/>
     {Array.from({length:12},(_,i)=><ellipse key={i} fill={i%2?ink.tentShade:ink.blueGrey} cx={898+(i-4)*62*hit+59*Math.sin(i*8)} cy={718-(80+i%4*58+61*Math.cos(i*5))*arc(hit)} rx={(22+i%5*10)*arc(hit)} ry={(12+i%3*11)*arc(hit)}/>)}
-    {[5,4,3,2,1,0].map(i=>{
-      const t=part(jump,Math.floor(i/2)*.21,1);
-      if(!t)return null;
-      const air=part(t,0,.44), dash=part(t,.44,1);
-      const x=510+i%2*155+315*air+874*dash-Math.floor(i/2)*294*air,y=569+(340+i%2*100)*air-246*arc(air);
-      return <React.Fragment key={i}>
-        {dash>0&&<Dust x={x} y={y} f={f}/>}
-        <Marine variant={i%4} frame={f} x={x} y={y} scale={.91} {...run(f,i)} hideShadow={!dash} gaze={[1,0]} face="cold"/>
-      </React.Fragment>;
-    })}
+    {landing(false)}
     <Pirate variant={1} x={1680+620*jump} y={1000} scale={1.16} frame={f} face="scared" mouth="wide" gaze={[-1,0]}
       pose={jump?run(f).pose:blendPose(poses.idle,poses.handsUp,act(part(hit,0,.66)))}/>
   </>;
@@ -116,7 +123,8 @@ const Race:Shot=c=>{
     const x=992+1270*(out-back+dash);
     return <>
       <BeachClose time="night" frame={f}/>
-      <Reach x={-532+147*out+193*part(tail,0,.32)} y={1050} s={2.1} f={f}/>
+      <Marine x={-265+223*out+157*part(tail,0,.32)} y={1050} scale={1.75+.31*out} frame={f} face="cold" gaze={[1,.4]}
+        pose={{...run(f).pose,rightArm:[[35,-208],[99,-205],[162,-221]],openRightHand:true}}/>
       {(out>0||back>0)&&<Dust x={x} y={1010} s={2.35} f={f}/>}
       {back===1?<Carry x={x} y={1010} s={2.35} f={f} lift={lift}/>:<>
         <BossChair x={604} y={1010} scale={2.35}/>
@@ -130,22 +138,32 @@ const Race:Shot=c=>{
     {[0,1].map(i=><Marine key={i} variant={i} x={75+i*343+180*part(tail,.6,.8)} y={995} scale={2.1} frame={f} {...run(f,i)} face="cold" gaze={[1,0]}/>)}
     <Dust x={1280} y={1030} f={f} s={2.5}/><Carry x={1280} y={1030} s={2.55} f={f}/>
   </>;
-  const t=part(tail,.32,1),b=536+264*t;
-  return <>
+  const t=part(tail,.32,1),b=1080+92*t, close=part(tail,.65,1);
+  return <g transform={pivot(1920,1080,1.3)}>
     <Beach time="night" ship tents frame={f}/><Tracks f={f}/>
     {[0,1,2,3,4,5].map(i=>{
-      const x=b-362+176*t-i%3*139-(i>2?54:0),y=i>2?1025:787;
-      return <React.Fragment key={i}><Dust x={x} y={y} f={f} s={.72}/><Marine x={x} y={y} frame={f} variant={i%4} scale={.73} {...run(f,i)} face="cold" gaze={[1,0]}/></React.Fragment>;
+      const front=i===5;
+      const x=b-393+36*close-(2-i%3)*96-(i<3?41:0),y=i<3?790:993;
+      const step=run(f);
+      return <React.Fragment key={i}><Dust x={x} y={y} f={f} s={.72}/>
+        <Marine x={x} y={y} frame={f} variant={i%4} scale={.68} {...step}
+          pose={front?{...step.pose,rightArm:[[35,-208],[91,-218],[151,-219]],openRightHand:true}:step.pose}
+          face="cold" gaze={[1,0]}/>
+      </React.Fragment>;
     })}
-    {[3,4,5,0,1,2,6].map((v,i)=>{
-      const x=b+155+i*133,y=971-i*43;
-      const props:ActorProps={x,y,frame:f,scale:.81-i*.027,...run(f,i),face:'scared',gaze:[i%3?1:-1,0]};
-      return <React.Fragment key={v}><Dust x={x} y={y} f={f} s={.65}/>
+    {[1,3,5,0,2,4,6].map(i=>{
+      const v=[3,4,5,0,1,2,6][i];
+      const x=b+[128,211,333,425,552,607,652][i],y=[927,754,984,791,968,754,982][i];
+      const step=run(f,i+1),trip=v===5?arc(part(tail,.36,.59)):0;
+      const pose:Pose=v===3||v===1?{...step.pose,leftArm:poses.handsUp.leftArm,rightArm:poses.handsUp.rightArm}:
+        blendPose(step.pose,{...step.pose,lean:49,rightArm:[[35,-208],[118,-170],[189,-119]]},trip);
+      const props:ActorProps={x,y,frame:f,scale:.71,...step,pose,tilt:v===0?-26:0,face:'scared',gaze:[v===0?-1:1,0]};
+      return <React.Fragment key={v}>{y>900&&<Dust x={x} y={y} f={f} s={.65}/>}
         {v===6?<Kid {...props} rightHand={<Hold item="bread"/>}/>:<Pirate {...props} variant={v}/>}
       </React.Fragment>;
     })}
     <Dust x={b} y={1020} f={f}/><Carry x={b} y={1020} f={f} s={.96}/>
-  </>;
+  </g>;
 };
 
 const boat=(x:number,y:number,s:number)=><g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -191,23 +209,36 @@ const Boarding:Shot=c=>{
   }
   if(tail<.4){
     const t=part(tail,.12,.4);
-    const kid=<Kid x={462-62*t} y={895-302*t-116*arc(t)} scale={.76} frame={f}
+    const climb=part(t,.52,1);
+    const kid=<Kid x={574+106*t} y={943-360*t-93*arc(t)} scale={.83} frame={f}
       pose={{...run(f).pose,leftArm:poses.handsUp.leftArm}} rightHand={<Hold item="bread"/>} face="scared" gaze={[-1,0]} hideShadow/>;
     return <>
       <Sea time="night" frame={f}/>
-      <path fill={ink.silverShade} d="M0 764L154 735L440 1080H0Z"/><Post x={128} y={727}/>
-      {[3,4].map((v,i)=><Pirate key={v} variant={v} x={1554+i*106} y={613} frame={f} scale={.62} hideShadow face="scared" gaze={[-1,0]} tilt={6*Math.sin(t*6+i)}/>)}
-      {t>.6&&kid}
-      <Ship x={1070} y={739} scale={1.86} kind="pirate" facing={1} time="night" lit sail={1}/>
-      {boat(1070,739,1.86)}{ladder(453,574,1.69)}
-      {t<=.6&&kid}
+      <path fill={ink.silverShade} d="M0 746L540 715Q600 742 640 1080H0Z"/><Post x={240} y={667}/>
+      {[3,4].map((v,i)=><Pirate key={v} variant={v} x={1580+i*112} y={646} frame={f} scale={.62} hideShadow face="scared" gaze={[-1,0]} tilt={6*Math.sin(t*6+i)}/>)}
+      {t>.78&&kid}
+      <Ship x={1200} y={758} scale={1.6} kind="pirate" facing={1} time="night" lit sail={1}/>
+      {boat(1200,758,1.6)}{ladder(554,563,1.62)}
+      {t<=.78&&kid}
+      {[0,2,5,1].map((v,i)=>{
+        const up=v===1?climb:0;
+        return <Pirate key={v} variant={v} frame={f} scale={.64}
+          x={[227,349,209,468][i]+41*t+67*up} y={[805,802,966,991][i]-306*up}
+          face="scared" gaze={[1,-.5]} hideShadow={up>0}
+          pose={{...run(f,i).pose,rightArm:[[35,-208],[84,-224],[135,-228-73*up]]}}/>;
+      })}
+      <Carry x={320+70*t} y={1043} s={.77} f={f}/>
+      {[0,1].map(i=>{
+        const x=20+61*i+64*t,y=823+199*i;
+        return <React.Fragment key={i}><Dust x={x} y={y} f={f}/><Marine variant={i} x={x} y={y} frame={f} scale={.68} {...run(f)} face="cold" gaze={[1,0]}/></React.Fragment>;
+      })}
     </>;
   }
   const t=part(tail,.4,1), toss=part(t,.09,.41),away=part(t,.42,.71),haul=part(t,.67,1);
   const bx=523+614*haul,by=1007-359*haul-142*arc(haul);
   const px=1445+907*away;
   const cx=bx*(1-toss)+px*toss+130,cy=by*(1-toss)+623*toss-157-395*arc(toss)+34*arc(part(t,0,.13));
-  const helper=1081+363*haul;
+  const helper=1081+363*haul+922*(1-ease(t,.39,.57));
   const hx=(helper+bx)/2,hy=(by+633)/2-218-115*arc(haul);
   const boss=<Boss x={bx} y={by} scale={1.33} frame={f} face="scared" gaze={[1,-.5]} hideShadow={haul>0}
     pose={t<.14?holdPose({...poses.idle,lean:9},(cx-bx)/1.33,(cy-by)/1.33,-90):
@@ -219,8 +250,8 @@ const Boarding:Shot=c=>{
     {t>.36&&fish}
     <Pirate x={px} y={623} variant={1} frame={f} scale={1.33} face="scared" gaze={[-1,0]} hideShadow
       pose={t<.37?poses.handsUp:holdPose(away?run(f).pose:poses.idle,(cx-px)/1.33,(cy-623)/1.33,-90,1)}/>
-    {t>.39&&<Pirate x={helper} y={633+516*(1-part(t,.39,.54))} variant={0} frame={f} scale={1.37} face="scared" gaze={[-1,.5]} hideShadow
-      pose={{...poses.idle,leftArm:[[-35,-208],[-91,-152],[(hx-helper)/1.37,(hy-633)/1.37]]}}/>}
+    {t>.39&&<Pirate x={helper} y={633} variant={0} frame={f} scale={1.37} face="scared" gaze={[-1,.5]} hideShadow
+      pose={blendPose(run(f).pose,{...poses.idle,leftArm:[[-35,-208],[-91,-152],[(hx-helper)/1.37,(hy-633)/1.37]]},ease(t,.53,.65))}/>}
     {haul>.59&&boss}
     {stern}{ladder(1022,558,2.23)}
     {t<=.36&&fish}
@@ -237,36 +268,42 @@ const Escape:Shot=c=>{
     const saw=f<cut?0:Math.sin((f-cut)*.91);
     const point=act(part(f,start,word('rope')+4));
     const d=tail>=.3?1.29:1;
-    return <g transform={`translate(820 596) scale(${d}) translate(-820 -596)`}>
+    // The forearm and knife share a stroke axis through the cut at (874,586).
+    const stroke=16*saw-42*snap;
+    const cutter=<Pirate x={1180} y={666} scale={1.49} frame={f} variant={2} face="scared" gaze={[-1,1]} hideShadow
+      pose={{...poses.idle,lean:-22,leftArm:[[-35,-208],[-120,-207],[-166-.79*stroke,-171+.615*stroke]],leftArmInFront:true}}
+      leftHand={<g><Hold item="knife"/><ellipse cx={3} rx={11} ry={10} fill={ink.outline}/></g>}/>;
+    return <g transform={pivot(1490,330,d)}>
       <Shore f={f}/>
-      <Pirate x={1180} y={666} scale={1.49} frame={f} variant={2} face="scared" gaze={[-1,1]} hideShadow
-        pose={{...poses.idle,leftArm:[[-35,-208],[-107,-155],[-233+saw*16,-81+saw*9]],leftArmInFront:true}}
-        leftHand={<g transform="rotate(-110)"><Hold item="knife"/></g>}/>
+      {cutter}
       <Boss x={1630} y={686} scale={1.67} frame={f} face="scared" mouth={mouth} facing={-1} gaze={[1,1]} hideShadow
-        pose={{...poses.idle,lean:13*point,rightArm:[[35,-208],[91,-164],[66+104*point,-170]],pointRightHand:true}}/>
+        pose={{...poses.idle,lean:13*point,rightArm:[[35,-208],[91,-164],[66+133*point,-170+6*point]],pointRightHand:true}}/>
       {stern}
       <g {...edge} fill="none" stroke={ink.tentShade} strokeWidth="12">
         <path d={`M331 682Q590 ${636+146*snap} ${874-340*snap} ${586+213*snap}`}/>
         <path d={`M1026 559Q951 ${572-152*snap} ${874+202*snap} ${586-184*snap}`}/>
       </g>
+      <clipPath id="sawArm"><path d="M1082 348L1093 408L952 588L920 690H754V431Z"/></clipPath>
+      <g clipPath="url(#sawArm)">{cutter}</g>
       <Reach x={49+534*part(tail,0,.3)} y={1077} s={1.24} f={f}/>
     </g>;
   }
-  const t=part(tail,.4,1),x=1490+872*t*t,y=510+5*Math.sin(f/29+x/530);
-  return <>
+  const t=part(tail,.4,1),x=1400+1060*t*t,y=510+5*Math.sin(f/29+x/530);
+  return <g transform={pivot(1387,613,1.6)}>
     <Beach time="night" frame={f} tents/>
-    {[-385,-339,270,316].map((offset,i)=><Pirate key={i} variant={i} x={x+offset*.53} y={y-36} scale={.155} frame={f} hideShadow face="scared"/>)}
-    <Ship x={x} y={510} frame={f} scale={.53} kind="pirate" time="night" lit facing={1} sail={1}/>
-    {boat(x,y,.53)}
+    {[-345,-269,262,325].map((offset,i)=><Pirate key={i} variant={i} x={x+offset*.7} y={y-46} scale={i<2?.35:.26}
+      frame={f} hideShadow face="scared" mouth="wide" gaze={[-1,0]} tilt={5*Math.sin(f*.4+i)}/>)}
+    <Ship x={x} y={510} frame={f} scale={.7} kind="pirate" time="night" lit facing={1} sail={1}/>
+    {boat(x,y,.7)}
     {[5,4,3,2,1,0].map(i=>{
-      const u=part(t,0,.24+i*.032),sx=1325-128*i-411*(1-u),sy=628+14*i;
+      const u=part(t,0,.24+i*.032),sx=1060-100*i-411*(1-u),sy=628+25*i;
       return <React.Fragment key={i}>
         {u<1&&<Dust x={sx} y={sy} f={f} s={.6}/>}
-        <Marine variant={i%4} frame={f} x={sx} y={sy} scale={.67} face="cold" gaze={[1,-.15]}
-          pose={u<1?run(f,i).pose:i===0?blendPose(poses.idle,poses.armsCrossed,act(part(t,.45,.81))):poses.idle}/>
+        <Marine variant={i%4} frame={f} x={sx} y={sy} scale={.68} face="cold" gaze={[1,-.15]}
+          pose={u<1?run(f,i).pose:i===0?blendPose(poses.idle,poses.armsCrossed,act(part(t,.45,.75))):poses.idle}/>
       </React.Fragment>;
     })}
-  </>;
+  </g>;
 };
 
 const pivot=(x:number,y:number,s:number)=>`translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`;
@@ -284,21 +321,23 @@ const throne=(x:number,y:number,s:number,p:Omit<ActorProps,'x'|'y'>)=><>
   <BossChair x={x} y={y} scale={s} part="front"/>
 </>;
 
-// The same line-up and deck coordinates throughout the reverse and the ambush.
-const crew=(f:number,t:number,shrink:number,mouth:ActorProps['mouth'])=>
-  [3,0,2,7,1,4,5,6].map((v,i)=>{
+const crew=(f:number,t:number,shrink:number,mouth:ActorProps['mouth'],ambush=false,solo=false)=>
+  (ambush?[3,0,2,1,4,7,5,6]:[3,2,1,5,0,7,4,6]).map((v,i)=>{
     const boss=v===7,kid=v===6;
-    const delay=boss?.565:kid?.055:.335+(6-i)*.032;
+    if(solo&&!kid)return null;
+    const delay=boss?.565:kid?.055:.351+(5-v)*.03;
     const turn=part(t,delay,delay+(kid?.22:.082));
     const recoil=shrink*(.77+i*.032);
-    const s=(boss?1.13:kid?.96:.77)-recoil*.093;
+    const s=ambush?(boss?1.13:kid?.86:.69)-recoil*.056:boss?1.09:kid?1.03:.78;
+    const raised:Pose={...poses.handsUp,leftArm:[[-35,-208],[-74,-241],[-86,-315]],
+      rightArm:[[35,-208],[74,-241],[86,-315]]};
     const props:ActorProps={
-      x:83+[0,116,233,377,520,636,751,860][i]*(1-.105*shrink),
-      y:(boss?994:kid?966:900+i%2*27)-Math.abs(Math.sin(f*.23+i))*42*(1-turn),
-      frame:f,scale:s,tilt:turn*9-13*recoil,lean:-8*recoil,
-      pose:blendPose(boss?poses.handsUp:poses.cheer,poses.idle,act(turn)),
+      x:ambush?570+[0,133,274,412,13,170,325,447][i]*(1-.075*shrink):[88,335,653,898,209,495,775,1034][i],
+      y:ambush?(i<4?724:1018):[833,833,833,833,970,1000,970,970][i]-Math.abs(Math.sin(f*.23+i))*31*(1-turn),
+      frame:f,scale:s,tilt:turn*9-13*recoil,lean:-6*recoil,
+      pose:blendPose(raised,poses.idle,act(turn)),
       face:recoil?'scared':turn>.4?(boss?'smug':'shock'):'joy',
-      mouth:boss?mouth:turn>.4?'closed':'wide',gaze:[turn,0],
+      mouth:boss?mouth:turn>.4?'closed':'wide',gaze:[part(turn,0,.36),0],
     };
     if(boss)return <Boss key={v} {...props}/>;
     if(kid)return <Kid key={v} {...props}/>;
@@ -308,14 +347,16 @@ const crew=(f:number,t:number,shrink:number,mouth:ActorProps['mouth'])=>
 const Victory:Shot=c=>{
   const {frame:f}=c;
   const {tail,mouth}=beat(c,'m05');
-  if(tail<.65)return <g transform={pivot(0,860,1.31)}>
+  const solo=tail>=0&&tail<.35;
+  if(tail<.65)return <g transform={solo?`translate(960 476) scale(5.5) translate(-1034 -720)`:pivot(0,1060,1.61)}>
     <Deck time="night" ship="pirate" frame={f}/>{cloth}
-    {crew(f,tail,0,mouth)}
+    {crew(f,tail,0,mouth,false,solo)}
   </g>;
   return <>
     <g transform={pivot(1920,866,2.5)}>
       <Deck time="night" ship="pirate" frame={0}/>{cloth}
     </g>
+    <rect width={1920} height={1080} fill={ink.nightShade} opacity={.25}/>
     {throne(1420,953,1.52,{frame:0,silhouette:ink.nightShade})}
     <Pirate variant={0} x={122} y={1220} scale={1.94} frame={0} fromBehind hideShadow/>
     <Boss x={482} y={1234} scale={2.23} frame={0} fromBehind hideShadow/>
@@ -329,23 +370,23 @@ const Host:Shot=c=>{
     const wave=act(part(f,word('everybody'),stop));
     return <>
       <Deck time="night" ship="pirate" frame={f}/>
-      {throne(960,1228,2.79,{frame:f,face:'joy',mouth,tilt:-4,gaze:[-.7,0],
+      {throne(960,1228,2.79,{frame:f,face:'smug',mouth:mouth==='closed'?mouth:'small',tilt:-4,gaze:[0,0],
         pose:{...poses.sitBack,rightArm:[[35,-208],[91,-157],[85+48*wave,-122-104*wave]],openRightHand:true}})}
     </>;
   }
   const t=part(tail,0,2/3),still=Math.min(f,Math.floor(stop+(c.end-stop)*2/3));
-  return <>
+  return <g transform={pivot(1920,1080,1.35)}>
     <Deck time="night" ship="pirate" frame={still}/>
     <clipPath id="underCanvas"><rect x={1073} width={465} height={758}/></clipPath>
     <g clipPath="url(#underCanvas)">
       {[0,1,2].map(i=>{
         const u=act(part(t,i*.28,.42+i*.28));
-        return <Marine key={i} variant={i} x={1163+i*146} y={1094-289*u} scale={.93} frame={still} hideShadow face="cold" gaze={[-1,0]} pose="armsCrossed"/>;
+        return <Marine key={i} variant={i} x={1163+i*146} y={1130-323*u} scale={.93} frame={still} hideShadow face="cold" gaze={[-1,0]} pose="armsCrossed"/>;
       })}
     </g>
-    {cloth}{crew(still,1,act(part(t,.12,1)),'closed')}
-    {throne(1720,901,1.22,{frame:still,face:'joy',gaze:[-1,0]})}
-  </>;
+    {cloth}{crew(still,1,act(part(t,.12,1)),'closed',true)}
+    {throne(1720,901,1.22,{frame:still,face:'smug',gaze:[-1,0],tilt:-3*t})}
+  </g>;
 };
 
 const Plea:Shot=c=>{
@@ -354,8 +395,8 @@ const Plea:Shot=c=>{
   const laugh=part(f,word('joking'),word('you',1));
   const beg=act(part(f,word('always'),word('joking',1)+4));
   const gulp=arc(part(tail,.12,.72));
-  const plead:Pose={...poses.idle,leftArm:[[-35,-208],[-92,-157],[-97,-229]],
-    rightArm:[[35,-208],[97,-153],[104,-228]],openLeftHand:true,openRightHand:true};
+  const plead:Pose={...poses.idle,leftArmInFront:true,leftArm:[[-35,-208],[-46,-149],[-16,-192]],
+    rightArm:[[35,-208],[46,-149],[16,-192]],openLeftHand:true,openRightHand:true};
   return <g transform={pivot(907,560,1+.04*part(f,start,c.end))}>
     <Deck time="night" ship="pirate" frame={f}/>
     {[353,1578].map((x,i)=><Marine key={x} x={x} y={843} scale={1.98} frame={f} variant={i} gaze={[i?-1:1,.4]} pose="armsCrossed" face="cold"/>)}
