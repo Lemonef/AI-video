@@ -20,4 +20,4 @@
 | A seer warned him of great danger until the Ides of March; on the day Caesar meets him and jokes that the Ides have come; the seer answers: come, but not gone. Stabbed that day by senators | OK | Plut. 63; Suet. 81 (Spurinna) |
 | Seven years before (82 BC): powerful relatives begged Sulla for him | OK | Suet. 1 |
 | 23 stab wounds (end card on black) | OK | Suet. 82; Plut. 66 |
-| Invented for the cartoon | the new pirate, the chair, the eggs, all small talk, jokes, exact words | say "the story goes" where it matters |
+| Invented for the cartoon | the new pirate, the chair, the eggs, the whole chase on the beach and Caesar waiting on their ship, all small talk, jokes, exact words | say "the story goes" where it matters |

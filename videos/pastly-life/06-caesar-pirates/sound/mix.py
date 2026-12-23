@@ -6,7 +6,8 @@ The last line has no music at all. Times come from words, so a new voice take ne
 import pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT/'tools/ink'))
-from talk_mix import Mix, big, load  # noqa: E402
+from talk_mix import SR, Mix, big, db, load  # noqa: E402
+import numpy as np  # noqa: E402
 
 take, picture, out = sys.argv[1:4]
 Y = pathlib.Path(__file__).resolve().parent/'yt'
@@ -17,6 +18,7 @@ m = Mix(take); start, end, cue = m.start, m.end, m.cue
 
 # ---------- music: (clip, from, to, level against the voice, extras)
 MUSIC = -18
+CHASE_SKIP = 23.7   # the battle song breaks loose at 0:28; this puts that moment on the landing of the first ship
 comic, sneaky, ukulele = y('bushwick-tarantella'), y('sneaky-spelunking'), y('emerald-seas')
 flashback, goodbye, hero = y('drunken-sailor'), y('sailor-s-song'), y('the-trapezist')
 night, dark = y('dead-forest'), load(E5/'music/tension.ogg')
@@ -46,7 +48,7 @@ sea, crickets, fire = y('waves-crashing-on-rock-beach'), y('afternoon-crickets-l
 SEA = -24
 for a, b in (('a01', 'c03'), ('d01', 'd10'), ('e01', 'e11'), ('g01', 'g08')):
     m.fx('sea', sea, start(a)-.1, SEA, end(b)-start(a)+.4, fin=.4, fout=.5)
-for a, b in (('c04', 'c07'), ('i01', 'i11')):
+for a, b in (('c04', 'c07'), ('i01', 'm02')):
     m.fx('sea at night', sea, start(a)-.1, SEA-1, end(b)-start(a)+.5, skip=60, fin=.5, fout=.4)
     m.fx('fire', fire, start(a), SEA+1, end(b)-start(a)+.3, fin=.6, fout=.4)
 m.fx('crickets', crickets, start('f05'), SEA, cue('f05', 'door')-start('f05'), fin=.6, fout=.05)
@@ -79,7 +81,30 @@ m.fx('chests', coins, cue('g01', 'money'), -11, 1.8, skip=4.1, fout=.5)
 m.fx('oars', y('light-splashing-of-water'), start('g06'), -17, 4, fin=.4, fout=1)
 m.fx('ships move', creak, cue('h04', 'turns')-.1, -17, end('h04')-cue('h04', 'turns')+.6, fout=.4)
 m.fx('war crowd', y('wild-battle-crowd-approach'), cue('h03', 'ships')-.2, -14, 2.2, skip=12, fin=.3, fout=.6)
-m.fx('boat lands', splash, end('i08')-.1, -11, .9, skip=1.85, fout=.3)
+
+# ---------- the chase: one song from the ships to the cheer, then nothing but the sea. Shares = shares in shots/m.tsx, change together
+tail = lambda line, following, share: end(line)+(start(following)-end(line))*share
+CHASE, DUCK = -11, -10          # in the silent tails the song leads; under a voice it drops by DUCK
+run0, run1 = end('i08')+.3, tail('m05', 'm06', .12)
+drums = y('the-battle-of-1066')[int(CHASE_SKIP*SR):][:int((run1-run0)*SR)].copy()
+env = np.ones(len(drums), np.float32)*db(-4)
+at = np.arange(len(drums))/SR+run0
+env[at >= tail('m01', 'm02', .45)] = 1.          # full power from the landing on
+for line in ('m01', 'm02', 'm03', 'm04', 'm05'): env[(at > start(line)-.12) & (at < end(line)+.08)] = db(DUCK)
+k = int(.08*SR); env = np.convolve(env, np.ones(k)/k, 'same')
+m.fx('chase song', drums*env[:, None], run0, CHASE, fin=1.2, fout=.04)
+m.fx('sea by the ship', sea, start('m03'), SEA, start('j01')-start('m03')-.6, skip=60, fin=.5, fout=1)
+m.fx('ship hits the beach', slam, tail('m01', 'm02', .55), -6, .5, skip=.45, fout=.2)
+m.fx('ship hits the beach', splash, tail('m01', 'm02', .53), -9, 1.2, skip=1.85, fout=.4)
+m.fx('soldiers', y('wild-battle-crowd-approach'), tail('m01', 'm02', .7), -13, tail('m03', 'm04', .4)-tail('m01', 'm02', .7), skip=8, fin=.3, fout=.5)
+m.fx('crew screams', yell, tail('m02', 'm03', .33), -13, tail('m02', 'm03', .95)-tail('m02', 'm03', .33), fout=.3)
+m.fx('chair is thrown', creak, tail('m03', 'm04', .47), -12, .5, fout=.1)
+m.fx('chair lands', y('broken-plates'), tail('m03', 'm04', .65), -13, .4, skip=5.45, fout=.2)
+m.fx('sawing', y('knife-sharpen'), end('m04')-.1, -11, tail('m04', 'm05', .3)-end('m04'), fout=.05)
+m.fx('rope snaps', slam, tail('m04', 'm05', .3), -9, .25, skip=.45, fout=.1)
+m.fx('ship gets away', splash, tail('m04', 'm05', .4), -13, 2.2, skip=1.85, fin=.1, fout=.8)
+m.fx('crew cheers', yell, start('m05')-.1, -14, tail('m05', 'm06', .1)-start('m05'), skip=3, fout=.06)
+m.fx('chair creaks', creak, tail('m05', 'm06', .72), -13, .9, fout=.3)
 m.fx('chains', chain, cue('j01', 'all')-.3, -12, 1.6, fout=.4)
 m.fx('silver on the desk', coins, end('j02')-.4, -13, 1, skip=1.15, fout=.3)
 m.fx('prison door', slam, end('j06')+.05, -8, 1.1, skip=.45, fout=.5)

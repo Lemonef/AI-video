@@ -9,7 +9,8 @@ S = json.loads((D.parent/'script/script.json').read_text(encoding='utf8')); C = 
 SEC = pathlib.Path.home()/'.secrets'; RATE = 24000; MODEL = 'gemini-3.8-flash-tts'
 GAP, TAIL, SAY = C['gap'], C['tail'], C.get('say', {})
 norm = lambda t: re.sub(r"[^a-z0-9' ]", ' ', t.lower().replace('’', "'").replace('-', ' ')).split()
-part = lambda p: [l for l in S if l[1] in C['parts'][p]['who'] and C['parts'][p].get('from', '') <= l[0] <= C['parts'][p].get('to', '~')]
+# a part takes a range of lines, or exactly its "ids" (a later part replaces the same line of an earlier one in mix)
+part = lambda p: [l for l in S if l[0] in C['parts'][p]['ids']] if 'ids' in C['parts'][p] else [l for l in S if l[1] in C['parts'][p]['who'] and C['parts'][p].get('from', '') <= l[0] <= C['parts'][p].get('to', '~')]
 
 def post(url, body, head, tries=4):
     for k in range(tries):
