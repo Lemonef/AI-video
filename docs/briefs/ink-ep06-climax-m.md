@@ -6,11 +6,11 @@ The climax of an 8 minute comedy cartoon for YouTube is too weak: Caesar comes b
 The viewer is the youngest pirate (`Kid`). Whole script for the running jokes: `videos/pastly-life/06-caesar-pirates/script/script.json` ([id, speaker, text, how it is spoken]). Three earlier moments come back turned around: e11 (Boss: "Him? With what army?"), g07/g08 (Kid: "Shouldn't we go?" Boss: "Tomorrow."), d06/d07 in `shots/d.tsx` (Boss: "That's my chair." Caesar in it: "And it's lovely.").
 
 # Files
-- NEW `engine/ink/ep06/shots/m.tsx`, exports `shots` with exactly m01 to m06
+- EDIT `engine/ink/ep06/shots/m.tsx`
 - NEW, only if needed: `engine/ink/ep06/shots/m-props.tsx`
-`scenes.tsx` already loads `./shots/m`; the file there now is an empty stub, replace it.
 
 # Timing
+The scene list already loads your file; what is there now is an empty stub. Export `shots` with exactly m01 to m06.
 The draft take is `voice/climax.json`: the finished lines i05 to i11 with your six lines between them. Look at stills with `--props='{"take":"climax"}'`. Your lines sit between finished pictures: before m01 comes i08 (row of scared faces), between m03 and m04 come i09 (Caesar steps out of the dark, four Marines behind him) and i10 (Boss close, smile collapsing), after m06 comes i11 (Caesar close, sad). Do not draw those; cut away from them with a clearly different framing.
 m03 and m04 have long silent tails after the last word (about 9 s and 5 s). Divide a tail by fractions of the span from `lineById(..).end` to `end`; all other timing hangs on words.
 
