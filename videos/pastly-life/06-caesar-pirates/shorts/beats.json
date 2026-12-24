@@ -1,0 +1,396 @@
+{
+ "beats": [
+  {
+   "id": "a01",
+   "text": "You're a pirate. And you just grabbed a rich Roman off a boat. Congratulations! In a few weeks, he's going to kill you."
+  },
+  {
+   "id": "a02",
+   "text": "And he's not hiding it. He tells you. Again and again. With a smile."
+  },
+  {
+   "id": "a03",
+   "text": "I'm going to come back and kill you all!"
+  },
+  {
+   "id": "a04",
+   "text": "And you know what you do? You laugh."
+  },
+  {
+   "id": "a05",
+   "text": "Ha! I love this guy."
+  },
+  {
+   "id": "a06",
+   "text": "So why does nobody believe him?"
+  },
+  {
+   "id": "b01",
+   "text": "All right, rich boy. We want twenty talents of silver."
+  },
+  {
+   "id": "b02",
+   "text": "That's half a ton of silver. For one guy. And the guy... laughs."
+  },
+  {
+   "id": "b03",
+   "text": "Ha! Twenty?"
+  },
+  {
+   "id": "b04",
+   "text": "Too... too much?"
+  },
+  {
+   "id": "b05",
+   "text": "Do you even know who I am?"
+  },
+  {
+   "id": "b06",
+   "text": "No?"
+  },
+  {
+   "id": "b07",
+   "text": "I'm worth at least fifty!"
+  },
+  {
+   "id": "b08",
+   "text": "Boss. Is he allowed to do that?"
+  },
+  {
+   "id": "b09",
+   "text": "Fifty talents. More than a ton of silver. The story goes, he raised his own ransom. His name is Julius Caesar. He's about twenty-five. He's not famous yet. He just talks like he is."
+  },
+  {
+   "id": "b10",
+   "text": "And you love him already. He just made you rich."
+  },
+  {
+   "id": "c01",
+   "text": "There's one problem. Somebody has to go and collect all that money. So Caesar sends his people away. Almost all of them."
+  },
+  {
+   "id": "c02",
+   "text": "You're keeping me? And two servants? On an island full of pirates?"
+  },
+  {
+   "id": "c03",
+   "text": "You're right. Too many people. Which pirate should we send home?"
+  },
+  {
+   "id": "c04",
+   "text": "One friend, two servants, and a crew that an old writer calls about the most bloodthirsty people in the world. That first night, the pirates drink. They sing. They sharpen their knives. And then the doctor comes out."
+  },
+  {
+   "id": "c05",
+   "text": "He says... he's trying to sleep. Could you all please be quiet."
+  },
+  {
+   "id": "c06",
+   "text": "Nobody moves. You look at the boss. The boss looks at his knife."
+  },
+  {
+   "id": "c07",
+   "text": "You heard him. Shh!"
+  },
+  {
+   "id": "c08",
+   "text": "And that part is really in the old books. When Caesar wanted to sleep, he sent someone to tell the pirates to shut up."
+  },
+  {
+   "id": "d01",
+   "text": "Soon he's bored. So he joins your training."
+  },
+  {
+   "id": "d02",
+   "text": "Knees up! I have seen statues run faster!"
+  },
+  {
+   "id": "d03",
+   "text": "I'm the boss here!"
+  },
+  {
+   "id": "d04",
+   "text": "Of course you are. Ten more."
+  },
+  {
+   "id": "d05",
+   "text": "He plays all your games. He shouts at the referee. You don't even have a referee. And one morning, you come back from fishing..."
+  },
+  {
+   "id": "d06",
+   "text": "That's my chair."
+  },
+  {
+   "id": "d07",
+   "text": "And it's lovely."
+  },
+  {
+   "id": "d08",
+   "text": "Small detail. He's the prisoner."
+  },
+  {
+   "id": "d09",
+   "text": "Should I bring him his breakfast?"
+  },
+  {
+   "id": "d10",
+   "text": "He likes the eggs soft."
+  },
+  {
+   "id": "e01",
+   "text": "And then come the poems."
+  },
+  {
+   "id": "e02",
+   "text": "Everyone sit down! I wrote something new."
+  },
+  {
+   "id": "e03",
+   "text": "Caesar writes poems. He writes speeches. And guess who has to listen?"
+  },
+  {
+   "id": "e04",
+   "text": "Dear sea. You are big. Dear boat. You are small. Dear pirates..."
+  },
+  {
+   "id": "e05",
+   "text": "Is he crying?"
+  },
+  {
+   "id": "e06",
+   "text": "Why is nobody clapping? You illiterate savages! I'll nail every one of you to a cross!"
+  },
+  {
+   "id": "e07",
+   "text": "Silence. Real silence, this time."
+  },
+  {
+   "id": "e08",
+   "text": "Ha ha! To a cross! He's so funny!"
+  },
+  {
+   "id": "e09",
+   "text": "And that's why nobody believes him. He says it with a smile. Then he passes you the bread. Say I'll kill you enough times, and it starts to sound like good morning."
+  },
+  {
+   "id": "e10",
+   "text": "Boss? What if he means it?"
+  },
+  {
+   "id": "e11",
+   "text": "Him? With what army?"
+  },
+  {
+   "id": "f01",
+   "text": "With what army? Funny. He didn't have one last time, either. Seven years earlier. Rome has a new ruler. His name is Sulla. When Sulla doesn't like you, you die."
+  },
+  {
+   "id": "f02",
+   "text": "Caesar. Your wife is the daughter of my enemy. Leave her."
+  },
+  {
+   "id": "f03",
+   "text": "Caesar is about eighteen. He has no army. He has no power. And the whole room is waiting for one word."
+  },
+  {
+   "id": "f04",
+   "text": "No."
+  },
+  {
+   "id": "f05",
+   "text": "So he runs. He's sick. He has a fever. Every night he hides in a different house. Until one night... the door opens."
+  },
+  {
+   "id": "f06",
+   "text": "Well, well. Julius Caesar. You know what you're worth?"
+  },
+  {
+   "id": "f07",
+   "text": "Two talents. If you never saw me."
+  },
+  {
+   "id": "f08",
+   "text": "Saw who?"
+  },
+  {
+   "id": "f09",
+   "text": "In the end, his family begs, and Sulla lets him go. But he gives everybody a warning."
+  },
+  {
+   "id": "f10",
+   "text": "Fine. Take him. But that boy will be trouble."
+  },
+  {
+   "id": "f11",
+   "text": "So that's who is sitting in your chair. He looked the scariest man in Rome in the eye, and said no. And you told him he was worth twenty."
+  },
+  {
+   "id": "g01",
+   "text": "Day thirty-eight. A ship! It's the money. All of it."
+  },
+  {
+   "id": "g02",
+   "text": "Fifty talents. He really was worth it."
+  },
+  {
+   "id": "g03",
+   "text": "I'm going to miss him."
+  },
+  {
+   "id": "g04",
+   "text": "Goodbye, everybody! Lovely island. I'll be back very soon to kill you!"
+  },
+  {
+   "id": "g05",
+   "text": "Ha! Safe trip, buddy!"
+  },
+  {
+   "id": "g06",
+   "text": "And he's gone. You're rich. You're alive. And you have one job left. Leave. Take the silver, get on the ship, and go. Anywhere."
+  },
+  {
+   "id": "g07",
+   "text": "Boss? Shouldn't we go?"
+  },
+  {
+   "id": "g08",
+   "text": "Tomorrow."
+  },
+  {
+   "id": "h01",
+   "text": "Meanwhile, Caesar steps off the boat in the next big city. Miletus. He has no army. He has no job. He's not even allowed to give orders."
+  },
+  {
+   "id": "h02",
+   "text": "I need ships. And men. Now."
+  },
+  {
+   "id": "h03",
+   "text": "And here's the scary part. They do it. Same voice. Same look. The pirates brought him breakfast. This city brings him ships."
+  },
+  {
+   "id": "h04",
+   "text": "He doesn't go home. He doesn't rest. He doesn't write a poem. He turns around."
+  },
+  {
+   "id": "i01",
+   "text": "Back on the island, you're still at anchor. Still counting. The fire is warm. The boss is telling the story again."
+  },
+  {
+   "id": "i02",
+   "text": "And then he says... fifty!"
+  },
+  {
+   "id": "i03",
+   "text": "Boss."
+  },
+  {
+   "id": "i04",
+   "text": "Not now. So I say..."
+  },
+  {
+   "id": "i05",
+   "text": "Boss. There's a ship."
+  },
+  {
+   "id": "i06",
+   "text": "Is it him? Aw. Did he forget something?"
+  },
+  {
+   "id": "i07",
+   "text": "There's another one. And another one."
+  },
+  {
+   "id": "i08",
+   "text": "And for the first time in weeks... nobody laughs."
+  },
+  {
+   "id": "m01",
+   "text": "Boss?"
+  },
+  {
+   "id": "m02",
+   "text": "The ship! Get to the ship!"
+  },
+  {
+   "id": "m03",
+   "text": "You run. Don't look back. You looked back."
+  },
+  {
+   "id": "m04",
+   "text": "The rope! Cut the rope!"
+  },
+  {
+   "id": "m05",
+   "text": "Ha! We made it! He will never find us!"
+  },
+  {
+   "id": "m06",
+   "text": "Good evening, everybody."
+  },
+  {
+   "id": "m07",
+   "text": "You were joking. You were always joking!"
+  },
+  {
+   "id": "m08",
+   "text": "I told you. So many times."
+  },
+  {
+   "id": "j01",
+   "text": "He catches almost all of them. And he takes the money. Then he does it properly. He goes to the Roman governor and asks him to punish them."
+  },
+  {
+   "id": "j02",
+   "text": "Pirates. Terrible. How much silver did you say?"
+  },
+  {
+   "id": "j05",
+   "text": "The governor can't stop looking at the money. He says he needs time to think. So Caesar stops asking."
+  },
+  {
+   "id": "j06",
+   "text": "He goes back to the prison. And he keeps his promise. Every one of them."
+  },
+  {
+   "id": "j07",
+   "text": "One Roman writer says he had their throats cut first, so they wouldn't suffer. And he calls that... kind."
+  },
+  {
+   "id": "k01",
+   "text": "Now, how do we know all this? The pirates are dead. So the story probably comes from one side. Guess who looks really good in it?"
+  },
+  {
+   "id": "k02",
+   "text": "And then I said... fifty! And everybody loved my poem."
+  },
+  {
+   "id": "k03",
+   "text": "The eggs are mine. So is the chair. So is the big chase. The rest is in books written more than a hundred years later. Maybe he made himself a little cooler. I would."
+  },
+  {
+   "id": "k04",
+   "text": "But here's the part that gets me. It's thirty years later. That guy from the island now rules all of Rome. And one day, a fortune teller stops him."
+  },
+  {
+   "id": "k05",
+   "text": "Caesar. Be careful. Until the fifteenth of March, you're in great danger."
+  },
+  {
+   "id": "k06",
+   "text": "Straight to his face. Just like Caesar told the pirates. So... would you listen?"
+  },
+  {
+   "id": "k07",
+   "text": "The fifteenth of March. Behind that door, the senators are waiting. With knives. And outside stands the fortune teller."
+  },
+  {
+   "id": "k08",
+   "text": "Ha! See? The fifteenth is here. And I'm fine!"
+  },
+  {
+   "id": "k09",
+   "text": "It's here. But it isn't over."
+  }
+ ]
+}

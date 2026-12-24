@@ -1,0 +1,73 @@
+{
+ "_doc": "ep06 Short, cut from the finished v3 video. Read by tools/ink/make_short.py.",
+ "id": "ep06-s02",
+ "fps": 30,
+ "video": "videos/pastly-life/06-caesar-pirates/final/06-v3.mp4",
+ "voice": "videos/pastly-life/06-caesar-pirates/shorts/voice.json",
+ "script": "videos/pastly-life/06-caesar-pirates/shorts/beats.json",
+ "words": "videos/pastly-life/06-caesar-pirates/shorts/words.json",
+ "beats": [
+  "c04:20-37",
+  "c05",
+  "c06",
+  "c07",
+  "c08",
+  "d05:16-23",
+  "d06",
+  "d07",
+  "d08",
+  "d09",
+  "d10",
+  "e10",
+  "e11"
+ ],
+ "hook": [
+  {
+   "text": "HE IS THE"
+  },
+  {
+   "text": "PRISONER.",
+   "color": "orange"
+  },
+  {
+   "text": "NOBODY TOLD HIM."
+  }
+ ],
+ "end_card": {
+  "seconds": 2.5,
+  "sound_from": "end",
+  "lines": [
+   {
+    "text": "HE SAYS HE'LL"
+   },
+   {
+    "text": "KILL THEM ALL",
+    "color": "orange"
+   },
+   {
+    "text": "FULL STORY BELOW"
+   }
+  ]
+ },
+ "captions": {
+  "max_words": 3,
+  "hold_gap_frames": 10
+ },
+ "thumb": {
+  "out": "thumb_s02_chair.jpg",
+  "scene": "videos/pastly-life/06-caesar-pirates/shorts/s02-chair/scene.png",
+  "focus_x": 0.5,
+  "lines": [
+   [
+    "WHO'S THE",
+    "white",
+    0.34
+   ],
+   [
+    "PRISONER?",
+    "yellow",
+    0.4
+   ]
+  ]
+ }
+}

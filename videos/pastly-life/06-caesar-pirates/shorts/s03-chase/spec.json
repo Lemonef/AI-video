@@ -1,0 +1,69 @@
+{
+ "_doc": "ep06 Short, cut from the finished v3 video. Read by tools/ink/make_short.py.",
+ "id": "ep06-s03",
+ "fps": 30,
+ "video": "videos/pastly-life/06-caesar-pirates/final/06-v3.mp4",
+ "voice": "videos/pastly-life/06-caesar-pirates/shorts/voice.json",
+ "script": "videos/pastly-life/06-caesar-pirates/shorts/beats.json",
+ "words": "videos/pastly-life/06-caesar-pirates/shorts/words.json",
+ "beats": [
+  "i05",
+  "i06",
+  "i07",
+  "i08",
+  "m01",
+  "m02",
+  "m03",
+  "m04",
+  "m05"
+ ],
+ "hook": [
+  {
+   "text": "HE SAID"
+  },
+  {
+   "text": "HE'D COME BACK"
+  },
+  {
+   "text": "AND KILL THEM",
+   "color": "orange"
+  }
+ ],
+ "end_card": {
+  "seconds": 2.5,
+  "sound_from": "end",
+  "lines": [
+   {
+    "text": "GUESS WHO IS"
+   },
+   {
+    "text": "ON THE SHIP",
+    "color": "orange"
+   },
+   {
+    "text": "FULL STORY BELOW"
+   }
+  ]
+ },
+ "captions": {
+  "max_words": 3,
+  "hold_gap_frames": 10
+ },
+ "thumb": {
+  "out": "thumb_s03_chase.jpg",
+  "scene": "videos/pastly-life/06-caesar-pirates/shorts/s03-chase/scene.png",
+  "focus_x": 0.5,
+  "lines": [
+   [
+    "HE'S",
+    "white",
+    0.36
+   ],
+   [
+    "ON BOARD",
+    "yellow",
+    0.4
+   ]
+  ]
+ }
+}
